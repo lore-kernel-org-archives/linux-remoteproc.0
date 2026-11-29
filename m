@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795952228;
-	b=qeC1Bq5dHJAZb1THDz8YC5MhcOe3RtQyEIkOPuLVxeOf+BgQPwWR3IlUEGejQXJrez8c
-	 npkJr1O7kxwyT1gWUV5lDruhOU0K5w72scPL6qKhvNxc3LUyEb+XyEOwra/GrUhi4gh5m
-	 dKLXWY/rcZR3JHl5jWZCI2zCmKxTMC8Eyvrj9yEHsCvkLd3xRh+ZeiVMfcC0ARDx7OwIG
-	 vZKvgaazwmGRtBia60V+s8dK1ErcKJ8eI3o1l0mznlFD/taka59GSoihqDuE42ssDIlC7
-	 aD1lgjifhtDW2mylV2cQT7yS56p81a5+lQf/MIqLb7iS0WvROJ/QCNBy0GPk08rC90Q==
+	t=1795952234;
+	b=qjYaSy0PX1kLw64KQnXkMMleklwzaiFvVxSY5qPB1P8ZYNyopY/xZTkvSsaMjwea0d0s
+	 KKZxmK0o/uJtrH9iotu5PsQm7HkMX8B9KZmx5kwe4I6QBSSv8uHVy9NfH8D+OMjiFdRqn
+	 vkLzdgueMJhfinxe8bdbUHq/xKJHLvy9cldEvOKcKmaHWJgKxcsTxN8YiljqYe2ZWOGUG
+	 S0/V18FnyJDUQhUJ8Kq8rQPxyY847uU8q/o7EjL0yYi9GW5/HHjg4AYGaLfEYE7YlM3q3
+	 XQr2rTP3xbU6+fkXzpk9zx64eyx5mYidCk+mjKssMZOmvTsRVSQOQoM85ngQuKAVe5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795952228;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795952234;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=wDiqPxn0Zl9C1J1Tjzu9/QoLeWf2klasScIBhjqbcrg=;
-	b=vO4onVkXccTbBwD/uXmaO8CXDnztmSEpozKw57kthZ4jFijjPPCs4q+gguepwpmFXNIk
-	 BGL+q5mEv6BOnGY0Vf+DxDAM4LC8/nFX0o4zoU35GkEHWPKSiPv6PAWmpphTTC9gqEsO6
-	 xk8KoFSZOQB5RYn67efIvEVeL/7vDfaVx1vA/LBhASzVUNqpFkTourm8V9r+QjfAd6Xmv
-	 69SzzVnYiI5CncGykCEw013XteB71oxcALHOYC74VRC6uB0JE94GKYDETTd//shHTDoxB
-	 3ObYm0VQoOxue47Mi1C8sJkvizW8W/05SYkM+HDUWvw/JYqyV2xkhLAJswsYRFPZxtA==
+	bh=Ut67GaRfoVYAFlR3OPT00QrYt4g5x+05JQJenjfOtxs=;
+	b=xy3rmRHHH0v9C31GreW6PNmlZtEkwIwu6bFbvT84CnVcl0Jjc6qDqu4usPPny4yR8aVE
+	 OUol6mFD8aIUW9IOvXzCPvaAkJkYfJMG1alyLAabcsNbL6m7rKQr3UuFZKPO+ErbI5r3I
+	 mKBJ+TdO6O8kKPDq5VrKv4QtMELlYQpO9QsNvn76p266JldK2H0T75lAI9Bs329e9anVs
+	 drqEAG+O3HH5LLpgKmXYsmSdYn7rzF1T+nO5g2FgiJB9oPpmTIVaS6B5hGpfyKMrZUSsR
+	 WgtGK3t2oH5H0ZDlSP85Ri6Dbl6Qk0noP1yTEpBOqoXlufjD3QG99EhiSKteHcTyn6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=tomeuvizoso.net;
 	spf=pass smtp.mailfrom=tomeuvizoso.net;
-	dkim=pass header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=oQWwVT9u;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=VzstGleD;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66A7A60A2600
-	for <linux-remoteproc@vger.kernel.org>; Sun, 29 Nov 2026 11:37:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66A7A60A2600
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBEDB60A2621
+	for <linux-remoteproc@vger.kernel.org>; Sun, 29 Nov 2026 11:37:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBEDB60A2621
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tomeuvizoso.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tomeuvizoso.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=oQWwVT9u
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so7433921f8f.0
-        for <linux-remoteproc@vger.kernel.org>; Sun, 29 Nov 2026 03:37:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=VzstGleD
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a32576da88so5454205f8f.3
+        for <linux-remoteproc@vger.kernel.org>; Sun, 29 Nov 2026 03:37:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795952225; x=1796557025; darn=vger.kernel.org;
+        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795952229; x=1796557029; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wDiqPxn0Zl9C1J1Tjzu9/QoLeWf2klasScIBhjqbcrg=;
-        b=oQWwVT9u/vd2Jt0yu4xUxUEdFZw5wL8QBg/G2yxHCayWuY2QnSgq8j75VYfGwNM950
-         zN8BoQLPIRjcLIpdSCLzfANWoiQI+0MWnqjsmRRdiXIUEGAfrzctAEJ9qDIC0s4pC7Tz
-         ZiVjMY5nYi0r2ZRCDlMMe9S7WhHWfQ8RnAxiFPOB8gVUPoODIaeRA1J8S2VqAD7Hmmyd
-         Bm+hmfCiTLbEUUcvnywLDJwbz4FIWQmE33oKQDIl0N8sbgsA7+mfD5utWV1HfI8LlXUV
-         xlzRieZMsaTh+VFWxECpCfr0IRUY64qIw18aZ1GjxT3CZ2/axJwTWrS6SKO3uD3wT16c
-         cgDw==
+        bh=Ut67GaRfoVYAFlR3OPT00QrYt4g5x+05JQJenjfOtxs=;
+        b=VzstGleDYk2jd09NHP41LdURYrSzja+3O8/6Wlvx4KZDH1epBgZK5BjEMYrs14kMLD
+         Vv2O4xNI5v6TbMpnCpX4hySolsXmSWjERIBiVAOnLl79Mug0x/TUOjbrO+qQKhyp6KYX
+         aZPk+Kg867GOI/Tr580d4bjUdOnLgQiWbmtKnQvZvDA/e/YjSlBYRUNoO6fQ++HoCplv
+         8Jrxg2IREK/UVncbzNhS5UM/MvLhmnEukmj2xBCgDjsYpyZ+iJRnnf/AI/2YWIKpC3Th
+         5gh6UvHYWD9InC3NMEAPxOJbm7s0v+T68Azt7s7ScK3STvVBMY8jjsjcryFvKlNXmwjZ
+         pZ/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795952225; x=1796557025;
+        d=1e100.net; s=20260707; t=1795952229; x=1796557029;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=wDiqPxn0Zl9C1J1Tjzu9/QoLeWf2klasScIBhjqbcrg=;
-        b=UZLve8DwdSf02Fr24NRtJDnVaLqWH6a9fH0F5lTF4owCXVOtogVYwZT169gjHDSmdb
-         LGhiAcRb0svo6ZhIzwVvD8HfHvGQGyUK0o8I2aycOSEs/XKfQCdlhtciwJTIioEIr2Rw
-         UTi4hNAOXyhln8CZOdH4e0XCkuzOyuzcDwDUdzCfTs9Toe2uVmnIOJM5Jzwmc+e/4Ili
-         kq5cH+NC4rztgxI6YQmqBfmkTbvGLBNiUagBTgKP0ORX/WnYS47vB6f4NsNG4n2uTcxz
-         tgxJUaHe0/PRii6po/lI5/BUO818OKIoXQdY5B+OQdRkHJTCoTJHqT1MSwd9+Mu3ZiBV
-         8/QA==
-X-Forwarded-Encrypted: i=1; AL+hErEZNJeplkniybRLYX8rHiI8wCRQLkEgAWT+RBEy5y2ea7p8bEP7/yXJYPx2xxPoEauppav0eU/grEhYTtvkTNnR@vger.kernel.org
-X-Gm-Message-State: APuU4Z9c9d+JEFNCUyizkiby0TzJ7fEaWbV6eZ5Zu3vzxWDQIvihPDaN
-	u/6mrgsWFM0zsPqJP6GHcj3+dbg8zl3S4qipNBjeT9zFG/Zgp/2nVf7q5M7zCiwf/qg=
-X-Gm-Gg: AZFdTZeFKB4Cw9AvUkXafHhgQdWAzmDwIf3KYzJIrjIQtuu77Pp7MTxXxw/p4powfhw
-	a3HyczevDXQtm/TYmHl9bQZSaPgkiFbgjSIWbixUVYKq15gF3pkedulpNyzed2vWDhf7MIuS22O
-	sZ2KTqK9qaFqc1SZj7p0jyUwyPnW+iz/NtRNcsxevKVEkX9w/WgfU0/rA9f3MdkkePk/HU0P9/y
-	6XCJfxZj/ND9Ndizbmejjo0+D64mM2AeSzdnPoo+uSDefv76gh0ISROdnmGgT4FmMc7X5okZbfh
-	Q+X0m0Rfkx+1iQTVW5na6jqHZoPBqFEpozw5NbNN6F1nI8MJ5Uop6bAVh1zo0NSyzbG5paXxS69
-	z9Kp8SGpAGdnTXtYivoNl2/iGmSXPAEmvONJbqgwL+eXbbYv191darTj8pQ60po1nxTTr8X+A4S
-	sWHDifX4t9NoW2Fwd/9RgmuTEjqwzd3qzBXO2ckbZ8SUjCBnMNIREwOcC7ZYKmN/AsxYsLkdYZW
-	0kJJ9+mSVWyxFnIM74501iLMF2SA/CqxzdCf1QwCmpfZ/xWKQ8IJAjbM/qKb74RJ6Ww7Hyl/FkR
-	18XsN9PwUvtljkl2hH2TTwSN7w9gFkErv+fI2xtVRysHpj4KaYAQj02CHMVxLMBp8PY/LOsV/46
-	F0o8VZi1P5qK5OZ924k2pu4A12sUVbhIoLrSM2IfKME4fdW0v5YSFkf0zFE6N+paRaLg/5sM=
-X-Received: by 2002:a05:6000:454f:b0:4a7:518f:bebc with SMTP id ffacd0b85a97d-4abb225e981mr40476629f8f.25.1795952224709;
-        Sun, 29 Nov 2026 03:37:04 -0800 (PST)
+        bh=Ut67GaRfoVYAFlR3OPT00QrYt4g5x+05JQJenjfOtxs=;
+        b=lARwvjUc4qtlI9DE/pakA+RefEtYbM1pCKqS8ZB9nI06A5nKrBGxYyEM5XMl4qvKGH
+         QbDd3HuVKE7vrEC9Pi6Ye/P8+1oFwQw3NjvrEPfIAZW5p1+ERwlzkC+JH5a1Ssk6J8FI
+         kRnYSQdz/zNud/evtRT94Ymiw+XKR+YTFVxSW4HWbnPHQU/+roHR+coG2BVIUKc/wumU
+         P86UkN0lUVmAc5WiZrbLDivw9wtqH77kHwdZby6TGYyJLQ0mDAIqwdh3UfRtRExpyfih
+         RoV5wl4wJpJnm+g7Bvqe9gyIKhI00zqy9tPs3YrAVA2Y1gTBD/pIjIL0QC42dQ2zZdtF
+         CBhQ==
+X-Forwarded-Encrypted: i=1; AL+hErF50a+J8ZvuBdJLfSOxaXOUBBmNvPNwaKs28UhGBZtKh/dv0gxkvqfkLYlZrcnP7b9gBtogmshVx8BxGYc8h3wh@vger.kernel.org
+X-Gm-Message-State: APuU4Z/fLQ7pQx8JAlREJnAinj2pBBC21UP/tCl9J57Cmn6d65a3mV7s
+	urjIbsIP+Tpb4NWyox4xr57QsjmgeQjfMPsj6kPM0HwdfcRMZ1GMuFOGfwwq4iAYHGk=
+X-Gm-Gg: AZFdTZeR18GA8yo+H3dfG3vQNtc0Pyqh7iMJ1yjUecMdcdvNHpqDUion3GR5kXVTZGH
+	DRJjElG/FzFHV5Tfa+v/Cypvb5Ve4YpWSsnVRXWKvXm8Z0xuHT/u1IKxz7oR22gjda57PzJh3n1
+	6yB1RYwky+RrcJwajkSuHORpZg3cip2ilh07sMWE47/mIol+xKwfnwNmpWcxSpJrKfeWnqaxkat
+	nhfog5yWX6DncAu7desMMNIEypncu569auGOPLMWdn9jm1zZ5lDsZKiBXU2L2aKC/0DbsNaetE2
+	cWWvf+jtowKdCSP1oBxA/Q+Gk64e/1ilTOKU/S4trQFeQnsRGuMPlwHDDllHisWxSdPaFxm8BeJ
+	AS5RUcHiyONcj9uWlALPlntoxq52CeXRIENCHfap5qqnSCSmn3HjtWCJzG+L4Dw6d2M0dVFzRJk
+	YuNt44pT/rNjMZw9kSxa20S6CrwWnRR9GoO1/Pktr9ZrZaVMa0i1pziOo/nEGLs1vUFMnmHc7hp
+	hIF0vTSsWRvBn7fQw0cecI/JXZwprf3zigHN/MG8UWiL1+oB7XyrLON3lFcXEGX5BYQpTm+L05j
+	ZtaegwLk+D4JP02hXiT7cu3DhoyA3K4wDRYaUjNM7LdNCT6xX3pjfNGWSkW2Fx//Sg5rYarBeP2
+	AOYRNWI03yO7+7ybcWnH8eRigLFrP48bBkw0KR2llSRtRbPDgfgoO
+X-Received: by 2002:a5d:5c05:0:b0:4b7:760c:71ac with SMTP id ffacd0b85a97d-4b7760c729emr36360857f8f.24.1795952228827;
+        Sun, 29 Nov 2026 03:37:08 -0800 (PST)
 Received: from [192.168.1.22] (cst-prg-55-250.cust.vodafone.cz. [46.135.55.250])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm43301748f8f.19.2026.11.29.03.37.01
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm43301748f8f.19.2026.11.29.03.37.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 03:37:04 -0800 (PST)
+        Sun, 29 Nov 2026 03:37:07 -0800 (PST)
 From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Date: Sun, 29 Nov 2026 12:35:36 +0100
-Subject: [PATCH v4 03/14] accel/thames: Add header with IPC definitions
+Date: Sun, 29 Nov 2026 12:35:37 +0100
+Subject: [PATCH v4 04/14] accel/thames: Add driver for the C7x DSPs in TI
+ SoCs
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -94,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-thames-v4-3-003b1e3365bf@tomeuvizoso.net>
+Message-Id: <20261129-thames-v4-4-003b1e3365bf@tomeuvizoso.net>
 References: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
 In-Reply-To: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
 To: Nishanth Menon <nm@ti.com>, "Andrew F. Davis" <afd@ti.com>, 
@@ -125,286 +126,1622 @@ Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
  linux-remoteproc@vger.kernel.org, linux-hardening@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-This header defines constants and structs used by both the kernel driver
-and the firmware for communication.
+Some SoCs from Texas Instruments contain DSPs that can be used for
+general compute tasks. This driver initially supports the C7x cores in
+the J722S SoC.
 
-It is versioned following Sound Open Firmware's conventions with some
-measures to avoid having to increase the major (incompatible) version.
+It provides a DRM accel uAPI to userspace for submitting jobs to the DSP
+cores and managing the input, output and intermediate memory.
 
-An identical copy is in the firmware's code.
+This commit attaches to each DSP core when remoteproc starts it, or at
+once if it is running, performs a handshake to make sure that the
+firmware is recognized and reads its capabilities.
 
-Every structure is laid out on 128-byte lines, the coherence line of
-the C7x, with the words the host writes and the words the firmware
-writes on different lines. The Ring has 64 entries and a fault record
-per entry; the Context table has 64 entries, the ASID width the
-firmware reports permitting. The Kernels' stack and save area sit at a
-fixed address in every Context, above 1 TiB, so the firmware's user-mode
-entry needs no per-Context setup. The host writes a random challenge
-into the Ring and the firmware echoes it in the handshake, which tells
-this boot's handshake from one an earlier firmware left in the memory.
+Communication with the firmware is made via shared memory and a mailbox
+doorbell, and an unrecognized firmware at handshake is left alone in
+case the user wants to run a different firmware on that core. The
+doorbell is the second channel of the DSP node's mboxes, requested on
+the K3 DSP device, whose driver holds the first.
+
+Suspend and resume is supported, by powering each core off and on resp.
+and redoing the handshake.
+
+The DSP nodes are bound by the K3 DSP remoteproc driver, so this driver
+cannot bind to them. It registers its platform driver and, when the
+device tree has an available C7x DSP node, one platform device of its
+own for the accelerator, finds the DSP nodes by their compatible,
+attaches to each core's remoteproc and links its device to each core's,
+so the accelerator suspends before the cores and unbinds when they do.
+One DRM device serves both cores because a Job may run on either.
+
+The probe does not boot a core or wait for one: it sets up every core
+and adds a remoteproc subdevice to it, through which it attaches, so it
+never defers while remoteproc's auto-boot is pending. A core that does
+not attach, or that someone stops through remoteproc, is offline until
+remoteproc starts it again, and a suspend leaves it as it is. The first
+core to attach sets the capabilities, a later one must report the same,
+and open() is refused until one has attached.
+
+The handshake is a block the firmware writes at boot: its ABI version,
+the IPC address it was linked for, the DRU's channel count, queue depth,
+channel stride, first Kernel channel and capabilities, the ASID width,
+the hardware ID it was built for, its timestamp rate and the transfer
+table pool's size. The driver refuses a core whose ABI major differs,
+whose IPC address is not the device tree's, or whose hardware ID is not
+the SoC k3-socinfo identified, and leaves it running. To tell this
+boot's handshake from one a previous firmware left in the memory, the
+kernel writes a random challenge into the Ring and waits up to 5 s for
+the firmware to echo it.
 
 Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
 
 ---
 
 v4:
-- Drop the L2 size from the handshake.
-- Describe the transfer table's layout and the Ring's stamps in full.
+- Attach to a core through a remoteproc subdevice, at once if it runs or
+  when remoteproc starts it; the probe no longer boots cores or defers
+  on auto-boot.
+- Keep a core that does not attach, or that is stopped through
+  remoteproc, offline; a suspend leaves it as it is.
+- Request the doorbell on the K3 DSP device, with no device of the
+  driver's own.
+- Add the device link last in a core's setup, and defer while the K3
+  driver unbinds.
+- Create the platform device only with an available C7x node.
+- Drop the timers' power domains; the firmware requests its own timer.
+- The capability query carries the hardware ID and the kernel driver's
+  own limits, not the hardware's sizes and addresses; the handshake has
+  no L2 size.
+- The uAPI's Terms define the Fence as the dma-fence the kernel driver
+  signals.
 
 v3:
-- Initial version.
+- Move to shared memory IPC.
+- Attach to a core remoteproc has booted instead of booting it.
+- Discover caps and let userspace query them.
+- Add the uAPI header here, moved from the BO patch.
+- Group and sort the includes, end the Makefile with a newline (Jani
+  Nikula); the driver's own headers stay quoted, as every accel driver
+  does.
+- Every /** block is kernel-doc or a plain comment (Randy Dunlap).
+- Depend on TI_K3_DSP_REMOTEPROC with no COMPILE_TEST (Andrew Davis).
 ---
- drivers/accel/thames/thames_abi.h | 242 ++++++++++++++++++++++++++++++++++++++
- 1 file changed, 242 insertions(+)
+ MAINTAINERS                          |   8 +
+ drivers/accel/Kconfig                |   1 +
+ drivers/accel/Makefile               |   3 +-
+ drivers/accel/thames/Kconfig         |  23 ++
+ drivers/accel/thames/Makefile        |   7 +
+ drivers/accel/thames/thames_core.c   | 652 +++++++++++++++++++++++++++++++++++
+ drivers/accel/thames/thames_core.h   |  97 ++++++
+ drivers/accel/thames/thames_device.h |  67 ++++
+ drivers/accel/thames/thames_drv.c    | 386 +++++++++++++++++++++
+ drivers/accel/thames/thames_drv.h    |  34 ++
+ include/uapi/drm/thames_accel.h      | 167 +++++++++
+ 11 files changed, 1444 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/accel/thames/thames_abi.h b/drivers/accel/thames/thames_abi.h
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 0afa391498d0..065723fa307c 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -8219,6 +8219,14 @@ F:	Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-core.yaml
+ F:	drivers/accel/rocket/
+ F:	include/uapi/drm/rocket_accel.h
+ 
++DRM ACCEL DRIVER FOR TI C7x DSPS
++M:	Tomeu Vizoso <tomeu@tomeuvizoso.net>
++L:	dri-devel@lists.freedesktop.org
++S:	Supported
++T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
++F:	drivers/accel/thames/
++F:	include/uapi/drm/thames_accel.h
++
+ DRM COMPUTE ACCELERATORS DRIVERS AND FRAMEWORK
+ M:	Oded Gabbay <ogabbay@kernel.org>
+ L:	dri-devel@lists.freedesktop.org
+diff --git a/drivers/accel/Kconfig b/drivers/accel/Kconfig
+index bdf48ccafcf2..cb49c71cd4e4 100644
+--- a/drivers/accel/Kconfig
++++ b/drivers/accel/Kconfig
+@@ -30,5 +30,6 @@ source "drivers/accel/habanalabs/Kconfig"
+ source "drivers/accel/ivpu/Kconfig"
+ source "drivers/accel/qaic/Kconfig"
+ source "drivers/accel/rocket/Kconfig"
++source "drivers/accel/thames/Kconfig"
+ 
+ endif
+diff --git a/drivers/accel/Makefile b/drivers/accel/Makefile
+index 1d3a7251b950..6e1db1b381f5 100644
+--- a/drivers/accel/Makefile
++++ b/drivers/accel/Makefile
+@@ -5,4 +5,5 @@ obj-$(CONFIG_DRM_ACCEL_ARM_ETHOSU)	+= ethosu/
+ obj-$(CONFIG_DRM_ACCEL_HABANALABS)	+= habanalabs/
+ obj-$(CONFIG_DRM_ACCEL_IVPU)		+= ivpu/
+ obj-$(CONFIG_DRM_ACCEL_QAIC)		+= qaic/
+-obj-$(CONFIG_DRM_ACCEL_ROCKET)		+= rocket/
+\ No newline at end of file
++obj-$(CONFIG_DRM_ACCEL_ROCKET)		+= rocket/
++obj-$(CONFIG_DRM_ACCEL_THAMES)		+= thames/
+diff --git a/drivers/accel/thames/Kconfig b/drivers/accel/thames/Kconfig
 new file mode 100644
-index 000000000000..18eccf53b7d1
+index 000000000000..c621002d8efa
 --- /dev/null
-+++ b/drivers/accel/thames/thames_abi.h
-@@ -0,0 +1,242 @@
-+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
++++ b/drivers/accel/thames/Kconfig
+@@ -0,0 +1,23 @@
++# SPDX-License-Identifier: GPL-2.0-only
++
++config DRM_ACCEL_THAMES
++	tristate "Thames (support for TI C7x DSP accelerators)"
++	depends on DRM_ACCEL
++	depends on TI_K3_DSP_REMOTEPROC
++	depends on REMOTEPROC
++	depends on MAILBOX
++	help
++	  Choose this option if you have a Texas Instruments J722S and want to
++	  use its C7x DSP cores as compute accelerators.
++
++	  The C7x DSP cores can be used for general-purpose compute acceleration
++	  and are exposed through the DRM accel subsystem.
++
++	  The interface exposed to userspace is described in
++	  include/uapi/drm/thames_accel.h and is used by the Thames userspace
++	  driver in Mesa3D.
++
++	  If unsure, say N.
++
++	  To compile this driver as a module, choose M here: the
++	  module will be called thames.
+diff --git a/drivers/accel/thames/Makefile b/drivers/accel/thames/Makefile
+new file mode 100644
+index 000000000000..175247b31cb2
+--- /dev/null
++++ b/drivers/accel/thames/Makefile
+@@ -0,0 +1,7 @@
++# SPDX-License-Identifier: GPL-2.0-only
++
++obj-$(CONFIG_DRM_ACCEL_THAMES) := thames.o
++
++thames-y := \
++	thames_core.o \
++	thames_drv.o
+diff --git a/drivers/accel/thames/thames_core.c b/drivers/accel/thames/thames_core.c
+new file mode 100644
+index 000000000000..8053eeeb3902
+--- /dev/null
++++ b/drivers/accel/thames/thames_core.c
+@@ -0,0 +1,652 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* Copyright 2026 Texas Instruments Incorporated - https://www.ti.com/ */
++
++#include <linux/dev_printk.h>
++#include <linux/device.h>
++#include <linux/err.h>
++#include <linux/io.h>
++#include <linux/iopoll.h>
++#include <linux/ktime.h>
++#include <linux/mailbox_client.h>
++#include <linux/of.h>
++#include <linux/of_address.h>
++#include <linux/of_reserved_mem.h>
++#include <linux/random.h>
++#include <linux/remoteproc.h>
++#include <linux/sizes.h>
++#include <linux/string.h>
++#include <linux/sys_soc.h>
++
++#include <drm/thames_accel.h>
++
++#include "thames_abi.h"
++#include "thames_core.h"
++#include "thames_device.h"
++
++#define THAMES_RESTART_TIMEOUT_MS	5000
++
++/*
++ * The IPC memory is the core's first memory-region, which remoteproc allocates
++ * from only for virtio rings and carveouts this firmware does not have.
++ */
++#define THAMES_IPC_MEMORY_REGION	0
++
++static_assert(THAMES_HW_J722S_C7524 == DRM_THAMES_HW_J722S_C7524);
++
++static const struct soc_device_attribute thames_socs[] = {
++	{ .family = "J722S", .data = (void *)(uintptr_t)THAMES_HW_J722S_C7524 },
++	{ }
++};
++
++static int thames_core_read_window(struct thames_core *core, const char *name,
++				   struct resource *window)
++{
++	int index, err;
++
++	index = of_property_match_string(core->of_node, "reg-names", name);
++	if (index < 0) {
++		dev_err(core->dev, "Missing '%s' reg entry on the DSP node\n", name);
++		return index;
++	}
++
++	err = of_address_to_resource(core->of_node, index, window);
++	if (err) {
++		dev_err(core->dev, "Failed to read the '%s' window: %d\n", name, err);
++		return err;
++	}
++
++	return 0;
++}
++
++static int thames_core_read_windows(struct thames_core *core)
++{
++	int err;
++
++	err = thames_core_read_window(core, "l2sram", &core->l2sram);
++	if (err)
++		return err;
++
++	err = thames_core_read_window(core, "l2aux", &core->l2aux);
++	if (err)
++		return err;
++
++	return thames_core_read_window(core, "dru", &core->dru);
++}
++
++/*
++ * Copied once, so a firmware rewriting its handshake cannot change a value
++ * after the check.
++ */
++static int thames_core_read_caps(struct thames_core *core, struct thames_handshake *handshake,
++				 struct thames_caps *caps)
++{
++	struct thames_device *tdev = core->tdev;
++	u64 dru_window = resource_size(&core->dru);
++	u64 dru_kernel_offset, dru_kernel_size;
++	u32 dru_kernel_channel_first;
++	size_t pool_offset = offsetof(struct thames_ipc, transfer_table_pool);
++	int i;
++
++	caps->dru_channel_count = READ_ONCE(handshake->dru_channel_count);
++	caps->dru_queue_depth = READ_ONCE(handshake->dru_queue_depth);
++	caps->asid_bits = READ_ONCE(handshake->asid_bits);
++	caps->dru_channel_stride = READ_ONCE(handshake->dru_channel_stride);
++	caps->timestamp_hz = READ_ONCE(handshake->timestamp_hz);
++	caps->transfer_table_pool_size = READ_ONCE(handshake->transfer_table_pool_size);
++	caps->dru_capabilities = READ_ONCE(handshake->dru_capabilities);
++	dru_kernel_channel_first = READ_ONCE(handshake->dru_kernel_channel_first);
++	for (i = 0; i < THAMES_NUM_WINDOWS; i++)
++		caps->window_sizes[i] = resource_size(thames_core_window(core, i));
++
++	if (!caps->dru_channel_count || !caps->dru_queue_depth ||
++	    (u64)caps->dru_channel_count * caps->dru_queue_depth > U16_MAX) {
++		dev_err(core->dev,
++			"Firmware DRU of %u channels of depth %u is empty or exceeds a group's count of %u transfers\n",
++			caps->dru_channel_count, caps->dru_queue_depth, U16_MAX);
++		return -EINVAL;
++	}
++
++	if (!caps->dru_channel_stride || !caps->timestamp_hz) {
++		dev_err(core->dev, "Firmware DRU channel stride %u or timestamp clock %u Hz is zero\n",
++			caps->dru_channel_stride, caps->timestamp_hz);
++		return -EINVAL;
++	}
++
++	if (!caps->transfer_table_pool_size ||
++	    !IS_ALIGNED(caps->transfer_table_pool_size, THAMES_ABI_LINE_SIZE) ||
++	    pool_offset + caps->transfer_table_pool_size > core->ipc_size) {
++		dev_err(core->dev,
++			"Firmware transfer table pool of 0x%x bytes at 0x%zx is empty, not whole lines, or past the 0x%zx-byte IPC memory\n",
++			caps->transfer_table_pool_size, pool_offset, core->ipc_size);
++		return -EINVAL;
++	}
++
++	dru_kernel_offset = (u64)dru_kernel_channel_first * caps->dru_channel_stride;
++	dru_kernel_size = (u64)caps->dru_channel_count * caps->dru_channel_stride;
++	if (caps->dru_channel_count > THAMES_MAX_DRU_CHANNELS ||
++	    !IS_ALIGNED(dru_kernel_offset, SZ_4K) || dru_kernel_size > SZ_4K ||
++	    dru_kernel_offset + SZ_4K > dru_window) {
++		dev_err(core->dev,
++			"Firmware DRU of %u channels from channel %u, 0x%x bytes apart, is not one page of its own in the 0x%llx-byte DRU window, or exceeds the driver's %d channels\n",
++			caps->dru_channel_count, dru_kernel_channel_first,
++			caps->dru_channel_stride, dru_window, THAMES_MAX_DRU_CHANNELS);
++		return -EINVAL;
++	}
++	caps->window_sizes[THAMES_WINDOW_DRU] = round_up(dru_kernel_size, SZ_4K);
++
++	if (!caps->asid_bits || caps->asid_bits > 16) {
++		dev_err(core->dev, "Firmware ASID width %u is not 1 to 16 bits\n",
++			caps->asid_bits);
++		return -EINVAL;
++	}
++
++	if (tdev->has_caps && memcmp(caps, &tdev->caps, sizeof(*caps))) {
++		dev_err(core->dev, "Capabilities or window sizes differ from the first core's\n");
++		return -EINVAL;
++	}
++
++	core->dru_kernel_channel_first = dru_kernel_channel_first;
++
++	return 0;
++}
++
++/*
++ * The IPC memory is a reserved region that nothing frees, so it outlives every
++ * stop and start of the core and every reload of the driver.
++ */
++static int thames_core_map_ipc(struct thames_core *core)
++{
++	struct resource res;
++	int err;
++
++	err = of_reserved_mem_region_to_resource(core->of_node, THAMES_IPC_MEMORY_REGION, &res);
++	if (err) {
++		dev_err(core->dev, "No shared block as memory-region %d of %pOF: %d\n",
++			THAMES_IPC_MEMORY_REGION, core->of_node, err);
++		return err;
++	}
++
++	if (resource_size(&res) < sizeof(struct thames_ipc)) {
++		dev_err(core->dev, "The shared block %pR is smaller than the layout's 0x%zx bytes\n",
++			&res, sizeof(struct thames_ipc));
++		return -EINVAL;
++	}
++
++	core->ipc = memremap(res.start, resource_size(&res), MEMREMAP_WC);
++	if (!core->ipc) {
++		dev_err(core->dev, "Failed to map the shared block %pR\n", &res);
++		return -ENOMEM;
++	}
++
++	core->ipc_address = res.start;
++	core->ipc_size = resource_size(&res);
++
++	return 0;
++}
++
++static void thames_core_unmap_ipc(struct thames_core *core)
++{
++	memunmap(core->ipc);
++	core->ipc = NULL;
++}
++
++static int thames_core_check_abi(struct thames_core *core, u32 abi)
++{
++	if (THAMES_ABI_VERSION_MAJOR(abi) == THAMES_ABI_MAJOR)
++		return 0;
++
++	dev_err(core->dev, THAMES_CORE_FMT
++		" runs firmware of ABI %u.%u.%u, the driver's is %u.%u.%u: majors differ; refusing the core, left running\n",
++		THAMES_CORE_ARG(core), THAMES_ABI_VERSION_MAJOR(abi),
++		THAMES_ABI_VERSION_MINOR(abi), THAMES_ABI_VERSION_PATCH(abi),
++		THAMES_ABI_MAJOR, THAMES_ABI_MINOR, THAMES_ABI_PATCH);
++	return -ENODEV;
++}
++
++static u64 thames_core_challenge_echo(struct thames_core *core)
++{
++	return READ_ONCE(core->ipc->handshake.challenge_echo);
++}
++
++/* The IPC memory may still hold the handshake of a firmware before this boot. */
++static int thames_core_wait_handshake(struct thames_core *core)
++{
++	u64 challenge, found, echo;
++	ktime_t start;
++	u32 abi;
++	int err;
++
++	do {
++		challenge = get_random_u64();
++	} while (!challenge);
++
++	found = thames_core_challenge_echo(core);
++	WRITE_ONCE(core->ipc->ring.challenge, challenge);
++	/* Order the challenge before the doorbell. */
++	wmb();
++
++	/*
++	 * A doorbell rung before the firmware listens is lost; its loop reads
++	 * the challenge on its first pass all the same.
++	 */
++	mbox_send_message(core->mbox_chan, (void *)(uintptr_t)THAMES_DOORBELL);
++
++	start = ktime_get();
++	err = read_poll_timeout(thames_core_challenge_echo, echo, echo == challenge,
++				10 * USEC_PER_MSEC, THAMES_RESTART_TIMEOUT_MS * USEC_PER_MSEC,
++				false, core);
++	dev_dbg(core->dev, THAMES_CORE_FMT
++		" challenge %#llx, echo %#llx before the wait, %#llx after %lld ms\n",
++		THAMES_CORE_ARG(core), challenge, found, echo, ktime_ms_delta(ktime_get(), start));
++	if (err) {
++		abi = READ_ONCE(core->ipc->handshake.abi_version);
++		if (abi && thames_core_check_abi(core, abi))
++			return -ENODEV;
++
++		dev_err(core->dev, THAMES_CORE_FMT
++			" did not answer the challenge within %u ms; refusing the core, left running\n",
++			THAMES_CORE_ARG(core), THAMES_RESTART_TIMEOUT_MS);
++		return err;
++	}
++
++	/* Read the handshake after the echo that says it is written. */
++	rmb();
++	return 0;
++}
++
++static int thames_core_read_handshake(struct thames_core *core, struct thames_caps *caps)
++{
++	struct thames_handshake *handshake = &core->ipc->handshake;
++	const struct soc_device_attribute *soc;
++	u64 ipc_address;
++	int err;
++
++	err = thames_core_check_abi(core, READ_ONCE(handshake->abi_version));
++	if (err)
++		return err;
++
++	ipc_address = READ_ONCE(handshake->ipc_address);
++	if (ipc_address != core->ipc_address) {
++		dev_err(core->dev, THAMES_CORE_FMT
++			" runs firmware linked for a shared block at %#llx, the device tree reserves it at %pa; refusing the core, left running\n",
++			THAMES_CORE_ARG(core), ipc_address, &core->ipc_address);
++		return -ENODEV;
++	}
++
++	caps->hardware_id = READ_ONCE(handshake->hardware_id);
++	soc = soc_device_match(thames_socs);
++	if (!soc) {
++		dev_err(core->dev, THAMES_CORE_FMT
++			" runs firmware for hardware ID %u, and k3-socinfo identified no SoC the driver knows; refusing the core, left running\n",
++			THAMES_CORE_ARG(core), caps->hardware_id);
++		return -ENODEV;
++	}
++
++	if (caps->hardware_id != (uintptr_t)soc->data) {
++		dev_err(core->dev, THAMES_CORE_FMT
++			" runs firmware for hardware ID %u, the %s SoC's is %u; refusing the core, left running\n",
++			THAMES_CORE_ARG(core), caps->hardware_id, soc->family,
++			(u32)(uintptr_t)soc->data);
++		return -ENODEV;
++	}
++
++	return thames_core_read_caps(core, handshake, caps);
++}
++
++static void thames_mbox_rx(struct mbox_client *cl, void *mssg)
++{
++	struct thames_core *core = container_of(cl, struct thames_core, mbox_client);
++
++	dev_dbg(core->dev, "Doorbell on " THAMES_CORE_FMT ": 0x%x\n", THAMES_CORE_ARG(core),
++		(u32)(uintptr_t)mssg);
++}
++
++/*
++ * On the K3 driver's device: the mailbox core reads the mboxes of its node,
++ * and that driver holds only the first channel.
++ */
++static int thames_core_request_doorbell(struct thames_core *core)
++{
++	struct mbox_client *cl = &core->mbox_client;
++
++	cl->dev = core->dev;
++	cl->rx_callback = thames_mbox_rx;
++	cl->tx_block = false;
++	cl->knows_txdone = false;
++
++	core->mbox_chan = mbox_request_channel(cl, 1);
++	if (IS_ERR(core->mbox_chan)) {
++		int err = PTR_ERR(core->mbox_chan);
++
++		core->mbox_chan = NULL;
++		return err;
++	}
++
++	return 0;
++}
++
++static void thames_core_free_doorbell(struct thames_core *core)
++{
++	mbox_free_channel(core->mbox_chan);
++	core->mbox_chan = NULL;
++}
++
++bool thames_core_test_and_set_offline(struct thames_core *core)
++{
++	return !atomic_xchg(&core->dead, 1);
++}
++
++void thames_core_set_online(struct thames_core *core)
++{
++	atomic_set(&core->dead, 0);
++}
++
++static int thames_core_rproc_boot(struct thames_core *core)
++{
++	int err;
++
++	WRITE_ONCE(core->rproc_caller, current);
++	err = rproc_boot(core->rproc);
++	WRITE_ONCE(core->rproc_caller, NULL);
++
++	return err;
++}
++
++static int thames_core_rproc_shutdown(struct thames_core *core)
++{
++	int err;
++
++	WRITE_ONCE(core->rproc_caller, current);
++	err = rproc_shutdown(core->rproc);
++	WRITE_ONCE(core->rproc_caller, NULL);
++
++	return err;
++}
++
++static bool thames_core_rproc_is_ours(struct thames_core *core)
++{
++	return READ_ONCE(core->rproc_caller) == current;
++}
++
++/* The stop cannot be refused from here; the core is taken offline before it. */
++static void thames_core_subdev_stop(struct rproc_subdev *subdev, bool crashed)
++{
++	struct thames_core *core = container_of(subdev, struct thames_core, subdev);
++
++	if (thames_core_rproc_is_ours(core))
++		return;
++
++	if (thames_core_test_and_set_offline(core))
++		dev_warn(core->dev, THAMES_CORE_FMT
++			 " is stopped through remoteproc; it is offline until remoteproc starts it again\n",
++			 THAMES_CORE_ARG(core));
++}
++
++/* Under the core's rproc lock. */
++static int thames_core_attach(struct thames_core *core)
++{
++	struct thames_device *tdev = core->tdev;
++	struct thames_caps caps = {};
++	u32 head, tail;
++	int err;
++
++	guard(mutex)(&tdev->attach_lock);
++
++	err = thames_core_wait_handshake(core);
++	if (err)
++		return err;
++
++	err = thames_core_read_handshake(core, &caps);
++	if (err)
++		return err;
++
++	head = READ_ONCE(core->ipc->ring.head);
++	tail = READ_ONCE(core->ipc->ring.tail);
++	if (head != tail) {
++		dev_err(core->dev, "Ring on " THAMES_CORE_FMT
++			" is not empty after its boot (tail %u, head %u)\n",
++			THAMES_CORE_ARG(core), tail, head);
++		return -EIO;
++	}
++
++	core->ring_tail = head;
++
++	core->suspended = false;
++
++	if (!tdev->has_caps) {
++		tdev->caps = caps;
++		/* Pairs with thames_open(). */
++		smp_store_release(&tdev->has_caps, true);
++	}
++
++	thames_core_set_online(core);
++
++	return 0;
++}
++
++static int thames_core_subdev_start(struct rproc_subdev *subdev)
++{
++	struct thames_core *core = container_of(subdev, struct thames_core, subdev);
++	int err;
++
++	if (thames_core_rproc_is_ours(core))
++		return 0;
++
++	err = thames_core_attach(core);
++	if (err) {
++		dev_crit(core->dev, THAMES_CORE_FMT
++			 " started through remoteproc did not attach (%d); it stays offline, left running\n",
++			 THAMES_CORE_ARG(core), err);
++		return 0;
++	}
++
++	dev_info(core->dev, THAMES_CORE_FMT " started through remoteproc; it is online\n",
++		 THAMES_CORE_ARG(core));
++
++	return 0;
++}
++
++int thames_core_init(struct thames_core *core)
++{
++	struct device_link *link;
++	struct rproc *rproc;
++	int err;
++
++	/* Without a phandle the lookup would defer forever. */
++	if (!core->of_node->phandle) {
++		dev_err(core->tdev->ddev.dev, "%pOF has no phandle to find its remoteproc by\n",
++			core->of_node);
++		return -EINVAL;
++	}
++
++	rproc = rproc_get_by_phandle(core->of_node->phandle);
++	if (!rproc)
++		return dev_err_probe(core->tdev->ddev.dev, -EPROBE_DEFER,
++				     "%pOF: no remoteproc registered for it yet\n", core->of_node);
++
++	core->rproc = rproc;
++	core->dev = rproc->dev.parent;
++	snprintf(core->name, sizeof(core->name), "DSP core %s (index %u)", dev_name(core->dev),
++		 core->index);
++
++	err = thames_core_read_windows(core);
++	if (err)
++		goto err_put;
++
++	err = thames_core_map_ipc(core);
++	if (err)
++		goto err_put;
++
++	err = thames_core_request_doorbell(core);
++	if (err)
++		goto err_unmap;
++
++	/*
++	 * As late as possible, since a driver cannot drop a managed link: a
++	 * probe that fails after this point leaves the link in place.  Through
++	 * the link the PM core suspends this driver before the DSP, and an
++	 * unbind of the K3 driver unbinds this one first.
++	 */
++	link = device_link_add(core->tdev->ddev.dev, core->dev, DL_FLAG_AUTOPROBE_CONSUMER);
++	if (!link) {
++		dev_err(core->tdev->ddev.dev, "Failed to link to %s\n", dev_name(core->dev));
++		err = -EINVAL;
++		goto err_doorbell;
++	}
++
++	/* An unbind of the K3 driver begun before the link does not wait for this one. */
++	if (READ_ONCE(link->status) != DL_STATE_CONSUMER_PROBE) {
++		err = dev_err_probe(core->tdev->ddev.dev, -EPROBE_DEFER,
++				    "%s is not bound to its driver\n", dev_name(core->dev));
++		goto err_doorbell;
++	}
++
++	return 0;
++
++err_doorbell:
++	thames_core_free_doorbell(core);
++err_unmap:
++	thames_core_unmap_ipc(core);
++err_put:
++	rproc_put(rproc);
++	core->rproc = NULL;
++	return err;
++}
++
++/*
++ * Unlike rpmsg's, this subdevice joins an rproc that is already registered, so
++ * rproc->lock is held across rproc_add_subdev() and the state check.
++ * remoteproc holds the same lock while it starts and stops the subdevices, so a
++ * core found running attaches here, and one that starts later attaches in
++ * thames_core_subdev_start().
++ */
++void thames_core_add_subdev(struct thames_core *core)
++{
++	struct rproc *rproc = core->rproc;
++	int err;
++
++	thames_core_test_and_set_offline(core);
++
++	core->subdev.start = thames_core_subdev_start;
++	core->subdev.stop = thames_core_subdev_stop;
++
++	guard(mutex)(&rproc->lock);
++
++	rproc_add_subdev(rproc, &core->subdev);
++
++	if (rproc->state != RPROC_RUNNING && rproc->state != RPROC_ATTACHED) {
++		dev_info(core->dev, THAMES_CORE_FMT
++			 " is not running; it is offline until remoteproc starts it\n",
++			 THAMES_CORE_ARG(core));
++		return;
++	}
++
++	err = thames_core_attach(core);
++	if (err)
++		dev_err(core->dev, THAMES_CORE_FMT
++			" did not attach (%d); it is offline until remoteproc stops and starts it, left running\n",
++			THAMES_CORE_ARG(core), err);
++}
++
++void thames_core_fini(struct thames_core *core)
++{
++	scoped_guard(mutex, &core->rproc->lock)
++		rproc_remove_subdev(core->rproc, &core->subdev);
++
++	if (core->mbox_chan)
++		thames_core_free_doorbell(core);
++	/*
++	 * Drop only our reference and keep the boot count: the core runs on
++	 * for the next load to reattach to; only a reset or a suspend, which
++	 * idle it first, stop it.
++	 */
++	rproc_put(core->rproc);
++	core->rproc = NULL;
++	thames_core_unmap_ipc(core);
++	of_node_put(core->of_node);
++	core->of_node = NULL;
++}
++
++/*
++ * rproc_shutdown() stops the core only when it drops the last power count.  The
++ * core holds one: the count remoteproc took to boot or attach it, or the one
++ * the driver's own rproc_boot() took back after a resume.  A count anyone else
++ * holds keeps the core running, and the suspend is refused.
++ */
++int thames_core_suspend(struct thames_core *core)
++{
++	struct rproc *rproc = core->rproc;
++	int err;
++
++	if (core->suspended)
++		return 0;
++
++	if (thames_core_is_dead(core)) {
++		dev_warn(core->dev, THAMES_CORE_FMT " is offline; leaving it as it is across the suspend\n",
++			 THAMES_CORE_ARG(core));
++		return 0;
++	}
++
++	err = thames_core_rproc_shutdown(core);
++	if (!err && rproc->state != RPROC_OFFLINE) {
++		dev_err(core->dev, THAMES_CORE_FMT
++			" is kept running by another power count; refusing the suspend\n",
++			THAMES_CORE_ARG(core));
++		thames_core_rproc_boot(core);
++		err = -EBUSY;
++	}
++	if (err)
++		return err;
++
++	core->suspended = true;
++	return 0;
++}
++
++/*
++ * The firmware empties the Ring at boot and moves its head to the tail it
++ * finds.
++ */
++int thames_core_resume(struct thames_core *core)
++{
++	struct thames_caps caps = {};
++	u32 head, tail;
++	int err = 0;
++
++	if (!core->suspended || thames_core_is_dead(core))
++		goto restart;
++
++	err = thames_core_rproc_boot(core);
++	if (err)
++		goto offline;
++
++	core->suspended = false;
++
++	err = thames_core_wait_handshake(core);
++	if (err)
++		goto offline;
++
++	err = thames_core_read_handshake(core, &caps);
++	if (err)
++		goto offline;
++
++	head = READ_ONCE(core->ipc->ring.head);
++	tail = READ_ONCE(core->ipc->ring.tail);
++	if (head != tail) {
++		dev_err(core->dev, "Ring on " THAMES_CORE_FMT
++			" is not empty after its boot (tail %u, head %u)\n",
++			THAMES_CORE_ARG(core), tail, head);
++		err = -EIO;
++		goto offline;
++	}
++	core->ring_tail = head;
++
++	goto restart;
++
++offline:
++	thames_core_test_and_set_offline(core);
++	dev_crit(core->dev, THAMES_CORE_FMT
++		 " did not come back from the suspend (%d); it is offline until it is stopped and started again through remoteproc\n",
++		 THAMES_CORE_ARG(core), err);
++restart:
++	return err;
++}
+diff --git a/drivers/accel/thames/thames_core.h b/drivers/accel/thames/thames_core.h
+new file mode 100644
+index 000000000000..938900c46c49
+--- /dev/null
++++ b/drivers/accel/thames/thames_core.h
+@@ -0,0 +1,97 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/* Copyright 2026 Texas Instruments Incorporated - https://www.ti.com/ */
++
++#ifndef __THAMES_CORE_H__
++#define __THAMES_CORE_H__
++
++#include <linux/ioport.h>
++#include <linux/list.h>
++#include <linux/mailbox_client.h>
++#include <linux/mutex_types.h>
++#include <linux/remoteproc.h>
++
++
++#include "thames_abi.h"
++
++enum thames_window {
++	THAMES_WINDOW_L2SRAM,
++	THAMES_WINDOW_L2AUX,
++	THAMES_WINDOW_DRU,
++	THAMES_NUM_WINDOWS,
++};
++
++#define THAMES_MAX_DRU_CHANNELS	16
++
++#define THAMES_DOORBELL		1u
++
++struct thames_core {
++	struct device_node *of_node;
++	struct rproc *rproc;
++	struct device *dev;
++	struct thames_device *tdev;
++	unsigned int index;
++	char name[64];
++
++	struct thames_ipc *ipc;
++	phys_addr_t ipc_address;
++	size_t ipc_size;
++	u32 dru_kernel_channel_first;
++
++	struct mbox_client mbox_client;
++	struct mbox_chan *mbox_chan;
++
++	u32 ring_tail;
++
++	/* Cleared only when the core attaches. */
++	atomic_t dead;
++
++	/*
++	 * @rproc_caller is the task inside the driver's own rproc_boot() or
++	 * rproc_shutdown(), whose subdevice callbacks then do nothing.
++	 */
++	struct rproc_subdev subdev;
++	struct task_struct *rproc_caller;
++
++	bool suspended;
++
++	struct resource l2sram;
++	struct resource l2aux;
++	struct resource dru;
++};
++
++static inline const struct resource *thames_core_window(const struct thames_core *core,
++							enum thames_window window)
++{
++	switch (window) {
++	case THAMES_WINDOW_L2SRAM:
++		return &core->l2sram;
++	case THAMES_WINDOW_L2AUX:
++		return &core->l2aux;
++	case THAMES_WINDOW_DRU:
++		return &core->dru;
++	default:
++		return NULL;
++	}
++}
++
++/*
++ * A core is named by its device as well as its index: the index counts only the
++ * cores set up, so a core left out shifts the indexes of the ones after it.
++ */
++#define THAMES_CORE_FMT "%s"
++#define THAMES_CORE_ARG(core) ((core)->name)
++
++static inline bool thames_core_is_dead(struct thames_core *core)
++{
++	return atomic_read(&core->dead);
++}
++
++bool thames_core_test_and_set_offline(struct thames_core *core);
++void thames_core_set_online(struct thames_core *core);
++int thames_core_init(struct thames_core *core);
++void thames_core_add_subdev(struct thames_core *core);
++void thames_core_fini(struct thames_core *core);
++int thames_core_suspend(struct thames_core *core);
++int thames_core_resume(struct thames_core *core);
++
++#endif
+diff --git a/drivers/accel/thames/thames_device.h b/drivers/accel/thames/thames_device.h
+new file mode 100644
+index 000000000000..7388281de055
+--- /dev/null
++++ b/drivers/accel/thames/thames_device.h
+@@ -0,0 +1,67 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/* Copyright 2026 Texas Instruments Incorporated - https://www.ti.com/ */
++
++#ifndef __THAMES_DEVICE_H__
++#define __THAMES_DEVICE_H__
++
++#include <linux/atomic.h>
++#include <linux/bitmap.h>
++#include <linux/clk.h>
++#include <linux/container_of.h>
++#include <linux/idr.h>
++#include <linux/mutex.h>
++#include <linux/platform_device.h>
++#include <linux/workqueue.h>
++
++#include <drm/drm_device.h>
++
++#include "thames_core.h"
++
++/* No holes: two cores' caps compare with memcmp(). */
++struct thames_caps {
++	u32 dru_channel_count;
++	u32 dru_queue_depth;
++	u32 asid_bits;
++	u32 hardware_id;
++	u32 dru_channel_stride;
++	u32 timestamp_hz;
++	u32 transfer_table_pool_size;
++	u32 pad;
++	u64 dru_capabilities;
++	u64 window_sizes[THAMES_NUM_WINDOWS];
++};
++
++#define THAMES_MAX_CORES	2
++
++struct thames_device {
++	struct drm_device ddev;
++
++	struct thames_core cores[THAMES_MAX_CORES];
++	unsigned int num_cores;
++
++	/*
++	 * Serialises thames_core_attach(), the only writer of caps and
++	 * has_caps.
++	 */
++	struct mutex attach_lock;
++	/*
++	 * Set by the first core to attach; a later core must report the same.
++	 */
++	struct thames_caps caps;
++	bool has_caps;
++
++};
++
++#define to_thames_device(drm_dev) \
++	((struct thames_device *)(container_of((drm_dev), struct thames_device, ddev)))
++
++/*
++ * Each core's page tables map that core's window at the first core's physical
++ * address, so a Kernel names one address on either core.
++ */
++static inline u64 thames_window_va(const struct thames_device *tdev, enum thames_window i)
++{
++	return thames_core_window(&tdev->cores[0], i)->start;
++}
++
++#endif /* __THAMES_DEVICE_H__ */
+diff --git a/drivers/accel/thames/thames_drv.c b/drivers/accel/thames/thames_drv.c
+new file mode 100644
+index 000000000000..c0059df157f1
+--- /dev/null
++++ b/drivers/accel/thames/thames_drv.c
+@@ -0,0 +1,386 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* Copyright 2026 Texas Instruments Incorporated - https://www.ti.com/ */
++
++#include <linux/dma-mapping.h>
++#include <linux/err.h>
++#include <linux/idr.h>
++#include <linux/of.h>
++#include <linux/platform_device.h>
++#include <linux/pm.h>
++#include <linux/slab.h>
++#include <linux/string.h>
++#include <linux/timekeeping.h>
++#include <linux/uaccess.h>
++#include <linux/workqueue.h>
++
++#include <drm/drm_accel.h>
++#include <drm/drm_drv.h>
++#include <drm/drm_gem.h>
++#include <drm/drm_ioctl.h>
++#include <drm/drm_managed.h>
++#include <drm/thames_accel.h>
++
++#include "thames_core.h"
++#include "thames_drv.h"
++
++static struct platform_device *drm_dev;
++static struct thames_device *tdev;
++
++static const struct of_device_id thames_dsp_of_match[] = {
++	{ .compatible = "ti,am62a-c7xv-dsp" },
++	{}
++};
++
++static int thames_open(struct drm_device *dev, struct drm_file *file)
++{
++	struct thames_device *tdev = to_thames_device(dev);
++	struct thames_file_priv *thames_priv;
++	int ret, idx;
++
++	if (!drm_dev_enter(dev, &idx))
++		return -ENODEV;
++
++	/* Pairs with thames_core_attach(). */
++	if (!smp_load_acquire(&tdev->has_caps)) {
++		ret = -ENODEV;
++		goto err_exit;
++	}
++
++	thames_priv = kzalloc_obj(*thames_priv, GFP_KERNEL);
++	if (!thames_priv) {
++		ret = -ENOMEM;
++		goto err_exit;
++	}
++
++	thames_priv->tdev = tdev;
++	kref_init(&thames_priv->refcount);
++
++	file->driver_priv = thames_priv;
++
++	drm_dev_exit(idx);
++	return 0;
++
++err_exit:
++	drm_dev_exit(idx);
++	return ret;
++}
++
++static void thames_file_priv_release(struct kref *kref)
++{
++	struct thames_file_priv *priv = container_of(kref, struct thames_file_priv, refcount);
++
++	kfree(priv);
++}
++
++void thames_file_priv_put(struct thames_file_priv *priv)
++{
++	kref_put(&priv->refcount, thames_file_priv_release);
++}
++
++/*
++ * Each submitted Job holds a reference on the Context until the Job is cleaned
++ * up, so the Context outlives the file while any of its Jobs may still run.
++ */
++static void thames_postclose(struct drm_device *dev, struct drm_file *file)
++{
++	struct thames_file_priv *thames_priv = file->driver_priv;
++
++	thames_file_priv_put(thames_priv);
++}
++
++#define THAMES_DRIVER_MAJOR 1
++#define THAMES_DRIVER_MINOR 0
++
++static int thames_query_copy_out(struct drm_thames_dev_query *args, const void *data,
++				 size_t size)
++{
++	u32 copied = min_t(size_t, args->size, size);
++
++	if (copy_to_user(u64_to_user_ptr(args->pointer), data, copied))
++		return -EFAULT;
++
++	args->size = copied;
++
++	return 0;
++}
++
++static int thames_query_caps(struct drm_device *dev, struct drm_thames_dev_query *args)
++{
++	struct thames_device *tdev = to_thames_device(dev);
++	const struct thames_caps *reported = &tdev->caps;
++	struct drm_thames_caps caps = {
++		.hardware_id = reported->hardware_id,
++		.user_region.dsp_va = THAMES_USER_REGION_BASE,
++		.user_region.size = THAMES_USER_REGION_SIZE,
++	};
++
++	return thames_query_copy_out(args, &caps, sizeof(caps));
++}
++
++static int thames_ioctl_dev_query(struct drm_device *dev, void *data, struct drm_file *file)
++{
++	struct drm_thames_dev_query *args = data;
++
++	switch (args->type) {
++	case DRM_THAMES_DEV_QUERY_CAPS:
++		if (!args->pointer) {
++			args->size = sizeof(struct drm_thames_caps);
++			return 0;
++		}
++		return thames_query_caps(dev, args);
++	default:
++		return -EINVAL;
++	}
++}
++
++/*
++ * BO_PREP is not entered: it may wait as long as the client asks and touches
++ * only the CPU caches.
++ */
++#define THAMES_IOCTL_ENTERED(func)						\
++static int thames_ioctl_##func##_entered(struct drm_device *dev, void *data,	\
++					 struct drm_file *file)			\
++{										\
++	int ret, idx;								\
++										\
++	if (!drm_dev_enter(dev, &idx))						\
++		return -ENODEV;							\
++										\
++	ret = thames_ioctl_##func(dev, data, file);				\
++	drm_dev_exit(idx);							\
++										\
++	return ret;								\
++}
++
++THAMES_IOCTL_ENTERED(dev_query)
++
++static const struct drm_ioctl_desc thames_drm_driver_ioctls[] = {
++#define THAMES_IOCTL(n, func) DRM_IOCTL_DEF_DRV(THAMES_##n, thames_ioctl_##func, 0)
++	THAMES_IOCTL(DEV_QUERY, dev_query_entered),
++};
++
++DEFINE_DRM_ACCEL_FOPS(thames_accel_driver_fops);
++
++static const struct drm_driver thames_drm_driver = {
++	.driver_features = DRIVER_COMPUTE_ACCEL | DRIVER_GEM | DRIVER_SYNCOBJ |
++			   DRIVER_SYNCOBJ_TIMELINE,
++	.open = thames_open,
++	.postclose = thames_postclose,
++	.ioctls = thames_drm_driver_ioctls,
++	.num_ioctls = ARRAY_SIZE(thames_drm_driver_ioctls),
++	.fops = &thames_accel_driver_fops,
++	.name = "thames",
++	.desc = "thames DRM",
++	.major = THAMES_DRIVER_MAJOR,
++	.minor = THAMES_DRIVER_MINOR,
++};
++
++static struct thames_device *thames_device_init(struct platform_device *pdev,
++						const struct drm_driver *thames_drm_driver)
++{
++	struct device *dev = &pdev->dev;
++	struct thames_device *tdev;
++	int err;
++
++	tdev = devm_drm_dev_alloc(dev, thames_drm_driver, struct thames_device, ddev);
++	if (IS_ERR(tdev))
++		return tdev;
++
++	dev_set_drvdata(dev, tdev);
++
++	dma_set_max_seg_size(dev, UINT_MAX);
++
++	err = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(40));
++	if (err)
++		return ERR_PTR(err);
++
++	err = drmm_mutex_init(&tdev->ddev, &tdev->attach_lock);
++	if (err)
++		return ERR_PTR(err);
++
++
++	return tdev;
++}
++
++static void thames_device_fini(struct thames_device *tdev)
++{
++	WARN_ON(tdev->num_cores > 0);
++}
++
++static int thames_platform_probe(struct platform_device *pdev)
++{
++	struct device_node *np;
++	unsigned int core = 0;
++	int err;
++
++	tdev = thames_device_init(pdev, &thames_drm_driver);
++	if (IS_ERR(tdev)) {
++		err = PTR_ERR(tdev);
++		tdev = NULL;
++		return err;
++	}
++
++	for_each_matching_node(np, thames_dsp_of_match) {
++		if (!of_device_is_available(np))
++			continue;
++
++		if (core >= THAMES_MAX_CORES) {
++			of_node_put(np);
++			break;
++		}
++
++		tdev->cores[core].tdev = tdev;
++		tdev->cores[core].index = core;
++		tdev->cores[core].of_node = of_node_get(np);
++
++		err = thames_core_init(&tdev->cores[core]);
++		if (err == -EPROBE_DEFER) {
++			of_node_put(np);
++			of_node_put(np);
++			goto err_fini_cores;
++		}
++		if (err) {
++			dev_warn(&pdev->dev, "Leaving out the core at %pOF: %d\n", np, err);
++			of_node_put(np);
++			memset(&tdev->cores[core], 0, sizeof(tdev->cores[core]));
++			continue;
++		}
++
++		tdev->num_cores++;
++		thames_core_add_subdev(&tdev->cores[core]);
++		core++;
++	}
++
++	if (!tdev->num_cores) {
++		dev_err(&pdev->dev, "No DSP core set up\n");
++		err = -ENODEV;
++		goto err_fini_dev;
++	}
++
++	err = drm_dev_register(&tdev->ddev, 0);
++	if (err)
++		goto err_fini_cores;
++
++	return 0;
++
++err_fini_cores:
++	while (core--)
++		thames_core_fini(&tdev->cores[core]);
++	tdev->num_cores = 0;
++err_fini_dev:
++	thames_device_fini(tdev);
++	tdev = NULL;
++	return err;
++}
++
++static void thames_platform_remove(struct platform_device *pdev)
++{
++	unsigned int core;
++
++	if (!tdev)
++		return;
++
++	drm_dev_unplug(&tdev->ddev);
++
++	for (core = 0; core < tdev->num_cores; core++)
++		thames_core_fini(&tdev->cores[core]);
++	tdev->num_cores = 0;
++
++	thames_device_fini(tdev);
++	tdev = NULL;
++}
++
++static int thames_pm_suspend(struct device *dev)
++{
++	struct thames_device *tdev = dev_get_drvdata(dev);
++	unsigned int core;
++	int err;
++
++	for (core = 0; core < tdev->num_cores; core++) {
++		err = thames_core_suspend(&tdev->cores[core]);
++		if (err)
++			goto err_resume;
++	}
++
++	return 0;
++
++err_resume:
++	while (core--)
++		thames_core_resume(&tdev->cores[core]);
++	return err;
++}
++
++static int thames_pm_resume(struct device *dev)
++{
++	struct thames_device *tdev = dev_get_drvdata(dev);
++	unsigned int core;
++	int err, ret = 0;
++
++	for (core = 0; core < tdev->num_cores; core++) {
++		err = thames_core_resume(&tdev->cores[core]);
++		if (err && !ret)
++			ret = err;
++	}
++
++	return ret;
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(thames_pm_ops, thames_pm_suspend, thames_pm_resume);
++
++static struct platform_driver thames_platform_driver = {
++	.probe = thames_platform_probe,
++	.remove = thames_platform_remove,
++	.driver = {
++		.name = "thames",
++		.pm = pm_sleep_ptr(&thames_pm_ops),
++	},
++};
++
++static struct device_node *thames_first_available_node(void)
++{
++	struct device_node *np;
++
++	for_each_matching_node(np, thames_dsp_of_match) {
++		if (of_device_is_available(np))
++			return np;
++	}
++
++	return NULL;
++}
++
++static int __init thames_register(void)
++{
++	struct device_node *np;
++	int ret;
++
++	ret = platform_driver_register(&thames_platform_driver);
++	if (ret)
++		return ret;
++
++	np = thames_first_available_node();
++	if (np) {
++		of_node_put(np);
++
++		drm_dev = platform_device_register_simple("thames", -1, NULL, 0);
++		if (IS_ERR(drm_dev)) {
++			platform_driver_unregister(&thames_platform_driver);
++			return PTR_ERR(drm_dev);
++		}
++	}
++
++	return 0;
++}
++
++static void __exit thames_unregister(void)
++{
++	platform_driver_unregister(&thames_platform_driver);
++
++	platform_device_unregister(drm_dev);
++}
++
++module_init(thames_register);
++module_exit(thames_unregister);
++
++MODULE_LICENSE("GPL");
++MODULE_DESCRIPTION("DRM driver for Texas Instruments' C7x accelerator cores");
++MODULE_AUTHOR("Tomeu Vizoso");
+diff --git a/drivers/accel/thames/thames_drv.h b/drivers/accel/thames/thames_drv.h
+new file mode 100644
+index 000000000000..8fab34bc0638
+--- /dev/null
++++ b/drivers/accel/thames/thames_drv.h
+@@ -0,0 +1,34 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/* Copyright 2026 Texas Instruments Incorporated - https://www.ti.com/ */
++
++#ifndef __THAMES_DRV_H__
++#define __THAMES_DRV_H__
++
++#include <linux/io-pgtable.h>
++#include <linux/kref.h>
++#include <linux/mutex.h>
++#include <linux/spinlock.h>
++#include <linux/xarray.h>
++
++#include <drm/drm_mm.h>
++
++#include "thames_device.h"
++
++struct drm_gem_dma_object;
++
++struct thames_file_priv {
++	struct thames_device *tdev;
++
++	/*
++	 * Held by the open file and by each submitted Job until the Job is
++	 * cleaned up.  A binding holds none, as a buffer can outlive its file
++	 * through an mmap or an export; destroying the Context removes its
++	 * bindings instead.
++	 */
++	struct kref refcount;
++
++};
++
++void thames_file_priv_put(struct thames_file_priv *priv);
++
++#endif
+diff --git a/include/uapi/drm/thames_accel.h b/include/uapi/drm/thames_accel.h
+new file mode 100644
+index 000000000000..a8e24ce0bb87
+--- /dev/null
++++ b/include/uapi/drm/thames_accel.h
+@@ -0,0 +1,167 @@
++/* SPDX-License-Identifier: MIT */
 +/* Copyright (C) 2026 Texas Instruments Incorporated - https://www.ti.com/ */
-+#ifndef __THAMES_ABI_H__
-+#define __THAMES_ABI_H__
++#ifndef _THAMES_DRM_H_
++#define _THAMES_DRM_H_
 +
-+/* Shared with the firmware, whose copy is byte-equal. */
-+#ifdef __KERNEL__
-+#include <linux/types.h>
-+#include <linux/stddef.h>
-+#include <linux/build_bug.h>
-+#else
-+#include <stdint.h>
-+#include <stddef.h>
-+typedef uint8_t __u8;
-+typedef uint16_t __u16;
-+typedef uint32_t __u32;
-+typedef uint64_t __u64;
++#include "drm.h"
++
++#if defined(__cplusplus)
++extern "C" {
 +#endif
 +
-+#ifndef THAMES_ABI_ASSERT
-+#ifdef __KERNEL__
-+#define THAMES_ABI_ASSERT(expr, msg) static_assert(expr, msg)
-+#else
-+#define THAMES_ABI_ASSERT(expr, msg) _Static_assert(expr, msg)
-+#endif
-+#endif
-+
-+/*
-+ * The kernel driver refuses a firmware whose major differs; a newer minor on
-+ * either side is accepted.  A field appended under a minor reads zero from an
-+ * older firmware, which means "not reported".
-+ */
-+#define THAMES_ABI_MAJOR	1
-+#define THAMES_ABI_MINOR	0
-+#define THAMES_ABI_PATCH	0
-+
-+#define THAMES_ABI_VERSION \
-+	((THAMES_ABI_MAJOR << 24) | (THAMES_ABI_MINOR << 12) | THAMES_ABI_PATCH)
-+
-+#define THAMES_ABI_VERSION_MAJOR(version)	(((version) >> 24) & 0xff)
-+#define THAMES_ABI_VERSION_MINOR(version)	(((version) >> 12) & 0xfff)
-+#define THAMES_ABI_VERSION_PATCH(version)	((version) & 0xfff)
-+
-+/*
-+ * No coherence line holds both a field the kernel driver writes and one the
-+ * firmware writes.
-+ */
-+#define THAMES_ABI_LINE_SIZE	128
-+
-+#define THAMES_RING_DEPTH	64
-+#define THAMES_MAX_CONTEXTS	64
-+
-+#define THAMES_USER_REGION_BASE		0x10000000000ull
-+#define THAMES_USER_REGION_SIZE		0x200000ull
-+/*
-+ * The save area sits on an 8 KiB boundary: TCSP keeps a nesting count in bits
-+ * 16:13 and reserves bits 12:0 (SPRUIP0 3.7.49.2, Table 3-76).
-+ */
-+#define THAMES_USER_SAVE_AREA_BASE	(THAMES_USER_REGION_BASE + 0x2000ull)
-+#define THAMES_USER_SAVE_AREA_SIZE	0x2000ull
-+#define THAMES_USER_STACK_BASE		(THAMES_USER_REGION_BASE + 0x5000ull)
-+#define THAMES_USER_STACK_SIZE		0x1000ull
-+
-+/*
-+ * The uAPI's fault kinds, register indexes and hardware IDs, for the firmware,
-+ * which cannot include the uAPI header.
-+ */
-+#define THAMES_FAULT_KIND_KERNEL	1u
-+#define THAMES_FAULT_KIND_FIRMWARE	2u
-+#define THAMES_FAULT_KIND_TIMEOUT	3u
-+
-+#define THAMES_FAULT_REG_IERR		0
-+#define THAMES_FAULT_REG_IEAR		1
-+#define THAMES_FAULT_REG_IESR		2
-+#define THAMES_FAULT_REG_NRP		3
-+#define THAMES_FAULT_REG_NTSR		4
-+#define THAMES_FAULT_REG_SE0_FAR	5
-+#define THAMES_FAULT_REG_SE0_FSR	6
-+#define THAMES_FAULT_REG_SE1_FAR	7
-+#define THAMES_FAULT_REG_SE1_FSR	8
-+#define THAMES_FAULT_REGISTERS		9
-+
-+#define THAMES_HW_J722S_C7524		1u
-+
-+/*
-+ * Written by the firmware at boot.  Its loop then copies the Ring's challenge
-+ * into challenge_echo, which tells this boot's handshake from one an earlier
-+ * firmware left in the IPC memory.
++/**
++ * DOC: Terms
 + *
-+ * @ipc_address: the address the firmware was linked for.
-+ * @dru_kernel_channel_first: the first of the dru_channel_count channels a
-+ *	Job's transfers name, all on one page of the DRU's real-time registers;
-+ *	the firmware's own channels are on another.
++ * Context: one client's address space on the DSP, a page table and the
++ * buffers bound in it; a fault belongs to a Context, isolation is between
++ * Contexts.
++ *
++ * Kernel: the compiled program a Job runs on a DSP core; never the Linux
++ * kernel, which is "the kernel driver" here.
++ *
++ * Job: an object a client creates once and submits any number of times:
++ * one Kernel with its parameters and its transfers.
++ *
++ * Ring: a core's queue of submitted Jobs, one entry each, run in order.
++ *
++ * Fence: the completion of a submitted Job, a dma-fence the kernel driver
++ * signals when the Job ends, with an error when the Job failed.
++ *
++ * DRU: the Data Routing Unit, the DMA engine a Job's transfers program;
++ * it addresses physical memory, not a Context.
++ *
++ * Dispatch: the Job type that runs a Kernel with its transfers, the only
++ * type.
 + */
-+struct thames_handshake {
-+	__u32 abi_version;
-+	__u32 pad0;
-+	__u64 ipc_address;
-+	__u32 dru_channel_count;
-+	__u32 dru_queue_depth;
-+	__u32 asid_bits;
++
++/**
++ * DOC: IOCTL IDs
++ *
++ * enum drm_thames_ioctl_id - IOCTL IDs
++ *
++ * Place new ioctls at the end, don't re-order, don't replace or remove entries.
++ *
++ * These IDs are not meant to be used directly. Use the DRM_IOCTL_THAMES_xxx
++ * definitions instead.
++ */
++enum drm_thames_ioctl_id {
++	/** @DRM_THAMES_DEV_QUERY: Query the device's capabilities. */
++	DRM_THAMES_DEV_QUERY,
++
++};
++
++/**
++ * DOC: IOCTL arguments
++ */
++
++/**
++ * struct drm_thames_range - A range of the Context's address space.
++ */
++struct drm_thames_range {
++	/** @dsp_va: Start of the range. */
++	__u64 dsp_va;
++
++	/** @size: Size of the range in bytes. */
++	__u64 size;
++};
++
++/**
++ * enum drm_thames_dev_query_type - Query type
++ *
++ * Place new types at the end, don't re-order, don't remove or replace.
++ */
++enum drm_thames_dev_query_type {
++	/** @DRM_THAMES_DEV_QUERY_CAPS: The capability query, &drm_thames_caps. */
++	DRM_THAMES_DEV_QUERY_CAPS = 0,
++
++};
++
++/**
++ * enum drm_thames_hardware_id - The hardware and firmware a core runs
++ *
++ * The key to the sizes, addresses and DRU limits the capability query does not
++ * carry.  They are fixed for an id: a firmware that changes them gets a new id.
++ */
++enum drm_thames_hardware_id {
++	/** @DRM_THAMES_HW_J722S_C7524: The C7524 cores of the J722S. */
++	DRM_THAMES_HW_J722S_C7524 = 1,
++};
++
++/**
++ * struct drm_thames_caps - The capability query
++ */
++struct drm_thames_caps {
++	/**
++	 * @hardware_id: The SoC and core the firmware was built for, one of
++	 * &enum drm_thames_hardware_id; the key to the facts of the hardware
++	 * the query does not carry.
++	 */
 +	__u32 hardware_id;
-+	__u32 dru_channel_stride;
-+	__u32 dru_kernel_channel_first;
-+	__u32 timestamp_hz;
-+	__u32 pad1;
-+	__u64 challenge_echo;
-+	__u64 dru_capabilities;
-+	__u32 transfer_table_pool_size;
-+	__u8 reserved[2 * THAMES_ABI_LINE_SIZE - 68];
-+};
-+THAMES_ABI_ASSERT(sizeof(struct thames_handshake) == 2 * THAMES_ABI_LINE_SIZE,
-+		  "handshake must be two coherence lines");
 +
-+/*
-+ * The firmware invalidates the core's TLB before a Job whose entry's
-+ * mapping_generation differs from the one it last honoured.  The page tables
-+ * take io-pgtable-arm's attribute indexes for ARM_64_LPAE_S1: 0 non-cacheable,
-+ * 1 cacheable, 2 device.
-+ */
-+struct thames_context_entry {
-+	__u64 page_table_base;
-+	__u64 mapping_generation;
-+	__u32 asid;
-+	__u8 reserved[THAMES_ABI_LINE_SIZE - 20];
-+};
-+THAMES_ABI_ASSERT(sizeof(struct thames_context_entry) == THAMES_ABI_LINE_SIZE,
-+		  "context entry must be one coherence line");
++	/**
++	 * @max_transfers: The most transfers one Job may carry; 0 when the
++	 * kernel driver accepts no transfers.
++	 */
++	__u32 max_transfers;
 +
-+/*
-+ * SPRUIL1D 10.4.3.3; physical addresses: the DRU does not translate through
-+ * the core's MMU.
-+ */
-+struct thames_dru_record {
-+	__u32 words[16];
-+};
-+THAMES_ABI_ASSERT(sizeof(struct thames_dru_record) == 64, "a DRU record is 64 bytes");
++	/**
++	 * @transfer_types: The transfer record types the kernel driver accepts,
++	 * bit n for type n; 0 when it accepts none.
++	 */
++	__u32 transfer_types;
 +
-+/*
-+ * A transfer table holds transfer_count DRU records, then one byte per transfer
-+ * naming its channel, padded to 8 bytes, then one __u16 per group giving the
-+ * number of transfers in it, the groups in table order.  A table takes whole
-+ * coherence lines.
-+ */
-+#define THAMES_TRANSFER_TABLE_CHANNELS_OFFSET(transfer_count)	((transfer_count) * 64u)
-+#define THAMES_TRANSFER_TABLE_GROUPS_OFFSET(transfer_count) \
-+	((transfer_count) * 64u + (((transfer_count) + 7u) & ~7u))
-+#define THAMES_TRANSFER_TABLE_SIZE(transfer_count, group_count) \
-+	((THAMES_TRANSFER_TABLE_GROUPS_OFFSET(transfer_count) + (group_count) * 2u + \
-+	  THAMES_ABI_LINE_SIZE - 1u) & ~(THAMES_ABI_LINE_SIZE - 1u))
-+
-+/*
-+ * @context_serial: a change makes the firmware clear what the last Context left
-+ *	in the core.
-+ * @timeout_ms: 0 is no device timeout.
-+ */
-+struct thames_ring_host {
-+	__u32 context_id;
-+	__u32 transfer_count;
-+	__u64 seqno;
-+	__u64 program_dsp_va;
-+	__u64 params_dsp_va;
-+	__u64 context_serial;
-+	__u32 transfer_table_offset;
-+	__u32 transfer_group_count;
-+	__u32 timeout_ms;
-+	__u8 reserved[THAMES_ABI_LINE_SIZE - 52];
-+};
-+THAMES_ABI_ASSERT(sizeof(struct thames_ring_host) == THAMES_ABI_LINE_SIZE,
-+		  "ring host half must be one coherence line");
-+
-+/*
-+ * Stamps in ticks of the handshake's timestamp_hz.  kernel_entry_stamp and
-+ * kernel_exit_stamp are zero when no Kernel ran, and kernel_exit_stamp is set
-+ * also when the Kernel faulted or timed out.  For an entry the firmware
-+ * refuses, run_start_stamp and run_end_stamp equal doorbell_seen_stamp.
-+ */
-+struct thames_ring_fw {
-+	__u64 doorbell_seen_stamp;
-+	__u64 run_start_stamp;
-+	__u64 run_end_stamp;
-+	__u64 fence_value;
-+	__u64 kernel_entry_stamp;
-+	__u64 kernel_exit_stamp;
-+	__u8 reserved[THAMES_ABI_LINE_SIZE - 48];
-+};
-+THAMES_ABI_ASSERT(sizeof(struct thames_ring_fw) == THAMES_ABI_LINE_SIZE,
-+		  "ring firmware half must be one coherence line");
-+
-+struct thames_ring_entry {
-+	struct thames_ring_host host;
-+	struct thames_ring_fw fw;
-+};
-+THAMES_ABI_ASSERT(sizeof(struct thames_ring_entry) ==
-+		  sizeof(struct thames_ring_host) + THAMES_ABI_LINE_SIZE, "");
-+
-+struct thames_ring {
-+	__u32 tail;
++	/** @pad: Zero. */
 +	__u32 pad;
-+	__u64 challenge;
-+	__u8 tail_pad[THAMES_ABI_LINE_SIZE - 16];
-+	__u32 head;
-+	__u8 head_pad[THAMES_ABI_LINE_SIZE - sizeof(__u32)];
-+	struct thames_ring_entry entries[THAMES_RING_DEPTH];
++
++	/**
++	 * @user_region: Where the kernel driver maps the Context's user stack
++	 * and save area.
++	 */
++	struct drm_thames_range user_region;
 +};
 +
-+struct thames_fence {
-+	__u64 seqno;
-+	__u8 reserved[THAMES_ABI_LINE_SIZE - 8];
-+};
-+THAMES_ABI_ASSERT(sizeof(struct thames_fence) == THAMES_ABI_LINE_SIZE,
-+		  "fence must be one coherence line");
-+
-+/* The fence_value of a failed or refused Job; the Fence still advances past it. */
-+#define THAMES_FENCE_ERROR	(~(__u64)0)
-+
-+/* @seqno tells a record from one an earlier Job left in the same Ring slot. */
-+struct thames_fault_record {
-+	__u32 kind;
-+	__u32 pad;
-+	__u64 seqno;
-+	__u64 registers[THAMES_FAULT_REGISTERS];
-+	__u8 reserved[THAMES_ABI_LINE_SIZE - 88];
-+};
-+THAMES_ABI_ASSERT(sizeof(struct thames_fault_record) == THAMES_ABI_LINE_SIZE,
-+		  "fault record must be one coherence line");
-+
-+/*
-+ * The handshake's transfer_table_pool_size bytes follow the fixed part.  The
-+ * IPC memory is mapped in no Context, so a Kernel cannot change a transfer
-+ * record after the kernel driver checked it.
++/**
++ * struct drm_thames_dev_query - Arguments passed to DRM_IOCTL_THAMES_DEV_QUERY
 + */
-+struct thames_ipc {
-+	struct thames_handshake handshake;
-+	struct thames_context_entry context_table[THAMES_MAX_CONTEXTS];
-+	struct thames_ring ring;
-+	struct thames_fence fence;
-+	struct thames_fault_record fault_records[THAMES_RING_DEPTH];
-+	__u8 transfer_table_pool[];
++struct drm_thames_dev_query {
++	/** @type: One of &enum drm_thames_dev_query_type. */
++	__u32 type;
++
++	/**
++	 * @size: Size of the structure at @pointer.
++	 *
++	 * With @pointer NULL the driver writes the structure's size here and
++	 * copies nothing.  Otherwise it copies min(@size, its own size) bytes
++	 * and writes the count copied.
++	 */
++	__u32 size;
++
++	/** @pointer: User pointer to the query type's structure. */
++	__u64 pointer;
 +};
 +
-+#endif /* __THAMES_ABI_H__ */
++/**
++ * DRM_IOCTL_THAMES() - Build a thames IOCTL number
++ * @__access: Access type. Must be R, W or RW.
++ * @__id: One of the DRM_THAMES_xxx id.
++ * @__type: Suffix of the type being passed to the IOCTL.
++ *
++ * Don't use this macro directly, use the DRM_IOCTL_THAMES_xxx
++ * values instead.
++ *
++ * Return: An IOCTL number to be passed to ioctl() from userspace.
++ */
++#define DRM_IOCTL_THAMES(__access, __id, __type) \
++	DRM_IO ## __access(DRM_COMMAND_BASE + DRM_THAMES_ ## __id, \
++			   struct drm_thames_ ## __type)
++
++enum {
++	DRM_IOCTL_THAMES_DEV_QUERY =
++		DRM_IOCTL_THAMES(WR, DEV_QUERY, dev_query),
++};
++
++#if defined(__cplusplus)
++}
++#endif
++
++#endif /* _THAMES_DRM_H_ */
 
 -- 
 2.54.0
