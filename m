@@ -1,92 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056324;
-	b=D9hB88D1z0gEp98aOYHGrytRdBsHjPoMAH2e47IVruuyH0S+iYX0HVf5BlcQlK3HggI5
-	 VgZ7LCnrdR77dAasKxXKlRcqIxbxQ0HxwKBlEZsYmyQUSEea5qXHXaWDwdr3VWvveZgKG
-	 dXeqoknerDztli/IgD8PZua1lYsS4ec537Fj6G7r7YwQ6J/dywUf2RjnbZDPDJjnzAPfL
-	 ikEabySrLmMUc5EBJZfh3PpjtRSMv3ZK7YzGMf2hglYqpkX2QGqapBvOb1iwa0a1R9Elv
-	 u1pPUrmX06tQVY+DXuGPrmNjpAWtKJ7wJT99L15fMFPZf0JwR9rWo2fR+cX2fLGawKg==
+	t=1796057482;
+	b=ebc+V5kgaNS1y4quIzra96S1LrWSkM/cmRicrJD5lfdVJtumWzQZ4ARJ/BM1Bt2qdQbK
+	 46Dv62QXW5FOHyvPDP1VYoS6mP+dJX03HBbXfTR8Mf2XklDlS3z+y3T5Z18mGHQCzjOeN
+	 LEAyVCDoFMpqzv0t+V30QG8thLekmvrzYYwpJ9OAMw9Yz2WkM1E6EUSEuz8f0YtlPsKgW
+	 VSiwZtjUjupFySHrEyKyczX3450KK3A/Hk0xbn67AI+QoPF7LCtfBA1xFj7bvqlnD6qLu
+	 ZEylo/ZeP79E2/6I7hQ+9GUibZ4/ETGCgX6hlfD6WXkpVbH63YuxjmwgXpS5tP/9NuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056324;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057482;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=cFKU1y1OWe+LNLr+YaRB0AV498oXIR99K/+LSMoaJbc=;
-	b=JZ+2voK+C0ETDngDoYoxTAPk7K/jRfGwIZEHFQhUmmXqx3E8X/rVHVxBEuCWDmbeYDS1
-	 kW40PPIFsgVY87eq7oyMvRsP35ZBg5JrB1pikIQ7+wYUxk2ze3ylHEENuaj3cSnyLfFPH
-	 kxeeQfqLFoiyskfgfksMvzZsTllvyj25FOPEa2IZij8+ir3hVMVx4+Wn3uSmJNzJQIHTQ
-	 pHACGcrZBkPEilbMaemT6XmB/HxoYnlyf2eIDKAKNXDJv12DbLxcLWMD9DFf37pHND3Z/
-	 xMHhNRlP61CYCF/x3MDc1UJlHOgnvR2LM4cwlI2+DJjj9O0eclc5sDc4ljyIVdf5CRw==
+	bh=TiXSl/P4RyUKEGDllmLTTRH00i1DHsSbmfJ1se3M5Qo=;
+	b=Jk4mAumgjBp7Kk96+rISQG+NiKFi/sxBagNX7JA6DnY2WnG7mjhlfmUXbDFOzbixp+tI
+	 6f8Pd2sEpLZgVz5evAZeUFQjLLUteHMIrYq0nZ7S4qZ+8Qh5mzmrjxU8Xu6i87NEKrBSP
+	 dYgeSMog3cVoO6MwDHrjaK8qUFr+wBCtGI8bM4LNc6RqMBM5WwVGquPKPK3z7qynT4CYh
+	 TJJVSW2H9KvAv2rew63lD5cgGs5tN9+oeOG1Ao30PT5P0FYCi/dPN0lCwd3K2b93v1YCR
+	 Ss8MlJLX+dQfF8mGbwj7V00nvYKHgtuhwEpEJyiRzy/Xf7HASawhjIzhcbMF3x3MrrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IBewGlDL;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=lbxAgWfi;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9666E606A32D
-	for <linux-remoteproc@vger.kernel.org>; Mon, 30 Nov 2026 16:32:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9666E606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 049E9606A325
+	for <linux-remoteproc@vger.kernel.org>; Mon, 30 Nov 2026 16:51:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 049E9606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IBewGlDL
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f0458cc9easo83317415ad.3
-        for <linux-remoteproc@vger.kernel.org>; Mon, 30 Nov 2026 08:32:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=lbxAgWfi
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f0464dd6b6so65162575ad.1
+        for <linux-remoteproc@vger.kernel.org>; Mon, 30 Nov 2026 08:51:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796056323; x=1796661123; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796057481; x=1796662281; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=cFKU1y1OWe+LNLr+YaRB0AV498oXIR99K/+LSMoaJbc=;
-        b=IBewGlDL8n4jbHRB9YjiGh7QxcaINi+ZpUihQUCQe5WYhRB3Z6BnV6MkP63d0Y2m9y
-         jCiw6jWMRlYpVnvhc+a8XKsik16iLRtKb3vaJFeA8D05giZ9J8crtFsRhObhsiI9iHHd
-         8DRJXmH9CuiLbnR/EmhQq3dhFxnbuu6EteToVzquuZkyxFyNtgMOC2MiRfyQGtJzm9sg
-         XCkKcgWhJv+kFpp5+QxxIoyUC82EL/hJy3hZV5cAXuvk8H38si4yvRGc3iBTZrElKorY
-         I1+Az3cJ7k+EqdFVsWnw97LsikDQaxWIbs+Rokx3nda3nWdu1cWkN5yGp3Cq1l0/qdFD
-         gGdg==
+        bh=TiXSl/P4RyUKEGDllmLTTRH00i1DHsSbmfJ1se3M5Qo=;
+        b=lbxAgWfiQrW4NqyvO2oR/pmtW0esEMp2tu4TcDKvYCI++fqx4+KK2YataeUhBDzdOu
+         txwPDyi3vJgqVlL9uB1JKwHPrmx3LrB8cU3EIMvQE+dcDA/jJmFjVky4uSGDSTY9+wKU
+         dIUn3PZPLtRVyeDqFc2v6RHYXFeuwCe6AZWQRv7aZdcS39za2X8d1Kn+LnbwyAbh66PJ
+         +Pz7W/19n51z6Nbb+78ZrOLiEuKMG8HGHNDyw0tJHoySNkjKXOnUpdDN4X78w+ayCHmr
+         WLnpjBpd1dYYb9PfqSzxh8oN0M1Nw+i9HQIltbKkW1WIzPqSbXbuSDk9dyydxh48Hdor
+         vy/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796056323; x=1796661123;
+        d=1e100.net; s=20260707; t=1796057481; x=1796662281;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cFKU1y1OWe+LNLr+YaRB0AV498oXIR99K/+LSMoaJbc=;
-        b=myCF3LAbsVysHXOPoHqqYum2MF7lz1eAM0QmXdvcnspRdXpRqz/cDBJCXSBgzUB5FM
-         sPqq6RgTd0Np3kkcHxiQrrbzhxiECO9nsf2nIvf8F6+ygonZX/i6pfsmr68zxBa6/fCI
-         PggZIPh+BE4/ijKYWGTarnbD/BuhXX8oVSendD1SWdgjIUX0c6q8uS/A7IcGV0LrWszO
-         4k+vgxxTia3im52EoLvHpEK/RCPCbLYJD3copas8T2LD2V9EoVxHnqkRTkyogIdjZH9y
-         ZU2sYgOVKUIB5vUkopMf11F1nvboYbR0s74G5jnIKOFK3GWMpN8ee3F5hIsWCVl7nTVu
-         hi/Q==
-X-Forwarded-Encrypted: i=1; AL+hErHtngq2IOcH4BFxk4WLFW0fNgwkt6IoRSpRK1BquahcYmhP7OzG4ECc7C8PKP+v/v+lZUaXACBHQ4pfmHfiwLbx@vger.kernel.org
-X-Gm-Message-State: APuU4Z8PrQ9anr5eyX7TucD5N8Q9OX9rE3LXFXrZlXP/UWUrtZ2HOWZc
-	Btwn7PRuQcJskG6RgdVx0OO+g/ynW1LUmGQ87WwKCddrTTAF9smteExVi+RdntbROUg=
-X-Gm-Gg: AZFdTZdXcaQEDVohOc0KraKWF90+cBLPfVMxHlxAKE+sh+A1Y1f/6J7IWmy3wPZK5fW
-	ocIIdCmSMfTiNSWYyEa79xHEVrEDYAEynVMJZKF0mg87ooUj07/PxhcvjsXNt1ajrsDF1pqOqpy
-	lyinDnbnyUMPaMYS8oezHEMAzlKI/2rEhyGzWD2woKFkUdn0z/ZKC0d8dUO2YHeHh9p6oQ4yGEC
-	v4sP0WzhsQV8F+fe6pEj8b2M5JfsXl00r7e3b3DgZVuTJBaEyi+DZmmyJGqM6RYArWMrN6m1vzj
-	DFZnekg7FpMyGtENPQHDNESc1ZJT0VY7puVFLzeO8TnhGbujvoO5tXL/idDgeo8ZcoSHFz6H5HQ
-	Sa19Ngz2R7gpcPM1qcWkhdtlCgbkugTc+yL0axDFK+wBIQGzxFS1nV9UHacWegKp8kTIwASxPnv
-	mPrxcbY8nMIT0hY/+vIww/PQQpY8DQD+gLX98TQu+I75TJfOfxdtTqod4HZreMN1SZr7zgO026V
-	fTE2LehdJTCG15NbWnY/Mt3G0AolP7lJYCxdrFb0jRd0U/aRZrS/M0J6+u9dRypAGUp+zRXPDw7
-	yY8eCPzAUl94QCmUJglvuOlnsVHShnmi
-X-Received: by 2002:a17:902:e5c1:b0:2f0:44b2:645c with SMTP id d9443c01a7336-2f044b26739mr350467835ad.2.1796056322543;
-        Mon, 30 Nov 2026 08:32:02 -0800 (PST)
+        bh=TiXSl/P4RyUKEGDllmLTTRH00i1DHsSbmfJ1se3M5Qo=;
+        b=1CaLieU4sZCJQitOcDm3ypfKhmdSy+bIePzbLUwtCxDRE0Ui+v61PC0M0v5YuSDDoW
+         gcxQy4mjOq6XxuGpsCENyNdhfEtitNsVrsMpr/6YsstKWPCn4iGNlbmcQ/nCdJvk52s5
+         RDDphvrjpt1ah15c2HPOs+mx43W2lJ71KNybV6gTcjIHMLXO0hYFqslqanYhHcChbLYP
+         EA7H/lg1XucqsMqe2OwpgzaydtOxPh7b5lBmhb25yfspLrog7dpCniO6Rp03QSob7tsp
+         Usx+rQxO7Ljp2rudY9E2RqCG6V0OsFCYet5dwF9yOq7fwrPuzfMnxVh4fBVHN7hN5lbO
+         plTg==
+X-Forwarded-Encrypted: i=1; AL+hErFOuDFCDZk6n9CDHbCfoP99ZI8J+8idP/1Yof3ts9FzP/y92nM5q2OPalaM3Bj0oblGHGbxZhmXJSShDvCKG1Si@vger.kernel.org
+X-Gm-Message-State: APuU4Z/N4oDR80Qh+fF4OTqLiMaMrRNMjxQS25dPOPoEzPPjRDca4rtP
+	lsCCBPiEZ+s17k++rRKTWjfivfQ32Gm07TnGhL6WzJXBne9BI25bMVBlrT+mQoURidM=
+X-Gm-Gg: AZFdTZdMeS4m1V5Sdm/iUe+s15Cr9N5UqTJPvjEq//RgURof7IPKPLHwnJsWqaCiogO
+	6HUs75x1ajruz3snhRFzaeoTAPqriF6Bh2mT4L4Cd2tCxNVj9/OKQfhrS+RJkymnoZZ0TitXvvJ
+	eSegY3ihq8IYYwYZxigt1L8asiz5KTxP6C+a0plMiG6+wLa5aSAG13qPgIjurDJISrJ/351YgLY
+	xsoKWV0f2oTLQbvO2E9g+pqf+Ad1mrO8jCvB9cuI3SvoQsYZ4jxxZaFQMX3Kk+M4GkRqfB9cMzq
+	2juCXHHN0gVn7GPGtRTkgXwqKG+zhUxq4tGDboylGE73CRv/QE+6Y35GXdy0rvE/PBcUJQGi9Kb
+	kF9ER2bsL/ymu77DvoiUSCffPolKlsF959gJ1cOF1ylXZlnI6WzTENUvd4HhwsFJnZTtZnTZdU1
+	ExzR0MvjsGdI46yATlpdgZt6gc4/IPlwdQoGhviVFtjgeF0STvjEpfFLkx2uTaa3buZw1kt2cKJ
+	qQ24ZHUL01ie6mOHaSDOoCIlQw0UG77BgUHuHByQQkMigyE2XU5c+RI+15zgLjjq8m8/rZZ0zQ/
+	X4iVJNJRmEULzw28DbPTw1g5UyRHKgfs
+X-Received: by 2002:a17:903:1c9:b0:2e9:6352:6c61 with SMTP id d9443c01a7336-2f03f15511fmr363269075ad.19.1796057481321;
+        Mon, 30 Nov 2026 08:51:21 -0800 (PST)
 Received: from p14s ([2604:3d09:148c:c800:c67b:8f68:1819:dc4b])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03ee84425sm171171885ad.6.2026.11.30.08.32.01
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03ee844acsm173391795ad.2.2026.11.30.08.51.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 08:32:02 -0800 (PST)
-Date: Mon, 30 Nov 2026 10:32:00 -0600
+        Mon, 30 Nov 2026 08:51:20 -0800 (PST)
+Date: Mon, 30 Nov 2026 10:51:18 -0600
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
-To: shyckless@gmail.com
-Cc: andersson@kernel.org, linux-remoteproc@vger.kernel.org,
-	linux-omap@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] remoteproc: omap: Fix cleanup after timer start failure
-Message-ID: <aw2lANZrMmYdyh6q@p14s>
-References: <20261118-omap-rproc-v1-1-c2824060fd10@gmail.com>
+To: Francesco Valla <francesco@valla.it>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>,
+	Joakim Zhang <joakim.zhang@cixtech.com>,
+	linux-remoteproc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/4] remoteproc: virtio: Fixes and cleanups in the
+ vdev<->pdev relationship
+Message-ID: <aw2phs78Tbrq_m5L@p14s>
+References: <20261127-remoteproc_pdev_decouple-v3-0-28f245622129@valla.it>
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -98,58 +101,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261118-omap-rproc-v1-1-c2824060fd10@gmail.com>
+In-Reply-To: <20261127-remoteproc_pdev_decouple-v3-0-28f245622129@valla.it>
 
-On Wed, Nov 18, 2026 at 03:38:25PM +0000, Suyuan Wang via B4 Relay wrote:
-> From: Suyuan Wang <stevewong@hust.edu.cn>
+On Fri, Nov 27, 2026 at 10:48:49PM +0100, Francesco Valla wrote:
+> Hello,
 > 
-> When omap_rproc_start_timer() fails in omap_rproc_enable_timers(), the
-> error handling has three problems.
+> third revision of the series that introduces fixes and cleanups in the
+> relationship between a remoteproc-provided virtio device and its backing
+> platform device.
 > 
-> First, the stop loop also stops the timer that failed to start:
+> Thank you!
 > 
-> 	while (i >= 0) {
-> 		omap_rproc_stop_timer(&timers[i]);
-> 		i--;
-> 	}
+> Regards,
+> Francesco
 > 
-> omap_dm_timer_start() drops its runtime PM reference when
-> pm_runtime_resume_and_get() fails, so stopping that timer calls
-> pm_runtime_put_sync() once more than it should.
-> 
-> Second, the loop leaves i at -1 and then jumps to put_node, which falls
-> through to free_timers:
-> 
-> 	while (i--) {
-> 		...
-> 		omap_rproc_release_timer(&timers[i]);
-> 
-> With i == -1 the condition is true and the first iteration uses
-> timers[-2]. The loop then keeps going through negative indexes.
-> 
-> Third, when configure is true, put_node puts np again. The parse loop
-> already put every node it got, and np still points at the last one, so
-> that reference is dropped twice.
-> 
-> Only stop the timers that were started. On resume (configure == false)
-> return the error and keep the timers: they still belong to the driver
-> and are released later by omap_rproc_disable_timers(rproc, true). On the
-> first start (configure == true) release all the timers that were set up
-> and skip put_node, since no node reference is held at this point.
-> 
-> Found with a static analysis tool and checked by hand.
-> 
-> Fixes: e28edc571925 ("remoteproc/omap: Request a timer(s) for remoteproc usage")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+> Signed-off-by: Francesco Valla <francesco@valla.it>
 > ---
-> Compile tested on arm with clang (W=1, no new warnings). I don't have
-> the hardware, so the failure path hasn't been run.
-> ---
->  drivers/remoteproc/omap_remoteproc.c | 11 +++++++----
->  1 file changed, 7 insertions(+), 4 deletions(-)
+> Changes in v3:
+> - Added comments and expanded commit message on pdev de-registration.
+> - Rebased on rproc-next.
+> - Link to v2: https://patch.msgid.link/20261114-remoteproc_pdev_decouple-v2-0-95235dd056aa@valla.it
 >
 
 Applied.
@@ -157,30 +128,27 @@ Applied.
 Thanks,
 Mathieu
  
-> diff --git a/drivers/remoteproc/omap_remoteproc.c b/drivers/remoteproc/omap_remoteproc.c
-> index f52a531877ae..d50f2e993c4e 100644
-> --- a/drivers/remoteproc/omap_remoteproc.c
-> +++ b/drivers/remoteproc/omap_remoteproc.c
-> @@ -418,11 +418,14 @@ static int omap_rproc_enable_timers(struct rproc *rproc, bool configure)
->  		}
->  	}
->  	if (ret) {
-> -		while (i >= 0) {
-> +		while (i--)
->  			omap_rproc_stop_timer(&timers[i]);
-> -			i--;
-> -		}
-> -		goto put_node;
-> +
-> +		if (!configure)
-> +			return ret;
-> +
-> +		i = num_timers;
-> +		goto free_timers;
->  	}
->  	return 0;
->  
+> Changes in v2:
+> - Rebased on rproc-next, solving conflicts.
+> - Link to v1: https://patch.msgid.link/20261108-remoteproc_pdev_decouple-v1-0-3dc2fad4951d@valla.it
 > 
+> ---
+> Francesco Valla (4):
+>       remoteproc: virtio: Decouple vdev from the parent pdev
+>       remoteproc: virtio: Rework memory release
+>       remoteproc: virtio: Drop rvdevs list and associated functions
+>       remoteproc: virtio: Stop de-referencing pdev from its children
 > 
+>  drivers/remoteproc/remoteproc_core.c     | 48 ++++++++++++++++++++-----------
+>  drivers/remoteproc/remoteproc_internal.h |  4 +--
+>  drivers/remoteproc/remoteproc_virtio.c   | 49 ++++++++++++++------------------
+>  include/linux/remoteproc.h               | 10 ++-----
+>  4 files changed, 57 insertions(+), 54 deletions(-)
+> ---
+> base-commit: baa1eef26d2378e403e113f3217114704e5d621e
+> change-id: 20261107-remoteproc_pdev_decouple-9933eb3a5998
 > 
+> Best regards,
+> --  
+> Francesco Valla <francesco@valla.it>
 > 
