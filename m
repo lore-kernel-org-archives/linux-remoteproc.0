@@ -1,106 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796108546;
-	b=JN2okBaRtvtqo6XTshJhT3QJe7DT/DtKmYfd+W/tMI+ue+7QT5EEpYIPwYYeTc5G0eFp
-	 KxkPbFEv0K80wb9qEU9P0kYMLKiCwfcJQU4/1zKJ7hR19ykaNmWDF1wC7zOq5fCJi+KfR
-	 +2sqSMvWOOVMLjFpNzffrCbOvWKvGDwliewq++fkIzvTQ/vfbOQSzxmrGCEvfiq1Du06E
-	 RsDaKHL5ceV3Tl4ejg/qzyNX55EzCa78lQG/TxblcSVRXelv4DhaaISI0YnomK9oMcsfv
-	 G2NRsF5xyvY4SipfFO6jq9wx6TOnAy+SbiNJROvoqhqs3jTNUV2FMh8pRnroCaCoUkA==
+	t=1796108550;
+	b=QlSQwjO4wps8czauq01M6GRrsb+zguWyFsFRO6bY7lEfu72ky3E9/I6/ui5xUoFWFf1y
+	 7OaTsHkfREL62TFj4B99H3GSaIrFqhP6Wxp2g9BgQYJwYI1LQQCbO1bDnrgd5jcSAhwuG
+	 7rYzQdQe7rr20CxCHFo4YztrDbYwx+zi8JMp9Q40cnWriONEVegizqFXvNznA2tRJkUGI
+	 1a+Em3x6N/+T8lrt7QE8Vggo8/xQ1DWfYF6KIRROoi3cOwN7N31yhtkONWd1eHRkthy4V
+	 AxOosOwdU5dNHT7MWUrHQZ662CneNx/6C7ROD3X6J+MQrYndoIT69fBRVtAqcDfEdUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796108546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796108550;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=GcttgUMGgZdYyat6//GNY0Vk4SF2wOhTdbTPngsZVro=;
-	b=mGRtYGvAfD4pxmWSagfhWsmdWmJemJAariC6z3TXQmzbC1V47fk9BOoJiH3269VS2c3z
-	 dJXT0DUWsKaU01XI222JPCDhxDoDozYOYQUezRq7mlzCCSvmCWpdzH8N9Mvpu5mzMhmh3
-	 Rho+l2e1MBkI6wcSgVoiUymV/qVaBGPuc+B3nVeX6/L4xCUPOCqRxWQDhjT+pIv6UlQ/2
-	 0BXuRq/GnJlM09DQXe+of3frnkug+5sfdanZ8SvYwUttoAq3Yv34DDI950uei686TBrLu
-	 hNHJkQl0YLpsPojXqMai+gqAiNQBPO3USjanmSjje8kGHtgEpm3q2pxZKSEaxKqVq1Q==
+	bh=eR+3MMAgm4ZhCui9RJgrBu6UiFb74rYzdYIalNGCgr4=;
+	b=GmlV7L+cnolVbTQ7tVJuxcVrEon0cZ6NlNEN1O8+tnZlraQDsWuT5HYf/8mDxjndda4g
+	 mGiuHZoiW7jnUPAM+j0oPgx2TkiB67KKm3dWK6ku5y3L5tYs+T5Er0D/xcz/ZIy1rHNU1
+	 mdIzG6bqa17Tu3i46R13MUpF1wVuQuEYhWPxn6JPFjDizlQWMtJfvopCaOgCw4nqD+rS2
+	 m+Fzy0sLwKlllIXgxl0y93U5CV1cIc80PRCIuB8Vz5zJdxTpdvnTZhtsDx6eU9XZL4zWQ
+	 vce8eXdG1/hc6Bv/Oi6Ny3jwbm/G7UlHA90ZOLDvVIvcqt/GkOpRIeN/KJf7iDDfm4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mdOOB1Hb;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CjdzOqi8;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bpw2YqME;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LosL82oz;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF4CB606A327
-	for <linux-remoteproc@vger.kernel.org>; Tue,  1 Dec 2026 07:02:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF4CB606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABDE4606A32C
+	for <linux-remoteproc@vger.kernel.org>; Tue,  1 Dec 2026 07:02:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABDE4606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mdOOB1Hb;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CjdzOqi8
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12L1ph2580312
-	for <linux-remoteproc@vger.kernel.org>; Tue, 1 Dec 2026 07:02:25 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bpw2YqME;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LosL82oz
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12KoAE305521
+	for <linux-remoteproc@vger.kernel.org>; Tue, 1 Dec 2026 07:02:29 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=GcttgUMGgZd
-	Yyat6//GNY0Vk4SF2wOhTdbTPngsZVro=; b=mdOOB1HbYGUtgv9ztSoLmuPF9JC
-	OPfchu5i3eRU6hVFINja52If5DBtKA77PBTZkme4/OpmnhIZuKJNNshrceu5Pq5b
-	3I7ohb3KEiYmtT2wtOa8mnUAXxXdzFWwnUsuhM4edTzOU1ZLUWMT67LyOVpXbyWr
-	4lGytLxYCyyqrBXDot6VIfkfTnFaZaF5knvXztrK4FjEtGSXRiHGnfEtZeDIHyXL
-	uQg2JEoZ/UUBS4iz56IpUk9Hnz7mg3Mi4Kki7cvgafgmBIcCmF7u507J64nul7nF
-	ILWcyVTSooXGsTEMwC60LxmlAGUimIDxrRQepMnokqIgd3ToxLsigczvktQ==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9cd3k38g-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=eR+3MMAgm4Z
+	hCui9RJgrBu6UiFb74rYzdYIalNGCgr4=; b=bpw2YqMEd+Jpdki9gqwZFk4aqk2
+	NfB7SSPwPqMZ22INgNrkOx7Dy8iXGpsNbU0unByTnqTeHBnRqLj8BEXdedonBvAr
+	u98nFzqFKYaYm0sHThOWh5zjYBjLN5kcTZPyX38aC6vrhdriYenezSA1g4zfmmuh
+	PLiv0AbxJug5N9GEAQ2fWgU3rSxPaam5GcaJJ0eCK2dMnwlR5efM4Jep8ANBnOQs
+	glZFvf9KjifBZec0TuzsWif5RRkpxfcj/7azXy9O79eyBnpPxhq4d5Q8Yki0e+ly
+	nfvanvylQ4Y/8BDbmcgtEfsK0ju9FyopvQ+P7FgA3z2Dcl4FeYyL3VROMXA==
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9gnbhwfh-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-remoteproc@vger.kernel.org>; Tue, 01 Dec 2026 07:02:24 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f022026e60so122530175ad.0
-        for <linux-remoteproc@vger.kernel.org>; Mon, 30 Nov 2026 23:02:24 -0800 (PST)
+	for <linux-remoteproc@vger.kernel.org>; Tue, 01 Dec 2026 07:02:28 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b41333cb47so10146007a91.0
+        for <linux-remoteproc@vger.kernel.org>; Mon, 30 Nov 2026 23:02:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796108544; x=1796713344; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796108548; x=1796713348; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GcttgUMGgZdYyat6//GNY0Vk4SF2wOhTdbTPngsZVro=;
-        b=CjdzOqi8JPzJG7hFT70VphRO7tYCPdGFKSKNh1Key11I3pkoEaep5jHBgmPVZg6iXH
-         3qdux48UwPUiMRqDsZcMbwUvLJERYdJ4UCrcouskKFl3WcQ62WxjB0eRw/kU30Uyu7GS
-         eCnryn64JSleUGVExLTlPaBoNV5/pBuHe3vbRbEkSBVMV9cyEAWWCGRXFeBHf0Wl0QV/
-         OqblQUfEsAA1jLXMzxbFeVZmv9nQ6QMx5mvAdcHcsOQyxpAF6LMNYuMpmRYo4YHqnMFO
-         ko+IY5YaUm8RV5+i8byQ4w/OoyL9a9eR9M1EZHiWRUHXwB4ZeL6kHB0qx7OJKsUH3k2G
-         RnLQ==
+        bh=eR+3MMAgm4ZhCui9RJgrBu6UiFb74rYzdYIalNGCgr4=;
+        b=LosL82ozGUHiCzPzsWxp6Y7N4oX8RBH3s6X7rf+UkLVJaNgiE15jfuDLkCEG3KOz0k
+         iOuhIdWvhS9qiwAnz/87X4mCBV3OrdtdtGRhi8uAC+Uv5jLGXq3+g8OJDRoNz8Vm8jAS
+         SRTxKp09ulbCsJtbH3KcBA94TriiRQOg3d59p6n+dxQITqfugVEU4XgW6LF2czlvyOIZ
+         eNKBassRXsO53BM6Nz0StGC0USrRjU/aLNfB3PqNG/tjC2AEaUZaAq6FUhO5N94U8YbH
+         1IsTHzb0/ZD8pDfAKqBmoixr8vbleNvJ/gJETwSWcko0HDZD9BSdU8PDqr+yvn9moNZl
+         R3yw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796108544; x=1796713344;
+        d=1e100.net; s=20260707; t=1796108548; x=1796713348;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GcttgUMGgZdYyat6//GNY0Vk4SF2wOhTdbTPngsZVro=;
-        b=1ZSLxxHMdvY6taYL3xFxe6KhrR3Ycm9SSAeneX5/DmbSMWyQtJr2g2V9Gv4hSlKQds
-         bCP+8QIRHU/Op9CuWaijexeVDxqtUtcbXgu3gg3KumRTqBXS7P6DK4ok57g/eghAgp/F
-         1vO6TY0tjibTKPOW3JDdd0ieWcBdvnbzmKngxk3YPW6B6pO+gWlQkqYgEI7t95Sdct7f
-         nI6sfia/HBW5kUnk1ONE+WnLuJauqIhAH1pZ+BQJYUgbdH/4GixUvmWXEn6/zJoIkJ5m
-         XwjwotcdDFRKjARKL1rAKI0/NuyZw2malJKXImlJxCnZARo0ZgqJ+KDCZWNNKD7EObid
-         hhyQ==
-X-Forwarded-Encrypted: i=1; AL+hErGh0A2Hy4tzD13MgBO6mF0zQ56K8rlUAqQhfbiq6cilFxsgTG9OzfZM8mGChjEqmc35Jp3EQDJLXyW0ft2rReS9@vger.kernel.org
-X-Gm-Message-State: APuU4Z9y7qo3JL/XfAkdWtVvUG0NHk9TTfZ6k0PAQ+xWb6FfDl4nr1lI
-	6w1W3J2iAxgIWLCM9aSixuJ0T8D1E8VvATougEUeZW7aN4Nahk5kmTiaKXjjD1MM9u61qVv7Ov4
-	EGJmwqCh0tlSrHPSzSVCrabfaRVWpfrBsLajPwvZ6FIAtceSBQcTDAIbAvRdT2g0iUBu0bnOX
-X-Gm-Gg: AZFdTZdr66ENNoAuKMVZD/kBfXf/xul8CyDzhEH0JA/hZdWRZ7uBbmFf/znUf8IIoIm
-	Ix8AfNe8UD8Km9huOKXults/SKZ0GGpNFKkhWHSfZE4IkRM6GdhHJFkLdQ2tgSbhTbEiKwnjEVt
-	t7xX7vS+jkAQk0MZuBSEnrFh16HvoZ2yOTeNip/CvpjYSvmH/9ibKAdU7+9m8IkQrJQjSLY0VPi
-	mL4NS9RQeVnNZseJV5Qsrh3+Bkd7451qCzL/IJCvoBgWoV5znNzI354NzyoXeB3zQ8iC4cq352n
-	0zmueOerGhxobhxNkB0qZwRx4bwl2vn+qFXJ1vABbR9wUT+Qy+TpCncz+OzcKJlIXMxFKzUkMx3
-	5tZKBTAyVFYglfnKz8HCGqQAxNY2KmL0Fdjhxtq3E0HAiCYgDc6H4SngrbrpP2A5mr4FGTBLbA7
-	uqCQjv0Q28WMQ2V1EBe7gOGXLlNADOPAcF
-X-Received: by 2002:a17:903:46c8:b0:2e9:199c:f800 with SMTP id d9443c01a7336-2f032039d8cmr274042565ad.37.1796108543642;
-        Mon, 30 Nov 2026 23:02:23 -0800 (PST)
-X-Received: by 2002:a17:903:46c8:b0:2e9:199c:f800 with SMTP id d9443c01a7336-2f032039d8cmr274042175ad.37.1796108542997;
-        Mon, 30 Nov 2026 23:02:22 -0800 (PST)
+        bh=eR+3MMAgm4ZhCui9RJgrBu6UiFb74rYzdYIalNGCgr4=;
+        b=Z2AG9UJWRpP5TIFPqzENMGZHZ2RIcuwjJYrO9kQayA4ocahdsX5pQnujayxaU1El/Y
+         FqqsnDP36PY/zH7ZHybRgj4ubL16XIK51su948n5dQuQeYGou2WwQu6uy1Z/XxDm+BHm
+         Al0kSqhku0DgupSGAIc9y3THQHu5xLNaX6dE7PGbgppPHYRQJRqjV1tMSvgyUxtbKzIv
+         n3NruqM4dG2wSkfzj5W9ZfRalOFKBztyOdfaPARcFQWygexTPFdA24prn8TFLappfy5z
+         mqEXRZZ3Riv/13/RQUq8b9JzG/P1d23bUKwhDxYewooME3g5aWXkrKH2CjJWkVLOjSLw
+         bNMw==
+X-Forwarded-Encrypted: i=1; AL+hErE6G9dKNWEqUZ0mU60gOMUJIeNE44L2QClu38kFtzG1stJUkhAXsvs0+W0TaXeA/mVnyvMB+90wzbanAGqdd+Br@vger.kernel.org
+X-Gm-Message-State: APuU4Z9OY1Vo/NXkNet2A8NaoEKZoFjV8NCDVxLpU2nMvTHRhat/Tn3E
+	qrWz4cWS6CppIt/ENahmKToM8owqDxD7ZrFvT+9knyfrCSlLf/Zi5pWGmeiBLByG0zMcFVxYrI8
+	Q3A61qROHeLofcReZ5igvCKzUhDj8x/9ow5c/IMqtrBCi3l7mnhVaI/s/Zdlhm/Y3HCc0PQRA
+X-Gm-Gg: AZFdTZe8M42ZNGpwaYmMT529A/d6uugnea6hWkOz0JuyTraOFu4d5ae3W/GYyXhFI3y
+	z0sVHpvDZCWm0AKDTBmywbVw71epT+bZsZHwfyyn8pq3bYZqtHqt0zN8NxsjeVgGmHLMSbjqKX9
+	mKpMuglTAYozm4qR40xPT5joKoplF2V/rpK/Ky6GA1bxeLV1zh7wc/ddWSdZgMWgAcBI3xHA4It
+	rvtV13euE4NqQE49ZHj8+dxe+f1WfaRFMlpWDL1WvcMf4WyvVWp1jx14wELFB5dXV7ONooiMWJ0
+	ipgGU0WSFp7lV3shE7ahX6RCDvxxWGOCMBExet/gnGqR2njHoruom/Uvvg7vtl1gmu9AX/3FQ+k
+	MDVnRkft51AtYQR7pcWdNrCgNv5f3UanMc2iHeNrLsvMsjWl64T0PlRrx3r271ANqllUv7PqvkJ
+	t6KQ4lPgjbPbJxrf+getmg65RSJjeCpWhk
+X-Received: by 2002:a17:902:d2cf:b0:2ef:d79b:680f with SMTP id d9443c01a7336-2f03f1767e8mr410673765ad.15.1796108547825;
+        Mon, 30 Nov 2026 23:02:27 -0800 (PST)
+X-Received: by 2002:a17:902:d2cf:b0:2ef:d79b:680f with SMTP id d9443c01a7336-2f03f1767e8mr410673365ad.15.1796108547242;
+        Mon, 30 Nov 2026 23:02:27 -0800 (PST)
 Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f08d73dfe0sm141371245ad.69.2026.11.30.23.02.19
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f08d73dfe0sm141371245ad.69.2026.11.30.23.02.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 23:02:22 -0800 (PST)
+        Mon, 30 Nov 2026 23:02:27 -0800 (PST)
 From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>
 Cc: Konrad Dybcio <konradybcio@kernel.org>,
@@ -113,9 +113,9 @@ Cc: Konrad Dybcio <konradybcio@kernel.org>,
         linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org,
         devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
         Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Subject: [PATCH v2 5/8] remoteproc: qcom: pas: Track HPASS ADSP cluster membership
-Date: Tue,  1 Dec 2026 15:01:34 +0800
-Message-ID: <20261201070137.360878-6-shengchao.guo@oss.qualcomm.com>
+Subject: [PATCH v2 6/8] remoteproc: qcom: pas: Sequence HPASS ADSP cluster boot root-first
+Date: Tue,  1 Dec 2026 15:01:35 +0800
+Message-ID: <20261201070137.360878-7-shengchao.guo@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261201070137.360878-1-shengchao.guo@oss.qualcomm.com>
 References: <20261201070137.360878-1-shengchao.guo@oss.qualcomm.com>
@@ -129,277 +129,216 @@ List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: xtwLzc19ndjOq3C7WGLKSmEw8shqV1T8
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyNyBTYWx0ZWRfXwfwnXFCapjfv
- gYriIjwIYo1DvdMq2UCfmzDzs/d7nnaO7W3S5w6jCHuAzTMIF6dvkLQ2fgwWLtLvYPShVWwspdV
- CxQoL9O4Vkv/sV5zk3jaWWRJUl/8dJvjvH2kaFuwRTu4Gka0wLNiKcBKeGaHGFSAPJVbdyfdg1h
- YZqwhq36RCPEssU6R5xPN3CL1ZyGhb7wCboqACv4lsWuiJ6yclWwwJ3ohOLj555MJI4EEZ8sLoM
- V8ry6EGfv7u/yDib/l18/euNM26hjVbnc1tH9B8lu5mnkAyOMiFMIj/nF94j/hewKUaeMbG5jkP
- HYwCDB0H5CbgHY3WlOrfuZ57YuvABxERwGXtdQPKXi6hvTO/0FUy/T61JmsaASEm0p2VEconjoa
- 1xZhxp0IyZV5C3LHEf3blr4zkl13vW/sCWsfWPl0qM+uxfWBxtTfp3uteMqhLmQGcWa+nynigMe
- MsbCCoKU2mLoLt6qKDQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyNyBTYWx0ZWRfXxA7cXpRa+lQk
- xGzETAX00yo1TXF+41Iil5U0ovAlrCc7XH/4krWndWiSEQ1O0R9CuGuFsXz0ZHGiJDRMGVpau3q
- EgktuU09kZz93O1j1jTOIe0ikDfcT7I=
-X-Proofpoint-GUID: xtwLzc19ndjOq3C7WGLKSmEw8shqV1T8
-X-Authority-Analysis: v=2.4 cv=HIhWhYtv c=1 sm=1 tr=0 ts=6b0e7100 cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+X-Authority-Analysis: v=2.4 cv=Y9BtIReN c=1 sm=1 tr=0 ts=6b0e7104 cx=c_pps
+ a=RP+M6JBNLl+fLTcSJhASfg==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8
- a=fVWTyG6T-0acyb8Ch6oA:9 a=1OuFwYUASf3TG4hYMiVC:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
+ a=f-kjWi4VwYE3GG3RzIUA:9 a=iS9zxrgQBfv6-_F4QbHw:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyNyBTYWx0ZWRfX60EsFGTa339E
+ Vo8YegvbIO8C2CwBEnOnSDWSJR9VQVVqydarB+IQi8gpAQA+z8UzPgMOUxkOR9iJgSkDoZMNjOy
+ rJnDOGD+TA68wYDOetcjvhga8F8MEkQ=
+X-Proofpoint-GUID: Tuq9plcWNS6OIwNkocCuKdGY-ZqjAezY
+X-Proofpoint-ORIG-GUID: Tuq9plcWNS6OIwNkocCuKdGY-ZqjAezY
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyNyBTYWx0ZWRfX3P2gdqfTE7i8
+ /CHoplsRU6THKx2onljp0VqNLgxCiXkck8RWg6hw7pYGElrfPp3v/4BwGEhPhOFuYgH6f+8NmBE
+ SnBtDA9jbwMP1V+ePHSBa9xHjyVBn6C+8JVPMgYn34lUM0OPZqOxqbu792jtYW1+xOhw/Lc6hvP
+ FhBGhb5vv3bP/GRt39OUOciiRkddYmY/YGHnRIc5PKCFt0tEqTOTOWp6O91YvM70Je2wohL7hnv
+ 7bi4vxl43h2ldWego/ZAjcLy7IT2+rlCrpVZbziHOxRZ8dWSlUMTkrUtOpl56BXNNE+/dtTHZG8
+ Iqk+WK377FHTBlp4h93yU6zMj6lLszGRyHlyf8qCybsRd5ctrnAkD4emcfzvpAbKC5qg7OCKEwF
+ 4rA6jl93HarXktuki+czcskiCuTO8bamGvZFd+dNfTzY9LsvXDNIxBSF+k1Wj+ljNk0vQxVbq1I
+ B5g9mMVnDXI5lWFDLYg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 suspectscore=0 priorityscore=1501 malwarescore=0 bulkscore=0
- lowpriorityscore=0 spamscore=0 clxscore=1015 phishscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010027
+ suspectscore=0 spamscore=0 phishscore=0 adultscore=0 malwarescore=0
+ clxscore=1015 lowpriorityscore=0 priorityscore=1501 impostorscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612010027
 
-On Nord, ADSP0/1/2 share HPASS-domain resources (PLLs, AG_NOC, RSCp,
-CESTA, THROTTLE, QTMR) owned by ADSP0, and their firmware cannot
-tolerate one member being started or stopped independently of the
-others. Modeling that requires each PAS instance to know which other
-instances it is grouped with.
+The cluster root owns the HPASS resources shared with its siblings and
+initializes them as part of its own boot, so ADSP1/ADSP2 can only cold
+boot once ADSP0 is up. Booting a dependent member first leaves it
+without the clocks, resets and NoC configuration it needs.
 
-None of the shared resources are visible to the OS: they are programmed
-by TZ on the owning DSP's behalf as part of authenticating and booting
-its image, and the AP has no clock, reset or interconnect handle on any
-of them. So the grouping cannot be expressed by having each member
-reference the shared providers and letting the clk, reset and ICC
-frameworks refcount them, as it would be for resources Linux drives
-itself. It also is not a board property, being fixed by the SoC's HPASS
-design, so it comes from the compatible.
+Gate a dependent member's qcom_pas_start() on the root having started.
+The root being enabled in DT does not imply it has already bound, as
+probe order between the two is not guaranteed, so fail the boot if the
+root has not bound rather than dereferencing it. If the root has bound
+but is not running yet, wait briefly on a completion the root signals
+from its own qcom_pas_start(), so that a member racing the root through
+a restart does not fail outright.
 
-Add a small registry of clusters, keyed by a static per-cluster
-descriptor referenced from the qcom_pas_data of every member, and join it
-at probe. Which instance owns the shared resources is likewise inherent
-to the instance, and comes from the same descriptor.
+The completion is signaled by the root's successful start or attach,
+and only cleared again once the root's own qcom_pas_stop() runs. It
+starts out cleared, so that a dependent member cold booted alongside the
+root, e.g. with both auto-booting, still waits for it. A root that has
+crashed but whose recovery has not stopped it yet leaves the completion
+signaled, so a dependent member observing it fails on the root's
+RPROC_CRASHED state instead. The state check cannot be RPROC_RUNNING,
+as the root signals the completion from its ops->start, before the
+remoteproc core marks it running.
 
-Publish the cluster in rproc->cluster, which is all sysmon and
-glink_ssr need to stop notifying siblings of each other's SSR events.
-The cluster is left only after rproc_del() has stopped this member, so
-that the suppression is still in effect for that stop, and is unwound on
-every probe error path, since a member freed while still linked into the
-cluster would be walked by its siblings.
-
-Instances whose descriptor names no cluster are completely unaffected:
-qcom_pas.cluster stays NULL for them.
+The wait is bounded at 10 s, enough for a whole root boot, which may
+spend up to 5 s in qcom_q6v5_wait_for_start() alone.
 
 Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 ---
- drivers/remoteproc/qcom_q6v5_pas.c | 146 +++++++++++++++++++++++++++++
- 1 file changed, 146 insertions(+)
+ drivers/remoteproc/qcom_q6v5_pas.c | 87 ++++++++++++++++++++++++++++++
+ 1 file changed, 87 insertions(+)
 
 diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom_q6v5_pas.c
-index e8cf02e81a94..0665a9498d07 100644
+index 0665a9498d07..5c96b2b82903 100644
 --- a/drivers/remoteproc/qcom_q6v5_pas.c
 +++ b/drivers/remoteproc/qcom_q6v5_pas.c
-@@ -9,12 +9,14 @@
-  */
+@@ -178,6 +178,7 @@ struct qcom_pas {
+  * @lock:	protects @members and @root
+  * @members:	list of struct qcom_pas, linked via cluster_node
+  * @root:	the member owning the resources shared across the cluster
++ * @root_booted: signaled once @root has started, cleared when it goes down
+  * @refcount:	number of members currently attached to this cluster
+  *
+  * PAS instances whose descriptors reference the same qcom_pas_cluster_desc
+@@ -190,10 +191,22 @@ struct qcom_pas_cluster {
+ 	struct mutex lock;
+ 	struct list_head members;
+ 	struct qcom_pas *root;
++	struct completion root_booted;
  
- #include <linux/clk.h>
-+#include <linux/cleanup.h>
- #include <linux/delay.h>
- #include <linux/firmware.h>
- #include <linux/interrupt.h>
- #include <linux/iommu.h>
- #include <linux/kernel.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/of.h>
- #include <linux/of_address.h>
- #include <linux/of_platform.h>
-@@ -52,6 +54,18 @@ struct tmd_name {
- 	int id;
+ 	int refcount;
  };
+ 
++/*
++ * How long a dependent member waits for its root to finish booting before
++ * giving up. This has to outlast a whole root boot, which may spend up to 5 s
++ * in qcom_q6v5_wait_for_start() alone, whether the two are cold booting
++ * together or the root is being restarted after a crash. A dependent that
++ * gives up early from crash recovery stays offline, as rproc_boot_recovery()
++ * does not release its rproc power reference on failure, making any later
++ * rproc_boot() a no-op.
++ */
++#define QCOM_PAS_CLUSTER_ROOT_BOOT_TIMEOUT	(10 * HZ)
++
+ static LIST_HEAD(qcom_pas_cluster_list);
+ static DEFINE_MUTEX(qcom_pas_cluster_list_lock);
+ 
+@@ -218,6 +231,7 @@ qcom_pas_cluster_get(const struct qcom_pas_cluster_desc *desc)
+ 	cluster->desc = desc;
+ 	mutex_init(&cluster->lock);
+ 	INIT_LIST_HEAD(&cluster->members);
++	init_completion(&cluster->root_booted);
+ 	cluster->refcount = 1;
+ 	list_add_tail(&cluster->list, &qcom_pas_cluster_list);
+ 
+@@ -284,6 +298,62 @@ static void qcom_pas_cluster_exit(struct qcom_pas *pas)
+ 	pas->cluster = NULL;
+ }
  
 +/**
-+ * struct qcom_pas_cluster_desc - static description of a cluster of PAS instances
-+ * @name:	human-readable cluster name, used in log messages
++ * qcom_pas_cluster_wait_for_root() - gate a dependent member's boot on its root
++ * @pas:	the non-root cluster member being started
 + *
-+ * One instance of this exists per cluster in a given SoC, and is referenced by
-+ * the qcom_pas_data of every member. The pointer itself identifies the cluster,
-+ * so members are exactly those instances whose descriptor points here.
-+ */
-+struct qcom_pas_cluster_desc {
-+	const char *name;
-+};
-+
- struct qcom_pas_data {
- 	int crash_reason_smem;
- 	const char *firmware_name;
-@@ -84,8 +98,13 @@ struct qcom_pas_data {
- 	int region_assign_vmid;
- 	bool early_boot;
- 	bool needs_tzmem;
-+
-+	const struct qcom_pas_cluster_desc *cluster;
-+	bool cluster_root;
- };
- 
-+struct qcom_pas_cluster;
-+
- struct qcom_pas {
- 	struct device *dev;
- 	struct rproc *rproc;
-@@ -146,8 +165,125 @@ struct qcom_pas {
- 	struct qcom_pas_context *dtb_pas_ctx;
- 
- 	struct qmi_tmd_client *tmd_inst;
-+
-+	struct qcom_pas_cluster *cluster;
-+	struct list_head cluster_node;
-+	bool is_cluster_root;
- };
- 
-+/**
-+ * struct qcom_pas_cluster - state shared by clustered PAS instances
-+ * @desc:	static description of this cluster, the key into the global list
-+ * @list:	linkage in qcom_pas_cluster_list
-+ * @lock:	protects @members and @root
-+ * @members:	list of struct qcom_pas, linked via cluster_node
-+ * @root:	the member owning the resources shared across the cluster
-+ * @refcount:	number of members currently attached to this cluster
++ * The cluster root owns the resources its siblings need, and initializes them
++ * as part of its own boot, so a dependent member can only be started once the
++ * root is up.
 + *
-+ * PAS instances whose descriptors reference the same qcom_pas_cluster_desc
-+ * share one of these.
++ * Return: 0 if the root is up, negative errno otherwise.
 + */
-+struct qcom_pas_cluster {
-+	const struct qcom_pas_cluster_desc *desc;
-+	struct list_head list;
-+
-+	struct mutex lock;
-+	struct list_head members;
-+	struct qcom_pas *root;
-+
-+	int refcount;
-+};
-+
-+static LIST_HEAD(qcom_pas_cluster_list);
-+static DEFINE_MUTEX(qcom_pas_cluster_list_lock);
-+
-+static struct qcom_pas_cluster *
-+qcom_pas_cluster_get(const struct qcom_pas_cluster_desc *desc)
++static int qcom_pas_cluster_wait_for_root(struct qcom_pas *pas)
 +{
-+	struct qcom_pas_cluster *cluster;
++	struct qcom_pas_cluster *cluster = pas->cluster;
++	struct rproc *root;
 +
-+	guard(mutex)(&qcom_pas_cluster_list_lock);
++	/*
++	 * The root's PAS instance has not necessarily bound yet, and may have
++	 * unbound again. Without it there is nothing to sequence this member's
++	 * boot against, so fail rather than boot into a DSP whose shared
++	 * resources were never initialized.
++	 *
++	 * Note that nothing refcounts members across unbind, so a root freed
++	 * under a concurrent sibling boot remains unhandled.
++	 */
++	scoped_guard(mutex, &cluster->lock)
++		root = cluster->root ? cluster->root->rproc : NULL;
 +
-+	list_for_each_entry(cluster, &qcom_pas_cluster_list, list) {
-+		if (cluster->desc == desc) {
-+			cluster->refcount++;
-+			return cluster;
-+		}
++	if (!root) {
++		dev_err(pas->dev, "cluster root not bound\n");
++		return -ENODEV;
 +	}
 +
-+	cluster = kzalloc(sizeof(*cluster), GFP_KERNEL);
-+	if (!cluster)
-+		return NULL;
-+
-+	cluster->desc = desc;
-+	mutex_init(&cluster->lock);
-+	INIT_LIST_HEAD(&cluster->members);
-+	cluster->refcount = 1;
-+	list_add_tail(&cluster->list, &qcom_pas_cluster_list);
-+
-+	return cluster;
-+}
-+
-+static void qcom_pas_cluster_put(struct qcom_pas_cluster *cluster)
-+{
-+	guard(mutex)(&qcom_pas_cluster_list_lock);
-+
-+	if (--cluster->refcount == 0) {
-+		list_del(&cluster->list);
-+		kfree(cluster);
-+	}
-+}
-+
-+/**
-+ * qcom_pas_cluster_init() - join the cluster described by @desc, if any
-+ * @pas:	PAS instance being probed
-+ * @desc:	@pas's static description
-+ *
-+ * Cluster membership and root-ness are properties of the DSP instance itself,
-+ * not of the board, so both come from the compatible via @desc. Instances
-+ * whose descriptor names no cluster are not part of one; @pas->cluster is left
-+ * NULL and this is a no-op (e.g. cdsp0-3).
-+ *
-+ * Return: 0 on success, negative errno on failure.
-+ */
-+static int qcom_pas_cluster_init(struct qcom_pas *pas,
-+				 const struct qcom_pas_data *desc)
-+{
-+	if (!desc->cluster)
++	if (root->state == RPROC_RUNNING || root->state == RPROC_ATTACHED)
 +		return 0;
 +
-+	pas->cluster = qcom_pas_cluster_get(desc->cluster);
-+	if (!pas->cluster)
-+		return -ENOMEM;
++	if (!wait_for_completion_timeout(&cluster->root_booted,
++					 QCOM_PAS_CLUSTER_ROOT_BOOT_TIMEOUT)) {
++		dev_err(pas->dev, "cluster root not started\n");
++		return -ENODEV;
++	}
 +
-+	pas->is_cluster_root = desc->cluster_root;
-+
-+	scoped_guard(mutex, &pas->cluster->lock) {
-+		list_add_tail(&pas->cluster_node, &pas->cluster->members);
-+		if (pas->is_cluster_root)
-+			pas->cluster->root = pas;
++	/*
++	 * The completion is only re-armed once the root's own qcom_pas_stop()
++	 * runs, so a root that has crashed but not been stopped yet still
++	 * leaves it signaled. Don't trust it then. Any other state is fine:
++	 * the root signals this from inside ops->start, before the core moves
++	 * it to RPROC_RUNNING.
++	 */
++	if (root->state == RPROC_CRASHED) {
++		dev_err(pas->dev, "cluster root crashed\n");
++		return -ENODEV;
 +	}
 +
 +	return 0;
 +}
 +
-+static void qcom_pas_cluster_exit(struct qcom_pas *pas)
-+{
-+	struct qcom_pas_cluster *cluster = pas->cluster;
-+
-+	if (!cluster)
-+		return;
-+
-+	scoped_guard(mutex, &cluster->lock) {
-+		list_del(&pas->cluster_node);
-+		if (cluster->root == pas)
-+			cluster->root = NULL;
-+	}
-+
-+	qcom_pas_cluster_put(cluster);
-+	pas->cluster = NULL;
-+}
-+
  static void qcom_pas_segment_dump(struct rproc *rproc,
  				  struct rproc_dump_segment *segment,
  				  void *dest, size_t offset, size_t size)
-@@ -959,6 +1095,12 @@ static int qcom_pas_probe(struct platform_device *pdev)
- 	pas = rproc->priv;
- 	pas->dev = &pdev->dev;
- 	pas->rproc = rproc;
-+
-+	ret = qcom_pas_cluster_init(pas, desc);
-+	if (ret)
-+		return ret;
-+	rproc->cluster = pas->cluster;
-+
- 	pas->minidump_id = desc->minidump_id;
- 	pas->pas_id = desc->pas_id;
- 	pas->lite_pas_id = desc->lite_pas_id;
-@@ -1066,6 +1208,7 @@ static int qcom_pas_probe(struct platform_device *pdev)
- 	qcom_pas_unassign_memory_region(pas);
- free_rproc:
- 	device_init_wakeup(pas->dev, false);
-+	qcom_pas_cluster_exit(pas);
+@@ -446,6 +516,12 @@ static int qcom_pas_start(struct rproc *rproc)
+ 	struct qcom_pas *pas = rproc->priv;
+ 	int ret;
  
- 	return ret;
- }
-@@ -1082,6 +1225,9 @@ static void qcom_pas_remove(struct platform_device *pdev)
- 	if (pas->tmd_inst)
- 		qmi_tmd_exit(pas->tmd_inst);
- 
-+	pas->rproc->cluster = NULL;
-+	qcom_pas_cluster_exit(pas);
++	if (pas->cluster && !pas->is_cluster_root) {
++		ret = qcom_pas_cluster_wait_for_root(pas);
++		if (ret)
++			return ret;
++	}
 +
- 	qcom_q6v5_deinit(&pas->q6v5);
- 	qcom_pas_unassign_memory_region(pas);
- 	qcom_remove_glink_subdev(pas->rproc, &pas->glink_subdev);
+ 	ret = qcom_q6v5_prepare(&pas->q6v5);
+ 	if (ret)
+ 		return ret;
+@@ -516,6 +592,9 @@ static int qcom_pas_start(struct rproc *rproc)
+ 	if (pas->dtb_pas_id)
+ 		qcom_pas_metadata_release(pas->dtb_pas_ctx);
+ 
++	if (pas->cluster && pas->is_cluster_root)
++		complete_all(&pas->cluster->root_booted);
++
+ 	/* firmware is used to pass reference from qcom_pas_start(), drop it now */
+ 	pas->firmware = NULL;
+ 
+@@ -572,6 +651,11 @@ static int qcom_pas_stop(struct rproc *rproc)
+ 	int dtb_ret;
+ 	int ret;
+ 
++	if (pas->cluster && pas->is_cluster_root) {
++		scoped_guard(mutex, &pas->cluster->lock)
++			reinit_completion(&pas->cluster->root_booted);
++	}
++
+ 	ret = qcom_q6v5_request_stop(&pas->q6v5, pas->sysmon);
+ 	if (ret == -ETIMEDOUT)
+ 		dev_err(pas->dev, "timed out on wait\n");
+@@ -707,6 +791,9 @@ static int qcom_pas_attach(struct rproc *rproc)
+ 		qcom_q6v5_report_fatal(&pas->q6v5);
+ 	}
+ 
++	if (pas->cluster && pas->is_cluster_root)
++		complete_all(&pas->cluster->root_booted);
++
+ 	return 0;
+ 
+ disable_running:
 -- 
 2.43.0
 
