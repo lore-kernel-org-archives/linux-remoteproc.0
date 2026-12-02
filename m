@@ -1,100 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.71
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796222922;
-	b=a5E4U8pG7G03u3i9YwCNx6SHR/RRLScG0ETRU0FH6BRbW+ilNHEtvsH4GOdkYQIEZnAg
-	 ZfZuRFY0NiwYtAq20xFS3fnvOuJQzDzJtwX+7VmT941GnPFRByHU+tcB8rIuoyzPuP6aO
-	 q1vgS/GldkIq27ev0tzWcfOYOpf2DsDljUcU1eazELZJY/wp7elCflPKMOlwU87OgC27L
-	 BVaV9nLeOotsrqeEq0gtrajS4czm3MQF4LnNhfpzVYZGui4JeHqPXeu+4Ij1GQo4+kiO2
-	 AeJU/Hl/c4O5j7HBn7+cbI1fl/UYMJ2zQb1b6gYnV6wB2Bddv8Q7JxnEeJOQNCHamyw==
+	t=1796225025;
+	b=pvbqK6dFYIMPV4DcpJ8Xayr8IE5PkxGMNdd9t3YwcSWyS1ijU5rdJE8Y0efwD7s5F7X7
+	 ckF/AKKdw6r+NZRnkZ1tyO7bmPq2WqlQYbjImW6dxpGmCa3aOM7FOq8I8Sv0Lb2MZ8Ksv
+	 xPFhumYykUBvhEFBTB6p7aigiKLg8jXss/D0SGT1EEJ5kNmBJm35zV3Jp6caDx9xJeXXr
+	 HPoMVoq7QkZO7DRsocaYHnzyKGPTNnTe+flOHpqbZ8xPYrBfuhcIQP3JPWHxXMafTnhDQ
+	 YlADi1VwlIE2GNO1RgY1Oetjf8DqtzNHA7FWbDOjgTvCB2/kBIsEFp6slgKwHNGTxRg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796222922;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
-	 X-Mailer:X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=NKA98dJ5yezjxePZG3LzFimqX4f5Pqy1tbslB9pz4Ts=;
-	b=ru1IIiH83GtEVfreu+dMVjWwU2InJpvDF7yt6zaSVs2bqQ2YynIbDtKsOLvRbpW4loK2
-	 Pli8TLHeaTAMA0S9IC2t3OLWNuP1ponmQuIdWkAXVJGLstA164PdoIaA4zDZmT1o68jf6
-	 Azcvcg3otf9OiJAvj9DH/Ka8dlRAM7ei5pONiXdn0FklokRnWIX4g/6cbcSVFURFumCAe
-	 x6P79cVXBC+EMAVQI5InL1GDFN224yF+eTDLhkSQkQJxPGUO3YAnEHhsr8aBSP/o893MS
-	 0ne/ByE0pzDOaa/YRaFXZQPz62lISlh/rZW5vzGiQ1cC+7y6Xn1e9Ro8KPjQcvQ//ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225025;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=jysYzqCFYOomvSaWdT8vRNfUV1mxW30yfS8ln497Hj0=;
+	b=wfBHvTpKrx+CiDSP2K95YNeIHt8bzpB+Zqrh6fBqcUJH89gYU9l5get74L/CwKwzagLl
+	 dZTsuzjLNTPSLEF7McQoMpvhQajRzs0wEtVns4q54Ud1zZVR4ubu3Qg96eHex51VJN/Jj
+	 Mf8gdB6YoTyKK3B3840FCRORSrvBuiBnCAch8fGAXO6shSLrXnZXXlhsrHwHTAh+35xuw
+	 e16DgyPcLVtnIzd/+eQ6mswEtwKP0TvmKN2GviGLhDgMQ0Z6qZHI/3nmMsjqdNEvgfoKb
+	 6rJ/pUj5XapsKV4Pp6wrqgPw2FIasv1hemLfHg/Di2eYrOl1tTydCDuhxeD3zcIVmAw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=ZejEXBBW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.71
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010071.outbound.protection.outlook.com [52.101.84.71])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="XpFp/jaH";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52717606A695;
-	Wed,  2 Dec 2026 14:48:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52717606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1365C606A31A
+	for <linux-remoteproc@vger.kernel.org>; Wed,  2 Dec 2026 15:23:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1365C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=ZejEXBBW
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=R4owdHJLBYbce4aR8Xy67qCTL9NcDzvmT/ccGvktSoN3PVqh4DWgWzPZK3Ajg3iq6c2PkQewYIGWzw/p1+4nee2g/4Pt84CiLpvwKN5e1nIIcenhbBebqDFJMe5BtK+lrX9TJJk1IpyV/3h4fmjdWUfDdv9TJh8Tgyebi+LJ4dLCSaE0M34TTVnrAHTP4t3d50WqtjSJfBacwHPbQyG0+uPaEGrBQrZUUDXIaf5SHIyYMynyHw7Eew8vBJnWHf9LTxV50pbN9OxcLEoZD8IpAWolBxW7oFn2LvPvI06qwtCSlHD13yv8murK5P6RnXya/4aA79P+gJIv3APzw6xWqg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NKA98dJ5yezjxePZG3LzFimqX4f5Pqy1tbslB9pz4Ts=;
- b=eEvG//pu930xIrGZZtisZYe6IoKV4rqvhJMNGJFhhTE7BzjWD4KzfGuOqrdMgsTIo+jdx+rg/lUFhxuGb9xds9YSWwmeuL13f3YthmFM46YNPaGolC8uamcCp6tY/rSQOOMeZ90d+tt/7KHR/J1JKzv3JYUZK8OtrURSXEBJpHUzBanpeLEw/tT/rI6aBRk0eGtMyRcoTLMSfcyar22YUG43vkqcAXtnQ3HE9OKhCAFgiXNWY2liKTt9B8IFgfF7BvXvZSwbflwaDoRimugBdhR8WkKoEpwHlxwiPCNMziNo9xPj3I5QR9LQZu9k0AtxcqJUEuDQvXfKrJ1quZcyMg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.60) smtp.rcpttodomain=pengutronix.de smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=NKA98dJ5yezjxePZG3LzFimqX4f5Pqy1tbslB9pz4Ts=;
- b=ZejEXBBWs4iNvz9CR+J3//fsMzSeKWOVCBC4B/d1Sqba6HESSKUwmaVLruoJbRykj0UFHIzok7E89ogz7nFYWakL0QANGDxlzML0JUdhGvgJwzNslFvN8N609cvZjl+W1no3HrwvARuPJNn+t6IChz8VHwzqbYSaeWcx7XIPl7uJ1k2Q1Hq19MdW6PrxmG7zWBjfkXarFrNpBiy46OeQ8akI8cv/3VslySO4CS+03k2Gsg1FV6kED4+EXTaqJSFl/gHjWOeQPIqxb8m2CU3gRM6CxPrbGXlkc1iHJzDP2dix/GWod0hRwkIe0bujEcH6h0Gthf5GhFBlvO+b+OQbPg==
-Received: from AM6PR05CA0024.eurprd05.prod.outlook.com (2603:10a6:20b:56::15)
- by PAXSPRMB0021.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:102:285::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 14:48:35 +0000
-Received: from CPH1EPF0000052B.eurprd05.prod.outlook.com
- (2603:10a6:20b:56:cafe::38) by AM6PR05CA0024.outlook.office365.com
- (2603:10a6:20b:56::15) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Wed, 2
- Dec 2026 14:48:35 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- CPH1EPF0000052B.mail.protection.outlook.com (10.167.241.166) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 14:48:35 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
- 2026 15:49:54 +0100
-Received: from localhost (10.48.87.127) by STKDAG1NODE2.st.com (10.75.128.133)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
- 2026 15:48:34 +0100
-From: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
-Date: Wed, 2 Dec 2026 15:48:18 +0100
-Subject: [PATCH v23 2/6] remoteproc: core: Introduce rproc_pa_to_va helper
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XpFp/jaH
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b503e2a87bso140689517b3.3
+        for <linux-remoteproc@vger.kernel.org>; Wed, 02 Dec 2026 07:23:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796225024; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NoWSZzIQYAXl44+y0e8zkP1VR3fwWL/LVcGO+SqWc9aRXZpYhRmo8p+cR5QikM3ale
+         DsdLgC+/fF9pkRievXZLA0jdsgwyFhqVpYKthOdxMVFivha9fOH0yi6ZntEpVEM33h8C
+         fJr23gqQ3+8P5QPeEHdys2t6AHfLKO1lyDwOB8B0pFYhXYDhlEO/iz5bNYgM+Z/9cR3M
+         Vpvd6C0W/F5HyYEGJ+ZuAx4sTrKVtJ9tbk+/EyDE2TF/SNeRcsmTTZGpHZ9ID/OflNX2
+         pxK7G4h5gKxjkZmhv+aL7JyKf7BnVetGXv6R4z4CJJlaQLR1GOka5Xs8/NSgKjdF9rIQ
+         cmTg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=jysYzqCFYOomvSaWdT8vRNfUV1mxW30yfS8ln497Hj0=;
+        fh=BnoTVx2c4jjoUjvQShu7hwa9x2jNU8tX0Jl2yAe6S04=;
+        b=snn+mJ3rrEOGTPVjeSETOyQyDHlemTR4XQxKtsoQN8TR3D/ZOAylDJwCyWWKTjSQcu
+         ZLWlguEC/dia+qJP5qaTFmamcgjLzjo153vCpQIkSmEkGukTI/8z+zFNJOYBNJS2A4pN
+         U+nc+/wl5TtXzJjOlUKwsofRP4yYvryv7To86B/u/gdQ/M+D0iy+iz/pjqHU206ovldg
+         2n6dP1VI0NhNwAwF0own67zlryvAvFoA1ZXBONSGtldtlxvG/U3VIwwIOUJU8+Opt60g
+         9uMXgJ+D08KizOuZAY4QigFu0cTVaMCVKdxxqN8sNiVIMVdWYXUHl+YEwsoKtwcv4jh8
+         N9hg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796225024; x=1796829824; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jysYzqCFYOomvSaWdT8vRNfUV1mxW30yfS8ln497Hj0=;
+        b=XpFp/jaHxzl0IMbwcMupIpgk3g36vZJnJW/J5oTvcy2LsF1ManMVqnoskGSZinMD3S
+         9kezzYCm0JJD6vPDaVbEvBZvoeDOqrK8nChPwNFKZ0V1A4j2LoFUdgeKXKKkgqFIaTE7
+         m0h/thr332+iwmcf18WBhlw7Dv4JZ4vdTogVIDVCOW8MIUmKPKWxwzCHMNYAyn5gtcK4
+         NutM7ZUCfXIpTg4C0/sVLG8wC3LTL7D+Lsfxn0uq5Q/HAGAQs1sEPwQrmSEWfO7jR0Zv
+         f2AUTiO+Cfjg9jb2Oq/t9nTBT/j/fW26kkjsaiqFHY541yjxdCrew1vUCH48VTEpb3EW
+         5fkg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796225024; x=1796829824;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=jysYzqCFYOomvSaWdT8vRNfUV1mxW30yfS8ln497Hj0=;
+        b=CG+8Lc1qZqNzqnJUDU7LMROTFXESuJN+QQdfGNggBT7358TsXHDSQLCIMiJdnqz8OB
+         TRjW4tehUHm736eC0DdiVfgu/bp6nVWlcaxeJIVKJaeXy9Cl8QjCV6yoYDOWXZaM5040
+         vC+nSjR6MNyYJafHlkcQmA5EvnUDUWuNK9H078DocArgUvgjVHsmj/Q2NVdUQxkvBi6I
+         5BGM2bXclS5lQJSmECpT3NdxTt603rYeuFp/BKUnmEqtV+ddHxcz3Q9WXORlUDG/wk8K
+         OtF31yksOrXII1xDfxUhn+C1w6ALVNNZW3bO/q4sR3srk3NLFygCX9maIsmuwV2KV4KT
+         Vstg==
+X-Forwarded-Encrypted: i=1; AL+hErGfwxTJBap/QOI7/rX48KCJypV7Xw3UlSznxUCSVNCXOKWAEBEovf+NJD1zzublevE9UkILqj315a1zCx2Jx6uZ@vger.kernel.org
+X-Gm-Message-State: APuU4Z/3bzTRwo9AjoonfWQM31sBIUpPK7x7QVkyZua2CzwHLv/eA2Ux
+	n96MPAVlyutsuT1FTlt/LBZcZXq7TmYsERk+hWiYckpuZRTcK4bRGrCAlaCERA8FzpK/IBwAH6k
+	QD/r66nsaROOomS7PFqWYMCM7JYSGiVbr/43CucfQ5w==
+X-Gm-Gg: AZFdTZdWWAnl/fz9L7qvFfnB4fd9nY2yTNCbS76dYKJhBpb2zBcb0+//U8s8Cz5a0+I
+	SnM9QKBFAChLGLKXYHEKPFG6hTK+MrSNxWWA/z8wxTkK4c3cRoiUisgUv55qvVfc8ityRAPt7D1
+	uFQ75DzbKTsuxC2p0YRVQuAsRPNDI7LpB1kZljyu71O04NWomz7EuZ1kN3ruxvdSLo/6vQqsPuV
+	al28ghX/YbHu9S9wzKHxKb6O44dWR2R5OcA05goOFkUx4tLeK9Sgjukof7RA3O8l9n43mejlcT2
+	A9dVl26+f8Zl21M6+m+1bfCYvYNOFMhtaYTcfDFlTzttkZaJvP5W48+vTwBu5XreUfUHu89D8ct
+	leT+QuZVYtwDOR/sR22TGUkKZBgycJGyONqr3Sn8MUau30Db1gXCG2hN3MXxGL4EPKcoJ8yM=
+X-Received: by 2002:a05:690c:6609:b0:8b0:eb93:fba1 with SMTP id
+ 00721157ae682-8b5204db372mr201202057b3.47.1796225023851; Wed, 02 Dec 2026
+ 07:23:43 -0800 (PST)
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -104,144 +103,170 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261202-rproc_tee_v23-b4-v23-2-bac8e36eb405@foss.st.com>
 References: <20261202-rproc_tee_v23-b4-v23-0-bac8e36eb405@foss.st.com>
 In-Reply-To: <20261202-rproc_tee_v23-b4-v23-0-bac8e36eb405@foss.st.com>
-To: Bjorn Andersson <andersson@kernel.org>, Mathieu Poirier
-	<mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Maxime
- Coquelin" <mcoquelin.stm32@gmail.com>, Alexandre Torgue
-	<alexandre.torgue@foss.st.com>, Fabien Dessenne
-	<fabien.dessenne@foss.st.com>, Arnaud Pouliquen
-	<arnaud.pouliquen@foss.st.com>, Philipp Zabel <p.zabel@pengutronix.de>
-CC: <linux-remoteproc@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>, "Jens
- Wiklander" <jenswi@kernel.org>, <op-tee@lists.trustedfirmware.org>
-X-Mailer: b4 0.13.0
-X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CPH1EPF0000052B:EE_|PAXSPRMB0021:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0da53656-45cd-48ad-8407-08df508357f3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|82310400026|376014|1800799024|23010399003|36860700016|11063799006|6133799003|261009223027099003|18002099003|22082099003|921020|10067099003|56012099006|261102123227099003|261021121427099003|261102130727099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info:
-	uxa2o2Hp3DBk968kBb0cPMjJZ0m538IzBJYGXgdlh0qDD2ivvBJJhx+Fyr0pYGpzzkvcYjURkoGPlGTjJjtsKT6MT2u6k+6IaJRvYEFUXbWynNz0KRdFDMfRQtGCqAssPvzpVgvEiM6qkOwfYTf2AMnWqPBnCXKmVF00k5J+dM74r75qNFi02yovvEwG7Qpg5iwMxpkmOPI/vtMVHtoe9lorSokUbAc9mRnNX2R1gqUqfe5HyBb1TQTJVjT1wuYaAQCnOi1sNBbWFAqPp9hzvLxPfLIgxvZ4ie7RB/D2ha1uZhB+jlz69fHFjVbkw6oOYvumFCmNJcC136IMEdrZPfkUfpZcFz+ZN9dmC8EUwtFt3VeCXgH53jmwKvpm+odf+NFT2qOkaUDxID3yzfkYiNgqCLk3EUSqebasH0Hpu4M0+Brz7k25cCV7RcYnHMLvLJylo/xNTorMw+V8TnIbXRXlHKyHdwVh9BhU1TK2GjxkVLp4X4stfPY23QLUVTe3rxfF5ijXjw/R/kA+wrvnImGe/QHOlmV8KJ2qIMxBGekldqHiLVxBWHPan4paVmTIEvaxrtMjV9S9x2iXwIr6/GSQfAHn39NwbpuP0oEhJNSxjgBl03OjxZPYVjR+LyudeJTE5eXzbOxSnK3UXmDQsgUlPAPssDCBkpLFYO6awMTiF5yrA3j/FK0MQV4er8TS2QZMOw1vfWgbWm7z5LKNX4dkuSrzctWbQLgGSgDIF+ihxKVc07cEhMjdQ3SklOua
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(82310400026)(376014)(1800799024)(23010399003)(36860700016)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(921020)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261102130727099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	MX+jEqjWPLnsgklbyX3GUR+ZuNuNzRAA3obTcg37cj/bxklXXFO36CNxxuF+dmqpAsFP6KXAX/2IeTbMYN0rHF0LIm7CxbrhS+8IhsDS0mONIsowZbe1sEdKkNJ64KuEbJJUOZotFUQIanRZR3nH49qOV8P4fLTw4YJbSUGGV5mlABcHG1SKGWc3Vnw+caVpxzmmRigPlppBm3ueWhvc2ciHblmkOsrmjiYV1HeJ0HbB9auaF+yFyMho94tXb/mgbRtm1SC4/znj2KfUooRrq/NeCf5wtdtSLSMO+vDGZt5noe6qjOqYL1lFyFbrDO/wx5mlIz4cXRCu1wMTfm9D7ig4LQ2BnNyQ3fMO3weHmyz9lzcBLK8Ff1qPfgXw0JdZiKybHqrjvDbZi54Od2NuXYo4ov/qOQTI34Uh/F9ASwlezTIsQtty9J3MPAc/Wizj
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:48:35.5378
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0da53656-45cd-48ad-8407-08df508357f3
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CPH1EPF0000052B.eurprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXSPRMB0021
+From: Mathieu Poirier <mathieu.poirier@linaro.org>
+Date: Wed, 2 Dec 2026 09:23:32 -0600
+X-Gm-Features: Aa3M54pl5wmAzgOL2Aw901Ik0WhLj-AxywZvcpqu4ptluX4dlM58xzTdPNWHxRY
+Message-ID: <CANLsYky+1ucU0yS5217hHD2Xiugjg4sc4jy=NdDsWM5fLVx73Q@mail.gmail.com>
+Subject: Re: [PATCH v23 0/6] Introduction of a remoteproc tee to load signed firmware
+To: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Fabien Dessenne <fabien.dessenne@foss.st.com>, Philipp Zabel <p.zabel@pengutronix.de>, 
+	linux-remoteproc@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-stm32@st-md-mailman.stormreply.com, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Jens Wiklander <jenswi@kernel.org>, op-tee@lists.trustedfirmware.org
+Content-Type: text/plain; charset="UTF-8"
 
-When a resource table is loaded by an external entity such as U-boot or
-OP-TEE, we do not necessarily get the device address(da) but the physical
-address(pa).
-This helper performs similar translation than the rproc_da_to_va()
-but based on a physical address.
+Thank you for resending that.  It is now in my queue and will get reviewed.
 
-Signed-off-by: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
----
-V23 updates:
-- use phys_addr_t for offset to avoid truncation with LPAE
-
-V22 updates:
--  use size_t for offset and remove its comparaison with 0
----
- drivers/remoteproc/remoteproc_core.c | 50 ++++++++++++++++++++++++++++++++++++
- include/linux/remoteproc.h           |  1 +
- 2 files changed, 51 insertions(+)
-
-diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/remoteproc_core.c
-index 23f8539a99bd..e31c6b209424 100644
---- a/drivers/remoteproc/remoteproc_core.c
-+++ b/drivers/remoteproc/remoteproc_core.c
-@@ -225,6 +225,56 @@ void *rproc_da_to_va(struct rproc *rproc, u64 da, size_t len, bool *is_iomem)
- }
- EXPORT_SYMBOL(rproc_da_to_va);
- 
-+/**
-+ * rproc_pa_to_va() - lookup the kernel virtual address for a physical address of a remoteproc
-+ * memory
-+ *
-+ * @rproc: handle of a remote processor
-+ * @pa: remoteproc physical address
-+ * @len: length of the memory region @pa is pointing to
-+ * @is_iomem: optional pointer filled in to indicate if @pa is iomapped memory
-+ *
-+ * This function is a helper function similar to rproc_da_to_va() but it deals with physical
-+ * addresses instead of device addresses.
-+ *
-+ * Return: a valid kernel address on success or NULL on failure
-+ */
-+void *rproc_pa_to_va(struct rproc *rproc, phys_addr_t pa, size_t len, bool *is_iomem)
-+{
-+	struct rproc_mem_entry *carveout;
-+	void *ptr = NULL;
-+	phys_addr_t offset;
-+
-+	list_for_each_entry(carveout, &rproc->carveouts, node) {
-+		/* Verify that carveout is allocated */
-+		if (!carveout->va)
-+			continue;
-+
-+		/* try next carveout if pa is too small */
-+		if (pa < carveout->dma)
-+			continue;
-+
-+		offset = pa - carveout->dma;
-+
-+		/* try next carveout if pa is too large */
-+		if (offset > carveout->len)
-+			continue;
-+
-+		if (len > carveout->len - offset)
-+			continue;
-+
-+		ptr = carveout->va + offset;
-+
-+		if (is_iomem)
-+			*is_iomem = carveout->is_iomem;
-+
-+		break;
-+	}
-+
-+	return ptr;
-+}
-+EXPORT_SYMBOL(rproc_pa_to_va);
-+
- /**
-  * rproc_find_carveout_by_name() - lookup the carveout region by a name
-  * @rproc: handle of a remote processor
-diff --git a/include/linux/remoteproc.h b/include/linux/remoteproc.h
-index 00019b1895e6..1acfd1bf25dd 100644
---- a/include/linux/remoteproc.h
-+++ b/include/linux/remoteproc.h
-@@ -405,6 +405,7 @@ int rproc_detach(struct rproc *rproc);
- int rproc_set_firmware(struct rproc *rproc, const char *fw_name);
- void rproc_report_crash(struct rproc *rproc, enum rproc_crash_type type);
- void *rproc_da_to_va(struct rproc *rproc, u64 da, size_t len, bool *is_iomem);
-+void *rproc_pa_to_va(struct rproc *rproc, phys_addr_t pa, size_t len, bool *is_iomem);
- 
- /* from remoteproc_coredump.c */
- void rproc_coredump_cleanup(struct rproc *rproc);
-
--- 
-2.43.0
-
+On Wed, 2 Dec 2026 at 08:48, Arnaud Pouliquen
+<arnaud.pouliquen@foss.st.com> wrote:
+>
+> Main updates from version V22[1]:
+> --------------------------------
+>
+> This version drops the devicetree node describing the OP-TEE remoteproc
+> Trusted Application (remoteproc-tee.yaml and its
+> "80a4c275-0a47-4905-8285-1486a9771a08" compatible). The Trusted
+> Application is a firmware service, discovered on the TEE bus by its
+> UUID, so it does not need to be described in the devicetree.
+>
+> The st,rproc-tee property now references the OP-TEE firmware node
+> itself, followed by the remote processor identifier assigned by the
+> secure firmware.
+>
+> The mode is selected per remote processor: a remote processor without
+> st,rproc-tee is still controlled directly by Linux, so both modes can
+> coexist on a platform with several coprocessors (stm32mp2x).
+>
+> As a consequence, this version:
+> - drops "dt-bindings: firmware: Add TEE remoteproc service binding";
+> - updates st,stm32-rproc.yaml: st,rproc-tee references the
+>   linaro,optee-tz node, st,syscfg-tz is forbidden in TEE mode, and the
+>   example no longer defines a firmware node;
+> - updates remoteproc_tee.c: the TEE client device no longer gets a DT
+>   node, and rproc_tee_register() checks that the phandle targets a
+>   linaro,optee-tz node.
+>
+> It also addresses Sashiko review findings on v22:
+> - remoteproc_tee: fix a deadlock between rproc_tee_register() and the
+>   auto-boot work, make the teardown paths uninterruptible, always call
+>   rproc_del() in rproc_tee_unregister(), handle the removal of the TEE
+>   backend while remote processors are registered, and validate the
+>   resource table address and size returned by the TEE;
+> - remoteproc_tee: REMOTEPROC_TEE is now a tristate, to avoid link
+>   errors when OPTEE is built as a module;
+> - rproc_pa_to_va(): use a phys_addr_t offset to avoid truncation with
+>   LPAE;
+> - stm32_rproc: parse st,rproc-tee once, fail instead of deferring
+>   forever when the OP-TEE node is disabled, and keep the original
+>   remove ordering.
+>
+> More details are available in each patch commit message.
+>
+> Main updates from version V21[2]:
+> --------------------------------
+> This version removes the st,stm32mp1-m4-tee compatibility string,
+> which no longer seems to be accepted by the Devicetree maintainers.
+> As a consequence, the stm32-rproc-tee driver, introduced to simplify
+> the code, is removed. The STM32 integration reuses the existing
+> stm32_rproc driver implemented in V19.
+>
+> Main updates from version V20[3]:
+> --------------------------------
+> To address Rob's concern on v20 concerning resource declaration under
+> the tee node, the child-parent hierarchy was replaced by a phandle.
+>
+> Main updates from version V19[4]:
+> --------------------------------
+> Introduction of a dedicated stm32_rproc_tee.c driver and of the
+> remoteproc-tee.yaml and st,stm32-rproc-tee.yaml bindings (both dropped
+> since).
+>
+> [1] https://lore.kernel.org/linux-remoteproc/20260414152904.1679724-1-arnaud.pouliquen@foss.st.com/
+> [2] https://lore.kernel.org/linux-remoteproc/20260317180329.1207625-1-arnaud.pouliquen@foss.st.com/
+> [3] https://lore.kernel.org/linux-remoteproc/20251217153917.3998544-1-arnaud.pouliquen@foss.st.com/
+> [4] https://lore.kernel.org/linux-remoteproc/20250625094028.758016-1-arnaud.pouliquen@foss.st.com/
+>
+> Tested-on:
+> ---------
+> commit b6a9fa34ce41 ("Linux 7.4-rc4"), STM32MP157C-DK2 with an OP-TEE
+> build providing the remoteproc Trusted Application.
+>
+> Description of the feature:
+> --------------------------
+> This series proposes the implementation of a remoteproc tee driver to
+> communicate with a TEE trusted application responsible for authenticating
+> and loading the remoteproc firmware image in an Arm secure context.
+>
+> 1) Principle:
+>
+> The remoteproc tee driver provides services to communicate with the OP-TEE
+> trusted application running on the Trusted Execution Context (TEE).
+> The trusted application in TEE manages the remote processor lifecycle:
+>
+> - authenticating and loading firmware images,
+> - isolating and securing the remote processor memories,
+> - supporting multi-firmware (e.g., TF-M + Zephyr on a Cortex-M33),
+> - managing the start and stop of the firmware by the TEE.
+>
+> 2) Format of the signed image:
+>
+> Refer to:
+> https://github.com/OP-TEE/optee_os/blob/master/ta/remoteproc/src/remoteproc_core.c#L18-L57
+>
+> 3) OP-TEE trusted application API:
+>
+> Refer to:
+> https://github.com/OP-TEE/optee_os/blob/master/ta/remoteproc/include/ta_remoteproc.h
+>
+> 4) OP-TEE signature script
+>
+> Refer to:
+> https://github.com/OP-TEE/optee_os/blob/master/scripts/sign_rproc_fw.py
+>
+> Example of usage:
+> sign_rproc_fw.py --in <fw1.elf> --in <fw2.elf> --out <signed_fw.sign> --key ${OP-TEE_PATH}/keys/default.pem
+>
+> 5) Impact on User space Application
+>
+> No sysfs impact. The user only needs to provide the signed firmware image
+> instead of the ELF image.
+>
+> For more information about the implementation, a presentation is available here
+> (note that the format of the signed image has evolved between the presentation
+> and the integration in OP-TEE).
+>
+> https://resources.linaro.org/en/resource/6c5bGvZwUAjX56fvxthxds
+>
+> ---
+> Arnaud Pouliquen (6):
+>       dt-bindings: remoteproc: st,stm32-rproc: Add st,rproc-tee
+>       remoteproc: core: Introduce rproc_pa_to_va helper
+>       remoteproc: Introduce optional release_fw operation
+>       remoteproc: Add TEE support
+>       remoteproc: stm32: Create sub-functions to request shutdown and release
+>       remoteproc: stm32: add OP-TEE backend support
+>
+>  .../bindings/remoteproc/st,stm32-rproc.yaml        |  50 +-
+>  drivers/remoteproc/Kconfig                         |  11 +
+>  drivers/remoteproc/Makefile                        |   1 +
+>  drivers/remoteproc/remoteproc_core.c               |  56 ++
+>  drivers/remoteproc/remoteproc_internal.h           |   6 +
+>  drivers/remoteproc/remoteproc_tee.c                | 773 +++++++++++++++++++++
+>  drivers/remoteproc/stm32_rproc.c                   | 252 ++++---
+>  include/linux/remoteproc.h                         |   6 +
+>  include/linux/remoteproc_tee.h                     |  88 +++
+>  9 files changed, 1153 insertions(+), 90 deletions(-)
+> ---
+> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+> change-id: 20261202-rproc_tee_v23-b4-8e4faa0aa281
+>
+> Best regards,
+> --
+> Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
+>
