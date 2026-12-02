@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.22
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796221836;
-	b=3jt5Mjec07BI5W3iLLMaPENLOrdu4m4yipfz9+4bnpQp0DbxMclQ9YgNE0kmAUZD/KMh
-	 hYkbvcslDDNtBbP0BMSpPMKH6RGx8agATlGV+eNVS8kmE72TqWF7ZhrZTQ0xY53p7Uf3W
-	 Eyby8P1xKsGfQqGuVcaJRN4Dvvak1ltnxkJvazrSdNQg88AcR/BfCWDZzvB5s3pyB/WxP
-	 /AWOQjVvEYU66Wm34Ext9SjR6vQ1nKVTiU6uZyxIrzlxXUfrd8naaJ1mJ9ZTs6MoKYjjy
-	 83BsYLghSPciB02cbfGm/J0sl3h+aJ7FfG4X5m16p2V6OjJ9KGUMv57pkx1tCwpvv/Q==
+	t=1796222920;
+	b=VzczznaLOuIAAryU+S/FtDfL7zC7bh0wpTCYcy2gRpLuSG5pi2Ala5Q4AodDw+Ovl534
+	 tjbiwa/udSPDY1zoRQJk/gEBcmC0ivxY70VHJVyVJ2QX1U4m0fLWmnBpIpMu6yBr7UWZa
+	 yuLShzK+bm8pKFfbfUKZFiLCjB4cDCapPIaDLq1Qy9TOGOm8o//FbABGauKloXcWbqmyK
+	 pk1UctRrbU1iKXMykRrr1LkxB70WNw1WJWyBm+u7C3Hc8gDgP3ROFWLHXjOWdrFf9RXB0
+	 vJ1yx+J3K2U/zZHXz07MJXRaKwDT276aOmrYPQUDIm/6KmH/m76vaHaXYYeWRMK8eFQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221836;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ik7odVnxbvowzykcSzjhZZf8FoiC/fsvDa76Zkyv9fg=;
-	b=QPZUVR+rpclPpakf89sVJYN/9cWY6UGAHGb6ShsGD3Zg55fdSxHTQK33rKORGLXr6aGg
-	 Y8tgSktoXdilFbqNh6JzvNyszAWTdmnE275tZfALoUiheQoAfmEELI5NXlJ6fJOFP+b73
-	 Labriysyb+wLq7wB/LaYq/UmM+LOoZlZ9hoXoz1oOurzPQcGSfGAr2nGKbu56+cDWxhAN
-	 EdeetV9V4A8+IG21OnJE3lEvnpzVauORuwnC559OUVbuNK/BjWYD1vR9XbP8yWf/m5rlq
-	 nbdlGAv79iFxEbXo5Yy7e8Z4MhutDLBv8D7t1MlgfBkEp5A0LZ9E1LXxiMlbnjHMIMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796222920;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
+	 X-Mailer:X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=06GiTk9LFUKAKhQ2WkOsbLzgd6iCjcMdNp+q+EFxlOw=;
+	b=HmodHF7538D5NjAmtaE/ZR2Hcdsny5bh1q/FA1IrdGYsVvRHyJGtBW461GoKsBtUa+yk
+	 EhD/vQFGH5Rs0RdqN/W4qAOH2AnTFY46uOKMWvNibG+OaE90ICfu/JzUdoF0vJoigjvfv
+	 gqx7Qs7oZ2V2tx3zSnQ7WJ0f17vQEjd0i+G8gZ7pBzjBCc8JXks5SqzjuFJvQ59sGIG/I
+	 94IuaWcUXVd1zWXs8vGg3aNAMKREJ+m4CE1xb0hpCCzTdR7H2PM6vu/DfGYLLHJ/dXGfN
+	 4eZOwQDcFqxToOQmdVoN/Pi3djG653hbcOPfjqi3yfyP6G8iDbxpdzn0h7uFGi9Mxzw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J1fpv+Dn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
-Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=foss.st.com;
+	spf=pass smtp.mailfrom=foss.st.com;
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=kDt04NbB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.22
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011022.outbound.protection.outlook.com [52.101.70.22])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64CEB606A32F
-	for <linux-remoteproc@vger.kernel.org>; Wed,  2 Dec 2026 14:30:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64CEB606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC162606A322;
+	Wed,  2 Dec 2026 14:48:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC162606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J1fpv+Dn
-Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b4fb5d96b3so202336577b3.1
-        for <linux-remoteproc@vger.kernel.org>; Wed, 02 Dec 2026 06:30:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796221835; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gEQFH620dg5xgTwIVvR2Nsvu0SKaHXaGVIIUgZYCsn9AehIGzN9W8UTwAhLtjtmcIa
-         5UHJO54PV5PHfmtVSL6LgfnTUxsK+NsbFiQlCI/ONsgqK/1/Inkvr9+j6CLB3hQEqrhp
-         Va27McAsGk0wbVTN6562sQBPeC+8MGYAsXjj9Pc35JlDNAq2FN5lmFiF9M3aoplTiLU8
-         PAv5K2SzS3MjbbkBhbWCvimBEQEIWesGQuUUCC9tFNFG3Cag5+NPpPqlUfhuoeDcyL9T
-         zf3hBByVnNo/SN5W4B3+JL5lH2Q0rSd1mXIBNfH0qFq7H0mtiAEtyZtVWdF7FuEcUyxQ
-         VFuw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ik7odVnxbvowzykcSzjhZZf8FoiC/fsvDa76Zkyv9fg=;
-        fh=aH42DLDbA17uxMLpDUgcnPgQ7GVL+LnVCqFUHSj/aVU=;
-        b=SvBgiV9yY4fZeiQLk45xB//2ytHCpMURGMC9FRtSqg9coAAYHmcOCZyc8J5MqN52wI
-         sSct7gCfjEXan5Spalf08QiZMut7yS111vSyZ29ENHpneMCYvJZdw0pIRR4PXgPJMbds
-         mVDuifgPFSQg8olMk8w6pMg6NCZZwFsO57vU3BFLDDznRRYWMaBUJW+s2uVDVO1Ttznh
-         O5Kd0CpsRTzw/l3prvEuiGx+b/uaARPRBqkmhkSPMBv1nv3cvKvBO0bo0ShjhCKVac9P
-         nYuWWBs7g6JmQCv7EELb9UG+bAUQYRIUhdkM+hxwFzwT0B9JFwJ/DsKcboiGJshikhvc
-         kMbw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796221835; x=1796826635; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ik7odVnxbvowzykcSzjhZZf8FoiC/fsvDa76Zkyv9fg=;
-        b=J1fpv+Dnf8p63lqAgQIQz+xk7QaQm24ikQ9laP39tFOMy7wvsx2X1rj72HO7KLbhfA
-         HMTNXPq2Dsl8Gva7Aqr42r+X+gl894J2H6ZZA/PjQImyAlxW3H9a5ZIoOYlmUQnVN5GI
-         xOjpmbF+DY7+sM94sjpfeoSmnm7p3voAv/9iyYY9bUB9RkLhpHvVQzRtToObx5N+HrDA
-         nCxDjSYx9TgeHFlYjOt1jppI1ksAomJng/bylSWs9Uvng4WR++SkH/S5ii4qhmCFRHP5
-         aRqDz2X0scmi7bOBlpBRHqxCp5s9PuW0tbY6k10XH6bTBH4DXkeebieK5HkNbRriEvYG
-         cVyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796221835; x=1796826635;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ik7odVnxbvowzykcSzjhZZf8FoiC/fsvDa76Zkyv9fg=;
-        b=PXKrMwtD+mSyj5tWJEjXYOti4wV2gfO3Q/DG77Jb+1togjXAeTrKgL3ODDkSZkZXKk
-         xVdPpqTsmxQmhvXB5Vfcde2I5qHalZ7J0rYjhQawBYBmhF5g68FmcA+byHoSXorqX1rW
-         Y9u4eW+xjnVo3MnbUWuNljfiBI8frcXx0TpZbEjBYrm9N5QpE7IURuE/9YV79dCy5rCH
-         +iJkDEAxkL1txxd8027Xx2Shhweg2emHIWwFA/DMQzMi51C7UZWXv0d/9o1CLIPJ2Vjb
-         Np65JDNDbwvSfJ1iVhnU7dd7zX+yP2z1s61JPVKpcmVdP4DE2LLLGXNuNt8Qo5Ogk/NO
-         vU6Q==
-X-Forwarded-Encrypted: i=1; AL+hErHqez+STi715zCF/ayZe+St0ZnJeU5FjRMUwbQ3F6PbOQBUz4iA9GA1NS/eKn1qJ7G+pcKdtjdzPA6ZKnKcb3Mj@vger.kernel.org
-X-Gm-Message-State: APuU4Z9IOPNCGT/0A43Zc6yJibNRlAv+mLl4pClTlbvsqB3+6VaCRoR1
-	8bhgOL65cOSZ8TZVD0vP5S6GI/DgzmioChqVm1EWgeWdPi6wIDyJ30Im8EG0A6s380wCHcxMVej
-	65Bsj0EH0vZpBm2/fZXIiGwO7wqlPnsc=
-X-Gm-Gg: AZFdTZdCPIX6+tYyJ23sEQU9XIGu5XAC6DLl+NH1XswlKcAsHAaaj03yHpOlFy2B+HQ
-	tMcC72MqUUimUlzg4W27AR4QFha2ErfbojPNVQ9z4q+SooXzUnhcRXK3x2cntkLNHDX+rKIOT1/
-	qfWtNg4z448Q4vgI4mFJbsEoWtlKnWblYotH/hfAZaMPP4ezhihj8Kv73HM3IE8cC3SE2MB9xwl
-	BQrol8WCZ54QhjwLCr4dOjgh9lEx9SX1InOW/vgcaHBNsx9mGAGwdfN9Y+7SEMFZB7rmHXJFHfF
-	yuJy86i+mFHMgHAFJdZjzZp/+mholrgPT7Fh+Z1u404Faut8JQlzfSeLSk0u5d2tk8AR4g0hAJv
-	yOymnDhHGC0zIk65Jd70qknpcioowEpbB3rXNz0U=
-X-Received: by 2002:a05:690c:f16:b0:8b0:a01e:2ce2 with SMTP id
- 00721157ae682-8b518ec3105mr168389917b3.15.1796221835276; Wed, 02 Dec 2026
- 06:30:35 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=kDt04NbB
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=D1C+D9z1NFxZmhnyCYcgwF/7C4AnpSUe4G/Q6RPPxOeKIJ/5kwLOfxwCF+janvYVQY5DV0qohUdFrImDs6/84i+GUkbjovuqt/rI7Vqh3eGoEdDSu+izJw+Jq17Iksh3vwhjwHftF8ooU3BNlzGXFGyCaVNJdte2yrx2wwv/FnxahWhCfifuut1u080FPr6VfzO9n2FnSylpcnmad+hcw1Aa/gVHi10cYK1hBzKluG7U3nOyU/m2gq4xgVX03xLbSE8CCj9J5/lnmhUpsK+PlXLAg9a/g23Nwpi6nlu/gofadNjXWJB7jyuvxGvQ+CPpUZOuZMBkfMgDpVYuBCwP+A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=06GiTk9LFUKAKhQ2WkOsbLzgd6iCjcMdNp+q+EFxlOw=;
+ b=TpcmXQPgzl0OZZl6zgO/VNkN5fbH/wDhi0gWdvSqpIdGM8p5bjAvi41x9gaj97fsgeuMklImmyNnZ8aHlexHcVBGj593LcKeZtCF4kDzi3ourTtylJMHt2b9/MZ4NGQBTDi2HlR7+cedjBT8ira3kbE9+P5f4JmO5vCnms6v+LIBqxNjY/71e54NNjLhbOYi+VnqOd+7bxlkUnNOR+cCmJqJ/SyKGvByYfSf2haa4BWTjizdat5S2Em1iVfpiT1e6mWJslUX64FFsyeF9OzMXtIDnQtM/M/BnbHefdlPUY+V7r0iQSoQhETxzenY0qRMI7mxrNW4Y/uoI+wqBgDE4Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.59) smtp.rcpttodomain=pengutronix.de smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=06GiTk9LFUKAKhQ2WkOsbLzgd6iCjcMdNp+q+EFxlOw=;
+ b=kDt04NbBBY7FDeMH0o+13lqnW2JHqCLPwmeFDX0U1Mn+/qnyE/x0+0hnjaqO00PSjpnZGRp75jVUU0Nj19NxcOVuFumpEql0g+UqlBOcBbVwOlmGSC0QVb5+6p++qd1XvRGkn+fuYqS1udKDijGmpxS+ub+D12M898moHnM7wE8yvp4hkPz6AUYOMzPByvaO6C+YZvTf9026VBjw6Zgn5lS6ddJyVmjZ/Y7HF6xUNAqhm3XiducyBvlsQfQqnDQQhz+Yt4JqIS5B2C5MZhhidgpN70KL4M1P4I/4OmEeFyDlFYMOTI+vTYuRbSVtzjmXnbJGy/7e6hkYLKKhiWWd5A==
+Received: from ZR0P278CA0079.CHEP278.PROD.OUTLOOK.COM (2603:10a6:910:22::12)
+ by AS4PR10MB5824.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:513::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.5; Wed, 2 Dec 2026
+ 14:48:36 +0000
+Received: from ZR1PEPF0000E462.eurprd04.prod.outlook.com
+ (2603:10a6:910:22:cafe::1a) by ZR0P278CA0079.outlook.office365.com
+ (2603:10a6:910:22::12) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
+ Dec 2026 14:48:36 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.59; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.59) by
+ ZR1PEPF0000E462.mail.protection.outlook.com (10.167.241.52) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 14:48:35 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
+ (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
+ 2026 15:49:42 +0100
+Received: from localhost (10.48.87.127) by STKDAG1NODE2.st.com (10.75.128.133)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
+ 2026 15:48:35 +0100
+From: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
+Date: Wed, 2 Dec 2026 15:48:19 +0100
+Subject: [PATCH v23 3/6] remoteproc: Introduce optional release_fw
+ operation
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -104,71 +105,154 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net> <20261129-thames-v4-8-003b1e3365bf@tomeuvizoso.net>
-In-Reply-To: <20261129-thames-v4-8-003b1e3365bf@tomeuvizoso.net>
-From: Gyeyoung Baek <gye976@gmail.com>
-Date: Wed, 2 Dec 2026 23:30:23 +0900
-X-Gm-Features: Aa3M54q4BeEZvjWvSPE9yEbjNHP0kNFQ_mcRgxaAYV9r1pD-6MABm-BzD4Iqhc0
-Message-ID: <CAKbEznuB_nMQPvFM3surM8+0gaJGYypW6BNrmfqWc--piG9Kug@mail.gmail.com>
-Subject: Re: [PATCH v4 08/14] accel/thames: Add IOCTLs for job creation and submission
-To: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Cc: Nishanth Menon <nm@ti.com>, "Andrew F. Davis" <afd@ti.com>, Randolph Sapp <rs@ti.com>, 
-	Jonathan Humphreys <j-humphreys@ti.com>, Andrei Aldea <a-aldea@ti.com>, Chirag Shilwant <c-shilwant@ti.com>, 
-	Vignesh Raghavendra <vigneshr@ti.com>, Beleswar Padhi <b-padhi@ti.com>, Tero Kristo <kristo@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Sumit Semwal <sumit.semwal@linaro.org>, =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
-	Robert Nelson <robertcnelson@gmail.com>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	Jani Nikula <jani.nikula@linux.intel.com>, Tvrtko Ursulin <tursulin@ursulin.net>, 
-	Markus Elfring <Markus.Elfring@web.de>, Bjorn Andersson <andersson@kernel.org>, 
-	Mathieu Poirier <mathieu.poirier@linaro.org>, Suman Anna <s-anna@ti.com>, Kees Cook <kees@kernel.org>, 
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Philipp Stanner <phasta@kernel.org>, 
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	linux-doc@vger.kernel.org, linux-media@vger.kernel.org, 
-	linaro-mm-sig@lists.linaro.org, linux-remoteproc@vger.kernel.org, 
-	linux-hardening@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261202-rproc_tee_v23-b4-v23-3-bac8e36eb405@foss.st.com>
+References: <20261202-rproc_tee_v23-b4-v23-0-bac8e36eb405@foss.st.com>
+In-Reply-To: <20261202-rproc_tee_v23-b4-v23-0-bac8e36eb405@foss.st.com>
+To: Bjorn Andersson <andersson@kernel.org>, Mathieu Poirier
+	<mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Maxime
+ Coquelin" <mcoquelin.stm32@gmail.com>, Alexandre Torgue
+	<alexandre.torgue@foss.st.com>, Fabien Dessenne
+	<fabien.dessenne@foss.st.com>, Arnaud Pouliquen
+	<arnaud.pouliquen@foss.st.com>, Philipp Zabel <p.zabel@pengutronix.de>
+CC: <linux-remoteproc@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>, "Jens
+ Wiklander" <jenswi@kernel.org>, <op-tee@lists.trustedfirmware.org>
+X-Mailer: b4 0.13.0
+X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: ZR1PEPF0000E462:EE_|AS4PR10MB5824:EE_
+X-MS-Office365-Filtering-Correlation-Id: c4f1c086-7b4c-47c7-9cff-08df5083582b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|7416014|376014|22082099003|18002099003|921020|10067099003|56012099006|261028144727099003|261021121427099003|261102123227099003|261022105027099003|261021135927099003|261021123027099003|261022075727099003|261022115727099003|261026140227099003|261026121527099003|261009223027099003|5023799004|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	Cu7oHhBoGknAO1IXlAS3k3wmilX2nyJsVIjAkZjrTlgaz1Fn/lmSuM4GLxxokUcmFAWnzFmS8FLDIU7GvQaPzI/Ef1yUqhW19wF7BdLUC2m4nVXA/x8BlPplRxhNfg2IQsZKBeI6PlBE4H3zwNQ7gQbheiwcZAeT/YlvEYWYpbAhBDVYeSi0KcxZPd/Xy1og1FJ/JBZgKSlrrxCtefKxmSPy0xVsdy+DOKN1S6IjRtmM1PYRt8z2yS+RW/FxqtY1jFeqey92DtU+J0E15ZTNnVKaRerQUkPW5ewaupWO1gV8F58kKCzG3xwczNymM+aeoky57tV8+FliRF143+NejvVADqStd4DSkIbtxjLysCWj2vlUuGNMqFF6znHl5R+vBsLS2lcTB/dv96/CYYIWwEdz+pS9Siij9rZmCU2beiXk+RIgR+Nl0O01MMKzpvJ51+4sZGzuKhemILEzz9Prv4LRBFPxyr6SOfDmAeivCXa2fEZhfyNnhX+l9z07vvfRQ1dusSVOTW2tpQkiNl+DDLCokXKhq3F/6ugZ8y+5Q+KmeFxRUTxOgIZqGhZSzl9jAU1FSTv3lGicFHQda4pLijrjqaLEf4usLKKzLzV29Bhq8toqVRi2p61IrUNU5eNk9EDahTTOXb2Yg2Wc/UJVFMYHDA25z2c1BlG2MZX4h+48xbJDMHBZvFds4xIjReKJjF/gE3pNvmI1iCZ/ZRUurxluyWYYqU+HAf8ytFbuNgaBb5leqZqRWiHVnzpjCpms
+X-Forefront-Antispam-Report:
+	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(7416014)(376014)(22082099003)(18002099003)(921020)(10067099003)(56012099006)(261028144727099003)(261021121427099003)(261102123227099003)(261022105027099003)(261021135927099003)(261021123027099003)(261022075727099003)(261022115727099003)(261026140227099003)(261026121527099003)(261009223027099003)(5023799004)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	KYKc5iygudYtxPT0QzaRWQ5OUI5Yj5eJllQn5/wMPtcm7UGzD2yWWNm1DfS7BDGZ5eXdnVyN/4LVZ+pkOI/il/5gu+WNZtp2Rq3sghpjhbJqYYaFQZznBF6pFyV55ut6x2K/R5Ie5OlDt/zv+VL5Akisf4X80XUZQ4iSN7KiPbZYaBUy4XQA+CfJQeG8BHTVI5jT9tfjDSa4qylke72LzHOVTzDgrjUw3GtqDfgOtpVxSFx6J/gqLhTvqC0JhCiWoso8ki005HokJHogRVRBSfmmybLpj96yzSZ+siRBhU8q3GD0fT3WMq6LNNgXipkgx/qAzCAqEqo+nK8R5oXdnQT/3dJPXolUPBqN0K/XdTW1XRFEFlqUf/oHrSax1tVymw42tWtakqulrAteUdT4NvtU9c9efHgOGw6QjXFu5eSIj88bqbmDICowOq6ywonz
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:48:35.9752
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: c4f1c086-7b4c-47c7-9cff-08df5083582b
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	ZR1PEPF0000E462.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS4PR10MB5824
 
-Hi Tomeu,
+The release_fw operation allows releasing remote processor resources
+configured during rproc_parse_fw() and rproc_load_segments().
+For example, it can release carveouts mapped during these operations.
 
-On Sun, Nov 29, 2026 at 8:37=E2=80=AFPM Tomeu Vizoso <tomeu@tomeuvizoso.net=
-> wrote:
+This operation is invoked in the following cases:
+ - When an error occurs during remote processor boot.
+ - When an error occurs during remote processor recovery start.
+ - After stopping the remote processor.
 
-> +/**
-> + * struct drm_thames_job_submit - Arguments passed to DRM_IOCTL_THAMES_J=
-OB_SUBMIT
-> + *
-> + * A submission is an ordered array of Jobs, so a sequence of Dispatches=
- is
-> + * one call.  The Jobs a client submits run in the order it submits them=
-,
-> + * across calls, and a Job submitted again while an earlier submission o=
-f
-> + * it is in flight runs after that one.  Jobs of different clients have =
-no
-> + * order between them.
+This operation is required for the remoteproc_tee implementation following
+a stop or upon encountering an error. Since the remoteproc image is loaded
+during resource table parsing, multiple failure scenarios may occur prior
+to remote processor startup, including issues with resource handling and
+carveout allocation.
 
-IIUC, as all jobs of a client run in submission order, even across
-calls, its independent jobs can't run concurrently on the two C7x cores
-of the J722S: each one still waits for the job submitted before it. Is
-this intended?
+Signed-off-by: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
 
-I sent a patch for rocket that runs such jobs in parallel. It takes the
-dependencies from the BOs each job reads and writes, and runs the
-independent branches of models such as inception on different cores:
+---
 
-    https://lore.kernel.org/dri-devel/20261202100555.3122236-1-gye976@gmail=
-.com/
+Updates from version 18:
+- Rewrite rproc_ops::release_fw documentation
+- Improve commit message
 
-If it isn't intended, how about giving each job a list of syncs to wait
-on (like panthor's queue submit), and ordering the jobs by those
-dependencies instead of by submission order?
+Updates from version 16:
+- Removed the rproc:load_fw() ops introduced in previous version.
+- Removed duplicate calls to rproc_release_fw in rproc_fw_boot and rproc_boot.
+---
+ drivers/remoteproc/remoteproc_core.c     | 6 ++++++
+ drivers/remoteproc/remoteproc_internal.h | 6 ++++++
+ include/linux/remoteproc.h               | 5 +++++
+ 3 files changed, 17 insertions(+)
 
---=20
-Thanks,
-Gyeyoung
+diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/remoteproc_core.c
+index e31c6b209424..a9b3d0f4a0d6 100644
+--- a/drivers/remoteproc/remoteproc_core.c
++++ b/drivers/remoteproc/remoteproc_core.c
+@@ -1849,6 +1849,8 @@ static int rproc_boot_recovery(struct rproc *rproc)
+ 
+ 	/* boot the remote processor up again */
+ 	ret = rproc_start(rproc, firmware_p);
++	if (ret)
++		rproc_release_fw(rproc);
+ 
+ 	release_firmware(firmware_p);
+ 
+@@ -2000,6 +2002,8 @@ int rproc_boot(struct rproc *rproc)
+ 		}
+ 
+ 		ret = rproc_fw_boot(rproc, firmware_p);
++		if (ret)
++			rproc_release_fw(rproc);
+ 
+ 		release_firmware(firmware_p);
+ 	}
+@@ -2052,6 +2056,8 @@ static int __rproc_shutdown(struct rproc *rproc, bool force)
+ 
+ 	rproc_disable_iommu(rproc);
+ 
++	rproc_release_fw(rproc);
++
+ 	/* Free the copy of the resource table */
+ 	kfree(rproc->cached_table);
+ 	rproc->cached_table = NULL;
+diff --git a/drivers/remoteproc/remoteproc_internal.h b/drivers/remoteproc/remoteproc_internal.h
+index 3a742ef6ef60..1042c035bc0b 100644
+--- a/drivers/remoteproc/remoteproc_internal.h
++++ b/drivers/remoteproc/remoteproc_internal.h
+@@ -275,4 +275,10 @@ bool rproc_u64_fit_in_size_t(u64 val)
+ 	return val <= SIZE_MAX;
+ }
+ 
++static inline void rproc_release_fw(struct rproc *rproc)
++{
++	if (rproc->ops->release_fw)
++		rproc->ops->release_fw(rproc);
++}
++
+ #endif /* REMOTEPROC_INTERNAL_H */
+diff --git a/include/linux/remoteproc.h b/include/linux/remoteproc.h
+index 1acfd1bf25dd..c97104f11b17 100644
+--- a/include/linux/remoteproc.h
++++ b/include/linux/remoteproc.h
+@@ -89,6 +89,10 @@ enum rsc_handling_status {
+  * @panic:	optional callback to react to system panic, core will delay
+  *		panic at least the returned number of milliseconds
+  * @coredump:	  collect firmware dump after the subsystem is shutdown
++ * @release_fw:	Optional function to release resources allocated during
++ *		parse_fw() or load() operations. This function is called after
++ *		stopping the remote processor or in case of an error during the
++ *		boot or recovery sequence.
+  */
+ struct rproc_ops {
+ 	int (*prepare)(struct rproc *rproc);
+@@ -111,6 +115,7 @@ struct rproc_ops {
+ 	u64 (*get_boot_addr)(struct rproc *rproc, const struct firmware *fw);
+ 	unsigned long (*panic)(struct rproc *rproc);
+ 	void (*coredump)(struct rproc *rproc);
++	void (*release_fw)(struct rproc *rproc);
+ };
+ 
+ /**
+
+-- 
+2.43.0
+
