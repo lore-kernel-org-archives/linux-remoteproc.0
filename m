@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796219370;
-	b=ScNKTzpcw0/BXGRIZ7FAuOyDwpZqemrMinySGEvaXK5mQeB19gEFyyji3Fv5UjhFzsF9
-	 jwOzcSMH0XYprzyakad4U1Qi/QMB+FuBJbfjUS/A8O0NhS+5L54/1kUG6izzHMFh9YD8X
-	 N35G2xBG/xRMVX6vU8b12vCE3s79ca2CPS7qPS8yS/VMBJJbBWEX9cnivIv+x52IExaZ5
-	 gST07IIUt3OkVy6pWnVstzxdsHEvPVZAPPdkuupVZ+6dTBxD1it8mq3G0tTeye5Nn+hO1
-	 HPoGjs/QlLZB224ZejDXX8JyCqqEq4Mg+tKzL50HHXVEtqy3Qe3c8ajY/X+v+j7/CsA==
+	t=1796219373;
+	b=v/fPCFIQC0+py4vSUKo8CsJIjhMi9HgV6UKvnexhV2lmS/JxTriDUpCrmae9Jv6cOtJR
+	 3aBc5+k2cM5JZIUaDfwy5cgAFpiJc2UxjE5oX7fsTQNsCsYO2dJb7xmTl4MO8CvQOUGNg
+	 0hNA7QB3r74skb73Rksl69i4itgOObs9cwM7gM1jXayVzLS/+ES15sdurA+PQvqsohBLa
+	 0FCt6Uqu3GEqWDnCU/K/eJNQ1DHkRysmFeFnq1YcSovWLG0IC1ELPYJOKm9jMXrqzqFi+
+	 JaoWmBVRCY7cc1WE1GP4+x+Hd25hjS+d8JwIU8pC5ga8LPwwpZC0Wj7mRH/Kp9cUvNQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219370;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zNHWO0zekh/a98grMkPYwq2ChIncRyY84xKpD8zjRsI=;
-	b=0meqGLIaqp35elpIKNGC0kRUvBWpRu25sEu/NvFTnu6QNSzY/N+hjBEeqDxhwp7jG4N+
-	 DXD3M8Wo9PE/8+whnqU5B6IUHT4o61+g9tFkXhc06qnDCNOB+EMOSQMHJqOiajjmAoMJb
-	 Lt+Rx2iS4zctBQ++Fzv7phkN3jtZVNHEOPX3QkULv4yGCAmBWm8vPN3SzsLzVnKc476+y
-	 +AZX7ispEaVs28tORVnFBJfMHjqUO2OToIOQsfylNhfnZfFFSU/iBV3mLPsrYdUt8ZpOO
-	 qVbdZyswY47yk9BM+w8KKFcc+fi5PESKJQ2ybDf7O6HVoxaAyjiMpfC0K8xC7u3Gung==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219373;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=4HxgkqM2lKnBMGe3kj7fw7YYP13406Qupx3U3N7Tf5o=;
+	b=E/hjys7XP1QGZoinZhAhjMz70t+t+JXBUdghVjwvlvjEdqWMZMK/HPGeSYZzs9f1r9j2
+	 eLnZzY/9qlFbvdQrzkSAuyOgPdOfwsnX8I+LmTTGHL5Z2UBnjNmx2EctgLcABGMhtOWWE
+	 Q+SiE5e78mOcFGrJPhmSAkEwdGLkAhK26TDltMnyBt52TsFSslubxWN83P1p+LcHyX12j
+	 lVVYa9hOmiinmwEaS+qScSlDAYu6zeLeYxS//BaOxtLk3hiVTMKHHO6D11GgklAdAhaVE
+	 mfem8viGqM26r2hcQcuG9DSIYE2xTYOKc+meD2FDvbTSdwn6hE5d2pFkrcae+eEfeQw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ctDrlIVr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dy0+u8ag;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3249B606A31A;
-	Wed,  2 Dec 2026 13:49:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C66C606A336;
+	Wed,  2 Dec 2026 13:49:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ctDrlIVr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dy0+u8ag
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796219370;
-	b=DfhQGY9Jo7weiBB2Yv3kSq+qdKj6G3ayzlTYjGIhNkiSuMoai1huw0gzGYeazaD8KmEV
-	 CQukMWA1roGTNHB3bkEvIoXeAw42UTok6PRUJjNVzM/8MTWR4blKpawC4nQGzrTTxTSW0
-	 pMF5hcQPU800znFI7sJZqDKShYuIQ4LswP1GsCKwcq5CC+cyfcYdE7yf/9u7ZRjnMf/aM
-	 oZzN+Y0jbklE9B6jJD2ZIhUCOvl5eIf53KRdLKQlPBSnLTgm2ia7tyFlBFOQmRLOPVKEj
-	 7uYbr+cWsPBgJNqEajfmur1naw58lUabUsRxa4IYkgxp5AvOdHoJ20HPeH9IUn+nXRg==
+	t=1796219372;
+	b=hGSWJI6VD+V1p8el1GvwMeuUW4/ByW3POYyaPLcamF9cJ/yYNJBEnPuod33rJL678SaZ
+	 dji+blwHcV4hKX8rdnxkDmLmS2nNEuwbQ7cYXvC5xhKp0jIhEu2CZvfXsvJSblt9uKmlm
+	 rKl+Y73G5SZk40CnMju1QAAVoo3rcgpA7Gu2uYKQc5m5C5lSof/UQ4feCZq7BmKRSfI86
+	 ddzX/W6LrkyHWilHUo7LKAyhaHPfs2KOnOmyY2HIlSEISNQnf2BpJHCWgONScRBeGRh2s
+	 Gt8uStREJXUOqSr8cQHmFCjBr/5o4hi6rwBQ0TK7WXQl1H2dNucaS475tzb3hXuj1KQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796219370;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zNHWO0zekh/a98grMkPYwq2ChIncRyY84xKpD8zjRsI=;
-	b=bCYiTLTR+HHT3VFRtdx6Jo21BpkV11ld/9pXJknq7UljqfozaBqrl0agthqT/O3S/Lwk
-	 SRbrkE75PrUXW9qHLJba/vnfuBtIOpF0IBloYJD7q/K/PUbVdJz5ZQ0RtW0AexDC0FjcW
-	 JVaS+kHvMESKjJ42lWoiJL1TWfm8vW1xWB9HlbU+0z/Ldyq4XSNacNKjVA4b4zakLN0AJ
-	 zyQ+IIGgQ/gUXexHRSUge9eLdiJy1aElkqgFACycHnc7TjtgoRMsK0k5j7/3Kxw5/jnZQ
-	 FteX4F7etfXgErSNZ4UakCd+IoH8IizVio72ZiK35KJ3viFQ7hV+GaMOeNCVP3UY/9g==
+	c=relaxed/relaxed; t=1796219372;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=4HxgkqM2lKnBMGe3kj7fw7YYP13406Qupx3U3N7Tf5o=;
+	b=C+DVW8Y1dAisuWQrqkjmX7hkTLww2aAb2XfAFN7YYdWVJ9IuuCGGBnEwu3nkiqUIlbQS
+	 zulQ1Fjl4sIBi0yeLWfny6YmC0cTVI9AMl43dvYkjBZVnMtWv92E822c5Wi5o4MfbPfAQ
+	 1CkPIMTG7ZC95McqD7VOn+Qo8V4tQ5gVp9DRdoDy83TGXSCK3zXtpiLfcvCEoBQ3v8Vgz
+	 nUOrxj6NYtrMAXPSzcVu4dEmKlUyU1ASLduffr943KQjCzglC1R0Pra25Dd2Sbv74vXuA
+	 ffV/jJ/bIqeCB6GjIUJVMHQpMTUsSKVKD+IJpcFG7D6Oiouzc5Pj5L3ZGPtYlr5rOKw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3C3F81F00932;
+	by smtp.kernel.org (Postfix) with ESMTPS id 3C49F1F00935;
 	Wed,  2 Dec 2026 13:49:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796219370;
-	bh=zNHWO0zekh/a98grMkPYwq2ChIncRyY84xKpD8zjRsI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ctDrlIVrzy8r2lWpJV2QtKzdyzGP4fpu6mWN5Ac654wWhKASFgljiV9vUC6zP6wzz
-	 yf+Ijt2zZurhFfjsNkoa3r6VEHcMJcoIRC0MZvA1T9uwKbE8gg9LXhpzyaCrUqx+sO
-	 lAdpEpdMTCcaBybel9oMB+gaKssRQSCBLCPGucWmPlmIqbLi3HufiUM+d5Tiai71J4
-	 i6Gkq03z3NntCVLKOTeid5h7trXApRoD7JYW4/sY+mzgvilk0aPoNsTrvIYY21jyYm
-	 XEaS/Cj21I4nNyO9m2QQZlHJO497fMSBYOu2aqrv2ku+wr98tiyUtWBm38PCUDzu0H
-	 pSrWDm9Bc7SeA==
+	s=k20260515; t=1796219372;
+	bh=4HxgkqM2lKnBMGe3kj7fw7YYP13406Qupx3U3N7Tf5o=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Dy0+u8ag8ObsyFs+KrZGyxG+egMHkrGZcWFS7eD0WJUnWrMpwV9PO1E2tKA8k0MD3
+	 SbHRDcd05jM8r2NCEYW4DNS07HPxdSyH7EuL5MDrzSawakQMC6BbmVlnHCkMGfq14w
+	 K+UiRWMzi6nvKQXTsfZa2E9q9pzrEn6ETx17X9ywA/Whi6BjTylQJZjMwi3fBi4J5S
+	 VODIEotL6+IRWq9bPl2Z3uJhA1mQf5kaQ/py0EFZEmqQ5HAyUq45HCmGTgUv5Nap25
+	 7U7S3Uh/LLYEHvne7bq9eiOIEKUzofr9F4f8WA6V2FX15S0S8WJqclh/oGzn/ecVCE
+	 MtviLyZ9XjHXQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AF1A54F442;
+	by lkml.kernel.org (Postfix) with ESMTP id 632674F439;
 	Wed,  2 Dec 2026 13:49:20 +0000 (UTC)
 From: Alexandre Rapaille via B4 Relay <devnull+arapaille.atlr-engineering.com@kernel.org>
-Date: Wed, 02 Dec 2026 14:49:21 +0100
-Subject: [PATCH 2/2] ARM: dts: qcom: msm8974: Use pronto-v1 for the WCNSS
- remoteproc
+Subject: [PATCH 0/2] remoteproc: qcom_wcnss: Vote VDD_MX/VDD_PX again on
+ pronto-v1/v2
+Date: Wed, 02 Dec 2026 14:49:19 +0100
+Message-Id: <20261202-pronto-v1-send-v1-0-dff86afc652f@atlr-engineering.com>
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -84,9 +85,11 @@ List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-pronto-v1-send-v1-2-dff86afc652f@atlr-engineering.com>
-References: <20261202-pronto-v1-send-v1-0-dff86afc652f@atlr-engineering.com>
-In-Reply-To: <20261202-pronto-v1-send-v1-0-dff86afc652f@atlr-engineering.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAN8hEGsC/yWMwQqDMBBEf0X23IUkpQr9ldJDElfdUjaSVSmI/
+ 95ELwNvmHk7KGUmhWezQ6aNlZMUsLcG4uRlJOS+MDjjWlsC55xkSbhZVJIenTGPEO+mG3wL5TR
+ nGvh3Cl/vi3UNH4pLtdRF8EoYspc41erLsiqeems7OI4/3Qo8JZMAAAA=
+X-Change-ID: 20261202-pronto-v1-send-2005bc307fa6
 To: Bjorn Andersson <andersson@kernel.org>, 
  Mathieu Poirier <mathieu.poirier@linaro.org>, 
  Val Packett <val@packett.cool>, 
@@ -97,54 +100,59 @@ To: Bjorn Andersson <andersson@kernel.org>,
 Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org, 
  linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
  Luca Weiss <luca.weiss@fairphone.com>, 
- Alexandre Rapaille <arapaille@atlr-engineering.com>
+ Alexandre Rapaille <arapaille@atlr-engineering.com>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796219360; l=1332;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796219360; l=1718;
  i=arapaille@atlr-engineering.com; s=20261118; h=from:subject:message-id;
- bh=T6QC90bpAtkxE1RmGfxTZyihCKMoZnAq9BBsDsWeWxM=;
- b=8Nr25EYHxxezf47FhENGQubUPm80XNIvN8g2qZNZCh9GPM7SVtHHT0GtVBt/3LHpQKKYeeApz
- jCsI7+ed7qxAsBDsOMIRKqCU+0duTf1nwj/5mPHP+G/3FCQXIuSwSZf
+ bh=JHFMbYOYmNV/GQ/w2r24rYR4OHic6/RukJYeq/Tb5Ig=;
+ b=JJyN5gA8haULokX5WdnnEPuQ2ClpA9Z5cFcNft8NPus64L9Ox1ry2KGmSBPuMs3pW8YXXQPCt
+ NxaHPBCxdeCB/P607Vm90XF5n4es9Y6RqtmYs7nuD0aKVTq37TP+R5n
 X-Developer-Key: i=arapaille@atlr-engineering.com; a=ed25519;
  pk=xskH/sIiNU/aZCeGeBB1TK/AuiG3MXlX0m2wMlbMl08=
 X-Endpoint-Received: by B4 Relay for
  arapaille@atlr-engineering.com/20261118 with auth_id=1560
 X-Original-From: Alexandre Rapaille <arapaille@atlr-engineering.com>
 Reply-To: arapaille@atlr-engineering.com
-Content-Transfer-Encoding: 7bit
 
-From: Alexandre Rapaille <arapaille@atlr-engineering.com>
+Since commit 3dbc90b9c22e, qcom_wcnss no longer requests the MX and PX
+regulators on pronto-v1/v2 when CX is a power domain (msm8974 today): it
+asks for "vddcx" only and gets a dummy. Patch 1 restores the vote.
+Patch 2 then makes msm8974 ask MX for its own range instead of the
+msm8916 one, which pm8841_s1 rejects.
 
-The pronto-v2 data asks VDD_MX for a fixed 1.2875 V, the msm8916 value.
-msm8974 boards cap pm8841_s1 at 1.05 V, so the vote fails with
-"s1: unsupportable voltage range: 1287500-1050000uV".
+Tested on a Fairphone 2 with next-20261201 (plus Sasha's drm/msm build
+fix [1], which it needs without IOMMU_API), same config each time, Wi-Fi
+up at every boot:
 
-The downstream msm8974 kernel asks 0.95-1.15 V, which is the pronto-v1
-data. The two entries differ in nothing else. Changing the pronto-v2 data
-instead would break older msm8916 DTs, which give it a real MX regulator.
+                  WCNSS on pm8841_s1         s1 vote   "unsupportable"
+  next-20261201   none (dummy vddcx only)    675 mV    no
+  + patch 1       vddmx (request rejected)   675 mV    yes
+  + patches 1-2   vddmx 950-1050 mV          950 mV    no
 
-Fixes: c7c0edecfba8 ("ARM: dts: msm8974: Introduce the wcnss remoteproc node")
-Reported-by: Luca Weiss <luca@lucaweiss.eu>
-Closes: https://github.com/msm8974-mainline/linux/issues/15
+With both patches, 10/10 reboots came up with the vote and Wi-Fi.
+pronto-v3 (msm8917/8937/8953/8976) is not tested: no hardware here.
+Its vregs list has no PD regulators, so it still takes the skip branch.
+
+dtbs_check over the 14 msm8974/apq8074 DTBs gives the same output with
+and without patch 2.
+
+[1] https://lore.kernel.org/r/20261130141501.1793800-1-sashal@kernel.org
+
 Signed-off-by: Alexandre Rapaille <arapaille@atlr-engineering.com>
 ---
+Alexandre Rapaille (2):
+      remoteproc: qcom_wcnss: Request the MX and PX regulators on pronto-v1/v2
+      ARM: dts: qcom: msm8974: Use pronto-v1 for the WCNSS remoteproc
+
  arch/arm/boot/dts/qcom/qcom-msm8974.dtsi | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/remoteproc/qcom_wcnss.c          | 8 ++------
+ 2 files changed, 3 insertions(+), 7 deletions(-)
+---
+base-commit: 20eef29b7c8465ac98d7dd6d6f2ac07a8d8056ca
+change-id: 20261202-pronto-v1-send-2005bc307fa6
 
-diff --git a/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi b/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi
-index f300de74c47d..240e92a8618b 100644
---- a/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi
-+++ b/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi
-@@ -766,7 +766,7 @@ rng@f9bff000 {
- 		};
- 
- 		pronto: remoteproc@fb204000 {
--			compatible = "qcom,pronto-v2-pil", "qcom,pronto";
-+			compatible = "qcom,pronto-v1-pil", "qcom,pronto";
- 			reg = <0xfb204000 0x2000>, <0xfb202000 0x1000>, <0xfb21b000 0x3000>;
- 			reg-names = "ccu", "dxe", "pmu";
- 
-
--- 
-2.43.0
+Best regards,
+--  
+Alexandre Rapaille <arapaille@atlr-engineering.com>
 
 
