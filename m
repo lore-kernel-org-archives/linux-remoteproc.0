@@ -1,64 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269737;
-	b=odSDtupwpXn5dVeoUoIAgXXYAptpFHjrKOfvif9kjcVoVbTIi4Hum/rZqYaAGE45fh4D
-	 +lI5w6r39KD8s2ego+LzIxAl+rN6uMbkYOawFAHx6YNRDeYbS0NhiDs2dIStnXpN2CDDV
-	 nvDGaLm3YaLZOFTUiaHpN6sLf4k8qtQW1ZZ0eaA0gPkGxgYJuvrqQ2bP+75b5VSrR0WNC
-	 ZXvgg2lh8IskccfpIaTkxUi32oFEyMZwTRj55kdyFWvSe6oXDW4reo76G/MigFGtnVS2B
-	 ZrEKupuB+yG2wa78bTRGU1ZifRIFLwQsdceU3AUl/iF5cRHdH2zgL7NQ9QeOU4JSTUQ==
+	t=1796269745;
+	b=mzjeeGJzvwx3kGp6Fua+McLPQT70mJ4vSmCKHoI00yjI3YtLJKAnpQOG3jxG5W8C0T9j
+	 xY19b9b6PLblChdh3aTZfbkRTWbVr+LcWZNZdStyaxeBXk+uWaex+dfJYBPbaAuQxk/PG
+	 1DbJ5tq8LS+K5/CDmaNJtYSIfhBNxKlx15nIUavcQ+6nY7UN9kZ+RAYLmcv+mkkSbQH7X
+	 WpMmTkkd9/QtBME9CFWVMoDkqTtbAMi47qIQOdDJepgG7GFWMlHQC+PPSWWxHu3YYU49b
+	 uHfhPAFt68xg2TBQtWUBXqlS5BDkJ5PWT7hvSQRzJnJG6a+It0Gjh5EjB4fydq2HSDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269737;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269745;
+	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=2ZN9Lf40jo2q6D5phDjEwEHsULwVvD4k55FPPjaDpm8=;
-	b=hXmsUbsgMbWAqeAzlvC8fYzRDLC2c41184iAvbz7LoYXbFrVZST5Qezt3D85wiKFTqGN
-	 HUQ8K/5US6eh2P7haVtpvfrhKBF3iYB1z4SjSp1GcO3pYO13eUkkeqyr3sJWzTVfBRquI
-	 r6ZZ/EfbKJzyzzoMH99xYwYAumY2w5ApSg38rBB+mh8j3BcJxK9jVQYd8n8+ivuP22och
-	 FL3yQN8RPOMBlR2m5vcQp0sXu3sXAF7u1liuZkPxmW1P6gtFruXN2cUVEc83Mt5pRawqq
-	 Pnzm2bM4AHQx8ADCEMYbmrx1zHQR4hVSvLaBkhytA27eiL2duQFXr980LpG+cCGPnxA==
+	bh=6zsTjnenH+6zk+w1I200qpkC3MLwcm48Jjfh+a0969w=;
+	b=YJ7lDd4NS4EvwFtgs+9FCzWJ9c6CR4oQSzRXGn3CZ5o4x30a/70IfEEO5DoP/FH/AlMa
+	 Vl4Gs8mgYPlP+Ba11AGWCxheAnIPNBsAKzR5RWxVwcR4q+fR5ee5t+Ks+czFfzSKmnATt
+	 k88dd6mD3WcT5Y/ZBxCNGO7ZVjxlM8WvqW/epRLI80/YZZ1ilnMMWxiMoQNmbxv1pOEfv
+	 vQyuZxDPHdVtjSGMnW04klsMaNUYsivY+CuQ8FNuz+ymtFa1dI32F0JBUy9GMOm/qeVdZ
+	 uyON8iK0MGblEC7rN88y2xUUcdZBoq7a8tLyYJqXa+2vURNrXXwggHv6J1FbNnhYs9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZyvhKVP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MTYNcj/i";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB523606A33C;
-	Thu,  3 Dec 2026 03:48:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF266606A687;
+	Thu,  3 Dec 2026 03:49:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZyvhKVP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 775B41F00898;
-	Thu,  3 Dec 2026 03:48:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MTYNcj/i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6BB41F00896;
+	Thu,  3 Dec 2026 03:49:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269737;
-	bh=2ZN9Lf40jo2q6D5phDjEwEHsULwVvD4k55FPPjaDpm8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GZyvhKVPvOoqRNcGYROCjTVrrZ3aVOwmF+93Ope59x22ypKn3xB3Eks+viATsHIW5
-	 mWb76HtEGteZUS7cRQ+9Ew5Q0EZwUQdqL2NvVnmVNI4maJA7LCsj/nERMmtCu9dcZX
-	 CCsEKXcEovCrPXBN7/DsU6N4QwC1aSexyDUqrvDAMvWMwKw7oTjje7UU2NWFBBeT/D
-	 Y4FMXeooRp1JmiWoctYvq13yo1hKf2Cxnbp/duAK5zHSTkiyhhCGdVqMGfHscr1cEL
-	 MJ85WIKhGAd73ybjUX+tm+/rf2w3YtJpkMn+v8JwXfWkoC1vIdY+G5mAtt43gdLv0o
-	 51TUqjLxq77DA==
+	s=k20260515; t=1796269745;
+	bh=6zsTjnenH+6zk+w1I200qpkC3MLwcm48Jjfh+a0969w=;
+	h=From:To:Subject:Date:In-Reply-To:References;
+	b=MTYNcj/ioj4vAOcdLzu1HJaDsorm1PfFN82sMEDgDaL+6h/fB7/0SVR9VdNNfKoas
+	 IzYEPvizEpstjBDIeeul9dEc5vu9pW2J5X8v7T4WRGZt9geN9rXxGIg2mapTRuuLXP
+	 7HjOGTEWjloWnzcOI063GPZxWOniQelpnPavD/wZfGuIaqokmJ2q14O6uL7uTt5HdG
+	 46Cn9CfH/qUezw9XKRm297APZEBwWIPhfaKAGXYkWeYk5oIDqwJaUfQ6y9C8/oRnyQ
+	 +3Gbxzvx+Z2TQJN6Ep7J2/piKv5W/aAMYZ9lHlDLm3h4KdzIwzXvspKO5Jg1mRStbx
+	 MdP6Aea4DZqBQ==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
+To: Mathieu Poirier <mathieu.poirier@linaro.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Dipa Ramesh Mantre <dipa.mantre@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Andy Gross <agross@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
 	linux-remoteproc@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	gaurav.kohli@oss.qualcomm.com,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: Re: [PATCH v2] arm64: dts: qcom: shikra: Enable CDSP & Modem cooling
-Date: Wed,  2 Dec 2026 21:48:25 -0600
-Message-ID: <179626972567.564856.2783115793576063593.b4-ty@b4>
+	Richard Acayan <mailingradian@gmail.com>
+Subject: Re: (subset) [PATCH v3 0/9] ADSP for SDM670 and sound on Google Pixel 3a
+Date: Wed,  2 Dec 2026 21:48:34 -0600
+Message-ID: <179626972528.564856.17295088640908413753.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261119-b4-shikra_qmi_tmd-v2-1-87089ab2acbe@oss.qualcomm.com>
-References: <20261119-b4-shikra_qmi_tmd-v2-1-87089ab2acbe@oss.qualcomm.com>
+In-Reply-To: <20261107022453.159341-1-mailingradian@gmail.com>
+References: <20261107022453.159341-1-mailingradian@gmail.com>
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -72,20 +72,35 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, 19 Nov 2026 21:53:45 +0530, Dipa Ramesh Mantre wrote:
-> Unlike the CPU, the CDSP/Modem does not throttle its speed automatically
-> when it reaches high temperatures in shikra.
+On Fri, 06 Nov 2026 21:24:44 -0500, Richard Acayan wrote:
+> This series adds a user for the SDM660 sound support code [1]. It also
+> adds the ADSP remoteproc for SDM670.
 > 
-> Set up CDSP/Modem cooling by throttling the CDSP and modem when they
-> reach 115°C using the QMI TMD cooling device framework.
+> [1] https://lore.kernel.org/r/20260730174353.108023-1-mailingradian@gmail.com
 > 
+> Changes since v2 (https://lore.kernel.org/r/20261003175659.23536-1-mailingradian@gmail.com):
+> - stop using fallback compatible and add lcx power domain (3-5/9)
+> - move lpass codec bclk from sdm670-google-common.dtsi to sdm670.dtsi
+>   (5/9, 9/9)
+> - reformat q6dsp dts (5/9)
+> - set flags for codec interrupts (7/9)
+> - move "qcom,..." properties to board dtsi (7/9, 9/9)
+> - add review tags (6/9)
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: shikra: Enable CDSP & Modem cooling
-      commit: 859a995a75038d77f4a225adbfa28012719caa6f
+[5/9] arm64: dts: qcom: sdm670: add adsp
+      commit: 2334f8419168336614b03c2279639614e5e94fb1
+[6/9] arm64: dts: qcom: sdm670-google: enable adsp
+      commit: 25e3e24ae3b02e1543981474a3387a987bdd0687
+[7/9] arm64: dts: qcom: pm660l: add analog audio codec
+      commit: ea7d19685166c74b08e1a990ad63f1c2eb18eef8
+[8/9] arm64: dts: qcom: sdm670: add digital audio codec
+      commit: f1c870040c17eaf67b34243c1b4863feee02bb60
+[9/9] arm64: dts: qcom: sdm670-google: add sound card
+      commit: 32cc7f38df582e528796de641753e001be75d880
 
 Best regards,
 -- 
