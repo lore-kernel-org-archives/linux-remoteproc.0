@@ -1,98 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381276;
-	b=jJlamzfiK8SnXokZRwjtAz+F2JhmpS12H0Uqtm3jXJlvzYyl6BU3PizlLY8SEra9MBwt
-	 uqrg5v14pLtgK8PGGm3R4YVkVRR5qCLBqdEocikDxnDK3qPmNiCkzXl2vXjHkwGSHHbqq
-	 7n/GYyYdbPqwdxqBZc0r5PwecuRqovQ3EY5L1vv0w2ygYLlBpogiGLnB8tPhIjogfi6ja
-	 QpI0BBoR3vMvGR/s+SXwu7djcnARmsG0NBJmLIGTReZF3xYvA+z5BNtio7j2+vF1pn73e
-	 ZpBXBH0hXJpCaMc/A8sQTyWiYZmDNJWFR83VHB0UsoKAmWSjVC1yhQ7KSn0aTq6Ai/Q==
+	t=1796397510;
+	b=1cv6nnVsZmHmAHp6jX1eYfEsQKnG4ymEgu/6KI04xkY4hjqvge6dbtq1hZLQucwO+9IA
+	 h7dPTX3jlHCmw4U0pnR0R6hQ7t8iMgdNqgH0hdk2ovtavswWexr2GwuSY5vRPQQSEWtHM
+	 hNAIxYJb0FzjpJ66efJwfl6jyXqiQA12HFzqspAVf+pIB48NLvfDkN3yFrVBklm27rXTa
+	 XRiuAD4uBq6AxaLLuJipej2B8jfNj3TU3jXsPS9dXOwYGR4fAL49X9Q+R8DDgItyu0Lnl
+	 fWclfg0UXRrJhnLX4fK5pKIb+CZGVNJNOXI9nPUMKsnEj17CgHZ5jN+rrzgFl5nkbIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381276;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796397510;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
-	 Content-Transfer-Encoding;
-	bh=goPpj+tPUAl5wzg8Px9gzXbqovti9+6fZHcsbMaGGEs=;
-	b=osCdfVfN7Y1jV2itQ3pOyzxrg3QsV688gb2Iw6yJpsQteI0OaMqozU07992/PkkYREcS
-	 PN8gDr9lHo0G3XHS2cd3o8yPgRbtC9oCjrXZHHrjOhjB2D/eZBVh66cyxw22y/87vIJ/3
-	 35byJ3STUnOFaRObofDTxDSQOBv73jtnLhOD/dEoh+kkbtETUKD5ueqRXGYxQEiaTV+8z
-	 5QHX8VyGJ73SnPqQF66TFKcIGuKDOAme/tkhONDQZreN/wd4koVv4IlMaWQkzq9JIkZMX
-	 S4oPeXHasbq3fu0oPHHVv7YBEmTwEFgKQaL0r/IZxHCXiMeCqOtAgN2nnrfsO184RRg==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=zUi9708BWOY2tGalu5exf++rG3SdGndlAdRwMSYEsuo=;
+	b=NJcNS0bFjsWkG4bumhUpNmORpKoJL3CHu+/19WibAeVx5HYGcMRtO4SXlZ3B/wvg5Ili
+	 GZHmgiqyKs+Klgt2DVi92L5N0PxjOZv9Y0HMcnAskm6Qy5IGzfbRlWHEDWp4+43jfCMVm
+	 +0gy9Kd/ql49HBiUA9iTzOd1w+7y8CYCKPqdXVMLDiMpnq7rdQmLybChiWM8nGcYI47ZB
+	 M25o53SXFodWKPD93PZYCbG3QgCZdRUFKvV5iElndjwUJp3/WtxHa1jfE0+aIKKEGrn2a
+	 aDSE4NhplNREqbftbqBdrshVN6izArbU0K/wsjMXQoYLrojf6OqImlfbxIymsbeKJNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=hJRokYqf;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="s/jKpVd0";
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C388606A6B0
-	for <linux-remoteproc@vger.kernel.org>; Fri,  4 Dec 2026 10:47:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C388606A6B0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46013606A322
+	for <linux-remoteproc@vger.kernel.org>; Fri,  4 Dec 2026 15:18:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46013606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=hJRokYqf
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso330371f8f.2
-        for <linux-remoteproc@vger.kernel.org>; Fri, 04 Dec 2026 02:47:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=s/jKpVd0
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f020d0169eso6128125ad.0
+        for <linux-remoteproc@vger.kernel.org>; Fri, 04 Dec 2026 07:18:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796381274; x=1796986074; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+        d=linaro.org; s=google; t=1796397509; x=1797002309; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=goPpj+tPUAl5wzg8Px9gzXbqovti9+6fZHcsbMaGGEs=;
-        b=hJRokYqfFgdo99yYzo8MGc3WM44NWFNc3Xwxd510B7I66Kq9atTPf5T/2ERONQAijt
-         GVnEa1dypTJy5eYyUeKihLXq4YmAaCof5wnilO7D4uFk1sdJ813RVTsyO6M/c+yRevKr
-         vFxzqLV/t8/AxNLkWJlwhZfqmbzN0IO21DSIlatoRUWXi9Eri/Jik7AJNXZMrQxELqzL
-         4d5x2+zie3T2y9FYNM2Ahs+HnKleRKdfSC2gRF3jPKAp0uHH6vLXlzjfVWZasz15Hy2Y
-         uq1YMOAaEhkOQ04vWYgIEJl6U4yPAJNiqvm27H3e1+pMbimAgM1AFj/n9jEWNINr6pMm
-         v4Yw==
+        bh=zUi9708BWOY2tGalu5exf++rG3SdGndlAdRwMSYEsuo=;
+        b=s/jKpVd0eYzzLjuSD00N1X5XL7/AMfgHis1Z+hIPmD2RHp6JMqpIEq6t9HHX44Fusg
+         scS0+F4uKKsRvWT3AxBaLgL1a4/4AUOw0PCZJgksXcqlR3NRhyg/qHFs5LBV7na82/Eb
+         tQy0Z35dDWr3MtZ4iBwA6DerRKzb0r/mOUv6x+S7g26OigXc8jZRz8GcPSwcBFaphS3o
+         pNi+aIyytXaPqcYPPp5qj90pwYgHBwMDR1CFnitRQHB3WomnmeUGSAp2xwDr7QePK5Xt
+         TmUjsMtzE/QQXnHp7mSFmC0pk9qWTxuZ4RvNu+LlKh4RO55lYYzJK4bEwXQuIXuQudh/
+         nPmQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796381274; x=1796986074;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796397509; x=1797002309;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=goPpj+tPUAl5wzg8Px9gzXbqovti9+6fZHcsbMaGGEs=;
-        b=DRg5smCQcY/n843UGPQRU/B1fgrzPFLMLz4xG4UpuVlCaaDZ3E8b1xqDRZbyXisMX2
-         F1X/ej8CHp0KdN7B9iyWFfOXaD5flMN7Fd/c3eS3pGfOW6uguYU8VKbR+qeSKYMazXTQ
-         s+9dt1CJypz0NATP2+bivNNyoERVkaGCC11OcIVWAd59wh0NlQ8KAruQ0frtyCH1NbNP
-         hswJyGL7Dpk96eUyyX2D90CfLNY5z4F1jL4vsD4JbfMQzsKtLknit5tg2QK+ebiRgJ75
-         +yTkYZWd01LezSKkaaOInh6t73JHwJXoNi+T7AeIH8jIGaZsXw2AfHoMgFvdd+LiCC6w
-         rDgQ==
-X-Forwarded-Encrypted: i=1; AL+hErHxjqx1HfNAxU33BNtJYC17Ou2z71Ar7agvy7586HV92kzCmHZyF2K/RmbMuCcvue/Cr+bLxeNupd94DqkxIdAJ@vger.kernel.org
-X-Gm-Message-State: APuU4Z8u0aCVAc6yjA3xhAOFW9ciIGK6ozsKFgPCfd3uNA3Ru2vbFjVK
-	xSLejZXiJ6MeajMcD4NVdqs2dQW/h0ADvCU+R1IO09B0Iu04SKZ5WoJCIk3dxqPJdZk=
-X-Gm-Gg: AZFdTZfxCOZwWrpUUztAFh+pWK/hd4XkDMmRAfS08hCgB5CfRxdJHkbeFKh223oey+g
-	aw3LVyn9KBL0kOMLgfRsr47KqVzQ3MgvNE49VYvXYbPbpubc8KGj2LC8DKPlNyqk4WhSk0akgc2
-	E6K42X3JgxTqpcEPTVUW6g9Y0TaDqls7tTcH4TY/sGur+TsPmZRkQI8jcpa5T/1+WCLfrzfohIq
-	j9pDjt0v3mC+1RN2jYmcKS1tcP/+j+CerV13PO294aN+K8ajVx3r4GfWstQ3GAE5lH1FNsaliog
-	5AgqsondZHPt4Hw7+rDT3jvmqVK4V9D2NGMiSo1RGM+x9b2WbX4auv0hg3aBgd4n16GggDR86wD
-	+ZXzYXBloMBl+4mILzEt1C55RTyjvt6BD78NEJzv1OaDWEio+QYUbuvdFPRZNfw48c8pJy8Lels
-	uPGFRYlSgPQW7M8qEQtOv4NQoy7cA9hbCyj3UGL/t3Kt1KwYLcc54DIhlN2gjUo37QEsrinz8BX
-	Ne6b3WbJPFujsPffDJo2TXldtkAM4Yrp1qG1qKlSzR7igarrmOkpuVkbuEr7rDGJdChnqLXzlfC
-	ht3uhjcRUFy6Gw+bMSb2LvFm4fxp1HG8Jh0EhvrCTD0KI5omw78UG5youWKzSdOZ17JZzbr2e9+
-	UoNWeCi2tODR7fZlk
-X-Received: by 2002:a05:6000:2411:b0:4a9:b6e8:7c6 with SMTP id ffacd0b85a97d-4d1e291c3bdmr3426532f8f.8.1796381274495;
-        Fri, 04 Dec 2026 02:47:54 -0800 (PST)
-Received: from localhost (p200300f65f125a08416a865ccfdfa883.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:416a:865c:cfdf:a883])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4d16e1a604csm3742168f8f.4.2026.12.04.02.47.53
+        bh=zUi9708BWOY2tGalu5exf++rG3SdGndlAdRwMSYEsuo=;
+        b=A4Y61XW7E4nK5FSHfiM0Tt75Kl5jVdPE6qAe5NUcLXA/5+iLx1f2MAbKWDYJCOZiDc
+         Pu/XTEb7GeHHHUv6jjqfoNaHakePjCpRNJrtYiLNOvis4L4Mz5yctt/4yURD8vibol9W
+         6wCWDht7tPyrn7QZMtevJvuctyEHotp56kf4x/f4s9HHkWK4o11ygYW+UfDGyXkItHlU
+         WFEoxdh5Rjq7GEWm76XFdhiD6wjNi2g6Z95nkHxQo4J/cfW9iaFNgzrpMa78B1ZfrJ3l
+         H2KMbXL5wTUDBiKXV5ygej5uZf1R8elZAuJT1EQdycPUjTm1avZoa1NFVD3xO4ta4oNY
+         +gLA==
+X-Forwarded-Encrypted: i=1; AL+hErFDYfrcq8j777knwI+qaNdKqUlpWtAWjsuWNRRMtpdtg+d23qd3Klt71iSkY/KyjXh54Y0sWdyEu3RZtaIzFlZd@vger.kernel.org
+X-Gm-Message-State: AB4q+uGkwX2N3HhB5vhWBTjAfu7/oiOkR/Uf0aeA85iDKHna+G3N1jeq
+	Hby7TjEB8jrC7vZEiLyFgvdH3/trimleuDb+P4RF2D5x2OYfy8KL0hXCiqFZ6T0kvg8=
+X-Gm-Gg: AZFdTZeOwpRiOP9S/xIzOM5TKZLxFGJuYBjvuqR6sC2FRdPOuc6LNPEnbhqFiZkhSy4
+	3MlHFBUQ4Fc+MW0e0fCBAddCireZnYkS5spyiLGsJ5Bewsit5zGbLhSsSzPgNaHKx0wv9/qbXS4
+	yu5agglQrwOOa76QXwa0vW+ZDNF4s+130SImm/IrWqInTRSfSYzPu5jHTL8aQoRS96dkZgSQnUb
+	/8Qdko7Z8x7QyyGt9zYOSD+iQW++58QmP4+ETyzPIipeuESUzPmrmamE4wU+j+XCG0SxjPEfbqV
+	gaeFhxV4czKstK4WBym89iqd6I08V0WCd7heBLP/awgLjXLvzb4BFOfHmaZyhL00sCc7gR2VTwd
+	2NifP0t+M5lP3uyHqU5RsMLLHnkDKo6NaFWtwt5LdrtAxPkvHuvSwitUJfkZmmcAmzRce0opoMh
+	smGsmfAsoeQL86IaCQG5Zn8lAorz/mJb5DAWeXXSsMjeNJnGOcoz8Y8k7slkPtChLwvlfjtgsoL
+	ACoY58W0b4oNAVtN++f65hMuc8zPQ10lBS+JajY392e8NV2YwRDbUIZlDi48Av4/s4N74NX+O6h
+	IwFhHP2cS7tMZF4vQDL1lXlqQWqIxHbxl+c73pFGCzZIRhtu5FpL
+X-Received: by 2002:a17:903:22c3:b0:2ef:e044:290c with SMTP id d9443c01a7336-2f1ba1737bdmr19906445ad.25.1796397509368;
+        Fri, 04 Dec 2026 07:18:29 -0800 (PST)
+Received: from p14s ([2604:3d09:148c:c800:fdba:321f:5306:151e])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b79625e1sm13863865ad.57.2026.12.04.07.18.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:47:54 -0800 (PST)
-From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Danilo Krummrich <dakr@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+        Fri, 04 Dec 2026 07:18:28 -0800 (PST)
+Date: Fri, 4 Dec 2026 09:18:27 -0600
+From: Mathieu Poirier <mathieu.poirier@linaro.org>
+To: Chrispine Tinega <dev@chrispinetinega.com>
 Cc: Bjorn Andersson <andersson@kernel.org>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	linux-remoteproc@vger.kernel.org
-Subject: [PATCH v3 03/11] remoteproc: Allow untainted use of driver_override
-Date: Fri,  4 Dec 2026 11:47:21 +0100
-Message-ID:  <7d91c66cfd1ff1d8a1f98443133b52e96d3a4b57.1796376468.git.u.kleine-koenig@baylibre.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
-References: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
+	linux-remoteproc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] rpmsg: char: Drop messages that arrive while the
+ device is closed
+Message-ID: <axLZw5oOIsWKlST0@p14s>
+References: <20261123191453.1172967-1-dev@chrispinetinega.com>
+ <axGl4BY14sMMPzqY@p14s>
+ <20261204040411.2238449-1-dev@chrispinetinega.com>
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -102,50 +99,47 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1288; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=O/KmqKQxuzQN+xTqUTN8b60WNtwgTGseoTex8fhPZW0=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrEpo92xHomeKcpMYN1kUTi0x0wIr7iJfw6cctu YHRPr/krqqJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaxKaPQAKCRCPgPtYfRL+ TqGQCACfCTtGUgiCbWHVygVpUICwe5TwdPdfbLbVk1hnkDB72+LYL4TI1sPuD4XBn2/9Fjs9G3C YocSDiTIpKc0+yID/BkfzXxrcLkDeOJ/jBVgnqrZ2BQzNli4XaTRh3UMOT4G3j1FLT96hHav28c QoBRSIujpchdDfNIws8l3+ohnsmXaUMNeTygENauNz3Ei6xmfIiQTpF+f7NByBpXDMOuQImrFE7 BhJQrKWNiFMM+HPi30F086E6/ZU5G3wWYYFg7PBvE2DAKTw6SFmY6gWSGHB03IAa4WcUufE4Drp TnFK+HWKae+naB8MvYWWffScv6nHsvWV4c2oKNp+hfSMC2+v
-X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204040411.2238449-1-dev@chrispinetinega.com>
 
-The two drivers are expected to be bound to devices using a driver
-override. (See the respective use of device_set_driver_override()) and
-so should be allowed to match via that mechanism.
+On Fri, Dec 04, 2026 at 07:04:11AM +0300, Chrispine Tinega wrote:
+> Hi Mathieu,
+> 
+> On Thu, Dec 03, 2026 at 11:24:48AM -0600, Mathieu Poirier wrote:
+> > > +	if (eptdev->default_ept && !eptdev->ept) {
+> >
+> > Is there a point in checking @eptdev->default at all?  From what I understand,
+> > checking @eptdev->ept should be sufficient.
+> >
+> > Otherwise I'm good with your patch.
+> 
+> For a non-default endpoint, rpmsg_eptdev_open() calls rpmsg_create_ept()
+> and only assigns eptdev->ept after it returns. A transport can invoke
+> rpmsg_ept_cb() inside that window while eptdev->ept is still NULL.
+>
 
-Reviewed-by: Mathieu Poirier <mathieu.poirier@linaro.org>
-Signed-off-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
----
- drivers/rpmsg/rpmsg_ctrl.c | 1 +
- drivers/rpmsg/rpmsg_ns.c   | 5 ++++-
- 2 files changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/rpmsg/rpmsg_ctrl.c b/drivers/rpmsg/rpmsg_ctrl.c
-index 5c19188d0294..79ae495c9c07 100644
---- a/drivers/rpmsg/rpmsg_ctrl.c
-+++ b/drivers/rpmsg/rpmsg_ctrl.c
-@@ -210,6 +210,7 @@ static struct rpmsg_driver rpmsg_ctrldev_driver = {
- 	.remove = rpmsg_ctrldev_remove,
- 	.drv = {
- 		.name = "rpmsg_ctrl",
-+		.support_driver_override = true,
- 	},
- };
+Right, and in that case messages should be dropped.
  
-diff --git a/drivers/rpmsg/rpmsg_ns.c b/drivers/rpmsg/rpmsg_ns.c
-index bde8c8d433e0..820dabbc9500 100644
---- a/drivers/rpmsg/rpmsg_ns.c
-+++ b/drivers/rpmsg/rpmsg_ns.c
-@@ -96,7 +96,10 @@ static int rpmsg_ns_probe(struct rpmsg_device *rpdev)
- }
- 
- static struct rpmsg_driver rpmsg_ns_driver = {
--	.drv.name = KBUILD_MODNAME,
-+	.drv = {
-+		.name = KBUILD_MODNAME,
-+		.support_driver_override = true,
-+	},
- 	.probe = rpmsg_ns_probe,
- };
- 
--- 
-2.47.3
+> For example, qcom_smd_create_ept() -> qcom_smd_channel_open() installs
+> the callback and moves the channel to SMD_CHANNEL_OPENED before sleeping
+> for the remote state. If the remote side opens and sends an initial
+> message, qcom_smd_channel_intr() runs rpmsg_ept_cb() in IRQ context
+> before rpmsg_eptdev_open() wakes up to set eptdev->ept.
+> virtio_rpmsg_create_ept() also registers the endpoint in vrp->endpoints
+> before returning.
+> 
 
+Again, we agree.  In either cases messages should be dropped until ->ept is
+valid.  I don't see a point in checking for ->default_ept.  What am I missing?
+
+> Checking !eptdev->ept unconditionally would drop those initial messages
+> on a newly opened non-default endpoint. On release, non-default
+> endpoints are already torn down by rpmsg_destroy_ept(), so only
+> eptdev->default_ept needs this guard.
+> 
+> Let me know if you want a brief comment noting that in rpmsg_ept_cb() in
+> a v3, or if v2 is fine as is.
+> 
+> Regards,
+> Chrispine
