@@ -1,66 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.207.68.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796357331;
-	b=elvjEg85ZLKwKnc8AzSaRwTWaTdrAXL0as/lPLjD6jqDRAyaWNeKE+2F5781bcFX/6EU
-	 9obGr2zXzP1gDgSrhv2ymkO+1RcIaqkLQ4mZWjod2JH5tcXJEOEWG7oSkCrk6Tx/YyAek
-	 qLeJoHDzCRX3JIQRV5zGQWOHw0MLip0XQMosV23SRUdwWVNDCBZmpXpgJYfmjudS4cswW
-	 zhX+4z9P2/cYgjE8JFgTUZFVRgD4gf1LPLTMzfIzsMjOHBbeBAuhlahgpb2iEaw0QUeH8
-	 xYU0nEK8JwbHTejLO0aD8fbBwalt3nePRu4ScYhAlo+41keiBHiDuWOQlhxdPpKlg1g==
+	t=1796365837;
+	b=3bcJXCGy9b+JRw0f0PsICYSAK52jVoaAoI4ULX0wLcEdPXdCm+myasMh2sUYPSAav1Ig
+	 5CnG7vwF3JkWu9iSJPeof8YKnpubl70950X0G1Mc0Yid/2ejJVvzHsoLAptCwx+QJ68eS
+	 TMwmRiEESwy5HPTuNV51vgoVMl8xbWWQl5bSTnt9RPmPFTqspz/dZawRRFFRBJAS9ouzv
+	 bf61hWu19ElJNAbYJKE/TRPXCMkPfeadN6YdCDsyCB5gJXr0x0wNpJ8NSbNSwEUgnbjIE
+	 v6hAIqJrLqwAn+essbH21P/pjyY1OQUZtoKJW3PuTcXazP7DuHRZAVb1w3w3hR8nh+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796357331;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Envelope-From;
-	bh=BTwcKHsXbDWvyjkwL72v47CInguicPks0Lec3OWBs1E=;
-	b=fDPNMBgOtiTS9tFMBgajoAxVIY6y1IIXNTq3JGpy//Yk7ARY42vwQN2V+0FNjA0v6jVE
-	 bd7wjb+hTyZKnA3LBLj2TW1unhunBBre1+m94tD48/ZDDFs/poAll+zAa2wHPtqSvvGVj
-	 xiVkbyE/uUy6xSwU2j+LRp/mIHPoU9RAut3mmNeOYW2WKRPS/Hu70hbWoFbBfYTi7OOPD
-	 c/ZBrePe3CyzVRWnQo4MrJ++rPmm2grmIOxVngSK2JFiZCRV7Uf8nxTD3lJG/tXXq7LBB
-	 h/6Zm4UyIGyUre/4mfsIOgeuNP0yyukMrup4nWlFbkI5zm9t7GFU8+F4pcjhLpN9W0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365837;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=tUfTpx21fHcJSUk7g83c0wpOaaTaFlbSgbNzPos5eAM=;
+	b=Ja6bSqbva1bfOu6NjE1m/0Et92CwoplB2zFXgv4l+zqaTONZ5hGRMKD7Fa64s9o/WQYA
+	 9jA+TodjJ+HyS0+RGUpVMtlsRBVyptOJ//nvi8eoejzdyyNEacrGT70K+vtUnx2UEZUuv
+	 h1y4ccdvhkItqWZFAvGrMQj2EoEKbVY7rBBUuK0fasu2CA9njg06FeFShUq0ahDbKp63/
+	 YKsqegKkudDszGCgKCQTzqX9IngjJ/eFuAV1Fsbp1YrYK+bDE+BShYoV9dXV1ACNPnAIO
+	 zE5dOSgRdzN1ElELf+JEraMiYqOLgSgXM0S2FxO2lD6dslDTUxqo2MzfY2czMIVyXcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrispinetinega.com;
-	spf=pass smtp.mailfrom=chrispinetinega.com;
-	dkim=pass header.d=chrispinetinega.com header.i=@chrispinetinega.com header.a=rsa-sha256 header.s=default header.b=mmSvZ56b;
-	arc=none smtp.remote-ip=104.207.68.34
-Received: from out-93wp-a34.jellyfish.systems (out-93wp-a34.jellyfish.systems [104.207.68.34])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA93F606A32D
-	for <linux-remoteproc@vger.kernel.org>; Fri,  4 Dec 2026 04:08:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA93F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chrispinetinega.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrispinetinega.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LeLjUP1o;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6EC12606A32F;
+	Fri,  4 Dec 2026 06:30:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EC12606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chrispinetinega.com header.i=@chrispinetinega.com header.a=rsa-sha256 header.s=default header.b=mmSvZ56b
-Received: from mail.privateemail.com (unknown [62.8.90.37])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail.privateemail.com (Postfix) with ESMTPSA id 4jgdJn2QJKzyNc;
-	Fri, 04 Dec 2026 04:08:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chrispinetinega.com;
-	s=default; t=1796357307;
-	bh=BTwcKHsXbDWvyjkwL72v47CInguicPks0Lec3OWBs1E=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=mmSvZ56bx1eH1JBqkgBN5TNzSUjK/uFh4cafeUn3JQHHWNREjMhi1ZRcyozMt0Iap
-	 MoVeFJTRMgMmBSGsstMpeIHN3BdRnpvh8fc1xzN67WvC6nqQ0xzZnyCIRW47LMqrpv
-	 D2Dt/30DBJTJEsAVEmFbPxafE3XXFQU0mPWodMzXjdmxouVinh06y2OG78NWRf/wv8
-	 VpP4s7QlRSQrHLqka0PkXkaSleSirPa9LOmmxcOSZS/JaZmbfSScBlb5dDWMcJBCGv
-	 Me/+F6P7GmUxrCQsrRMpPiyA80eQ3uJrzAPTQkkphiF2uAtkSc79Qh0R16/0JHWIux
-	 p20aYFQgzLWeg==
-From: Chrispine Tinega <dev@chrispinetinega.com>
-To: Mathieu Poirier <mathieu.poirier@linaro.org>
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LeLjUP1o
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:In-Reply-To:
+	References:Subject:Date:Message-ID:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=tUfTpx21fHcJSUk7g83c0
+	wpOaaTaFlbSgbNzPos5eAM=; b=LeLjUP1of+INGSN999sS0sv7ReVaYbwQg8Pwh
+	XuY4KTNXziV02zTlJAplkXUCcGOc61yzwq5eIV6t962LRt5pSZELgYzXL/vO/XzT
+	wtSRKc76Vx/iIGLrhIdAtEaQawo47Rim/feFFJ/cmQ6uHLv1qmJMYvfANngue9O2
+	GX3sG8=
+Received: from [127.0.1.1] (unknown [114.214.180.187])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgD3ZSoAXhJr6K8nAQ--.1721S2;
+	Fri, 04 Dec 2026 14:30:24 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: linux-remoteproc@vger.kernel.org
 Cc: Bjorn Andersson <andersson@kernel.org>,
-	linux-remoteproc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Chrispine Tinega <dev@chrispinetinega.com>
-Subject: Re: [PATCH v2] rpmsg: char: Drop messages that arrive while the device is closed
-Date: Fri,  4 Dec 2026 07:04:11 +0300
-Message-ID: <20261204040411.2238449-1-dev@chrispinetinega.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <axGl4BY14sMMPzqY@p14s>
-References: <20261123191453.1172967-1-dev@chrispinetinega.com> <axGl4BY14sMMPzqY@p14s>
+ Mathieu Poirier <mathieu.poirier@linaro.org>,
+ Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261027132944.242550-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261027132944.242550-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261127064025.1948456-1-gopikrishna.garmidi@oss.qualcomm.com>
+Subject: Re: [PATCH] remoteproc: qcom_q6v5_pas: release the DTB firmware after
+ loading it
+Date: Fri, 04 Dec 2026 14:30:24 +0800
+Message-ID: <179636582424.1319810.274845245692270149@mail.ustc.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -70,38 +66,36 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Envelope-From: dev@chrispinetinega.com
+X-CM-TRANSID:3pYKCgD3ZSoAXhJr6K8nAQ--.1721S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYV7k0a2IF6F4UM7kC6x804xWl14x267AK
+	xVWUJVW8JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
+	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26F1j
+	6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIE14v26r
+	xl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv
+	0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z2
+	80aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVAF
+	wVW8AwCF04k20xvY0x0EwIxGrwCF54CYxVCY1x0262kKe7AKxVWUAVWUtwCFx2IqxVCFs4
+	IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1r
+	MI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJV
+	WUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j
+	6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYx
+	BIdaVFxhVjvjDU0xZFpf9x07j7J5rUUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREKB2sQqiJ67AA3sP
 
-Hi Mathieu,
+Please drop this patch.
 
-On Thu, Dec 03, 2026 at 11:24:48AM -0600, Mathieu Poirier wrote:
-> > +	if (eptdev->default_ept && !eptdev->ept) {
->
-> Is there a point in checking @eptdev->default at all?  From what I understand,
-> checking @eptdev->ept should be sufficient.
->
-> Otherwise I'm good with your patch.
+Gopikrishna Garmidi posted the same change on 2026-11-27
+(<20261127064025.1948456-1-gopikrishna.garmidi@oss.qualcomm.com>):
+qcom_pas_load() releases the DTB firmware once it is copied into the
+carveout. Mine only differs by dropping the pas->dtb_firmware member
+instead of leaving it NULL, which is not worth a second series on the
+same hunk.
 
-For a non-default endpoint, rpmsg_eptdev_open() calls rpmsg_create_ept()
-and only assigns eptdev->ept after it returns. A transport can invoke
-rpmsg_ept_cb() inside that window while eptdev->ept is still NULL.
-
-For example, qcom_smd_create_ept() -> qcom_smd_channel_open() installs
-the callback and moves the channel to SMD_CHANNEL_OPENED before sleeping
-for the remote state. If the remote side opens and sends an initial
-message, qcom_smd_channel_intr() runs rpmsg_ept_cb() in IRQ context
-before rpmsg_eptdev_open() wakes up to set eptdev->ept.
-virtio_rpmsg_create_ept() also registers the endpoint in vrp->endpoints
-before returning.
-
-Checking !eptdev->ept unconditionally would drop those initial messages
-on a newly opened non-default endpoint. On release, non-default
-endpoints are already torn down by rpmsg_destroy_ept(), so only
-eptdev->default_ept needs this guard.
-
-Let me know if you want a brief comment noting that in rpmsg_ept_cb() in
-a v3, or if v2 is fine as is.
+I will review his version instead.
 
 Regards,
-Chrispine
+Qianhui
+---
+Prepared with AI assistance (pi coding agent); reviewed and edited by me.
+
