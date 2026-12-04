@@ -1,58 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.207.68.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796353933;
-	b=IPkPIjdxrPTvYTJWAwfFOxLq3pD23EGJpqhJ2ksMP0JHhqEqbw8lIWPzWWvZxBcYBNYC
-	 2staQcXi3oHTpJArUrgVQJLs7bdFAFACI6seIfJZK/0WHpp049eFJqC9Cl6nl5NVND77j
-	 1II4+RzJo4OdnPGaxKGC1XQEqRf5sRWhz9BFG0ANqCjQmZRtEctaW3kqdsE4TTnu2QRFc
-	 itCqfr4s3nkly1cAtM8stv37Yl+6CiEfmrvWJQIW6gM1VgbQurKzngZSwwDlQRnXR3vBc
-	 oi1rm2Ccemnzx4sPl9kzkVz3HVqrsxmg5mvAs/VUPO4TIE0u9Iydp7ACGvjeDXgzRcQ==
+	t=1796357331;
+	b=elvjEg85ZLKwKnc8AzSaRwTWaTdrAXL0as/lPLjD6jqDRAyaWNeKE+2F5781bcFX/6EU
+	 9obGr2zXzP1gDgSrhv2ymkO+1RcIaqkLQ4mZWjod2JH5tcXJEOEWG7oSkCrk6Tx/YyAek
+	 qLeJoHDzCRX3JIQRV5zGQWOHw0MLip0XQMosV23SRUdwWVNDCBZmpXpgJYfmjudS4cswW
+	 zhX+4z9P2/cYgjE8JFgTUZFVRgD4gf1LPLTMzfIzsMjOHBbeBAuhlahgpb2iEaw0QUeH8
+	 xYU0nEK8JwbHTejLO0aD8fbBwalt3nePRu4ScYhAlo+41keiBHiDuWOQlhxdPpKlg1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796353933;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=XFzuFMZZAIzAs4hFLQR8RrQg3rFKslw/l4MmDUZMQWc=;
-	b=vAQKkUigF9nw2Jg2BFfqPLmLnKJPGxoew5HZw0nLRmIPUyWR+BHGXldVzT05XCk7x26r
-	 RtXWcd4vBmobLGY7TebpV81A6QJ2HZQyFa7j5aRq4TFyk7xnxR5qmg3FwqDOGW0d0S/QN
-	 MH7cylZoYGXROqPImr2aV1vxzj22eh4nCA1DsgPCRJl+EpO5Qs02PxLn3mWphW5Mcquyl
-	 tw8NAzaFux9tvcXkJQAx8htMBDRadd+OwGVDQKIF2WpTf60PjnY4wbRCwXLjR6cqQLu4B
-	 Qcng+H+mj+Sd/JInwh8XZLR59Z7/EoNnrnk1qzzGYqt3HwzzVMJd0/zhbEqqOo+o1lg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796357331;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Envelope-From;
+	bh=BTwcKHsXbDWvyjkwL72v47CInguicPks0Lec3OWBs1E=;
+	b=fDPNMBgOtiTS9tFMBgajoAxVIY6y1IIXNTq3JGpy//Yk7ARY42vwQN2V+0FNjA0v6jVE
+	 bd7wjb+hTyZKnA3LBLj2TW1unhunBBre1+m94tD48/ZDDFs/poAll+zAa2wHPtqSvvGVj
+	 xiVkbyE/uUy6xSwU2j+LRp/mIHPoU9RAut3mmNeOYW2WKRPS/Hu70hbWoFbBfYTi7OOPD
+	 c/ZBrePe3CyzVRWnQo4MrJ++rPmm2grmIOxVngSK2JFiZCRV7Uf8nxTD3lJG/tXXq7LBB
+	 h/6Zm4UyIGyUre/4mfsIOgeuNP0yyukMrup4nWlFbkI5zm9t7GFU8+F4pcjhLpN9W0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ibI48fgl;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dmarc=pass header.from=chrispinetinega.com;
+	spf=pass smtp.mailfrom=chrispinetinega.com;
+	dkim=pass header.d=chrispinetinega.com header.i=@chrispinetinega.com header.a=rsa-sha256 header.s=default header.b=mmSvZ56b;
+	arc=none smtp.remote-ip=104.207.68.34
+Received: from out-93wp-a34.jellyfish.systems (out-93wp-a34.jellyfish.systems [104.207.68.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA5B606A322;
-	Fri,  4 Dec 2026 03:12:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAA5B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA93F606A32D
+	for <linux-remoteproc@vger.kernel.org>; Fri,  4 Dec 2026 04:08:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA93F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chrispinetinega.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrispinetinega.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ibI48fgl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=XF
-	zuFMZZAIzAs4hFLQR8RrQg3rFKslw/l4MmDUZMQWc=; b=ibI48fglNdLUx3aGnO
-	uYkwBpxxO2kNLBrX8zSdwFFDpDzA0NxGji9ka3ww7XtVPhfnGtpzB818PSehcYeA
-	wNf3W5iDlphYDcXv0NbPIHFV276qmQB8OdXjxLDsfcw++3tFGDl4fO6Q2aKrPEZm
-	opKv4O16X49EYIAPxCnR2gkRU=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgAXIYd9LxJrXipEJw--.65515S2;
-	Fri, 04 Dec 2026 11:11:58 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>
-Cc: linux-arm-msm@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=chrispinetinega.com header.i=@chrispinetinega.com header.a=rsa-sha256 header.s=default header.b=mmSvZ56b
+Received: from mail.privateemail.com (unknown [62.8.90.37])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.privateemail.com (Postfix) with ESMTPSA id 4jgdJn2QJKzyNc;
+	Fri, 04 Dec 2026 04:08:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chrispinetinega.com;
+	s=default; t=1796357307;
+	bh=BTwcKHsXbDWvyjkwL72v47CInguicPks0Lec3OWBs1E=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=mmSvZ56bx1eH1JBqkgBN5TNzSUjK/uFh4cafeUn3JQHHWNREjMhi1ZRcyozMt0Iap
+	 MoVeFJTRMgMmBSGsstMpeIHN3BdRnpvh8fc1xzN67WvC6nqQ0xzZnyCIRW47LMqrpv
+	 D2Dt/30DBJTJEsAVEmFbPxafE3XXFQU0mPWodMzXjdmxouVinh06y2OG78NWRf/wv8
+	 VpP4s7QlRSQrHLqka0PkXkaSleSirPa9LOmmxcOSZS/JaZmbfSScBlb5dDWMcJBCGv
+	 Me/+F6P7GmUxrCQsrRMpPiyA80eQ3uJrzAPTQkkphiF2uAtkSc79Qh0R16/0JHWIux
+	 p20aYFQgzLWeg==
+From: Chrispine Tinega <dev@chrispinetinega.com>
+To: Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: Bjorn Andersson <andersson@kernel.org>,
 	linux-remoteproc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] rpmsg: glink: hold idr_lock across channel use in qcom_glink_handle_rx_done()
-Date: Fri,  4 Dec 2026 11:11:57 +0800
-Message-ID: <20261204031157.1758607-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	Chrispine Tinega <dev@chrispinetinega.com>
+Subject: Re: [PATCH v2] rpmsg: char: Drop messages that arrive while the device is closed
+Date: Fri,  4 Dec 2026 07:04:11 +0300
+Message-ID: <20261204040411.2238449-1-dev@chrispinetinega.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <axGl4BY14sMMPzqY@p14s>
+References: <20261123191453.1172967-1-dev@chrispinetinega.com> <axGl4BY14sMMPzqY@p14s>
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -63,77 +71,37 @@ List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgAXIYd9LxJrXipEJw--.65515S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJF1UXrWrArW5WrW3CFyxuFg_yoW5Jr4fpF
-	WUGFZI9F45Za45XFWUAFW8XFnIv3WvgwsrK34vgas3AF1ag34DWryYka43KFyY9FZ7AFsr
-	ZF1Yqw1rCF4DAFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jZF4iUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7h5KmmsSL36A9QAA39
+X-Envelope-From: dev@chrispinetinega.com
 
-qcom_glink_handle_rx_done() looks up channel in glink->rcids under
-glink->idr_lock and immediately drops idr_lock before tracing
-channel->name, locking channel->intent_lock, and waking intent_req_wq.
-A concurrent channel teardown can remove the rcid under idr_lock and
-free channel via qcom_glink_channel_release(), causing a use-after-free.
+Hi Mathieu,
 
-Keep glink->idr_lock held until qcom_glink_handle_rx_done() finishes
-using channel.
+On Thu, Dec 03, 2026 at 11:24:48AM -0600, Mathieu Poirier wrote:
+> > +	if (eptdev->default_ept && !eptdev->ept) {
+>
+> Is there a point in checking @eptdev->default at all?  From what I understand,
+> checking @eptdev->ept should be sufficient.
+>
+> Otherwise I'm good with your patch.
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64.
+For a non-default endpoint, rpmsg_eptdev_open() calls rpmsg_create_ept()
+and only assigns eptdev->ept after it returns. A transport can invoke
+rpmsg_ept_cb() inside that window while eptdev->ept is still NULL.
 
-Fixes: 88c6060f5a7f ("rpmsg: glink: Handle remote rx done command")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
- drivers/rpmsg/qcom_glink_native.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+For example, qcom_smd_create_ept() -> qcom_smd_channel_open() installs
+the callback and moves the channel to SMD_CHANNEL_OPENED before sleeping
+for the remote state. If the remote side opens and sends an initial
+message, qcom_smd_channel_intr() runs rpmsg_ept_cb() in IRQ context
+before rpmsg_eptdev_open() wakes up to set eptdev->ept.
+virtio_rpmsg_create_ept() also registers the endpoint in vrp->endpoints
+before returning.
 
-diff --git a/drivers/rpmsg/qcom_glink_native.c b/drivers/rpmsg/qcom_glink_native.c
-index f848ab461..18c29da74 100644
---- a/drivers/rpmsg/qcom_glink_native.c
-+++ b/drivers/rpmsg/qcom_glink_native.c
-@@ -795,20 +795,21 @@ static void qcom_glink_handle_rx_done(struct qcom_glink *glink,
- 
- 	spin_lock_irqsave(&glink->idr_lock, flags);
- 	channel = idr_find(&glink->rcids, cid);
--	spin_unlock_irqrestore(&glink->idr_lock, flags);
- 
- 	trace_qcom_glink_cmd_rx_done_rx(glink->label, channel ? channel->name : NULL,
- 					channel ? channel->lcid : 0, cid, iid, reuse);
- 	if (!channel) {
-+		spin_unlock_irqrestore(&glink->idr_lock, flags);
- 		dev_err(glink->dev, "invalid channel id received\n");
- 		return;
- 	}
- 
--	spin_lock_irqsave(&channel->intent_lock, flags);
-+	spin_lock(&channel->intent_lock);
- 	intent = idr_find(&channel->riids, iid);
- 
- 	if (!intent) {
--		spin_unlock_irqrestore(&channel->intent_lock, flags);
-+		spin_unlock(&channel->intent_lock);
-+		spin_unlock_irqrestore(&glink->idr_lock, flags);
- 		dev_err(glink->dev, "invalid intent id received\n");
- 		return;
- 	}
-@@ -819,12 +820,13 @@ static void qcom_glink_handle_rx_done(struct qcom_glink *glink,
- 		idr_remove(&channel->riids, intent->id);
- 		kfree(intent);
- 	}
--	spin_unlock_irqrestore(&channel->intent_lock, flags);
-+	spin_unlock(&channel->intent_lock);
- 
- 	if (reuse) {
- 		WRITE_ONCE(channel->intent_received, true);
- 		wake_up_all(&channel->intent_req_wq);
- 	}
-+	spin_unlock_irqrestore(&glink->idr_lock, flags);
- }
- 
- /**
+Checking !eptdev->ept unconditionally would drop those initial messages
+on a newly opened non-default endpoint. On release, non-default
+endpoints are already torn down by rpmsg_destroy_ept(), so only
+eptdev->default_ept needs this guard.
 
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
--- 
-2.43.0
+Let me know if you want a brief comment noting that in rpmsg_ept_cb() in
+a v3, or if v2 is fine as is.
 
+Regards,
+Chrispine
