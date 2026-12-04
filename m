@@ -1,95 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796397510;
-	b=1cv6nnVsZmHmAHp6jX1eYfEsQKnG4ymEgu/6KI04xkY4hjqvge6dbtq1hZLQucwO+9IA
-	 h7dPTX3jlHCmw4U0pnR0R6hQ7t8iMgdNqgH0hdk2ovtavswWexr2GwuSY5vRPQQSEWtHM
-	 hNAIxYJb0FzjpJ66efJwfl6jyXqiQA12HFzqspAVf+pIB48NLvfDkN3yFrVBklm27rXTa
-	 XRiuAD4uBq6AxaLLuJipej2B8jfNj3TU3jXsPS9dXOwYGR4fAL49X9Q+R8DDgItyu0Lnl
-	 fWclfg0UXRrJhnLX4fK5pKIb+CZGVNJNOXI9nPUMKsnEj17CgHZ5jN+rrzgFl5nkbIQ==
+	t=1796398032;
+	b=moG4FDUm/Noc240KQccnekPRGl6CzCzkWxBs62svO2NPw+0iMzOxDy3+H6konHXGqfoA
+	 hwzNQ6SJ6AXGv2WSp9XnV7AVvc6ETwkbN7Bixq+bhQgLfDQVBfArF9hpBJN+6WgFpVNpW
+	 wVkaN/0+y7994aqwuOhJaZQk+fdF4urhwZKKelYOj1nRuALmnAEek7lZ54QD01paw0865
+	 hQK/1UP6fQ8gBxNzl5HS4AKz+Z1t8HPCetbE8sgs9S5Q495/Dr5qp+GcTWwGX2/O5Dd4k
+	 8SfLxz6bQlsVbvAHuE9fivP1e4hIHAugn0tfOhbIVJALgHmxbvJKdc052PsMOQigkpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796397510;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398032;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=zUi9708BWOY2tGalu5exf++rG3SdGndlAdRwMSYEsuo=;
-	b=NJcNS0bFjsWkG4bumhUpNmORpKoJL3CHu+/19WibAeVx5HYGcMRtO4SXlZ3B/wvg5Ili
-	 GZHmgiqyKs+Klgt2DVi92L5N0PxjOZv9Y0HMcnAskm6Qy5IGzfbRlWHEDWp4+43jfCMVm
-	 +0gy9Kd/ql49HBiUA9iTzOd1w+7y8CYCKPqdXVMLDiMpnq7rdQmLybChiWM8nGcYI47ZB
-	 M25o53SXFodWKPD93PZYCbG3QgCZdRUFKvV5iElndjwUJp3/WtxHa1jfE0+aIKKEGrn2a
-	 aDSE4NhplNREqbftbqBdrshVN6izArbU0K/wsjMXQoYLrojf6OqImlfbxIymsbeKJNg==
+	bh=wG74nFNKtWIMc2/xZiMrKJM+OBdpI6cwI4OTYzh1Voc=;
+	b=mN2HM8LaQsCqMYZAVk5gP/7g5z6OV4/PrP7+zPtUJzr2W0GTxq1lqDjTcVE2bWxFhUi8
+	 JBorisuITjGof+M0zsWmvjuXJb//Wx246kYg6MgBtXLOo5OjWXUTdvzMSdfjcOJX3jl9l
+	 qLaHCBRppVZzse8LjolOWwf4m+qXGXigaEYL8375rzVHrAmdFT2jngVp7optD2NurIsjU
+	 kv/+xvLrxM6Y04KsOTVDIKgcvN8g2WxkDYC4x+Ti4F5pVMKAYMp1LRaaysPMxBxKPPnXr
+	 6mt78aK46gKLqMHbe04iNgCM0yQUcR+C/WW1Fpnk+P4LdTX8SvEtCxYgNzG2rEG6uRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="s/jKpVd0";
-	arc=none smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Elc7syRu;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46013606A322
-	for <linux-remoteproc@vger.kernel.org>; Fri,  4 Dec 2026 15:18:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46013606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B2FD606A322
+	for <linux-remoteproc@vger.kernel.org>; Fri,  4 Dec 2026 15:27:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B2FD606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=s/jKpVd0
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f020d0169eso6128125ad.0
-        for <linux-remoteproc@vger.kernel.org>; Fri, 04 Dec 2026 07:18:30 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Elc7syRu
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so715999a91.1
+        for <linux-remoteproc@vger.kernel.org>; Fri, 04 Dec 2026 07:27:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796397509; x=1797002309; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796398031; x=1797002831; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=zUi9708BWOY2tGalu5exf++rG3SdGndlAdRwMSYEsuo=;
-        b=s/jKpVd0eYzzLjuSD00N1X5XL7/AMfgHis1Z+hIPmD2RHp6JMqpIEq6t9HHX44Fusg
-         scS0+F4uKKsRvWT3AxBaLgL1a4/4AUOw0PCZJgksXcqlR3NRhyg/qHFs5LBV7na82/Eb
-         tQy0Z35dDWr3MtZ4iBwA6DerRKzb0r/mOUv6x+S7g26OigXc8jZRz8GcPSwcBFaphS3o
-         pNi+aIyytXaPqcYPPp5qj90pwYgHBwMDR1CFnitRQHB3WomnmeUGSAp2xwDr7QePK5Xt
-         TmUjsMtzE/QQXnHp7mSFmC0pk9qWTxuZ4RvNu+LlKh4RO55lYYzJK4bEwXQuIXuQudh/
-         nPmQ==
+        bh=wG74nFNKtWIMc2/xZiMrKJM+OBdpI6cwI4OTYzh1Voc=;
+        b=Elc7syRuj6pszxaS0qtVRwpkgwGGRK33VM+pe0YHBOMWkdTN7faKVXwv39VHap5PhE
+         iNVe+ghOK4NlWETwDuuBZO3FgWvrmiMF/HMsFVipTBxJjVtAnm+hlDrECWhLsLj2IfF5
+         jl/rPlVP9vJIzeF/50/0Mz1Bd+3IYXwEZhkrQk7qdlvDGcaB89v+pQ6L3S19+rvn4ayG
+         oy1cQ5stW8gt2HOqDk4lkqv3rkGOlN5ylq8gsSAgjB9PntqHMVAw1lFkLCk6o301CE5b
+         rk8yQOGKNvM+7KVa2ADfcNh46nm+hOsjnFox7yC9SKFiECcj+nrYB9Po4HiyBhfBctcP
+         XrWw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796397509; x=1797002309;
+        d=1e100.net; s=20260707; t=1796398031; x=1797002831;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zUi9708BWOY2tGalu5exf++rG3SdGndlAdRwMSYEsuo=;
-        b=A4Y61XW7E4nK5FSHfiM0Tt75Kl5jVdPE6qAe5NUcLXA/5+iLx1f2MAbKWDYJCOZiDc
-         Pu/XTEb7GeHHHUv6jjqfoNaHakePjCpRNJrtYiLNOvis4L4Mz5yctt/4yURD8vibol9W
-         6wCWDht7tPyrn7QZMtevJvuctyEHotp56kf4x/f4s9HHkWK4o11ygYW+UfDGyXkItHlU
-         WFEoxdh5Rjq7GEWm76XFdhiD6wjNi2g6Z95nkHxQo4J/cfW9iaFNgzrpMa78B1ZfrJ3l
-         H2KMbXL5wTUDBiKXV5ygej5uZf1R8elZAuJT1EQdycPUjTm1avZoa1NFVD3xO4ta4oNY
-         +gLA==
-X-Forwarded-Encrypted: i=1; AL+hErFDYfrcq8j777knwI+qaNdKqUlpWtAWjsuWNRRMtpdtg+d23qd3Klt71iSkY/KyjXh54Y0sWdyEu3RZtaIzFlZd@vger.kernel.org
-X-Gm-Message-State: AB4q+uGkwX2N3HhB5vhWBTjAfu7/oiOkR/Uf0aeA85iDKHna+G3N1jeq
-	Hby7TjEB8jrC7vZEiLyFgvdH3/trimleuDb+P4RF2D5x2OYfy8KL0hXCiqFZ6T0kvg8=
-X-Gm-Gg: AZFdTZeOwpRiOP9S/xIzOM5TKZLxFGJuYBjvuqR6sC2FRdPOuc6LNPEnbhqFiZkhSy4
-	3MlHFBUQ4Fc+MW0e0fCBAddCireZnYkS5spyiLGsJ5Bewsit5zGbLhSsSzPgNaHKx0wv9/qbXS4
-	yu5agglQrwOOa76QXwa0vW+ZDNF4s+130SImm/IrWqInTRSfSYzPu5jHTL8aQoRS96dkZgSQnUb
-	/8Qdko7Z8x7QyyGt9zYOSD+iQW++58QmP4+ETyzPIipeuESUzPmrmamE4wU+j+XCG0SxjPEfbqV
-	gaeFhxV4czKstK4WBym89iqd6I08V0WCd7heBLP/awgLjXLvzb4BFOfHmaZyhL00sCc7gR2VTwd
-	2NifP0t+M5lP3uyHqU5RsMLLHnkDKo6NaFWtwt5LdrtAxPkvHuvSwitUJfkZmmcAmzRce0opoMh
-	smGsmfAsoeQL86IaCQG5Zn8lAorz/mJb5DAWeXXSsMjeNJnGOcoz8Y8k7slkPtChLwvlfjtgsoL
-	ACoY58W0b4oNAVtN++f65hMuc8zPQ10lBS+JajY392e8NV2YwRDbUIZlDi48Av4/s4N74NX+O6h
-	IwFhHP2cS7tMZF4vQDL1lXlqQWqIxHbxl+c73pFGCzZIRhtu5FpL
-X-Received: by 2002:a17:903:22c3:b0:2ef:e044:290c with SMTP id d9443c01a7336-2f1ba1737bdmr19906445ad.25.1796397509368;
-        Fri, 04 Dec 2026 07:18:29 -0800 (PST)
+        bh=wG74nFNKtWIMc2/xZiMrKJM+OBdpI6cwI4OTYzh1Voc=;
+        b=K8fVNZOwHJr3PXdi4Zg6UOqPm5+twTFhBLvDPxvENX/uQJ5MYKQwWzjRApBKhyLd2x
+         EWz6uuT5ZYGz80hktiQGipDH05fEZ2pGHKQTOd1coy44DzZy49aOXw3CPvMS/T/gafGu
+         UT2Kfko442PgUolCojo8iRbAf/fOYmF25nFTK8z7xXcuuQrvW3endFDCZQ3uhGyLI2mc
+         4PswN1hRuCZ3RcokX8OhVRifrFxhUadcYj5QbRxBlTF6zGefx+s7vMIDQsQ5bb0xB2nQ
+         z8OU1uR7fBMFCps3BDFmbdtSTkotfNHXr6ZrMaHr26UNrc1euNNV/yWZrdedii1g8FuC
+         57Fg==
+X-Forwarded-Encrypted: i=1; AL+hErGru91VDvqJuadwKvxze5E3rY9OnitB3SMGh+WEEhjEmuPRIrMFO0a6Hh4Y1tKpd+x2IZq6jShG8mmCmn2cjXig@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3y5gFdf0G2T//OK738S/3NGwyXxl0zf9MAiAuV8/Wbj4Zr8s+
+	SrxaycxcnlJK/fbc2OGdCduRGiB3RABK9OKDEdtq35KQOPTf9y5oCg9MRn4hD5q0xKo=
+X-Gm-Gg: AZFdTZcGLISqXhJ0MZwzlSDxRyd9MVzTBqu6fA5iF8qKIEViQTZzyfYs7J2KkXBZIYg
+	Jj4AzGDfskRiadXxlA2dHRsoowBV4/0a3XtrDV74LAsY0LR930k8gZfXP5wCcfqTLdQ50WCfw67
+	OSTh+9syGf8RRJPyPM7N+UOgT5K7G/kJ2xf2ZgqnFnBdMnKJ+Vum4qRQNOIac1p7o5PnaD121j4
+	rvQ1kIXXcBWkj6nTBzxrYbVKWMca4uOzMN1DhSZ1cS6ZdH8rb/YSrDEf7ECHlx7buRo/flAiVMb
+	Bdk2QMyVAKSauTwacRIt7xiN7KAK+7/dWT8Mjk/nPBkxXZlvhX8u0/QVPsHLWVymmhEDryig7SH
+	2pXSSjtLVXW21KqLvtPMtSBxsRwJvCox5TkM51EfT4h9RU/GV186OdJozLclIbN0wZ50z0TMrQO
+	JycWVU+iWdW39EfJ9roTs5L7uZlUWRexe9d0lmDPzF56cnnJD4aihrxeqaODSXyWT21wzjQbudJ
+	J35LcUqoVWXPZi4SdnxKU1z7DWzBRnC9ErdZcTGUf1EpEqghW6fqkXwGHI99+PRmvGNHnH8t8YP
+	Aek94jeFTmxqZnEx8RsxbfyFnCfPX3gEe02/y5pdQP9v0MJtqxrO
+X-Received: by 2002:a17:90b:528c:b0:3b3:c04e:4b61 with SMTP id 98e67ed59e1d1-3b5e0695f89mr2212062a91.47.1796398030962;
+        Fri, 04 Dec 2026 07:27:10 -0800 (PST)
 Received: from p14s ([2604:3d09:148c:c800:fdba:321f:5306:151e])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b79625e1sm13863865ad.57.2026.12.04.07.18.28
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc54cc1sm4496045a91.12.2026.12.04.07.27.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 07:18:28 -0800 (PST)
-Date: Fri, 4 Dec 2026 09:18:27 -0600
+        Fri, 04 Dec 2026 07:27:10 -0800 (PST)
+Date: Fri, 4 Dec 2026 09:27:08 -0600
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
-To: Chrispine Tinega <dev@chrispinetinega.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	linux-remoteproc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] rpmsg: char: Drop messages that arrive while the
- device is closed
-Message-ID: <axLZw5oOIsWKlST0@p14s>
-References: <20261123191453.1172967-1-dev@chrispinetinega.com>
- <axGl4BY14sMMPzqY@p14s>
- <20261204040411.2238449-1-dev@chrispinetinega.com>
+To: Siddharth Karanam <sid9.karanam@gmail.com>
+Cc: andersson@kernel.org, linux-kernel@vger.kernel.org,
+	linux-remoteproc@vger.kernel.org
+Subject: Re: [PATCH v3 0/1] remoteproc: k3: Merge ti_sci_dev and ti_sci_proc
+Message-ID: <axLbzMOW76Heuj5V@p14s>
+References: <20261120060231.11033-1-sid9.karanam@gmail.com>
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -101,45 +98,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204040411.2238449-1-dev@chrispinetinega.com>
+In-Reply-To: <20261120060231.11033-1-sid9.karanam@gmail.com>
 
-On Fri, Dec 04, 2026 at 07:04:11AM +0300, Chrispine Tinega wrote:
-> Hi Mathieu,
+On Fri, Nov 20, 2026 at 11:32:30AM +0530, Siddharth Karanam wrote:
+> The previous version of the patch had a new header ti_sci_dev.h,
+> that mirrors ti_sci_proc.h in terms of the struct decl and
+> its helper function structure, with the goal of abstracting
+> all ti_sci_handle's members like ti_sci_dev_ops from being
+> invoked directly in the driver code.
 > 
-> On Thu, Dec 03, 2026 at 11:24:48AM -0600, Mathieu Poirier wrote:
-> > > +	if (eptdev->default_ept && !eptdev->ept) {
-> >
-> > Is there a point in checking @eptdev->default at all?  From what I understand,
-> > checking @eptdev->ept should be sufficient.
-> >
-> > Otherwise I'm good with your patch.
+> Lore link to the v1 patch:
+> https://lore.kernel.org/all/20260922191453.324983-1-sid9.karanam@gmail.com/
 > 
-> For a non-default endpoint, rpmsg_eptdev_open() calls rpmsg_create_ept()
-> and only assigns eptdev->ept after it returns. A transport can invoke
-> rpmsg_ept_cb() inside that window while eptdev->ept is still NULL.
->
-
-Right, and in that case messages should be dropped.
- 
-> For example, qcom_smd_create_ept() -> qcom_smd_channel_open() installs
-> the callback and moves the channel to SMD_CHANNEL_OPENED before sleeping
-> for the remote state. If the remote side opens and sends an initial
-> message, qcom_smd_channel_intr() runs rpmsg_ept_cb() in IRQ context
-> before rpmsg_eptdev_open() wakes up to set eptdev->ept.
-> virtio_rpmsg_create_ept() also registers the endpoint in vrp->endpoints
-> before returning.
+> Lore link to the v2 patch:
+> https://lore.kernel.org/all/20261014103241.3847-1-sid9.karanam@gmail.com/
+> 
+> Upon discussing in the original patch thread, it seemed
+> better to combine ti_sci_proc.h and ti_sci_dev.h's structs
+> and merge all their helpers into a single header. That is
+> what ti_sci_ctrl.h aims to do: It has the union of tsd
+> (ti_sci_dev) and tsp (ti_sci_proc) and both their helper
+> functions are prefixed with ti_sci_ctrl_dev and
+> ti_sci_ctrl_proc respectively.
 > 
 
-Again, we agree.  In either cases messages should be dropped until ->ept is
-valid.  I don't see a point in checking for ->default_ept.  What am I missing?
+Who did you discuss this with?  Why were they not added to the recipient list
+for this new revision.  I will not look at this set until I get an RB from two
+people at TI.
 
-> Checking !eptdev->ept unconditionally would drop those initial messages
-> on a newly opened non-default endpoint. On release, non-default
-> endpoints are already torn down by rpmsg_destroy_ept(), so only
-> eptdev->default_ept needs this guard.
+Thanks,
+Mathieu
+
+> The goal of the patch (v3) is to maintain a single source of origin
+> for all ti_sci_dev/proc_ops call sites. Any stray calls
+> to dev_ops/proc_ops function pointer members in driver code should
+> eventually be abstracted through this header (ti_sci_ctrl.h).
 > 
-> Let me know if you want a brief comment noting that in rpmsg_ept_cb() in
-> a v3, or if v2 is fine as is.
+> In the future we can switch to pm runtime calls.
 > 
-> Regards,
-> Chrispine
+> Siddharth Karanam (1):
+>   remoteproc: k3: Merge ti_sci_dev and ti_sci_proc abstraction
+> 
+>  drivers/remoteproc/ti_k3_common.c         |  21 +--
+>  drivers/remoteproc/ti_k3_common.h         |   6 +-
+>  drivers/remoteproc/ti_k3_dsp_remoteproc.c |  25 ++-
+>  drivers/remoteproc/ti_k3_m4_remoteproc.c  |  23 ++-
+>  drivers/remoteproc/ti_k3_r5_remoteproc.c  |  66 +++-----
+>  drivers/remoteproc/ti_sci_ctrl.h          | 184 ++++++++++++++++++++++
+>  drivers/remoteproc/ti_sci_proc.h          | 130 ---------------
+>  7 files changed, 239 insertions(+), 216 deletions(-)
+>  create mode 100644 drivers/remoteproc/ti_sci_ctrl.h
+>  delete mode 100644 drivers/remoteproc/ti_sci_proc.h
+> 
+> -- 
+> 2.55.0
+> 
