@@ -1,62 +1,167 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365837;
-	b=3bcJXCGy9b+JRw0f0PsICYSAK52jVoaAoI4ULX0wLcEdPXdCm+myasMh2sUYPSAav1Ig
-	 5CnG7vwF3JkWu9iSJPeof8YKnpubl70950X0G1Mc0Yid/2ejJVvzHsoLAptCwx+QJ68eS
-	 TMwmRiEESwy5HPTuNV51vgoVMl8xbWWQl5bSTnt9RPmPFTqspz/dZawRRFFRBJAS9ouzv
-	 bf61hWu19ElJNAbYJKE/TRPXCMkPfeadN6YdCDsyCB5gJXr0x0wNpJ8NSbNSwEUgnbjIE
-	 v6hAIqJrLqwAn+essbH21P/pjyY1OQUZtoKJW3PuTcXazP7DuHRZAVb1w3w3hR8nh+w==
+	t=1796381272;
+	b=CEcvveXOiyU/NQHQ3srF6SNYX8BRKPTd9iqbMnKSQiEtUzk7bpYtZHCgFWuTIAG73w+J
+	 WzF66OoKCw5jmeBsAn6vd5jrymvvI8w7vzAQ9+EnBA19lEgOJ6xOM/GdH9+8QVLDbDto8
+	 qvPIsEeBUE+wIExJaCXphvyYGGdF4IbTV9j4hKXPeHLwV82kJZn0tj4qmfkJQRL86Opfe
+	 0H3YmR5fDshn12Wfl8OlpWdCNEcErW0SiE9tPaPx48uT6HKpb9v7/A81jOTXezU2qITFB
+	 aRaVfkhUFMR24E5Pv5LvKiH9NXKflTJZs+ob3uZJc2XsPsoXLNkBMmzj6T36d9YZRcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365837;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:In-Reply-To:
-	 References:Subject:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=tUfTpx21fHcJSUk7g83c0wpOaaTaFlbSgbNzPos5eAM=;
-	b=Ja6bSqbva1bfOu6NjE1m/0Et92CwoplB2zFXgv4l+zqaTONZ5hGRMKD7Fa64s9o/WQYA
-	 9jA+TodjJ+HyS0+RGUpVMtlsRBVyptOJ//nvi8eoejzdyyNEacrGT70K+vtUnx2UEZUuv
-	 h1y4ccdvhkItqWZFAvGrMQj2EoEKbVY7rBBUuK0fasu2CA9njg06FeFShUq0ahDbKp63/
-	 YKsqegKkudDszGCgKCQTzqX9IngjJ/eFuAV1Fsbp1YrYK+bDE+BShYoV9dXV1ACNPnAIO
-	 zE5dOSgRdzN1ElELf+JEraMiYqOLgSgXM0S2FxO2lD6dslDTUxqo2MzfY2czMIVyXcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381272;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
+	bh=qchowmzWSPekYXG2JQMKSDmzr7evSo2cDb0W1spiSPg=;
+	b=1cp10tG0m3SViTI/9rH9dDFrk7yB0vHZG0ULUJuPaFip35Q81APUxqZkjAoIhEFjbQRr
+	 0kkoJ1Z53w140K+Ythv5bdNgvwLfayWRbFBmggVqboJJbU03H+FB5SWfJM1NI+letvIu9
+	 imZt/uIPk5zfkYQNlKSz6C1m1uxdw7YVHs3nLTvaQd/XACpFN0UK18GX1KAsaqnpiAszc
+	 0UP0RXCJVHCrCgnxOyxdncHjqRLfwVUZGhdI6NZYKHDU6EcL1AXg/InJAuIV+2PwqvaA5
+	 m+iqd3KYrXcC2H/k+Amf1d+gvE+oG8Y9mYKKFo7IfOQfjdS+MWjN+U1vYoLqnon03zQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LeLjUP1o;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6EC12606A32F;
-	Fri,  4 Dec 2026 06:30:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EC12606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=JGeWTBTf;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3068606A689
+	for <linux-remoteproc@vger.kernel.org>; Fri,  4 Dec 2026 10:47:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3068606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LeLjUP1o
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=JGeWTBTf
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso7414735e9.3
+        for <linux-remoteproc@vger.kernel.org>; Fri, 04 Dec 2026 02:47:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:In-Reply-To:
-	References:Subject:Date:Message-ID:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=tUfTpx21fHcJSUk7g83c0
-	wpOaaTaFlbSgbNzPos5eAM=; b=LeLjUP1of+INGSN999sS0sv7ReVaYbwQg8Pwh
-	XuY4KTNXziV02zTlJAplkXUCcGOc61yzwq5eIV6t962LRt5pSZELgYzXL/vO/XzT
-	wtSRKc76Vx/iIGLrhIdAtEaQawo47Rim/feFFJ/cmQ6uHLv1qmJMYvfANngue9O2
-	GX3sG8=
-Received: from [127.0.1.1] (unknown [114.214.180.187])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgD3ZSoAXhJr6K8nAQ--.1721S2;
-	Fri, 04 Dec 2026 14:30:24 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: linux-remoteproc@vger.kernel.org
-Cc: Bjorn Andersson <andersson@kernel.org>,
- Mathieu Poirier <mathieu.poirier@linaro.org>,
- Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261027132944.242550-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261027132944.242550-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261127064025.1948456-1-gopikrishna.garmidi@oss.qualcomm.com>
-Subject: Re: [PATCH] remoteproc: qcom_q6v5_pas: release the DTB firmware after
- loading it
-Date: Fri, 04 Dec 2026 14:30:24 +0800
-Message-ID: <179636582424.1319810.274845245692270149@mail.ustc.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+        d=baylibre.com; s=google; t=1796381270; x=1796986070; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qchowmzWSPekYXG2JQMKSDmzr7evSo2cDb0W1spiSPg=;
+        b=JGeWTBTfu3LFOEvNJzVqs+cF30lzlt8D6O4uBJ/HAaK/Tu9QPpi9C/7Q3Iymz/rZ+g
+         g/ywmGlP+5dNjRQN8D0qlF+3kk9oQ89mmOcQBBYk+bycj7LBu/49e15XXPswuOg0Q7kU
+         xDZMJsVQOcaTV/dSfkUKzSEZVdq9id82wV14PFB7Yv00QxPHCD+sK6pWJGUdB0thD9AU
+         Rd4+7seEN7ab95qbr4MgFZ0n9/Pgk+wI2lK2sDGvNdroPPwy6TE8Rhi0EYptC0qt0i40
+         eGqxwSlmsOnz99tKhoel7cHw6ZV4d4+p6Q6AMdPXQ4AaJIWZWj8W04m3nWrB12xibDIP
+         Wh3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796381270; x=1796986070;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qchowmzWSPekYXG2JQMKSDmzr7evSo2cDb0W1spiSPg=;
+        b=d9pTE810KvMmXSbX0BwSC01+UNpzVHSK75TVLqeKKika4nWic/Xpsos6gUwNWkf19k
+         Q27zL08N4EvqkhbjBUyERCiuR5bIiNleTRvzS1qDuUl/PHFFkB2Y0/gHFnh4W3i4544B
+         FcW+ddLvbS4kbsSc38A6E3Jrs9/EBMm3WBmxdgb0a6xUXBds6YdAePSeM6aX6rggrrnW
+         9Hq0g5Pxif0HSCd+6Q52atUkj1yYa+SYxyR19WWD4yHViJRUmelKYrglcJRFpPXTYXGP
+         fSdQt/U5kv9jz04qS0X1mCLpkT59kJ4pCxn/C8X8jW/mBgJJBtsPLKwpYSSRKzTceK/m
+         /VTA==
+X-Forwarded-Encrypted: i=1; AL+hErGj2jeFwiNfDPCcw3Kbjy21Uyld0LEKeztbbSvWMdu/SQtDH6TMVHWnhSMOLVF2klPKiWPxOaSsWfC9tt3fkhX1@vger.kernel.org
+X-Gm-Message-State: APuU4Z8uM381Kn/BY8IniHUcqkRMgHZI0+wUMwfySIPnf/guZbyluOou
+	VqeHlnXIex8LpUFJ7HMDmr6BI7RPToV1sJhIka0NlXBaGtW+ONSWlqGchgKoYGAqyvg=
+X-Gm-Gg: AZFdTZeGDVhJ2Kgz3FtvbdwELWwSHBVN+JCmv5o+zY6X48r3uW/wz8qGZOmuz53uIUr
+	d90TJ0yp9Uhxej8dqpEpqCIMTaoHb6ZpZYihxW2W3/FSdxoT1wpmqn3SSH+bENQZGjI/W4t51gN
+	0w1qXKTEF0N3Dmk3daho2AJ+Bv9Cw/lYxO4j29iTMwfqDmpH5jLi9YYExbEHuKTTZOgglCoAQYb
+	CaqB6+rIKfq0PL4Z6Yh9hthPPTiXMD5Dfkaes0+hWtmy4JovRZxP92GPp2KYfET8Fl0haqNpjl5
+	2VHEsyTO5/cERQ1OX6K95tQt7zyP4Mayn4TxXB/s8YbKnflWBdwsoJmAqeY/LZwGr/3rI7441Ei
+	urfsAtT/X759y/FNon5LDHjGILqO8ivbp/VMwoKHs/1c7yIiL6dPLT9CBMy1Airojy9dTuQnwex
+	jMLWbhER31VgpQQYhjceOyYPRsXMx7Oev4h8HVCcIKJv76rjaHQ9PAKGp4nQ+9ALdr+5zeoNJoB
+	ujtTWtynwFLQwW3r9rir7Km2F1GY7BDh/TyUAX0YW/fLrgwk0Jg4w+nuzl6SWyBSrzTR9VBSclO
+	nm44S/z2UUIraCzppL6Eb06wcTQ6ImwUey7W9dMkkrkPBnvh2uH7mLakCL9QsHhZAYz8Uqpvpr5
+	wwhZ6YBo0N7EpJxem
+X-Received: by 2002:a05:600c:3543:b0:4bb:e5d9:d50 with SMTP id 5b1f17b1804b1-4bbeb8bd0cdmr29810665e9.27.1796381270223;
+        Fri, 04 Dec 2026 02:47:50 -0800 (PST)
+Received: from localhost (p200300f65f125a08416a865ccfdfa883.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:416a:865c:cfdf:a883])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bbe0030c6fsm161027025e9.2.2026.12.04.02.47.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 02:47:49 -0800 (PST)
+From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Danilo Krummrich <dakr@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Alex Williamson <alex@shazbot.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Gary Guo <gary@garyguo.net>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Michael Kelley <mhklinux@outlook.com>,
+	linux-doc@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-spi@vger.kernel.org,
+	Bjorn Andersson <andersson@kernel.org>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>,
+	linux-remoteproc@vger.kernel.org,
+	Eric Farman <farman@linux.ibm.com>,
+	Matthew Rosato <mjrosato@linux.ibm.com>,
+	Halil Pasic <pasic@linux.ibm.com>,
+	Vineeth Vijayan <vneethv@linux.ibm.com>,
+	Peter Oberparleiter <oberpar@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Tony Krowiak <akrowiak@linux.ibm.com>,
+	Jason Herne <jjherne@linux.ibm.com>,
+	Harald Freudenberger <freude@linux.ibm.com>,
+	Holger Dengler <dengler@linux.ibm.com>,
+	linux-s390@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Ioana Ciornei <ioana.ciornei@nxp.com>,
+	Longfang Liu <liulongfang@huawei.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Yishai Hadas <yishaih@nvidia.com>,
+	Shameer Kolothum <skolothumtho@nvidia.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Julian Ruess <julianr@linux.ibm.com>,
+	Ankit Agrawal <ankita@nvidia.com>,
+	Brett Creeley <brett.creeley@amd.com>,
+	Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
+	=?utf-8?q?Micha=C5=82_Winiarski?= <michal.winiarski@intel.com>,
+	Eric Auger <eric.auger@redhat.com>,
+	Mostafa Saleh <smostafa@google.com>,
+	Pranjal Shrivastava <praan@google.com>,
+	Simon Song <xinmengs@nvidia.com>,
+	qat-linux@intel.com,
+	virtualization@lists.linux.dev,
+	intel-xe@lists.freedesktop.org,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	linux-hyperv@vger.kernel.org,
+	Abel Vesa <abelvesa@kernel.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	linux-clk@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>
+Subject: [PATCH v3 00/11] driver core: Disable driver overriding by default
+Date: Fri,  4 Dec 2026 11:47:18 +0100
+Message-ID: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -66,36 +171,138 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:3pYKCgD3ZSoAXhJr6K8nAQ--.1721S2
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYV7k0a2IF6F4UM7kC6x804xWl14x267AK
-	xVWUJVW8JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
-	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26F1j
-	6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIE14v26r
-	xl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv
-	0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z2
-	80aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVAF
-	wVW8AwCF04k20xvY0x0EwIxGrwCF54CYxVCY1x0262kKe7AKxVWUAVWUtwCFx2IqxVCFs4
-	IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1r
-	MI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJV
-	WUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j
-	6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYx
-	BIdaVFxhVjvjDU0xZFpf9x07j7J5rUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREKB2sQqiJ67AA3sP
+Content-Type: text/plain; charset=UTF-8
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5845; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=mSUwsHvk2u1tJS27kNQtvYwzwwFTooCcu/2NkCLXvhQ=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrEpo2vSulTT6uvAyyLtkTkoZyYdpGbpSoZg3Zp wRrnaWuVI6JATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaxKaNgAKCRCPgPtYfRL+ TidDCAChxb8s0BfLmRTSfuKAJO1OErZKC0AVjWY1mcE1PjVnPiuHTNP+Y7QU+lTiPwLZd68L7vD 1gVNO92UM2lBe5O7eAV+cZAr9YutFTC8r0HBeo+4n5R2E9vXIktNeziPpA/XoRmkpBmp3rUC9vV 7WJBb6j4g2Z0HEsvYi/mMkSbRMC0LolDZC97ubEcWo15im/KreqnPOy6bAh1KBEbXDDpdK8abjU 1RSBs2RZoNJ5qlGVwxCd4gJG05Ur9f2XdFwXr57x4ipisiadGE7zOwMvsWxnZ6gDv+rSnFrgL8y uGMrUEoz2x2+gsBV44wNT0WlgwTSDtriOC4HwGyVg3GqFBmn
+X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
+Content-Transfer-Encoding: 8bit
 
-Please drop this patch.
+Hello,
 
-Gopikrishna Garmidi posted the same change on 2026-11-27
-(<20261127064025.1948456-1-gopikrishna.garmidi@oss.qualcomm.com>):
-qcom_pas_load() releases the DTB firmware once it is copied into the
-carveout. Mine only differs by dropping the pas->dtb_firmware member
-instead of leaving it NULL, which is not worth a second series on the
-same hunk.
+here comes v3 of this series, compared to v2[1] the following things
+changed:
 
-I will review his version instead.
+ - reshuffled the series to have patches which I consider adequately
+   acked by maintainers to be picked up (that is patch #2 (spi) for
+   sure, I'd say #3-#5 (remoteproc, s390/*) are fine, too).
 
-Regards,
-Qianhui
----
-Prepared with AI assistance (pi coding agent); reviewed and edited by me.
+ - Added a patch by Peter Oberparleiter that was created in reply to
+   v2's patch #4
 
+ - Dropped a =1 in patch #1's commit log that I failed to adapt for the
+   changed parameter usage, thanks to Michael Kelley.
+
+As before this series closes the possibility for root-triggered oopses
+which happen for many drivers when bound to devices they don't match to
+without the driver_override mechanism. With this series drivers must
+explicitly allow matching devices using driver_override. If a driver is
+missed, this can be easily addressed by setting the new driver flag (as
+done in patches #2 and later) and for end-users there is a kernel
+parameter that can be set without source changes to restore the current
+behaviour (with a taint however).
+
+Danilo Krummrich wrote that he expects a stable branch won't be needed
+and just taking the whole patch set via driver-core should be fine. I'd
+give him the responsibility to judge if the patches without maintainer
+feedback should be picked, too. If you're such a maintainer, an ack
+would be helpful for sure. That would be:
+
+- patch #6: PCI: Allow untainted driver_override for PCI stub drivers
+  Bjorn Helgaas <bhelgaas@google.com>
+
+- patch #7: vfio: Allow untainted use of driver_override
+  Alex Williamson <alex@shazbot.org> (I assume that one is fine, too,
+  given he is the author of the patch)
+
+- patch #8: uio: Allow untainted use of driver_override
+  Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+
+- patch #9: clk: imx: scu: Allow untainted use of driver_override
+  Stephen Boyd <sboyd@kernel.org>
+  Brian Masney <bmasney+clk@redhat.com>
+  Jerome Brunet <jbrunet+clk@baylibre.com>
+
+- patch #10: slimbus: qcom-ngd-ctrl: Allow untainted use of driver_override
+  Srinivas Kandagatla <srini@kernel.org>
+
+- patch #11: ASoC: samsung: i2s: Allow untainted use of driver_override
+  Liam Girdwood <lgirdwood@gmail.com>
+  Mark Brown <broonie@kernel.org>
+  Jaroslav Kysela <perex@perex.cz> (?)
+  Takashi Iwai <tiwai@suse.com> (?)
+  
+Gary Guo mentioned an alternative for some busses in
+https://lore.kernel.org/lkml/DN4RPY231N71.1XDIB9HKGBU0O@garyguo.net . I
+didn't check/understood his proposal in detail, but I think for all the
+busses that don't have their own override management the approach from
+this patch set is the way to go. For the busses mentioned by Gary (CDX,
+PCI, s390/css, s390/ap, spi, and vdpa) the special handling can be
+discussed separately. 
+@Gary: Please speak up if I misjudged that and this series needs
+adaption.
+
+Best regards
+Uwe
+
+[1] https:/lore.kernel.org/lkml/cover.1795171088.git.u.kleine-koenig@baylibre.com
+
+
+Alex Williamson (3):
+  s390/vfio: Allow untainted use of driver_override
+  PCI: Allow untainted driver_override for PCI stub drivers
+  vfio: Allow untainted use of driver_override
+
+Peter Oberparleiter (1):
+  s390/cio: Allow untainted use of driver_override
+
+Uwe Kleine-König (7):
+  driver core: Disable driver overriding by default
+  spi: spidev: Allow untainted use of driver_override
+  remoteproc: Allow untainted use of driver_override
+  uio: Allow untainted use of driver_override
+  clk: imx: scu: Allow untainted use of driver_override
+  slimbus: qcom-ngd-ctrl: Allow untainted use of driver_override
+  ASoC: samsung: i2s: Allow untainted use of driver_override
+
+ .../admin-guide/kernel-parameters.txt         |  6 +++
+ Documentation/admin-guide/tainted-kernels.rst | 54 ++++++++++---------
+ drivers/base/bus.c                            | 51 ++++++++++++++++++
+ drivers/clk/imx/clk-scu.c                     |  1 +
+ drivers/pci/pci-pf-stub.c                     |  1 +
+ drivers/pci/pci-stub.c                        |  1 +
+ drivers/rpmsg/rpmsg_ctrl.c                    |  1 +
+ drivers/rpmsg/rpmsg_ns.c                      |  5 +-
+ drivers/s390/cio/device.c                     |  1 +
+ drivers/s390/cio/vfio_ccw_drv.c               |  1 +
+ drivers/s390/crypto/vfio_ap_drv.c             |  1 +
+ drivers/slimbus/qcom-ngd-ctrl.c               |  1 +
+ drivers/spi/spidev.c                          |  1 +
+ drivers/uio/uio_dmem_genirq.c                 |  1 +
+ drivers/uio/uio_hv_generic.c                  |  1 +
+ drivers/uio/uio_pci_generic.c                 |  1 +
+ drivers/uio/uio_pdrv_genirq.c                 |  1 +
+ drivers/vfio/cdx/main.c                       |  1 +
+ drivers/vfio/fsl-mc/vfio_fsl_mc.c             |  1 +
+ .../vfio/pci/hisilicon/hisi_acc_vfio_pci.c    |  3 +-
+ drivers/vfio/pci/ism/main.c                   |  3 +-
+ drivers/vfio/pci/mlx5/main.c                  |  3 +-
+ drivers/vfio/pci/nvgrace-gpu/main.c           |  3 +-
+ drivers/vfio/pci/pds/pci_drv.c                |  3 +-
+ drivers/vfio/pci/qat/main.c                   |  3 +-
+ drivers/vfio/pci/vfio_pci.c                   |  3 +-
+ drivers/vfio/pci/virtio/main.c                |  3 +-
+ drivers/vfio/pci/xe/main.c                    |  3 +-
+ drivers/vfio/platform/vfio_amba.c             |  1 +
+ drivers/vfio/platform/vfio_platform.c         |  1 +
+ include/linux/device.h                        | 19 +------
+ include/linux/device/driver.h                 |  2 +
+ include/linux/panic.h                         |  3 +-
+ include/trace/events/module.h                 |  3 +-
+ kernel/panic.c                                |  3 +-
+ sound/soc/samsung/i2s.c                       |  1 +
+ tools/debugging/kernel-chktaint               |  9 ++++
+ 37 files changed, 145 insertions(+), 55 deletions(-)
+
+
+base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
+-- 
+2.47.3
