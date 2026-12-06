@@ -1,132 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796579574;
-	b=D4Nj9YyPYZAQl38OZItxh1iAl8v8N1LUE6MoqvLQx+OL92NVlrsZRj6UnQ2j/Jl4U8b9
-	 aSEMuU3BMvEiK/EgmkATYit2HnwXtpiRvgMmdUkiKyuZj+2JSpJmxKDje+ki+tgN2ihAM
-	 mb3bcycBGQcHstsXjRAIo3K3dii4PQan5tWARfIjpsk/Jzqj30lu3NA5msDjrKewsNgGe
-	 Y0sREVvrenSFo6JeOuEPMFaTAjhvbhtPC2zqZSjbhkMgrAPKZ7sk4ja9X45rbmx7X96N4
-	 RSlCuHLEichQHqeAKG+UG9YL3y1IP1NrY7K3L4QqbJ+tynvdcmn/H5226Z4PPHHtbWQ==
+	t=1796581449;
+	b=quHpclW+vBYIQdiHk+thmcZAsv3jceqQVw19SKr7ybf9kOdZ0/KfD4xA6yM2Oi0lUAmk
+	 iOMlrtC3RP/MhhtSMdPF2KAHmrvo7E3H8p/Jyhro5yzEL7YvTCccFzNzH6FrheLEjkXDq
+	 CBF6QxcK4l6DcsgurQnRXiX4lLnNG7u/6s/sLm8RSCxHtZG0T6MLn43qEmv5Gwnoc//92
+	 9xbsM8SrSmzFMnvLI2rmB4974WOxfjhG0Q29d89xTcM6JWo97NMyzBYtPGvkUroJK3stj
+	 Uptgw6NT9Eo0UGVw5H9j15BPeNQHtOZFylL/jLx+fbuBpUmTXQqSVyjjrrf654vpOhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796579574;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796581449;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=L4yCxeNs4lYeTURo7G3TkjmRoE6TrWOWh8muLGMfhe0=;
-	b=RX1cw3YxqMca3Ph2a6AydSDMb1RHoe9QCORnvsUdnplAhJpCsrtuie4GnOmIl+fzuN/3
-	 dSYvRxcxK8buuBrsUJV2XqU2eV9a6ITIjd2/9twPabElsFKvEXI4oEQY+yT6yVyZNc0Jv
-	 SYF8w3I903qrZ+Q6UavzY2Yk0oSLWHqklhuh01/j/kGxitnzqQGwj49HYvFmk9b3Xi5jl
-	 DQ2+FnUHg8lbm9Lvc2P6ovRlXGDSZ5HfVbVScnI4UgzFwotHAi0COTQJPqrfmj9Rypvbo
-	 waSW1VgIXT6ngvi9k4xN30WfTAy8cazOTFvIWuNSQUhPqKNczR9PZ3g+uk/WWSgOnuw==
+	bh=H0K9JBONbW3ExNAUmfomMSErV8kCnQqP3ZAie7KKNHg=;
+	b=xCK/e0my84WYQCR2icbL0WU2HB5jDnj5IwELegKrDBt/iVt6yKzwrnjbtbI2vw46C8G3
+	 CyUwIacjArwxO2lU6zlwmr/eFqLs0AFYi+3ZIGSvFQNn0Ph7tTQwHVk7SmbjLfAqerb9b
+	 n5X4w4SrKjC79ggJ/T9EMylEtHDgI8TE0Zp6e7or4UCVxVEU+EvQEPCDwCr0n4c+oMt3X
+	 MyskvwGoXvDSbRwKLOJiuHVJiVdGOvauLLJYUhVoKmJLmsaiKIguuGr6qNXBrW2RcC+1B
+	 irgRxTsuc+MFzRxbW8Vjdj5OyhWYZ/V4RD/yqbXaiPU0+ry+eOtelevjlhTsUrDcuaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9hd5fW0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=boAt+QWN;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED0B1606A31F;
-	Sun,  6 Dec 2026 17:52:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B04D606A31F
+	for <linux-remoteproc@vger.kernel.org>; Sun,  6 Dec 2026 18:24:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B04D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9hd5fW0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7F2F1F0093B;
-	Sun,  6 Dec 2026 17:52:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796579573;
-	bh=L4yCxeNs4lYeTURo7G3TkjmRoE6TrWOWh8muLGMfhe0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y9hd5fW0B//1VLuwDDBU7Q7B5dTaNW1+vlczwnoYVIDfxQjZeStJYPkhtormeHDfo
-	 2RdbDAwQAFnbIdyAkP0XLYHQCIjJbNyjCHcU4yxPwD9a56PfGcfFA8WiFFKbKZ8OYV
-	 rIXh4Ia6Ss0WbHRrYjPISglTuVP1xAHsH5SnCTBrgKJ85FYryfYemH76uu9D/8aFOM
-	 EPHFKnB84asGNLQVujXbeuACBIGhtOYVvMh8ELlZRXCxw6LRLRB3g7S2O+McOpMLit
-	 Kl4DNP3Qx45ELzKxPzvc6QocrUAgxYc73dMssSfwlybWpljNg4zUS4bZp0ScsIIUzi
-	 cFitDdbObGoEw==
-From: Danilo Krummrich <dakr@kernel.org>
-To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: Danilo Krummrich <dakr@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Gary Guo <gary@garyguo.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Michael Kelley <mhklinux@outlook.com>,
-	linux-doc@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-spi@vger.kernel.org,
-	Bjorn Andersson <andersson@kernel.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=boAt+QWN
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38692f62b22so5536059eec.0
+        for <linux-remoteproc@vger.kernel.org>; Sun, 06 Dec 2026 10:24:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796581447; x=1797186247; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=H0K9JBONbW3ExNAUmfomMSErV8kCnQqP3ZAie7KKNHg=;
+        b=boAt+QWNQQ1Oq0dl40tSyDz4muNQVfHMmDlSXrPL/amav07uq5eaclI6pk9LivkVL5
+         OzB09vFe+WExv9fCCMScSjlpyQPMyGZ8YNH/zqjhBq0XPiRjlgg/A2U1MI3kmeSmuWqv
+         DzUhbjyqewtNUP8z/xsVdQtIucLdJ6RWZtDX0n2i7jYHWoK7hKCN34eVhJGy1T6FFoo1
+         laiM0SVZ/u9IJ2iaDqworVt+F2KxtED2benkmiGgJgPHxyjCkmzy5qrWglPvkjrkoQx/
+         4D9GOOn6cZ4EdWZ8iUUK6aqdygVIKZXMiQ4zALZOidEZ1W6C4UahRtTYcQutdSakpDjo
+         jLHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796581447; x=1797186247;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=H0K9JBONbW3ExNAUmfomMSErV8kCnQqP3ZAie7KKNHg=;
+        b=UglB0dNTOX55AbjJ6pSB41ybuXXkLRhXxdJa+UHXs/sRVmqx04SVls2Ha/bVjadMCf
+         4AtcauUaq4rQsu3e0b6ep1Hdfqes6tr2HhLBEeCdgpcCqsUWTK5biWxVSz32B//ci/FO
+         h/6312QdgGJgSbfFJxgZTVN4Ec5SH86zfO+QyptCQkeNsZLcs/QFjafphU2ePqZ4WyzO
+         64psAbytKYt34+giTeOJl/LwsX6bzbATJRM4qkEWYLB7jcrvClSne+6ETnwEO53AtKuV
+         SCV3PXpKAq8RvXYuVpb/mrZTsO+QCOfirlG5H3X0yDDk79aPlgqQgD7S+ytIWWByDMSc
+         MRbA==
+X-Gm-Message-State: AB4q+uHyq2YPklkgeH0EVU8WxovKQv994SO/BbTUMOUs/fXesWVAHJMq
+	aPNWj2/yVpw2M41u9j3n1nmYq6dPVugRJmr7AV7Rq2RmAfaws0p1mykpbDeuLw==
+X-Gm-Gg: AZFdTZf/ziBl1Bf/ofg/gHGV38WpUYgQ2Tv5p69uL21chVaN659Obrzqf7UNUiAP3bk
+	SEOrN0jZE3lJua+db1hu3UepH4ERVr8Mg+pcfrAmrlhgPsjHO6rQQsc8xOvKKfVFeF7E6UoDhuQ
+	6T3lmTYGZ3srwi26mLEQAN8ENgucKlzmZ8RGlxu+nGTVR73xPhsBlcYo9QpfPr1HbHZ3CgXA6Y3
+	b7LwD46T0wES/MQ8mqGbkNllT2w8/yudrx//7hVb7qZo6IILdCHavHmp0UIykjGDedmP2uOEqlF
+	tpLo83oib4lk3kKuQ9H+aQ161sP4Ys2qCSeOhPMstf7E7Y6MJOxx2FkFvNslSZ1KceE66MbTTra
+	s0Vja5Tf5MckGgIMvVNSR9AhQgLpwkV1nKJZgG08Yx2w+rLreRrRjA7/tZGI1u/Hm3g8vIm1H+a
+	cXjiMoQOVFW/LDKYCZi1mJjfZJ2emJWQ+0iykUjjKKDsefWUyMo+EmkNogbq/vAi7ky7zepzQaR
+	dxNACwEb+LQpLdoOvoHSftNQhAaY53JzMARriPUZmBnml0vvyz6qbDGMXHmdiOsp79nk+ODWreS
+	anyy0Yg13n0mGV7EZP6G720YFXRZ9z4TqHgAjCDRLbGHh5IY
+X-Received: by 2002:a05:7301:4294:b0:380:d1bd:ed2c with SMTP id 5a478bee46e88-387521d24d9mr8406632eec.27.1796581447320;
+        Sun, 06 Dec 2026 10:24:07 -0800 (PST)
+Received: from debian.prasanth ([103.175.135.204])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm33301315eec.12.2026.12.06.10.24.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 10:24:06 -0800 (PST)
+From: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
+To: linux-remoteproc@vger.kernel.org
+Cc: Bjorn Andersson <andersson@kernel.org>,
 	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	linux-remoteproc@vger.kernel.org,
-	Eric Farman <farman@linux.ibm.com>,
-	Matthew Rosato <mjrosato@linux.ibm.com>,
-	Halil Pasic <pasic@linux.ibm.com>,
-	Vineeth Vijayan <vneethv@linux.ibm.com>,
-	Peter Oberparleiter <oberpar@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Tony Krowiak <akrowiak@linux.ibm.com>,
-	Jason Herne <jjherne@linux.ibm.com>,
-	Harald Freudenberger <freude@linux.ibm.com>,
-	Holger Dengler <dengler@linux.ibm.com>,
-	linux-s390@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Ioana Ciornei <ioana.ciornei@nxp.com>,
-	Longfang Liu <liulongfang@huawei.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Yishai Hadas <yishaih@nvidia.com>,
-	Shameer Kolothum <skolothumtho@nvidia.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Julian Ruess <julianr@linux.ibm.com>,
-	Ankit Agrawal <ankita@nvidia.com>,
-	Brett Creeley <brett.creeley@amd.com>,
-	Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
-	=?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
-	Eric Auger <eric.auger@redhat.com>,
-	Mostafa Saleh <smostafa@google.com>,
-	Pranjal Shrivastava <praan@google.com>,
-	Simon Song <xinmengs@nvidia.com>,
-	qat-linux@intel.com,
-	virtualization@lists.linux.dev,
-	intel-xe@lists.freedesktop.org,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	"Michael S . Tsirkin" <mst@redhat.com>,
-	linux-hyperv@vger.kernel.org,
-	Abel Vesa <abelvesa@kernel.org>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	linux-clk@vger.kernel.org,
-	imx@lists.linux.dev,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Shuah Khan <shuah@kernel.org>,
+	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>
-Subject: Re: [PATCH v3 00/11] driver core: Disable driver overriding by default
-Date: Sun,  6 Dec 2026 18:52:33 +0100
-Message-ID: <20261206175233.600437-1-dakr@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
-References: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
-X-Patch-Reply: applied
+	linux-aspeed@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [RFC PATCH v1 0/6] ASPEED AST2600 SSP remoteproc bring-up on B650D4U
+Date: Sun,  6 Dec 2026 23:52:58 +0530
+Message-ID: <20261206182304.105150-1-prasanth.padarthi10@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -139,42 +110,122 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Fri,  4 Dec 2026 11:47:18 +0100, Uwe Kleine-König wrote:
-> [PATCH v3 00/11] driver core: Disable driver overriding by default
+When OpenBMC Linux stops making progress, platform reliability
+engineers need evidence of what happened before the BMC was reset.
+A proposed recorder on the AST2600 Cortex-M3 Secondary Service
+Processor (SSP) would track an A7 heartbeat and record a stall with
+the last breadcrumbs published by Linux. OpenBMC could retrieve the
+record after recovery if the reset path preserves it. This RFC asks
+for feedback on using remoteproc to load and manage that firmware.
+The counter ELF is a bring-up fixture for the interface.
 
-Applied, thanks!
+The ASPEED SDK loader, introduced by e2eb082ff25b in the downstream
+tree, copies a raw image before its first SSP control write. The A3
+datasheet v1.2 (pp. 526–527) describes SCUA04 mapping the DDR base to
+M3 address zero in 1 MiB units. Its reset logic and reset event log
+leave open when outstanding DDR transactions complete or are
+canceled. The RFC requires that condition before every overwrite,
+including reload.
 
-  Branch: driver-core-testing
-  Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
+The driver walks all PT_LOAD entries before returning success from
+sanity checking. It checks file and device-address bounds before
+computing segment ends, then checks for overlap. The stack and
+observation record are outside the loadable window. The core calls
+.prepare() after sanity checking and before resource parsing or
+segment loading. The rejecting .load() keeps rproc_alloc_ops() from
+installing the default ELF operations and replacing the SSP-specific
+.sanity_check. Both load and start are blocked.
 
-[1/11] driver core: Disable driver overriding by default
-      commit: 9472d33e3998
+Questions for review
 
-      [ Fix minor checkpatch.pl warning. - Danilo ]
+  1. On A3, what stop or reset completion condition guarantees that
+     outstanding SSP DDR transactions have completed or been canceled
+     for a previously active core? If a status bit or delay is required,
+     what does it guarantee and what bounds it? Do the SDK's 1 ms
+     delays cover DDR completion or control timing? What ordering and
+     cache handling are required for reload?
+  2. Is .prepare() the appropriate boundary for taking ownership and
+     establishing quiescence before loading? How should a future
+     driver handle a failed stop during unbind or teardown?
+  3. Does the draft binding describe the SCU and reserved DDR resources
+     appropriately? The 32 MiB window and 16 MiB allocation alignment
+     are SDK lab choices. The default board DTB has no lab SSP node.
 
-[2/11] spi: spidev: Allow untainted use of driver_override
-      commit: 86906ece7c8c
-[3/11] remoteproc: Allow untainted use of driver_override
-      commit: 0593bda788bb
-[4/11] s390/vfio: Allow untainted use of driver_override
-      commit: 590d09489cb3
-[5/11] s390/cio: Allow untainted use of driver_override
-      commit: d3793d6151b5
-[6/11] PCI: Allow untainted driver_override for PCI stub drivers
-      commit: 843169b87ed0
-[7/11] vfio: Allow untainted use of driver_override
-      commit: 17e95515140c
-[8/11] uio: Allow untainted use of driver_override
-      commit: f171b3002c24
-[9/11] clk: imx: scu: Allow untainted use of driver_override
-      commit: 253a46337e85
-[10/11] slimbus: qcom-ngd-ctrl: Allow untainted use of driver_override
-      commit: bb17fcdd19af
-[11/11] ASoC: samsung: i2s: Allow untainted use of driver_override
-      commit: e573003a3710
+The first two patches carry the B650D4U board prerequisites for
+Linux 7.4-rc1. The remaining four cover the SSP binding, fail-closed
+driver, counter source and opt-in lab DTS.
 
-The patches will appear in the next linux-next integration (typically within 24
-hours on weekdays).
+Validation
 
-The patches are in the driver-core-testing branch and will be promoted to
-driver-core-next after validation.
+  * Physical ASRock Rack B650D4U, AST2600 A3, with
+    7.4.0-rc1-ssp-rfc-v1-g2409f80e903a. The lab FIT RAM-booted and
+    reserved 0x99000000–0x9affffff (32 MiB, no-map), clear of the live
+    16 MiB CMA pools at 0x9d000000 and 0x9e000000.
+    remoteproc0 registered as secondary-service-processor. The
+    66,200-byte counter ELF matched its SHA-256. One manual start
+    reached .prepare(), logged "SSP DDR quiescence is unverified",
+    returned -EOPNOTSUPP (-95), and left state offline. This verifies
+    the rejection path. Counter execution, DDR quiescence and record
+    retention remain untested.
+  * On the 7.4-rc1 rebase, offline ARM W=1 driver-object builds,
+    default and lab DTB builds, SSP schema validation, counter ELF
+    build and vector inspection, and the QEMU gate test passed. The
+    later Kconfig help-only edit was outside the board-tested FIT.
+    This copy of the RFC was reconstructed from the surviving sources
+    after the original temporary patch directory was lost.
+  * Earlier physical 6.18.47 lab run
+    (6.18.47-ssp-lab-00196-gd899c05edb9d-dirty): the same fail-closed
+    outcome. This is separate from the 7.4-rc1 result.
+
+To build the counter from the root of the tree:
+
+  fw=tools/testing/selftests/firmware/ast2600-ssp
+  arm-none-eabi-gcc -mcpu=cortex-m3 -mthumb -I drivers/remoteproc \
+      -c "$fw/counter.S" -o counter.o
+  arm-none-eabi-gcc -E -P -x assembler-with-cpp -I drivers/remoteproc \
+      "$fw/counter.lds.S" -o counter.lds
+  arm-none-eabi-ld -T counter.lds counter.o -o ast2600-ssp-counter.elf
+
+Build aspeed/aspeed-bmc-asrock-b650d4u-ssp-lab.dtb explicitly and
+enable CONFIG_REMOTEPROC and CONFIG_ASPEED_AST2600_SSP_REMOTEPROC.
+With the counter ELF available to the firmware loader, one manual
+start on the SSP instance should return -EOPNOTSUPP at prepare.
+
+AI assistance was used, Driver Design Decisions & Development, offline checks and
+patch text & The board runs were performed by the submitter.
+
+Prasanth Kumar Padarthi (6):
+  dt-bindings: arm: aspeed: Add ASRock Rack B650D4U
+  ARM: dts: aspeed: Add ASRock Rack B650D4U BMC
+  dt-bindings: remoteproc: Add ASPEED AST2600 SSP
+  remoteproc: Add fail-closed AST2600 SSP bring-up driver
+  selftests: firmware: Add AST2600 SSP counter test image
+  ARM: dts: aspeed: Add opt-in B650D4U SSP lab DTB
+
+ .../bindings/arm/aspeed/aspeed.yaml           |   1 +
+ .../remoteproc/aspeed,ast2600-ssp.yaml        |  35 +++++
+ arch/arm/boot/dts/aspeed/Makefile             |   1 +
+ .../aspeed-bmc-asrock-b650d4u-ssp-lab.dts     |  26 ++++
+ .../dts/aspeed/aspeed-bmc-asrock-b650d4u.dts  | 135 ++++++++++++++++++
+ drivers/remoteproc/Kconfig                    |  13 ++
+ drivers/remoteproc/Makefile                   |   1 +
+ drivers/remoteproc/aspeed_ast2600_ssp.c       |  98 +++++++++++++
+ drivers/remoteproc/aspeed_ast2600_ssp_elf.h   |  84 +++++++++++
+ .../remoteproc/aspeed_ast2600_ssp_layout.h    |  12 ++
+ .../selftests/firmware/ast2600-ssp/counter.S  |  40 ++++++
+ .../firmware/ast2600-ssp/counter.lds.S        |  18 +++
+ 12 files changed, 464 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/remoteproc/aspeed,ast2600-ssp.yaml
+ create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u-ssp-lab.dts
+ create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u.dts
+ create mode 100644 drivers/remoteproc/aspeed_ast2600_ssp.c
+ create mode 100644 drivers/remoteproc/aspeed_ast2600_ssp_elf.h
+ create mode 100644 drivers/remoteproc/aspeed_ast2600_ssp_layout.h
+ create mode 100644 tools/testing/selftests/firmware/ast2600-ssp/counter.S
+ create mode 100644 tools/testing/selftests/firmware/ast2600-ssp/counter.lds.S
+
+
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+-- 
+2.47.3
+
