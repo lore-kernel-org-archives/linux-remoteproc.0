@@ -1,90 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.4
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796652096;
-	b=gUhBO4I/iqZUuPTTISlwJ/898P2og+/1pNoIrSMqXt8glAd1ATCdcniB4FX3fAhc8Ha4
-	 LWT1T/kX4k6mkFh8YnPvlnMroQOB5obZWwKePNPqFHdwhuy+1pfn7tx7ac7+o39QALCR/
-	 ROzBN/k9zjaCcxoDC++BMteSUe2i5hYX7qUNg9NW+6buvxbtGHw7nqLH7ooqW8pAHNC5P
-	 VLMhKw1LWW0IV5qOGBRehtaH3imHDMi7DwejysVt+slwagtpLob8jh0OhVawGrS8zbBVX
-	 it4BPobATkBOhb1TIN+ZiLEpGF6CkXZHZjA7sCnGINuFjF7E4OClPtHdtrJcweFMMvg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652096;
-	h=DMARC-Filter:DKIM-Signature:Received:DKIM-Signature:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-Source:X-Source-Args:
-	 X-Source-Dir:X-SGantispam-id:X-AntiAbuse:AntiSpam-DLS:AntiSpam-DLSP:
-	 AntiSpam-DLSRS:AntiSpam-TS:CFBL-Address:CFBL-Feedback-ID;
-	bh=PP9O3nzM7zMK2/d6+zDeUMbdj0DK50QPhz4YhNBLI/Q=;
-	b=G5y9xYsE7E+tP+M/45HfUBawwKd9hEXEpsxWj/VmcPGRVfl2AT57uzhd2sHEgZE3J3Ss
-	 J0EJI1i74cna+05su+TE0WRh9oeXjpcKq/Pf5XaYoHz1Rkdx5raAGW2axeIwNQbKNUXtA
-	 DKlMLWCBA7WoWFkFz1ycd2c/5OWF94dY5XWjUFnM3gBQJcNesJPk0eKb+dY/at7386jaa
-	 est9GnLg/s6d9VRBbOgIBPFWRhpSebpBKWMjxfqu1IH66nw0qZ8cyyGT69XtEBSvyrzik
-	 MjPyzDHrybblT8nMRqYtIvN4YAVnx4Wn3cr4Hcb/B4M78ahFBroQ/Poqw9dCDRzdmaw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=valla.it;
-	spf=pass smtp.mailfrom=valla.it;
-	dkim=pass header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=X2vUGPJz;
-	dkim=pass header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=TmK+VOn9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.4
-Received: from delivery.antispam.mailspamprotection.com (delivery.antispam.mailspamprotection.com [185.56.87.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796655533;
+	b=rdU7HBoKz8+B3LwTctADUV4dRQx4Uy1rd/J3ikILlxpdYPiJSwgAAQZXQPsjua5bILEL
+	 akgwkcGBcvsMg/sZLw8MXdHh8Fc+YffP/c6jNwz/7w0rKXXHXOr0bgZMpi8F86TlBTetF
+	 TLp3Bt18f+n0Lv/9AZMtc3ryjJYXVGbkTJ4Iu8qSw+k3NFmd2cy9fubskfXT6TRapq7i+
+	 ljPoTqP1QY6/zVTF00uCJPNU8E/vLv3Ha82yDkmUFbZ2IBQwkAynrjBRXKG8zlH7U96/c
+	 GfDk8Tw2gttVH6Re+zyT7gm9j+g4JQe0/vo4oJTIyQ0ngQOjQXO8SmXgv9FHeAuw6sw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655533;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=RtLoNHgVpvX57J92bMOyhXvf/Spr0dzmiYI4ShWM+fA=;
+	b=5sdZ5R2HpFMlc9ycLwkuGbKJhjYHQcZZQnjsg/HXR9KHAnXLuiAi/ffbYj2fTmrJ6wMk
+	 8A7chLDBx3kUnt0NheScugwmYkdmG6wrmEDT0ZqUuhceG3e7JdPUhaouivAhPxoGE+O99
+	 J61K3B9nM604xX9/jCRt4owZV4QQE2sNra/3kHTjs+Qw2fUlwTfBZ8Oy0f3jJkKUdmSJo
+	 itFLIYJ/rriUWyFZNzZm9gsqN7IorWZlO+s8vuCnV+nzAlOAEZO8M1oI6b4dwImnwhgl2
+	 0falJ6kq1j4Z0nf3d4vLUuqab7m9B83jWY1hRFf0eSof014PEcwq5A2XRvgyktCVlxw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=er+pQrkk;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FDC8606A31D;
-	Mon,  7 Dec 2026 14:01:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FDC8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valla.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valla.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45540606A69B
+	for <linux-remoteproc@vger.kernel.org>; Mon,  7 Dec 2026 14:58:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45540606A69B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=X2vUGPJz;
-	dkim=pass (1024-bit key, unprotected) header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=TmK+VOn9
-ARC-Seal: i=1; cv=none; a=rsa-sha256; d=outgoing.instance-europe-west4-c9nw.prod.antispam.mailspamprotection.com; s=arckey; t=1796652096;
-	 b=C1SLhCyWDqRybCqEjigbG3NWXhDw+XCPajwpYOyDkgqD0BQWqrzEpN/su9tyxhAVjdhYER6XR0
-	  Dg8ytNUJaA12lBlO6yYVCA9E8y/36Ys1tjWrzRlFeJtsNRfexLfkMdhMrxmvvsxwNv/at6ACPz
-	  /b6SdLPy8h4k0vC11X2phyIRQ6lhITfPIj6MDllLFij22cCjpsqb7Vv7LASyjKpNjTnX/H+QjI
-	  ZQGWUjtf1/gg2Y4IoZ87KpijKmV7HkmQ5DEdFFuNdB3TGHMuayspPABgc7a75iF0rVJsTKFDIp
-	  rII164Qjthd99bNII424GObT3nXEM4hBtQBMTLcWFiyEHg==;
-ARC-Authentication-Results: i=1; outgoing.instance-europe-west4-c9nw.prod.antispam.mailspamprotection.com; smtp.remote-ip=35.214.173.214;
-	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
-	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
-	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
-	arc=none
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed; d=outgoing.instance-europe-west4-c9nw.prod.antispam.mailspamprotection.com; s=arckey; t=1796652096;
-	bh=Nhw5m2b7SHpt4ntNP1sQ2ynwaeTD1jJNvM3G5wX9dks=;
-	h=Message-ID:Date:References:In-Reply-To:Cc:To:From:Subject:
-	  Content-Transfer-Encoding:Content-Type:MIME-Version:DKIM-Signature:
-	  DKIM-Signature;
-	b=B0uWN4h/IZRDxWSzQCZtkGqXTc09dikkg+4etK8pNWZ2aFXOU605DXOdm2pqO2y4wPuIMfLpM0
-	  jQ7UA8Vsr7+5NWW3DNhmKSRyt/m2lU5GjXmd93UtaCYsqRKU+NHB3RoGI7flDyHnAaH/gL1RCv
-	  JfntctsH0IQJPeF1djXz/xAWNJoOZ7bp27RElY/GyJnue0/WDz9ZFQTqpoHamlwuqmm6DGhWFi
-	  xUHAiBMKN+guPTm6R3BlqieF3xbShsxvGjIY+iAwvjgr/gHpZ0vGKpM9q5UEldoaApbk775xzE
-	  YKWDbrbXGLXxL8GdS/gM5Lpp38Vq7WA7f4+o59h39mTmCg==;
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=antispam.mailspamprotection.com; s=default; h=CFBL-Feedback-ID:CFBL-Address
-	:Message-Id:Date:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Reply-To:List-Unsubscribe;
-	bh=PP9O3nzM7zMK2/d6+zDeUMbdj0DK50QPhz4YhNBLI/Q=; b=X2vUGPJzz9om5lHS3B6lm/OcXr
-	P018Q9/X+zu6G68godeOKGmnq5mjx9pb8h0+fH6/oyYarL91rbCwoohtQdKToffuwffbx+SGBXySt
-	kUzjhXChQOJu+JTqHmNvVCxDRdk0WrGwLssvT/rJIJ/Ia0hSPOw+nVThcJ0JsgNLy4lY=;
-Received: from 214.173.214.35.bc.googleusercontent.com ([35.214.173.214] helo=esm19.siteground.biz)
-	by instance-europe-west4-c9nw.prod.antispam.mailspamprotection.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <francesco@valla.it>)
-	id 1xaZHU-00000007Eqb-2mnP;
-	Mon, 07 Dec 2026 14:01:29 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=valla.it;
-	s=default; h=Date:Cc:To:From:Subject:list-help:list-unsubscribe:
-	list-subscribe:list-post:list-owner:list-archive;
-	bh=PP9O3nzM7zMK2/d6+zDeUMbdj0DK50QPhz4YhNBLI/Q=; b=TmK+VOn9T2SZdgf5ZsW9eueHkr
-	Qvi9+aWVufvS5Mr2JsgiH6EiD9hOJf8mWH+wyNy0iV4+pEVqHwe6Lak4Vq+01lDsN29IfA8+WvwO5
-	u0wtq78cvOJWD73qXZHgrpjv8OXod6CbI/ymecvSCaNdWoO5BQ4QOtaeWQG7h4X+/7mk=;
-Received: from [79.28.115.6] (port=62621 helo=[10.0.0.1])
-	by esm19.siteground.biz with essmtpa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <francesco@valla.it>)
-	id 1xaZHP-00000000HKf-3cbk;
-	Mon, 07 Dec 2026 14:01:23 +0000
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=er+pQrkk
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f041f88577so19955565ad.1
+        for <linux-remoteproc@vger.kernel.org>; Mon, 07 Dec 2026 06:58:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796655528; x=1797260328; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RtLoNHgVpvX57J92bMOyhXvf/Spr0dzmiYI4ShWM+fA=;
+        b=er+pQrkkmnEAyqWGsjw+fpw0bM+VW0UY8oySw0wOqQVHbECNQDeNMgZZAm8hNe1V/Z
+         HmwyotH6UzDHFjvxXDd5oLpXPR/+S+WYG74eoxb+uDQf0kL6EypTvv+OKAza1+vDo7Kg
+         jZikT5jzIcQsxvTsJFo1LWtqBiHdmDmgXuQzU1eZRfRUttdGZSs5me0Af6H4WYssms9x
+         RVyWAC+LT1zULAFpAN+WADayTNrNg4PaaClyM1ehhZHO9QOH775258Lr3LFE/ZsEVSI6
+         fLLH8LPZblxC6IDzX2RQQHIAA9SgGFHoFLL4KqFt8WCtcV4Kfn3uOPP9/3zCgwN97pUD
+         /QEg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796655528; x=1797260328;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RtLoNHgVpvX57J92bMOyhXvf/Spr0dzmiYI4ShWM+fA=;
+        b=mE3L7UVBYASOe/NrOpXJ7OyawNkYLbLaFih/O3GoJPq2jfg+4FXJl2wYOxvXDFtisx
+         pNgTeNNpO3eD63LKb8HnHKe4avXvZK782+nYY2SCbx9uSaIQojzBYrmjxyY5Ris2awad
+         RSCId82sMo0dUZDh3EcolbPB+ss8EuI8U6RL2/R9gRk7qlCynATYXDFOK+wCe+QxogAb
+         VzTnzpPbPTkooat/vg5julz4KV8BDIvTHIKDrf9gBL4bjAln0KK0cJcgPY9KFeQC0oCy
+         tprbQHpOgpfWuz2HlIwHSm77laGXnpwOqjp6qEUDrOLvaXgG3ez8XGLMEhVkG3Qo9seF
+         v0aQ==
+X-Forwarded-Encrypted: i=1; AL+hErHzyJMYobVmA0jkRCoZzMKsHp9PuNgevsZjJhXlfvNCjmdXg1QTwl8bsq1m66Hd/zqB7ZIKdVpeFnhZkip0KAXF@vger.kernel.org
+X-Gm-Message-State: AB4q+uEOLYvNVgWLGx3VnLIo72F8vGk4SVEAiwe/chwrmRI2hECccxoT
+	6tKdmJ3j7lIt5+m3y2BiOGczpITWl2Xc7V0eOjTkiJjMC2PKc6cJXb69iCPTsuwg3nw=
+X-Gm-Gg: AZFdTZdsojY5fP0JJ2pZZdioFCTyUDVe0KLOKtSa11UcffoZOFAbJx7v3lr2cYdSZbe
+	OzKzVNjdk9g+HJM/7sZkX0AJdEs2+zM326XiKDLpzziEKk2iBySZ35hmLZ8yopG4CfHJJ0W5GKe
+	7GDmHGSWgtCkr7lb4H5+ucLxTVBEz+acWrKjlW+ujJcmXVrYs+95AfYeaA0OXYZEQYlBeA7Gzqc
+	7SYTfKD1G88vT9S9d596MvDhGGgjov0Icat1VEsvc0pz8MjpSn7nInTfrW+m+ImVenQEzVb+HYj
+	0aUKcjZRgEbqTY6p71dLEnn0o3N3fQniLqXr6qNPkkx5D9iavPw8ijDE0/7TbQuMLzUuUL+udwd
+	6jxdG+a2JZLApiglMIed0o0VJQDnk8TCkXG7ilNHTAs/WrGnz3RBsOXuSuee3mkEBOEtwmOcWgf
+	YrHNf4MvaHM1dQAhlHGbwoGK91AAKSg1/HyorGha2brO3VKgWpkDV7L+R65rd9hOXVSD8wVCj0Q
+	8AZAY18rqhqXv3fovTYFHaJpbCSvrzE1Ps2Np92bNoNQQVfXXSVSeTUcegyQDcBBUlg15hldLi3
+	TWrS+fwzve2Il7D4dGYY9aVRlNTIb18=
+X-Received: by 2002:a17:902:e5c2:b0:2ed:790:b8f8 with SMTP id d9443c01a7336-2f1b9ec75afmr110885085ad.2.1796655528305;
+        Mon, 07 Dec 2026 06:58:48 -0800 (PST)
+Received: from p14s ([2604:3d09:148c:c800:b830:fd4c:1e50:d4f7])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7941c5dsm51717895ad.54.2026.12.07.06.58.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 06:58:47 -0800 (PST)
+Date: Mon, 7 Dec 2026 08:58:45 -0600
+From: Mathieu Poirier <mathieu.poirier@linaro.org>
+To: Chrispine Tinega <dev@chrispinetinega.com>, b-padhi@ti.com, afd@ti.com
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	linux-remoteproc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Francesco Valla <francesco@valla.it>
+Subject: Re: [PATCH v3 0/2] remoteproc: k3: Recover a crashed remote core
+Message-ID: <axbJpfTXcNcAUSIE@p14s>
+References: <20261122221755.88160-1-dev@chrispinetinega.com>
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -94,61 +97,66 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] remoteproc: k3-r5: Fix integer overflow in SRAM
- address translation
-From: Francesco Valla <francesco@valla.it>
-To: Atul Akella <atul.akella@gmail.com>
-Cc: andersson@kernel.org, mathieu.poirier@linaro.org, s-anna@ti.com, 
- b-padhi@ti.com, linux-remoteproc@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261202185552.75-1-atul.akella@gmail.com>
-References: <20261202185552.75-1-atul.akella@gmail.com>
-Date: Mon, 07 Dec 2026 15:01:15 +0100
-Message-Id: <179665207580.333420.11217753279034588357.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=512; i=francesco@valla.it;
- h=from:subject:message-id; bh=Nhw5m2b7SHpt4ntNP1sQ2ynwaeTD1jJNvM3G5wX9dks=;
- b=owGbwMvMwCX2aH1OUIzHTgbG02pJDNlie/RSlHqa5u/4vEI/64DmWluWWtHOnyFSHlvm+DpLV
- j9W6ZzSUcrCIMbFICumyBKy7sa9PXPNv6VtYHwEM4eVCWQIAxenAEzk7V1Ghll1p3ljq0rvsz6f
- unxy+1KbUO5Tlydazo+6ZfU7K3nR/hZGhnuBDM9qelIuHFu2f4kI/+pXO285Z/eYVRUYb9vhdq6
- tnh0A
-X-Developer-Key: i=francesco@valla.it; a=openpgp;
- fpr=CC70CBC9AA13257C6CCED8669601767CA07CA0EA
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - esm19.siteground.biz
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - valla.it
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-SGantispam-id: a1dd3cadea7f61c0053a364c2b41113c
-X-AntiAbuse: ID - a1dd3cadea7f61c0053a364c2b41113c
-AntiSpam-DLS: false
-AntiSpam-DLSP: 
-AntiSpam-DLSRS: 
-AntiSpam-TS: 1.0
-CFBL-Address: feedback@antispam.mailspamprotection.com; report=arf
-CFBL-Feedback-ID: 1xaZHU-00000007Eqb-2mnP-feedback@antispam.mailspamprotection.com
-Authentication-Results: outgoing.instance-europe-west4-c9nw.prod.antispam.mailspamprotection.com;
-	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
-	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
-	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
-	arc=none
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261122221755.88160-1-dev@chrispinetinega.com>
 
-On Thu, 03 Dec 2026 00:25:51 +0530, Atul Akella <atul.akella@gmail.com> wrote:
-> The SRAM address translation path in k3_r5_rproc_da_to_va()
-> checks the requested range using da + len. This addition can
-> overflow, allowing an out of bounds range to pass the check.
+Heads-up to the TI brigade, I will merge this set later this week.
+
+On Mon, Nov 23, 2026 at 01:17:52AM +0300, Chrispine Tinega wrote:
+> A K3 remote core can tell Linux it has crashed by sending RP_MBOX_CRASH,
+> but the K3 drivers only log it. Nothing reaches the remoteproc core, so
+> the crash is not counted and recovery never runs. The core stays halted
+> until the next boot, with its rpmsg channels dead.
 > 
-> The offset is also stored in a u32, which can truncate the
-> difference when da is greater than the 32bit device address.
+> Patch 1 reports the crash with rproc_report_crash() when the core is
+> RPROC_RUNNING, and keeps logging it otherwise. This applies to every K3
+> remote that uses the common mailbox callback, while leaving IPC-only
+> cores and the probe window untouched.
 > 
-> [...]
-
-Reviewed-by: Francesco Valla <francesco@valla.it>
-
--- 
-Francesco Valla <francesco@valla.it>
+> Patch 2 enables recovery on the M4F when Linux booted it. Its stop is a
+> plain reset, so recovery does not need the crashed core to answer. In
+> IPC-only mode recovery stays disabled, because it would boot the
+> firmware Linux has, which need not be the one started before Linux.
+> The R5F and DSP drivers keep recovery disabled. A crashed core there
+> moves to RPROC_CRASHED, and can be stopped and started again through
+> sysfs. On the R5F, recovery itself would not restart the core yet: the
+> reset it needs is applied in unprepare(), which recovery does not call.
+> 
+> Tested on an AM625 board (BLIIoT BL350) running TI's 6.12 kernel with
+> the equivalent change. The M4F runs Zephyr, whose fatal-error handler
+> sends RP_MBOX_CRASH. After a forced fault, recovery reset and rebooted
+> the M4F in 71 ms, and Linux kept running. Mainline's M4F stop is the
+> same plain reset that this test used for a crashed core. The Zephyr
+> side is https://github.com/zephyrproject-rtos/zephyr/pull/125770.
+> 
+> Changes in v3:
+> - Patch 1: report the crash only when rproc->state == RPROC_RUNNING, and
+>   keep logging it otherwise, so IPC-only cores can still detach cleanly
+>   and a crash queued during probe cannot outlive a failed probe.
+>   (Sashiko review, pointed out by Francesco)
+> - Patch 2: unchanged.
+> - Rebased onto rproc-next.
+> 
+> Changes in v2:
+> - Patch 1: drop the duplicate crash print, and note the R5F limit in
+>   the commit message. (Francesco)
+> - Patch 2: keep recovery disabled in IPC-only mode. (Francesco)
+> - Rebased onto rproc-next.
+> 
+> v2: https://lore.kernel.org/all/20261116184146.1897281-1-dev@chrispinetinega.com/
+> v1: https://lore.kernel.org/all/20261109054830.42715-1-dev@chrispinetinega.com/
+> 
+> Chrispine Tinega (2):
+>   remoteproc: k3: Report a remote crash to the remoteproc core
+>   remoteproc: k3-m4: Enable crash recovery for a core Linux booted
+> 
+>  drivers/remoteproc/ti_k3_common.c        | 12 +++++++++---
+>  drivers/remoteproc/ti_k3_m4_remoteproc.c |  6 +++++-
+>  2 files changed, 14 insertions(+), 4 deletions(-)
+> 
+> 
+> base-commit: f39ba58941efa63e6c7d10d53d183d6077524bdb
+> -- 
+> 2.53.0
+> 
