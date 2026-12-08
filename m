@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796742274;
-	b=SvAWFWnV4sEw7nwgD+bTKd3F7f02EHYNaU9ij+vvinGoEnjkHzA3IS9QofM6DtizcEXL
-	 VbylwTTaosJzFfrg89P+sCmq+/9FhrzM8wouCktnCQv4hpFiFswxK63uShg9QawHOofIK
-	 YN06XFF3WNxxHwWOjFqZInyRQzq8KeKOnEhZt0/CLbChoB4smgoKF3EyhCsUptGAcydHo
-	 0nPLHTLZq0rMbom2KllaXj37+Z7WD2ucYXmgSIG0Z0+775HmGNH6blIhiF20CNvsMMYHw
-	 iODyOvpSMYnnFN6uSf9jWjlEWImRtByjOOjy5YKiSvTRvvhEAocLKpC8E4Ye8z3d6pg==
+	t=1796742590;
+	b=H4ts2KPdYagmf8ylmyK+7WlgRfEmbthi6BtKGTowlEC/Ionl07Y69QVbKvlp7vvBR/jt
+	 ALsy2ZijFI5naevDSea3Gvk3iRk2S53vAcaBBLOb5qL/uxa/KiAHvU1Pg8IifYrzJnhwZ
+	 tSxczbd9eDKFCqDSYGr4tu/riAkPODyweHQ6snCw0CG3NrLoyw15DpWQsx72F886GbW/a
+	 1fqa1p2abTtZvH6lAaHYiPCUSAveiZjioc+wdfxppa5ALXDhm7JUFaO8QfN17la5BsC01
+	 I8Ihez866WXHkNOOAtCf/0OTJf98kqJD+jRVxF05SD5zF40tLI0vU5ES7pazJtfpCMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796742274;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796742590;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=ytj8d7jDF6N94mVvBQBdZjiyXjqKK8eONHGMMa3HzLY=;
-	b=yseK1Zku1jW/g7G3krexUyFaRKVsM1vlil6DXS6ClDHOIJxNvK1E1AsEuypY4KMIbm+o
-	 ZNf+7RonZ3hn8QnCmthXEWTapMEu1KtNqBhU/qbxZ0I5zfMTSKVh6Uq+BdbkOHj3GSr5T
-	 kFMKSI85CU9ExPztscLtrGXWxVfF3d9EXK3G/IsrLRT8uLOZCTDULsmv+nh3/tTIIcw1u
-	 RFgtS6r0L9Oa2x1zz/cbpCwJR//9gcfw3N2ITQCyPTXGH6nqMqsnK22T74fCjY6PIMi2M
-	 Oxkazy2sa7afj5fxgmyh3FoEqMup/Ed+ZgJHYW/rSO1tVUs14F6Vfj2VD05VJKOoTNg==
+	bh=gizBd0bNZLitM5OZwALzGPjEZ0cQ4neCXoxaslax5kQ=;
+	b=va+1uSesczd8dsM75gAS/f0/Nul8M24Ga5wFgDOqYfgLBtsO7XwtdWy8eTmp2INUXAtT
+	 OGKP8DybcmziNBmY0/N17P5fXwEjvMrqOGXebIhAwKMuCxzvzOKpz2b31hVceRhWwTI6P
+	 DBDvHosWGp6CjrcwjckTy2M4XzgTL1cONAXSBW4o519qAKkHE8AQkWiH/+XeK8CQ8aNbn
+	 WQpuuqkDniXZ9774j1PnjdKO6ijFX5x+fCY+uoC/zM4qq1c+j6k4Q4W4v9dbOxpUNawIw
+	 VLnKXEw1cagORFd0gHgccfQmeH33F+KlxfIPTk6AY07b/eqMtgoXk2UB7lweQXwO74w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=eYsMoby2;
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=w8JKlJAC;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C0CD606A31D
-	for <linux-remoteproc@vger.kernel.org>; Tue,  8 Dec 2026 15:04:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C0CD606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96234606A32D
+	for <linux-remoteproc@vger.kernel.org>; Tue,  8 Dec 2026 15:09:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96234606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=eYsMoby2
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8b271e573adso2184734b3a.2
-        for <linux-remoteproc@vger.kernel.org>; Tue, 08 Dec 2026 07:04:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=w8JKlJAC
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b5489c6b26so2645755a91.2
+        for <linux-remoteproc@vger.kernel.org>; Tue, 08 Dec 2026 07:09:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796742273; x=1797347073; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796742589; x=1797347389; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=ytj8d7jDF6N94mVvBQBdZjiyXjqKK8eONHGMMa3HzLY=;
-        b=eYsMoby24GRwijnIwEVNQRM5Kl7CcsGgCzjj0jvbuOLzBFYKihWXodILCR7wE11oVr
-         ctzRBTjJrhLbCpeGaauDHL6+HKF2mIjNkYmG7/9Qd85mYowYLiQYiXP1lFl9AckPX8eQ
-         ESZzFqjlN6p6DebqZCzTP36X4q3UAOLeE7mJV3BleReHl+aURGj6irfo6ceH3+t4bvZs
-         OaC3HsWQIB7OKITsbWbZHljrLANpsVoxkFI7c4xSKgzsp/n49TEaLnc2+89/MxZGo00i
-         eXwq4mYiKS2g52RXiw4bEpGUUtNkAVLmssJnfjUdg9vlqK62G/JQ39dt5LlbQIQzOGMQ
-         aX4w==
+        bh=gizBd0bNZLitM5OZwALzGPjEZ0cQ4neCXoxaslax5kQ=;
+        b=w8JKlJACkAJ//zWpe5P1O1Cdx4JCtUHIr8Tb6zldBWrAkcaByEsYkczBeKq29iTvjA
+         OpThe3HPZ1u6OK1e1hzsMtFX/dB8uml3bp3Hw+QMjCNoYM+88dVnZcF9UVXuCWqS+paR
+         1T+0WpDoHjgeK0UJDjBhK7BOG/1Kakkn2wsY6g1SJGagJB2zaQekDpFj0PSn5j9P480I
+         tzCAVBgEf00zuESZqESfzBwk67+YdPR/2AAe5//0OHo9ZvDLffbFNTAl6CA8j6wEZMWr
+         JXXZnF+JqV0C5YrsXbuYPoDZziBfAC+hqQDrz76eYekrWwNZhDXjfLN9pacqUV+XvRQ3
+         QgWw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796742273; x=1797347073;
+        d=1e100.net; s=20260707; t=1796742589; x=1797347389;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ytj8d7jDF6N94mVvBQBdZjiyXjqKK8eONHGMMa3HzLY=;
-        b=kEcDmRPAgKY4vVJ0w4InGsVZbPum0OEDVVu/H3MhKqGTarNqodfYO4xdQBT0i6KLee
-         xnKW576Q4fDh5AZjumYzq/IuyaQUUV4PyR5YyTN7CxPbjk/m0WNheine3SvyKh6EnuQm
-         k/ZuW087e/tDuhABsVPioy7wFA58g/vAFljRbt9MnAyR8tdkLheQjFJfieqJI56Y/yVb
-         WC5umoAdBkK56mpN/FY+pSXFfBkvqDib/NDGSOMk7PSJ2TA69181LoPQcmhloDGH0/Ui
-         zB40KVp+ENmCBrDCwfAcFrFaXmke6NfNsvxMbWvkuORGg84BnU1ScNf+zbw9nsCvZ4Nt
-         2ayw==
-X-Forwarded-Encrypted: i=1; AL+hErHnlo8L687P30JaGw9nN3lGIp2sTmsNzXX6X08O2PU/uDoup+tm81WfWJwemw6SVo9LaGR1ziqBrYQlr4cU/XLB@vger.kernel.org
-X-Gm-Message-State: APuU4Z9BncS2pLh6seB9FisvrV5hC+DqpsYWG97WqyQfKPl+PdkJf+c2
-	6F0sOTQpwCxaEw/klGvsOtdFeTFQq1Yc4JzX9bDwcMy2D1QHi4xd/yDZPP0n4OPF1EKb/pp6Yr6
-	UZyca
-X-Gm-Gg: AZFdTZcdy89seNLyPZ7NO2oZ+VHXEQh+B+ezog3ZxhcX18tdHQ2cN0VXHIeHi/if5CU
-	umQEPF8vUB9f0KUYt8WN8KaQsq9Q3qjF9FuBWxA+Ye3LV3oRFB4N4vE28rdGAMDtgGc5CgHsi31
-	Rq21p9LuXlAyrxi3QjfphpqFAQmQ1ilTUK2/Pv5whenYgoBuSu14p7XIt6CspwcZggOMd3HclJ2
-	EkQbbkLOgMjBL0LnIPbNNalv49wVRqCOP7jPm9NFNTmzHkyTmxZ0RI31VvLomQUV4q/Zx1qngnl
-	SdAvRme1xtABIXQN9CHn3L31gvQR2WbS1qysgW/moF9L4HwsmYEwmsr0qq0hA3n/WPE53LSLuL9
-	FTt6WCMcpzFj/CinhlMUxHKmA8XBIAmbUzCOTMvONEtu01qs+i4hvJQFQ1bhVx/XcROiOzr4aKs
-	1KsUOEI+nflRXBrkmnomM1EBBS6dyJZt92skFlVazaHX2SFzrw1BKJuNTa8gtKKHHiabPAvAX9w
-	13hwKFSkXvHFLqUxpEUewgYOGhliZzV3bVEv0zHxodbm3Qp0Fn0NMkCGpjBoPoXbACqSLWQWewP
-	J27C7mNsbSsg82ULam8NFCKrUxbYzZcJoDYf21vHE42STeQZ2tQ=
-X-Received: by 2002:a05:6a00:230a:b0:8e1:533a:7864 with SMTP id d2e1a72fcca58-8e1533a79acmr7281436b3a.40.1796742272615;
-        Tue, 08 Dec 2026 07:04:32 -0800 (PST)
+        bh=gizBd0bNZLitM5OZwALzGPjEZ0cQ4neCXoxaslax5kQ=;
+        b=xW4fOCTjwpbtmGnwBbiOr+/1g0qZursOMqL8J9GCaa5auesxsLelvWEqnqC71iuiJ/
+         eqgVhIsjBQjut5ZMq75UocAo9C2n+NOV6Dfz3/sTUAVBrKZ+yuumfrZSchM0iJzOccht
+         5cdz5RQNqMSf260YYcfAP7YorZS9ilnuDujcoL5GlHngFnTaESTX3cSjILCLes2adNhK
+         4GcGYnP0aYblb2YoU4DEEW2OCqnsrK9lPAIagtY/cUvB7fmUc7yjr4NK2ewXqe7rRzfe
+         NGpADKTuQYDM9PKVA+lihYqCZvXrSNcZkpJ6cPxOoZLuxnNGvDr24uT0m8J60EIP+d3U
+         BYVA==
+X-Forwarded-Encrypted: i=1; AL+hErFF7BKG05IgpZSxzwK2UzJZ3QWLjoJfGbnsQeLdML0U9yq5jduhEDrSRzDiApLj/IVJkYOyWrBD91St6O3rphwo@vger.kernel.org
+X-Gm-Message-State: AB4q+uFK8zWl8UJCtuDWjjYvpI6rEJ7WClT2XVlxjs9Lm3k4RhTPmARH
+	ydT+wN9r+BKTHil6XwnS7VoET0FcPAjffOfZSr4+MOLcJ7NAEC+4yp17R1F7rbk8smo=
+X-Gm-Gg: AZFdTZffKD3zqc7SPBWpY7mXPmEJc1rHfbzoDYaHJTu2wy8TichANVMIONIh19mwFAL
+	vZ5tkVoVomZN/V14uRGRXmfbnLLsM1Dj1MP1nvijy6++AAnHTymuqS6Uu+WyDVAghC4+AoE5RRH
+	1waTXvS6YWNfR4C46Bj9LRDtV2kEjfqaIYyHJdnS2CjK3vAQXd6mBI/N3KTfW8K7AZq4Q/hmu5S
+	Dk/VOFsFaFkqLv13rHxI7UvLgBj0S4+L9dyZrtXbfnxFPVy9UXboKJOKgH/3y6bfOy1p1/slpae
+	EWUzBKEfDGFo8wPGw66Nw/W+85x7sBYpe+YI5DHk0qeqvNO9sbxW9Co4I9edfn5ii3dyJevDzWU
+	glh5zdsxLl4vRRvGBLb6fHLo27vPG41bT615h7HObSgE0yTi06KjWM4AoKzsLhOhlIodB8IeLnQ
+	u/eP5dlJB2p7HduBOh5WeZhEBfe0cHMvXMEflzABHhpOV/pi7xnSmMXNUV5fbc5NnKWxREXc3Mf
+	Ufl4wHOFYEwGq3ZyJBlcR+SkqGcE5XM6/96+xQ2xEWTs8SJJPk4/IpdsYbq1+lNJIo4Jev8AtNJ
+	O02FTXhG3ggkW1QqS7ECp+a/ggKTkQ==
+X-Received: by 2002:a17:90b:3806:b0:3b3:af8e:ea8d with SMTP id 98e67ed59e1d1-3b5e064d510mr13315775a91.39.1796742588727;
+        Tue, 08 Dec 2026 07:09:48 -0800 (PST)
 Received: from p14s ([2604:3d09:148c:c800:3cc0:305:3786:f7bb])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e1341ef1d2sm4479727b3a.8.2026.12.08.07.04.31
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce150ccc28fsm3628856a12.18.2026.12.08.07.09.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 07:04:32 -0800 (PST)
-Date: Tue, 8 Dec 2026 09:04:29 -0600
+        Tue, 08 Dec 2026 07:09:48 -0800 (PST)
+Date: Tue, 8 Dec 2026 09:09:46 -0600
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
-To: Chrispine Tinega <dev@chrispinetinega.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	linux-remoteproc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Francesco Valla <francesco@valla.it>
-Subject: Re: [PATCH v3 0/2] remoteproc: k3: Recover a crashed remote core
-Message-ID: <axgcffsnh5lsySLk@p14s>
-References: <20261122221755.88160-1-dev@chrispinetinega.com>
+To: Yonghao Zhang <hyz3367@gmail.com>
+Cc: andersson@kernel.org, linux-remoteproc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 3/4] remoteproc: core: Guard against a missing stop()
+ in the attach unwind
+Message-ID: <axgdukNX2yZ5cVt0@p14s>
+References: <20261124071409.972-1-hyz3367@gmail.com>
+ <20261124071409.972-4-hyz3367@gmail.com>
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -100,68 +100,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261122221755.88160-1-dev@chrispinetinega.com>
+In-Reply-To: <20261124071409.972-4-hyz3367@gmail.com>
 
-On Mon, Nov 23, 2026 at 01:17:52AM +0300, Chrispine Tinega wrote:
-> A K3 remote core can tell Linux it has crashed by sending RP_MBOX_CRASH,
-> but the K3 drivers only log it. Nothing reaches the remoteproc core, so
-> the crash is not counted and recovery never runs. The core stays halted
-> until the next boot, with its rpmsg channels dead.
+On Tue, Nov 24, 2026 at 03:14:08PM +0800, Yonghao Zhang wrote:
+> When the subdevice registration fails after a successful ops->attach(),
+> __rproc_attach() unrolls with an unconditional ops->stop() call: an
+> implementation without stop() turns that error path into a NULL
+> dereference.
 > 
-> Patch 1 reports the crash with rproc_report_crash() when the core is
-> RPROC_RUNNING, and keeps logging it otherwise. This applies to every K3
-> remote that uses the common mailbox callback, while leaving IPC-only
-> cores and the probe window untouched.
+> An attach-only implementation, such as commit 1168af40b1ad ("remoteproc:
+> k3-r5: Add support for IPC-only mode for all R5Fs"), has no stop() and
+> can reach that path.  Skip the rollback call when there is no stop():
+> with nothing to roll the attach back with, the processor stays running
+> and the failure is reported by the attach attempt itself.
 > 
-> Patch 2 enables recovery on the M4F when Linux booted it. Its stop is a
-> plain reset, so recovery does not need the crashed core to answer. In
-> IPC-only mode recovery stays disabled, because it would boot the
-> firmware Linux has, which need not be the one started before Linux.
-> The R5F and DSP drivers keep recovery disabled. A crashed core there
-> moves to RPROC_CRASHED, and can be stopped and started again through
-> sysfs. On the R5F, recovery itself would not restart the core yet: the
-> reset it needs is applied in unprepare(), which recovery does not call.
+> Fixes: d848a4819d85 ("remoteproc: Introducing function rproc_attach()")
+> Signed-off-by: Yonghao Zhang <hyz3367@gmail.com>
+> ---
+>  drivers/remoteproc/remoteproc_core.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
 > 
-> Tested on an AM625 board (BLIIoT BL350) running TI's 6.12 kernel with
-> the equivalent change. The M4F runs Zephyr, whose fatal-error handler
-> sends RP_MBOX_CRASH. After a forced fault, recovery reset and rebooted
-> the M4F in 71 ms, and Linux kept running. Mainline's M4F stop is the
-> same plain reset that this test used for a crashed core. The Zephyr
-> side is https://github.com/zephyrproject-rtos/zephyr/pull/125770.
-> 
-> Changes in v3:
-> - Patch 1: report the crash only when rproc->state == RPROC_RUNNING, and
->   keep logging it otherwise, so IPC-only cores can still detach cleanly
->   and a crash queued during probe cannot outlive a failed probe.
->   (Sashiko review, pointed out by Francesco)
-> - Patch 2: unchanged.
-> - Rebased onto rproc-next.
-> 
-> Changes in v2:
-> - Patch 1: drop the duplicate crash print, and note the R5F limit in
->   the commit message. (Francesco)
-> - Patch 2: keep recovery disabled in IPC-only mode. (Francesco)
-> - Rebased onto rproc-next.
-> 
-> v2: https://lore.kernel.org/all/20261116184146.1897281-1-dev@chrispinetinega.com/
-> v1: https://lore.kernel.org/all/20261109054830.42715-1-dev@chrispinetinega.com/
-> 
-> Chrispine Tinega (2):
->   remoteproc: k3: Report a remote crash to the remoteproc core
->   remoteproc: k3-m4: Enable crash recovery for a core Linux booted
-> 
->  drivers/remoteproc/ti_k3_common.c        | 12 +++++++++---
->  drivers/remoteproc/ti_k3_m4_remoteproc.c |  6 +++++-
->  2 files changed, 14 insertions(+), 4 deletions(-)
->
+> diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/remoteproc_core.c
+> index e44b45510b4e..8c3fc85b8f04 100644
+> --- a/drivers/remoteproc/remoteproc_core.c
+> +++ b/drivers/remoteproc/remoteproc_core.c
+> @@ -1357,7 +1357,10 @@ static int __rproc_attach(struct rproc *rproc)
+>  	if (ret) {
+>  		dev_err(dev, "failed to probe subdevices for %s: %d\n",
+>  			rproc->name, ret);
+> -		goto stop_rproc;
+> +		if (rproc->ops->stop)
+> +			goto stop_rproc;
+> +		dev_err(dev, "can't roll %s back: no stop()\n", rproc->name);
 
-Applied.
+Please remove this error message.
 
-Thanks,
-Mathieu
- 
-> 
-> base-commit: f39ba58941efa63e6c7d10d53d183d6077524bdb
+> +		goto unprepare_subdevices;
+>  	}
+>  
+>  	rproc->state = RPROC_ATTACHED;
 > -- 
-> 2.53.0
+> 2.34.1
 > 
