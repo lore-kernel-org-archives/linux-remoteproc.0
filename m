@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740286;
-	b=zeIWc7pL30RuZXGRoar1WOdPyUfE8Z9Pz4ItZ4cTRHr6DX0KIlVFmrnzDpgvj2x4wbwj
-	 xmV3KJ+XHu0CNzgyPkJ+sTGamQ8+PBrnnz89a8tetdpOhH4WgwpbyoAG25HShWCqq+f1T
-	 wvjIZOP9Z4HVeif9QthvAo1fp2Z8qFqJ3kOfkSRnnFtkTbiw+aqoi9Bf9524ivU/Bpz6O
-	 B+nL4gpmnsYVIhxcD6EviID69DB8203z//295vEI5uN01ZzQ4otQpWvnecSl+eCBtDwvc
-	 kk2S8Vm+VKc9ML/tHSdUbMmUsIZ9Tab30CNADgAodOsb3LE5ET3U/rhWOcPTuthc8NQ==
+	t=1796742274;
+	b=SvAWFWnV4sEw7nwgD+bTKd3F7f02EHYNaU9ij+vvinGoEnjkHzA3IS9QofM6DtizcEXL
+	 VbylwTTaosJzFfrg89P+sCmq+/9FhrzM8wouCktnCQv4hpFiFswxK63uShg9QawHOofIK
+	 YN06XFF3WNxxHwWOjFqZInyRQzq8KeKOnEhZt0/CLbChoB4smgoKF3EyhCsUptGAcydHo
+	 0nPLHTLZq0rMbom2KllaXj37+Z7WD2ucYXmgSIG0Z0+775HmGNH6blIhiF20CNvsMMYHw
+	 iODyOvpSMYnnFN6uSf9jWjlEWImRtByjOOjy5YKiSvTRvvhEAocLKpC8E4Ye8z3d6pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740286;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796742274;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=zTRTTYy/zjoQ33Xu4HAcMZRVY8q8ahd92JH9vUu1obk=;
-	b=RvrZ5F63YzuYpanHVfzweSb9dOdgC5sx4aQV5M14W7i/WOTgJKU/n7ZXURPQeAcqJiDr
-	 RvQnp3q4PkXo8ILOQA79OH8aZoBZcmbZO1IGL85WfsGpdNezSGCJ0FHmNsHOcRX3IUuag
-	 Afc4gCysQOvEn08wlEfec4OaX609O+/J6cpOLF2ItLstKOYM171XbkW93cokPEG5YPM2q
-	 zw+H7MUGS/Mq0cyK/3QGaMkTsAswckkR7skvBDyTXkVRK1ItAL+n2/ExRDkdnRTuPCGfb
-	 5Hm3AkHze3AvKwn3P3YJzpJVIjJ3VoIe/e0xNzMK9h+n4DGTH02jJ6yzhUm97GduRHA==
+	bh=ytj8d7jDF6N94mVvBQBdZjiyXjqKK8eONHGMMa3HzLY=;
+	b=yseK1Zku1jW/g7G3krexUyFaRKVsM1vlil6DXS6ClDHOIJxNvK1E1AsEuypY4KMIbm+o
+	 ZNf+7RonZ3hn8QnCmthXEWTapMEu1KtNqBhU/qbxZ0I5zfMTSKVh6Uq+BdbkOHj3GSr5T
+	 kFMKSI85CU9ExPztscLtrGXWxVfF3d9EXK3G/IsrLRT8uLOZCTDULsmv+nh3/tTIIcw1u
+	 RFgtS6r0L9Oa2x1zz/cbpCwJR//9gcfw3N2ITQCyPTXGH6nqMqsnK22T74fCjY6PIMi2M
+	 Oxkazy2sa7afj5fxgmyh3FoEqMup/Ed+ZgJHYW/rSO1tVUs14F6Vfj2VD05VJKOoTNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="yYnVgBP/";
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=eYsMoby2;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EC1F606A33B
-	for <linux-remoteproc@vger.kernel.org>; Tue,  8 Dec 2026 14:31:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EC1F606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C0CD606A31D
+	for <linux-remoteproc@vger.kernel.org>; Tue,  8 Dec 2026 15:04:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C0CD606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yYnVgBP/
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f041f88577so5078995ad.1
-        for <linux-remoteproc@vger.kernel.org>; Tue, 08 Dec 2026 06:31:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=eYsMoby2
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8b271e573adso2184734b3a.2
+        for <linux-remoteproc@vger.kernel.org>; Tue, 08 Dec 2026 07:04:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796740285; x=1797345085; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796742273; x=1797347073; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=zTRTTYy/zjoQ33Xu4HAcMZRVY8q8ahd92JH9vUu1obk=;
-        b=yYnVgBP/YVBZ+S+yDnk4qqQ9/Q2HPxug3SQq7Gv7vsPMMdxE+EF12Y+D2UzpXoQQoq
-         /Fz9gQGNu8zhx6l2aMfNOdjGNcwijY6KN/mo+ASWU/1aywqeI8GEpnHHk8P8nXKeyWAT
-         dvPTqRVWJeArSDTBv+Z2dhpZofjT1Ya16Gjum0ewyI9ED60QbyJS4vv8m8GBgYX2XEBQ
-         txdSFtfKehfP2ng8oWRCjYX0FJtKlQHvHI15IjBx7iCSpIBPz1e7xVydPU7HnU96cqv6
-         YmqQn9eAx2zDeu7dku8q09C/p7uJdAn1JUqq1asKk+Y1nUQNre4w54z0J+ChxaYZXEoq
-         bV8A==
+        bh=ytj8d7jDF6N94mVvBQBdZjiyXjqKK8eONHGMMa3HzLY=;
+        b=eYsMoby24GRwijnIwEVNQRM5Kl7CcsGgCzjj0jvbuOLzBFYKihWXodILCR7wE11oVr
+         ctzRBTjJrhLbCpeGaauDHL6+HKF2mIjNkYmG7/9Qd85mYowYLiQYiXP1lFl9AckPX8eQ
+         ESZzFqjlN6p6DebqZCzTP36X4q3UAOLeE7mJV3BleReHl+aURGj6irfo6ceH3+t4bvZs
+         OaC3HsWQIB7OKITsbWbZHljrLANpsVoxkFI7c4xSKgzsp/n49TEaLnc2+89/MxZGo00i
+         eXwq4mYiKS2g52RXiw4bEpGUUtNkAVLmssJnfjUdg9vlqK62G/JQ39dt5LlbQIQzOGMQ
+         aX4w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796740285; x=1797345085;
+        d=1e100.net; s=20260707; t=1796742273; x=1797347073;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zTRTTYy/zjoQ33Xu4HAcMZRVY8q8ahd92JH9vUu1obk=;
-        b=VEeJ9bCZmAD3KNuNWkonuBMfHLmU7LEb8VhkgItmIxOAV/UzbvTeeV8PyEadgn23rE
-         ELZmg+/gnbr1KClKgeYotK0UoXKE0ZEuGdxI8ryo7+HkPdN9WnKe2KWlX7xZXb0b5OYP
-         GPyMI/KHZB32zS9rB0FBz1kxIpbeiQk32rGk2D4Af8Xw7LiiQ0gBj66nCgnwuM6P/zWs
-         GfpmmOguJuNlsYVX2BLq66uuaUt9E24krVZsQOleaHa05S07wa7pmVcyXAZHZ9l1T3Iv
-         8Em1fN1f37IO1+yDLR3oY+7AHk8DpaKi4sXnly2Zu+Y0QUBUmV7PbYWMr2GiuL4tMuiK
-         rpvw==
-X-Forwarded-Encrypted: i=1; AL+hErHLgnPgAfEjBHxu8JbIc0FgccecokjjFZrLumHgjXw6IhTCn/rZ37i7RMsyzV4Dqltd5GeDfoXF5ksIK/y0GGvv@vger.kernel.org
-X-Gm-Message-State: AB4q+uG4VBT97IAkJ9X2CcksRBy02NnVkYreoC/co/GC2xO6t1eDlW2s
-	0w2XLWSRhWlT1fViTjI0ODsoArzzxJ4tZlW6H6tV8wW//9rglqteIagNDc1adiZ30Io=
-X-Gm-Gg: AZFdTZfITWJIGWlyIhFTzzoaO5g6hX94r/8J+SvNDl7gZ6Bfzxmx0zyuaqnYxe73IeV
-	bMsixJbE2ctPz3/FrOVNx0ozj/YlNe0YBTnn+wwFSDwcwHnDltLBYH1UHZDKuV3QAn4pRyW0s4E
-	RypoktS4xge1SUgiyMwDDmUgaJG4cDJKPyX6s0qK5yjh9CEl7HYxZJZ1OdpLUz2CvMi2JnetRWt
-	KY4W0PGvM2ImGIXnu3RekWDbstJ1Yi8Can5AlZrLy42px0K4NFH9ZStOmKuQpzml3V2mZzLPHkg
-	E8c8HHqOh2j01xMO6sISRIHZQZyr+mFmS5DqgZUzrlOTxCRbEJR/ekzBoiea78lTdM1wA1Weuuz
-	BlEI6VCemrEB+OMDCZ+JIdh495FwZGwLZ24qIKbFu5boGmoKspZx6K+iID25VEszzdpExuBvYph
-	Qg7vw07Acw5zq5ZRZcrqU7KiDy8vYRxdp4+qGnZ8ix7kIesJLD/et1aJ54C9xt/05aZMzV7QHJ0
-	4RtNDYg9Opcps/DB3cEUSPbkSbXbvGwDGaYSncCmhzNktHKhCOoU5S24bWFvT8rXmJ5kPM5KFXf
-	Gm9zppTu19v5Ksz3IK4bFpoK/2DHAQ==
-X-Received: by 2002:a17:902:e887:b0:2f0:25ea:8fc6 with SMTP id d9443c01a7336-2f1ba15e0fcmr136072615ad.28.1796740284770;
-        Tue, 08 Dec 2026 06:31:24 -0800 (PST)
+        bh=ytj8d7jDF6N94mVvBQBdZjiyXjqKK8eONHGMMa3HzLY=;
+        b=kEcDmRPAgKY4vVJ0w4InGsVZbPum0OEDVVu/H3MhKqGTarNqodfYO4xdQBT0i6KLee
+         xnKW576Q4fDh5AZjumYzq/IuyaQUUV4PyR5YyTN7CxPbjk/m0WNheine3SvyKh6EnuQm
+         k/ZuW087e/tDuhABsVPioy7wFA58g/vAFljRbt9MnAyR8tdkLheQjFJfieqJI56Y/yVb
+         WC5umoAdBkK56mpN/FY+pSXFfBkvqDib/NDGSOMk7PSJ2TA69181LoPQcmhloDGH0/Ui
+         zB40KVp+ENmCBrDCwfAcFrFaXmke6NfNsvxMbWvkuORGg84BnU1ScNf+zbw9nsCvZ4Nt
+         2ayw==
+X-Forwarded-Encrypted: i=1; AL+hErHnlo8L687P30JaGw9nN3lGIp2sTmsNzXX6X08O2PU/uDoup+tm81WfWJwemw6SVo9LaGR1ziqBrYQlr4cU/XLB@vger.kernel.org
+X-Gm-Message-State: APuU4Z9BncS2pLh6seB9FisvrV5hC+DqpsYWG97WqyQfKPl+PdkJf+c2
+	6F0sOTQpwCxaEw/klGvsOtdFeTFQq1Yc4JzX9bDwcMy2D1QHi4xd/yDZPP0n4OPF1EKb/pp6Yr6
+	UZyca
+X-Gm-Gg: AZFdTZcdy89seNLyPZ7NO2oZ+VHXEQh+B+ezog3ZxhcX18tdHQ2cN0VXHIeHi/if5CU
+	umQEPF8vUB9f0KUYt8WN8KaQsq9Q3qjF9FuBWxA+Ye3LV3oRFB4N4vE28rdGAMDtgGc5CgHsi31
+	Rq21p9LuXlAyrxi3QjfphpqFAQmQ1ilTUK2/Pv5whenYgoBuSu14p7XIt6CspwcZggOMd3HclJ2
+	EkQbbkLOgMjBL0LnIPbNNalv49wVRqCOP7jPm9NFNTmzHkyTmxZ0RI31VvLomQUV4q/Zx1qngnl
+	SdAvRme1xtABIXQN9CHn3L31gvQR2WbS1qysgW/moF9L4HwsmYEwmsr0qq0hA3n/WPE53LSLuL9
+	FTt6WCMcpzFj/CinhlMUxHKmA8XBIAmbUzCOTMvONEtu01qs+i4hvJQFQ1bhVx/XcROiOzr4aKs
+	1KsUOEI+nflRXBrkmnomM1EBBS6dyJZt92skFlVazaHX2SFzrw1BKJuNTa8gtKKHHiabPAvAX9w
+	13hwKFSkXvHFLqUxpEUewgYOGhliZzV3bVEv0zHxodbm3Qp0Fn0NMkCGpjBoPoXbACqSLWQWewP
+	J27C7mNsbSsg82ULam8NFCKrUxbYzZcJoDYf21vHE42STeQZ2tQ=
+X-Received: by 2002:a05:6a00:230a:b0:8e1:533a:7864 with SMTP id d2e1a72fcca58-8e1533a79acmr7281436b3a.40.1796742272615;
+        Tue, 08 Dec 2026 07:04:32 -0800 (PST)
 Received: from p14s ([2604:3d09:148c:c800:3cc0:305:3786:f7bb])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b793f321sm69438285ad.46.2026.12.08.06.31.23
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e1341ef1d2sm4479727b3a.8.2026.12.08.07.04.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 06:31:24 -0800 (PST)
-Date: Tue, 8 Dec 2026 08:31:21 -0600
+        Tue, 08 Dec 2026 07:04:32 -0800 (PST)
+Date: Tue, 8 Dec 2026 09:04:29 -0600
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
-To: Weidong Wang <weidongw@illinois.edu>
+To: Chrispine Tinega <dev@chrispinetinega.com>
 Cc: Bjorn Andersson <andersson@kernel.org>,
 	linux-remoteproc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Zijie Zhao <zijie4@illinois.edu>
-Subject: Re: [PATCH] remoteproc: elf_loader: Bound the program header table
-Message-ID: <axgUudkKiLacrouI@p14s>
-References: <20261111-c3-n021-v1-1-17c9151d0245@illinois.edu>
- <20261208061527.1263920-1-weidongw@illinois.edu>
+	Francesco Valla <francesco@valla.it>
+Subject: Re: [PATCH v3 0/2] remoteproc: k3: Recover a crashed remote core
+Message-ID: <axgcffsnh5lsySLk@p14s>
+References: <20261122221755.88160-1-dev@chrispinetinega.com>
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -100,21 +100,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208061527.1263920-1-weidongw@illinois.edu>
+In-Reply-To: <20261122221755.88160-1-dev@chrispinetinega.com>
 
-On Tue, Dec 08, 2026 at 12:15:27AM -0600, Weidong Wang wrote:
-> Hi Bjorn, Mathieu,
+On Mon, Nov 23, 2026 at 01:17:52AM +0300, Chrispine Tinega wrote:
+> A K3 remote core can tell Linux it has crashed by sending RP_MBOX_CRASH,
+> but the K3 drivers only log it. Nothing reaches the remoteproc core, so
+> the crash is not counted and recovery never runs. The core stays halted
+> until the next boot, with its rpmsg channels dead.
 > 
-> Gentle ping on this patch. It still applies to rproc-next.
+> Patch 1 reports the crash with rproc_report_crash() when the core is
+> RPROC_RUNNING, and keeps logging it otherwise. This applies to every K3
+> remote that uses the common mailbox callback, while leaving IPC-only
+> cores and the probe window untouched.
 > 
+> Patch 2 enables recovery on the M4F when Linux booted it. Its stop is a
+> plain reset, so recovery does not need the crashed core to answer. In
+> IPC-only mode recovery stays disabled, because it would boot the
+> firmware Linux has, which need not be the one started before Linux.
+> The R5F and DSP drivers keep recovery disabled. A crashed core there
+> moves to RPROC_CRASHED, and can be stopped and started again through
+> sysfs. On the R5F, recovery itself would not restart the core yet: the
+> reset it needs is applied in unprepare(), which recovery does not call.
+> 
+> Tested on an AM625 board (BLIIoT BL350) running TI's 6.12 kernel with
+> the equivalent change. The M4F runs Zephyr, whose fatal-error handler
+> sends RP_MBOX_CRASH. After a forced fault, recovery reset and rebooted
+> the M4F in 71 ms, and Linux kept running. Mainline's M4F stop is the
+> same plain reset that this test used for a crashed core. The Zephyr
+> side is https://github.com/zephyrproject-rtos/zephyr/pull/125770.
+> 
+> Changes in v3:
+> - Patch 1: report the crash only when rproc->state == RPROC_RUNNING, and
+>   keep logging it otherwise, so IPC-only cores can still detach cleanly
+>   and a crash queued during probe cannot outlive a failed probe.
+>   (Sashiko review, pointed out by Francesco)
+> - Patch 2: unchanged.
+> - Rebased onto rproc-next.
+> 
+> Changes in v2:
+> - Patch 1: drop the duplicate crash print, and note the R5F limit in
+>   the commit message. (Francesco)
+> - Patch 2: keep recovery disabled in IPC-only mode. (Francesco)
+> - Rebased onto rproc-next.
+> 
+> v2: https://lore.kernel.org/all/20261116184146.1897281-1-dev@chrispinetinega.com/
+> v1: https://lore.kernel.org/all/20261109054830.42715-1-dev@chrispinetinega.com/
+> 
+> Chrispine Tinega (2):
+>   remoteproc: k3: Report a remote crash to the remoteproc core
+>   remoteproc: k3-m4: Enable crash recovery for a core Linux booted
+> 
+>  drivers/remoteproc/ti_k3_common.c        | 12 +++++++++---
+>  drivers/remoteproc/ti_k3_m4_remoteproc.c |  6 +++++-
+>  2 files changed, 14 insertions(+), 4 deletions(-)
+>
 
-Thanks for bringing this to my attention, it somehow fell off my radar.  I will
-hopefully get to it by the end of the week.
+Applied.
 
-> The recent fix 05966e0227b4 ("remoteproc: elf_loader: Fix overflow in
-> rproc_elf_load_segments()") checks each segment's data, but not the
-> program header table itself, so the e_phnum headers can still be read
-> past the end of the image.
+Thanks,
+Mathieu
+ 
 > 
-> Thanks,
-> Weidong
+> base-commit: f39ba58941efa63e6c7d10d53d183d6077524bdb
+> -- 
+> 2.53.0
+> 
