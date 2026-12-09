@@ -1,103 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796835686;
-	b=pJ5+1Qojkece6ma8Wd8fR4TNVspwcdHtJcXRVndBWsrf4fYhKuwlK2iDgtV5NFGcOB/p
-	 VZtCs28irgIdQUahW+PkyBi1ZR7gYrYRJfAyrJqxdm8mKez8UZxL4Q/pvPHyQGj5DpDre
-	 41Bp8EmlSCGj20jU3cS39yrNDtuJ526+/zryvz8VJ2xkr23jf91bIfHsJv5kILIcnxBzP
-	 yVOJCyI1Z8s7vCahbd4ZYgSDbFhW63KxpdkFHGScmILjLjJc6a89wA/vIsuK0y0qwl3Kt
-	 fHVo3u05OFF+zDoE3zu+cskJNj9oYbQIZAp1rB6lVVATKcM/0+L5ncircy85Cqcc4UA==
+	t=1796838202;
+	b=uJ5Oyj5ornR/wFJnrjcb7ph6rUVdBIz4Ub93itDj3bT35zSMADpf2MH3QsRemm9ek5lu
+	 9bkV3xAJokRYRFzUbyTO0cXjdqQDiwekf7Xr3OYPLUa55PrmN+8ha6wZOrg/xCYXBOQqh
+	 CY/7AOB0v/PnPXgCZamkds5mkii0tyJmqF/VT63iIROKLWUSgCwRxqpLgYl5BVllrpt9U
+	 7m0R94XFa7wdYEJPsxqbccnsDvCksmrI4RNGrMtVDj6CJllMLV9mu0rksdJPMKtkLIFvV
+	 U7C5sDw0rfVK4mGoF3752gqgULA3y+NFP+BceHB+JsppDNoaGd7BRidCmYCjuGAZHNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796835686;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=ruzbs7UEFm+f31SjqczU0nT21Huplxpvb50PBmTuRzA=;
-	b=UxPRioxQLFbP1uynN4Swf1o7giQdSMc/R6QA7Rpw2P8sxBPjM3+klAPetJgRHlei9gln
-	 wL+/YjIzirkv1w8RSVOvhIiXP6qIRJlQuK4guka77qexqtQDpw4Cw60Zs2XIu4pwIxawb
-	 2enkJyl3MpdZL+LrmZipn1Jhi/24SYeOb7+hyAxumdX8CtKEy8A7WI3fIAQe+x+aQR27Y
-	 KW0DjlS6kns/R5IC3KMsMrmkGyLYxxdk6gGeXG4D4OYHEL64gHaNzF2wvZNAkeAh0nZq7
-	 XQCG/9EbAIyaIYI8N+YRIdrJXe9I+9hTiUA1sa91l2ezQYn2Wkusodaw6oqrw+ftLiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796838202;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=CYe8qds3q5PlhXw9z0nHylWCLUvA66Ac4AMHO+Z6sG4=;
+	b=KH1Oo9ZHIZk9qw7lHfluTzSrgRJ04RXUoalF2RgnmuSRwAYorFZSOMUKE2SL3+xzhQXb
+	 n+QzS7xdygfrZ/C3xqL2w9nl17x+z66PetsQjCega/rCD7Bjafphwk9NWEVR4kcPn6uQx
+	 5h/1CDuHAqsu2BiZEKy2pBtfs/pl1J0nfsPSs8Sck+FyMYqI5YQsndTj6fjKxJeNJG9ex
+	 +o6DSB3uhCENsQIlT/HR3suvLRJwOFfPKOKfDdNZARtE/kd96Np2yj/BQvn3+MIURVn2h
+	 Ek7QS6y2NLG+HQwPsY5nQWx5tJ73X2u0+Fz3FHT60upzNE+aQzJeKeyV3aooQwzcIHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="OC/rzbbi";
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=S8PLb44Z;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DegTSXrg;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43C2C606A31D
-	for <linux-remoteproc@vger.kernel.org>; Wed,  9 Dec 2026 17:01:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43C2C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D81A606A330
+	for <linux-remoteproc@vger.kernel.org>; Wed,  9 Dec 2026 17:43:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D81A606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=OC/rzbbi
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce170fb9dd4so740363a12.1
-        for <linux-remoteproc@vger.kernel.org>; Wed, 09 Dec 2026 09:01:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=S8PLb44Z;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DegTSXrg
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9EduPx1658558
+	for <linux-remoteproc@vger.kernel.org>; Wed, 9 Dec 2026 17:43:21 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=CYe8qds3q5PlhXw9z0nHylWC
+	LUvA66Ac4AMHO+Z6sG4=; b=S8PLb44Z3nqSuIRdx8Z6YF9DkA2yxRCwKXN16x0X
+	/12wFYPIrMPKyAlgdcvNfa/zUYa/XpqVR2T0w1TR04fAMnN09PUY2TRPGsuZuW3Y
+	uiTu761o3aYOeK+7a5CsirSl9mGcqGjeuLfGEPocN9r4LWQ/5QUN8Uw7TZw8t7Wb
+	22H2FO1ikcgU4zwvalKyk/vRgBBlFQQ9vXNtPZA5ZZkMaN4g7t31PBmxL26pWInx
+	x3wqKdEXhrkgv0b4I5+ylMmXynjsB7ym9MVfUEDn9lL0qq1i/XwoKw9COVv6uSpJ
+	RBEzi+duqOFdwufH2txRA6/j2BmF3894EWsNDn1FSkdYBA==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf8xv8x2r-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-remoteproc@vger.kernel.org>; Wed, 09 Dec 2026 17:43:21 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f052777c7cso19967555ad.0
+        for <linux-remoteproc@vger.kernel.org>; Wed, 09 Dec 2026 09:43:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796835685; x=1797440485; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796838200; x=1797443000; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=ruzbs7UEFm+f31SjqczU0nT21Huplxpvb50PBmTuRzA=;
-        b=OC/rzbbiW6u/AOlX3GC2fsxcnE7lLKVBrUr1Fthc4XAEY0AwE8QMVSRAtANOeKtRlf
-         TmR36GULTSNhfDjo3DDpDyXKv0exFA6SdclvFoc6jWga0jpuggG7EzwtZB8U6qQVgL+m
-         4CRKGrNR69N9fY8BAbBOT9PWFyzIYm9z8j+sL9e5eJhsJjAvZrCkAUF4gqYMuvrH4krw
-         rzHObkXgXD2CevwxvIKJ8uGmvTFmqnXeuKT4FLZ1Vp0qteg92wEnAkSarvsOD9K/FGoU
-         exoNDVZZzjxpRLQ7GI1GscB3QUI2GtGGBh5nDzVIRdYGEAo+XG05DE9TG0LjTz9N/3Lx
-         TDnQ==
+        bh=CYe8qds3q5PlhXw9z0nHylWCLUvA66Ac4AMHO+Z6sG4=;
+        b=DegTSXrghM2kSsxF55VturoGSaYtXRx27RKXZXMUrceA3HeX/iSAhhk+9KEnzj6V2M
+         IbaoUKvMgxnUAefoY0XIfjJn7lYWXBYZxwiwIQQWAJzgOsQVTLMFF2zn/SouSw623LLd
+         IGeRzDfmGkM/+Oah+8H6FYXGuXw4ezrRh8XcopnwvK6O0fXaqkCeGHOz7vPcxBwW4WC3
+         0jPZAMyVyj7K5nG7Z6DBo0K5nd9+y8+JNvStVjbJzVnfhvO39OfU60rhMLNVFSwbDsN9
+         w9oMexilJX9n+Wuo5velzYsrdta2HAdI9vpIs1lPZz4iFLZOCKYH+JfHfThnmCHsUuNe
+         sbpA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796835685; x=1797440485;
+        d=1e100.net; s=20260707; t=1796838200; x=1797443000;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ruzbs7UEFm+f31SjqczU0nT21Huplxpvb50PBmTuRzA=;
-        b=WsIMl6Hml8nggwCZ2igsB4U9vYrVIXS+2dPDjo6HoTlh6yQYsUsX9U9u5xlwPg3oGA
-         mlLpv/8gnO5QF5ig3p8e3f2DT4RsBCjEhvHXuanTNkLbN26SNKfmnOnXO4M+iaTE3wTC
-         xPyzJCLHepeEcJkNCbNUYAqo807fOKIgKvfhgwCKUHZmj2Ng0qLxyMHkakKQgfJbF797
-         LJUkd81aoyDXBooN/aZTWU8QlEiieUQ6Lpz1QDin33y0rJssBPOENkzkpZqSi41yIsk7
-         sW04t5/OWR2h2KxEkCHj5UD0NKVcNrBkTx0VNg35KvMBO0jpTOmdYUhr+KfTRUV9kuJM
-         RbZA==
-X-Forwarded-Encrypted: i=1; AL+hErFwialoF0eMXS/l2rjjcaeavIZxCiSVA5nvKd4XkwLFgqgrpIwZwAuRy1KOQOwEIR9uDPz898LITdWrKDq6MTr9@vger.kernel.org
-X-Gm-Message-State: APuU4Z8umM+UojBQN8oI/5owM2uDbVIbBmL1HLJGJocM7BkmX+KPHRfr
-	0CH/M/+yogVJADJ2zEoV4uSWLAmQe+fIVMzIWAPx8As1k1hm4YzoHmd9e2WrF1I2ccQ=
-X-Gm-Gg: AZFdTZcvRN5DP5LNMnMU024fCi0Csfpc2+5pTCf6+7RC/hTChLZ7fCg+xbY+UFbg1Sy
-	STTRQ0F0Sw74jSG+OOXjvdjjf1BGuefDZ8USuH2e1hzEh5v/RmcmdtTFKqGyxOJnuFJNXpuEuGi
-	ER6wuvXkjD0Uar484an01C6cBsixWft5t4h7k1Iyk7+3a+5kQBdq+V0nC70KVbAgVaXS4t93Qb9
-	kjYC+SbXr2Z1/KMUfxEPAHAoGKMjtDER4Rze9/+JVWgCa+qk/92aqMnpwBXuYljbZoHSx3DusJD
-	FmAKtiqvZjEVCIsSd/raUWZfOnY+LhYB+DFOzpKcBAT65yhwyU0xxEu8QAin4sZ+7bTF1o2zgkP
-	d+FKCAZIjh2ci/5U7wh4UXn/0JBDcBo39N1SfYXkqMfwRozkE9RjkW67chPUU1KNjbzWFIPCAN2
-	nDXTKqQARdPunnTwbkiB1UtmHqDapSzemaJcV142FmxNQmsCl9pqDdt9/JAX2zvHuk5mXaLUdqh
-	RPkHYAhNRsVArqhi5FNYbFeg1uI/M+2tlVM8yt+kBX06egpXdgaSu7Rhub5YvkYSZRvyKA7voTa
-	WKkKwNjhfQXNKEJ3vx5EOCVirJ1QgLCuPk5/a53mMGtGwdAmtmA5
-X-Received: by 2002:a05:6a20:1e42:b0:41c:92cc:f71 with SMTP id adf61e73a8af0-41c92cc3780mr2562829637.62.1796835685410;
-        Wed, 09 Dec 2026 09:01:25 -0800 (PST)
-Received: from p14s ([2604:3d09:148c:c800:e9f1:78b2:5f84:ec43])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce174704b96sm1843076a12.13.2026.12.09.09.01.24
+        bh=CYe8qds3q5PlhXw9z0nHylWCLUvA66Ac4AMHO+Z6sG4=;
+        b=NKv4BK6LLh4oXpl0EJrDvuqMq+3itWYitWuDZC5EBK/MB/IUhrN48RZcCQV348InSH
+         4mFE0kx7gpoEwI317vYI0u/xwpKNJDlydoW0fMfodrvaSgK7qf0yxN1/S5pNjvCv3dJt
+         WyoVaqasksyEYpItk4wbyVAW7T2T8R8P4UrUGbu2PVLYF+RLaajrfBLb7p5VoCrSOvCn
+         408CulCsYFyNb3Rg2KLxlptDTK+RtXQRfP5rnx9/p+D//VoP2/7tW/HgRhC2ZKAmlXT8
+         dccvlPCUSOZWvIEzV5eBoNw2IE8lCEjYNvpVhwolgwjItswo6DzXtex+wQ2gahH3lkII
+         wr5A==
+X-Forwarded-Encrypted: i=1; AL+hErE7cWYr+9VpOgrnDfCkhFe8kGp8NKQJtAb/bBmgNqCcnv0NJR6vvmSwAhLVBBtGcHTUeMFaiQqcj/ZqyZ9M5H+M@vger.kernel.org
+X-Gm-Message-State: AB4q+uGk6qi9/nIqSh1iOc9Q3GMVDyloDV16F2+Hznd4U9AwsA24bFxo
+	yhZUw5ojggN1m4ogZKL8hty5OdIEw7TxGlOCTOlBPqaPnNlbzfeRpz/0TiaXpANhMr8tyJs7TnD
+	E2HO9Ax809j8OkXDV7DCCKOEfI1a/qXBODvKfs2Ij/afzHpxZzFN4x8vpNuEHFTO7wfe++4vj
+X-Gm-Gg: AZFdTZdYMi6Mz9TeAfWhMaMouUO5fkiiKCpxr570GaOojJvVPhxK5mQExGPAjXf4sGi
+	uGRqUKVCo/hxbTRbau+YgXuWMP/UAeuhuqN0EnVWaL1Yb+6u3gvDcoOjaep65466BXoVgsYS3Kn
+	GLpRsGQi60+bYjhPJLHTLeIzJrpH6zuavU6TFQTnSvYru70kqAW6O/MXHON/a2rAxumXygM9SSe
+	rHLeADPz8VhtXR47mdB4HAVYuAyl585/CEfiRluZOwzwkbyI9nEzJP3fpHIZ0bxz+nkroW1WrgR
+	MrTjKU4co3lBr2EpZYeTclbKcCLv55gq5EePEaY6qjptLcUlx0z6suNk1RvQrVdmfIdmufqq1T1
+	+DyUusCH3Tbi/1k5DmpzQCVo8QqojF7Cbi01fO4OOEl4fy5VHlgKVYrj/KPXyYUoDNr3YarB2qw
+	==
+X-Received: by 2002:a17:903:988:b0:2e9:3dd0:c8d with SMTP id d9443c01a7336-2f42c3f99bemr39021005ad.14.1796838199901;
+        Wed, 09 Dec 2026 09:43:19 -0800 (PST)
+X-Received: by 2002:a17:903:988:b0:2e9:3dd0:c8d with SMTP id d9443c01a7336-2f42c3f99bemr39020755ad.14.1796838199325;
+        Wed, 09 Dec 2026 09:43:19 -0800 (PST)
+Received: from hu-mojha-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b5a38sm20976355ad.19.2026.12.09.09.43.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 09:01:24 -0800 (PST)
-Date: Wed, 9 Dec 2026 11:01:22 -0600
-From: Mathieu Poirier <mathieu.poirier@linaro.org>
-To: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Fabien Dessenne <fabien.dessenne@foss.st.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	linux-remoteproc@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Jens Wiklander <jenswi@kernel.org>,
-	op-tee@lists.trustedfirmware.org
-Subject: Re: [PATCH v23 0/6] Introduction of a remoteproc tee to load signed
- firmware
-Message-ID: <axmJYvlrn-k-vy3S@p14s>
-References: <20261202-rproc_tee_v23-b4-v23-0-bac8e36eb405@foss.st.com>
+        Wed, 09 Dec 2026 09:43:18 -0800 (PST)
+Date: Wed, 9 Dec 2026 23:13:13 +0530
+From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+To: Anurag Pateriya <anurag.pateriya@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Mathieu Poirier <mathieu.poirier@linaro.org>,
+        linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org
+Subject: Re: [PATCH] remoteproc: qcom: Fix coredump segment addresses for
+ relocatable firmware
+Message-ID: <20261209174313.77roepickpijc2xf@hu-mojha-hyd.qualcomm.com>
+References: <20261209-adsp_ss_dumps_parse-v1-1-b8025d44d9e7@oss.qualcomm.com>
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -109,156 +123,135 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202-rproc_tee_v23-b4-v23-0-bac8e36eb405@foss.st.com>
+In-Reply-To: <20261209-adsp_ss_dumps_parse-v1-1-b8025d44d9e7@oss.qualcomm.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA2NiBTYWx0ZWRfX/bHzq83pMnqi
+ 1vzDxVndZu/Fel3xJiPRfdvvRd/r/JRddyp7jZBlMaoF3GAIy0cmxDmWvZebm2VIzIs2/Ww6BHA
+ 0ZslLDDZ3IEIUFD9OSuc220sY1og1BI=
+X-Proofpoint-ORIG-GUID: Bsa9UnG4jS4MPmVJqLYEUZ9y7kadCwhE
+X-Authority-Analysis: v=2.4 cv=Is6L47/g c=1 sm=1 tr=0 ts=6b199339 cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=EUspDBNiAAAA:8 a=OtMRxrn58vhcvaz6PuQA:9 a=CjuIK1q_8ugA:10
+ a=GvdueXVYPmCkWapjIL-Q:22
+X-Proofpoint-GUID: Bsa9UnG4jS4MPmVJqLYEUZ9y7kadCwhE
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA2NiBTYWx0ZWRfX+H4Zr91iWG5i
+ N/mecWNyeGWTW2tMlZBySJDDSMhD+EUI779vGmT+7DVdPcGP6FVySoQd6Ug49iBD3AXA3ffTZIg
+ JyAS/StFfRZ6JU05V/PN0ylqMC/rPgixOifFuo2HhMYGN5qEvZ6jFvNVey2OT7HibNDrQQvLU9k
+ xrIK9xbSBkPQUg6nfAhlduu87we5UeF77GCRRDzATzf2dy9SxoFjwJtEMZbqWnB9jBPbuQmPs0B
+ n0fiuC9QbqEl//pUcEKD+HwK6NMdL4CLDSy7etehR/mPVXUth1DG9Az6J1qN76uuoWc6LA61OiP
+ gEADwz269nXy/EwZyiFjNLCtx4tKakgZV5GQSjQun+3UfpbIsVZDLxcak3oUhveBmGf9GR5zDab
+ CZlbQGoW3vikpg6bGPha9VTLuwH6ewgu8FQnnDiTpfa7QI+Kp2lAl90dbggaNrG+jcvBE1KxLCI
+ I2XG6s3KL4czISNPxhQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 priorityscore=1501 malwarescore=0 clxscore=1015 impostorscore=0
+ lowpriorityscore=0 spamscore=0 suspectscore=0 phishscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090066
 
-I started reviewing this set.  Due to its size and my current workload, it will
-take me several days.
+On Wed, Dec 09, 2026 at 06:11:16PM +0530, Anurag Pateriya wrote:
+> For relocatable Qualcomm remoteproc firmware, the ELF program headers
+> carry link-time p_paddr values that only have meaning relative to each
+> other; the loader places the image at the carveout base (mem_phys) and
+> each segment at mem_phys + (p_paddr - min_p_paddr).
+> 
+> qcom_register_dump_segments() currently registers the raw p_paddr as
+> the coredump segment device address. The coredump core writes
+> segment->da into the p_paddr and p_vaddr fields of the generated ELF,
+> so when the carveout base differs from the link address, the dump
+> carries stale link-time addresses instead of the runtime physical ones.
+> Tools that map the dump onto physical memory then see every segment
+> shifted by a constant offset.
+> 
+> Pass the carveout base to qcom_register_dump_segments() and register
+> segments at their runtime physical address, da = mem_phys + (p_paddr -
+> min_p_paddr), when any loadable segment has QCOM_MDT_RELOCATABLE set,
+> mirroring __qcom_mdt_load(). Otherwise keep da = p_paddr. Since
+> segments are now registered relative to mem_phys, change the da_to_va()
+> callbacks to subtract mem_phys rather than mem_reloc so that segment
+> contents are still read from the right place. da_to_va() therefore now
+> takes runtime physical addresses; the resource table is parsed straight
+> from the firmware image and does not go through it.
+> 
+> For non-relocatable images mem_phys equals the ELF base, so there is no
+> functional change.
+> 
+> The wcnss and wcss drivers used qcom_register_dump_segments() directly
+> as .parse_fw, so add small wrappers to supply mem_phys. Apply the same
+> fix to the open-coded equivalent in qcom_q6v5_mss.c, using mpss_phys.
 
-Thanks,
-Mathieu
 
-On Wed, Dec 02, 2026 at 03:48:16PM +0100, Arnaud Pouliquen wrote:
-> Main updates from version V22[1]:
-> --------------------------------
->   
-> This version drops the devicetree node describing the OP-TEE remoteproc
-> Trusted Application (remoteproc-tee.yaml and its
-> "80a4c275-0a47-4905-8285-1486a9771a08" compatible). The Trusted
-> Application is a firmware service, discovered on the TEE bus by its
-> UUID, so it does not need to be described in the devicetree.
-> 
-> The st,rproc-tee property now references the OP-TEE firmware node
-> itself, followed by the remote processor identifier assigned by the
-> secure firmware.
-> 
-> The mode is selected per remote processor: a remote processor without
-> st,rproc-tee is still controlled directly by Linux, so both modes can
-> coexist on a platform with several coprocessors (stm32mp2x).
-> 
-> As a consequence, this version:
-> - drops "dt-bindings: firmware: Add TEE remoteproc service binding";
-> - updates st,stm32-rproc.yaml: st,rproc-tee references the
->   linaro,optee-tz node, st,syscfg-tz is forbidden in TEE mode, and the
->   example no longer defines a firmware node;
-> - updates remoteproc_tee.c: the TEE client device no longer gets a DT
->   node, and rproc_tee_register() checks that the phandle targets a
->   linaro,optee-tz node.
-> 
-> It also addresses Sashiko review findings on v22:
-> - remoteproc_tee: fix a deadlock between rproc_tee_register() and the
->   auto-boot work, make the teardown paths uninterruptible, always call
->   rproc_del() in rproc_tee_unregister(), handle the removal of the TEE
->   backend while remote processors are registered, and validate the
->   resource table address and size returned by the TEE;
-> - remoteproc_tee: REMOTEPROC_TEE is now a tristate, to avoid link
->   errors when OPTEE is built as a module;
-> - rproc_pa_to_va(): use a phys_addr_t offset to avoid truncation with
->   LPAE;
-> - stm32_rproc: parse st,rproc-tee once, fail instead of deferring
->   forever when the OP-TEE node is disabled, and keep the original
->   remove ordering.
-> 
-> More details are available in each patch commit message.
-> 
-> Main updates from version V21[2]:
-> --------------------------------
-> This version removes the st,stm32mp1-m4-tee compatibility string,
-> which no longer seems to be accepted by the Devicetree maintainers.
-> As a consequence, the stm32-rproc-tee driver, introduced to simplify
-> the code, is removed. The STM32 integration reuses the existing
-> stm32_rproc driver implemented in V19.
-> 
-> Main updates from version V20[3]:
-> --------------------------------
-> To address Rob's concern on v20 concerning resource declaration under
-> the tee node, the child-parent hierarchy was replaced by a phandle.
-> 
-> Main updates from version V19[4]:
-> --------------------------------
-> Introduction of a dedicated stm32_rproc_tee.c driver and of the
-> remoteproc-tee.yaml and st,stm32-rproc-tee.yaml bindings (both dropped
-> since).
-> 
-> [1] https://lore.kernel.org/linux-remoteproc/20260414152904.1679724-1-arnaud.pouliquen@foss.st.com/
-> [2] https://lore.kernel.org/linux-remoteproc/20260317180329.1207625-1-arnaud.pouliquen@foss.st.com/
-> [3] https://lore.kernel.org/linux-remoteproc/20251217153917.3998544-1-arnaud.pouliquen@foss.st.com/
-> [4] https://lore.kernel.org/linux-remoteproc/20250625094028.758016-1-arnaud.pouliquen@foss.st.com/
-> 
-> Tested-on:
-> ---------
-> commit b6a9fa34ce41 ("Linux 7.4-rc4"), STM32MP157C-DK2 with an OP-TEE
-> build providing the remoteproc Trusted Application.
-> 
-> Description of the feature:
-> --------------------------
-> This series proposes the implementation of a remoteproc tee driver to
-> communicate with a TEE trusted application responsible for authenticating
-> and loading the remoteproc firmware image in an Arm secure context.
-> 
-> 1) Principle:
-> 
-> The remoteproc tee driver provides services to communicate with the OP-TEE
-> trusted application running on the Trusted Execution Context (TEE).
-> The trusted application in TEE manages the remote processor lifecycle:
-> 
-> - authenticating and loading firmware images,
-> - isolating and securing the remote processor memories,
-> - supporting multi-firmware (e.g., TF-M + Zephyr on a Cortex-M33),
-> - managing the start and stop of the firmware by the TEE.
-> 
-> 2) Format of the signed image:
-> 
-> Refer to:
-> https://github.com/OP-TEE/optee_os/blob/master/ta/remoteproc/src/remoteproc_core.c#L18-L57
-> 
-> 3) OP-TEE trusted application API:
-> 
-> Refer to:
-> https://github.com/OP-TEE/optee_os/blob/master/ta/remoteproc/include/ta_remoteproc.h
-> 
-> 4) OP-TEE signature script
-> 
-> Refer to:
-> https://github.com/OP-TEE/optee_os/blob/master/scripts/sign_rproc_fw.py
-> 
-> Example of usage:
-> sign_rproc_fw.py --in <fw1.elf> --in <fw2.elf> --out <signed_fw.sign> --key ${OP-TEE_PATH}/keys/default.pem
-> 
-> 5) Impact on User space Application
-> 
-> No sysfs impact. The user only needs to provide the signed firmware image
-> instead of the ELF image.
-> 
-> For more information about the implementation, a presentation is available here
-> (note that the format of the signed image has evolved between the presentation
-> and the integration in OP-TEE).
-> 
-> https://resources.linaro.org/en/resource/6c5bGvZwUAjX56fvxthxds
-> 
+Too much verbose..
+
+Can you please reword this commit message as and fixes tag as
+well
+
+""
+    For relocatable Qualcomm firmware images, the loader places the image at
+    a runtime physical address that may differ from the ELF-linked base.
+    Coredump segments are registered using ELF-linked addresses, which the
+    coredump framework writes verbatim into the output ELF's p_paddr and
+    p_vaddr fields.
+
+    Debuggers rely on these fields to correlate segment data with symbols for
+    stack unwinding and variable inspection. With a relocated image the
+    coredump carries stale link-time addresses, making post-mortem analysis
+    produce wrong symbol lookups or fail entirely.
+
+    Register each coredump segment at its actual runtime physical address.
+    Update da_to_va() in all affected drivers to match the new segment base.
+    Apply the same correction to the MSS driver, which open-codes the same
+    pattern independently.
+
+    Fixes: dcb57ed43d9e ("remoteproc: qcom: Register segments for core dump")
+
+""
+>
+
+
+
+> Signed-off-by: Anurag Pateriya <anurag.pateriya@oss.qualcomm.com>
 > ---
-> Arnaud Pouliquen (6):
->       dt-bindings: remoteproc: st,stm32-rproc: Add st,rproc-tee
->       remoteproc: core: Introduce rproc_pa_to_va helper
->       remoteproc: Introduce optional release_fw operation
->       remoteproc: Add TEE support
->       remoteproc: stm32: Create sub-functions to request shutdown and release
->       remoteproc: stm32: add OP-TEE backend support
+>  drivers/remoteproc/qcom_common.c    | 44 +++++++++++++++++++++++++++++++++----
+>  drivers/remoteproc/qcom_common.h    |  3 ++-
+>  drivers/remoteproc/qcom_q6v5_adsp.c |  4 ++--
+>  drivers/remoteproc/qcom_q6v5_mss.c  | 23 +++++++++++++++++--
+>  drivers/remoteproc/qcom_q6v5_pas.c  |  4 ++--
+>  drivers/remoteproc/qcom_q6v5_wcss.c | 12 ++++++++--
+>  drivers/remoteproc/qcom_wcnss.c     | 12 ++++++++--
+>  7 files changed, 87 insertions(+), 15 deletions(-)
 > 
->  .../bindings/remoteproc/st,stm32-rproc.yaml        |  50 +-
->  drivers/remoteproc/Kconfig                         |  11 +
->  drivers/remoteproc/Makefile                        |   1 +
->  drivers/remoteproc/remoteproc_core.c               |  56 ++
->  drivers/remoteproc/remoteproc_internal.h           |   6 +
->  drivers/remoteproc/remoteproc_tee.c                | 773 +++++++++++++++++++++
->  drivers/remoteproc/stm32_rproc.c                   | 252 ++++---
->  include/linux/remoteproc.h                         |   6 +
->  include/linux/remoteproc_tee.h                     |  88 +++
->  9 files changed, 1153 insertions(+), 90 deletions(-)
-> ---
-> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-> change-id: 20261202-rproc_tee_v23-b4-8e4faa0aa281
-> 
-> Best regards,
-> -- 
-> Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
-> 
+> diff --git a/drivers/remoteproc/qcom_common.c b/drivers/remoteproc/qcom_common.c
+> index 5294e327f158..eb387b9a808e 100644
+> --- a/drivers/remoteproc/qcom_common.c
+> +++ b/drivers/remoteproc/qcom_common.c
+> @@ -287,17 +287,32 @@ EXPORT_SYMBOL_GPL(qcom_remove_glink_subdev);
+>   * qcom_register_dump_segments() - register segments for coredump
+>   * @rproc:	remoteproc handle
+>   * @fw:		firmware header
+> + * @mem_phys:	physical base address of the firmware memory region
+>   *
+> - * Register all segments of the ELF in the remoteproc coredump segment list
+> + * Register all loadable ELF segments in the remoteproc coredump list.
+> + *
+> + * For relocatable images the ELF p_paddr values are link-time placeholders
+> + * that only carry meaning relative to each other; the firmware is placed at
+> + * mem_phys and each segment's actual physical address is computed as
+> + * mem_phys + (p_paddr - min_p_paddr).  Using the linked addresses directly
+> + * would produce a coredump ELF whose p_paddr/p_vaddr fields do not match the
+> + * runtime layout, causing debuggers to map symbols at wrong addresses.
+> + *
+> + * For non-relocatable images mem_phys equals the ELF base, so p_paddr is
+> + * already the runtime address and no adjustment is needed.
+
+This is not required. Code is self-explanatory.
+
+with the above nit and commit change rewording change..
+
+Reviewed-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+
+-- 
+-Mukesh Ojha
