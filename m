@@ -1,100 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796848975;
-	b=ZxrgbaaFukYxBQKC160mc8BnVGn4BXqqXmGtCKEGMyDwLf9CCG4oOMcKXbP9oouuj2vm
-	 nOKNIAJynnSeTah8gC32CzsnzOa2F/oaFchsyEk7Yg4yy1yHbmTbJDx9TkCh9WnBUBBhl
-	 iVvQkKuEQcEyoz6raJj6gIyspVIzEo3/5kkXsN3q6w1X9fsaf8MZP6KRcFxBmrpE8PCmN
-	 Fm/PxHxjq3sLZ4e5yib0fJi2QMTONlwAN1I6vvYL3EI6+Q8m3/jutBAs+zClPCN76WP5W
-	 J1C9jt6bWB0XBPBxuPCiKeLNEuH4mKWn8cEl+aVlSjouSZvIEL0dxIFrEwuvj1/NhTQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796848975;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796854065;
+	b=Y84TGGmxtFUhYUcosBPtuHXaw42VY1z3VWN9zn9IObEtXc4R2X2C3F65p2cknppm+WGL
+	 uYNz78g3nuBT1rNnmL9y7L113E4RhXaUYeujkTvOOf6pkdUBfm4zKcY5vSkZCRQpXch/I
+	 mF033u+bdnLY+LIRlwgXV5urdHodUIq40q1CI19M2pyZCOjYqt2lqc7W97A+Pp1fznRA7
+	 8j7qdYN1pU4YhjEehJgtUY5edMjmZZZNqpJDW72yPRI9c8OeGOJCtzLewfnBg5Q1f5Ncy
+	 FPKhMGPuhFT6EWYTsKTOUcrRvSLl+hMlNsmcrR7ajRiYheohgDoOJpEq4dyM7zVaZUA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796854065;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=sC/3venxQPm2w6ZGWLQ0aRsIt5Q8bH/0F+HvRZJW6CY=;
-	b=THPAZ4oj/sJJgLlNmYKTCcpno+D4mnrqkwF4BnqJcJA9r6cAxriw2ZBV+/tUbv2t8qi3
-	 +l6oI1VgAGV6Ku7VoIEP1p8Qp2D+919++bCrTx4A9CcSW54XQvzcoNgwqU7CgRP2/VsTN
-	 6SjavuBL8Ii1gmXQ2V8jSCEOXl3+n0GyPnuib8pSDks7wo9s56LmgHonfj42hdriwEcFH
-	 p1ZoHnxDFqfYIKIktZVE+A5C1zyHWHyC5G36hSchfjwUS6574F7dsw0x7YE1kNxvUn7sA
-	 4K+Xt9jOAK5WICvggQDJznuWiRWQlSNKjmnezJ6YAQfieju27SgRaYd10FgL/LLT2Kg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=KHrBWgeu99MvuuEeN2NI28G+Ht21TMZDzSti36SaPFg=;
+	b=vWOLibQnxhW/Ql8X6u1vUEroZi4gS6nAhrS7OU3jKKfg3QVc7Il33ZEa0ETgSPOsA9Ok
+	 SO2JvV5zyPCb7Atx45qvs+Og+YqgBTFOWtWRKfLUva0V1pjXretR5Ji5n9nrDgtqg5aSi
+	 2WtAmn8mpsBXwPdT2TnClBUA/gqmStQEf8EOA7VmK6m2SW8SZCW9dt/mLB4hjFOW08bmj
+	 6KD03uSkldaF+AVNRiBhquVpKKrqh1AgcoZfcNPNYkqpYesj6v8iAu0fNrENICrLQG7XJ
+	 VmXuLMKgxhSRpTi9dxDZs4b5NlmCO2EFDqwI8fWWYMcrZPT+1SORcqHRRyNCX/qG8xg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R9ttLFmL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vZj6f4TR;
+	arc=none smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87830606A325
-	for <linux-remoteproc@vger.kernel.org>; Wed,  9 Dec 2026 20:42:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87830606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B781606A323
+	for <linux-remoteproc@vger.kernel.org>; Wed,  9 Dec 2026 22:07:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B781606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R9ttLFmL
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c524ceb14ddso16226566b.2
-        for <linux-remoteproc@vger.kernel.org>; Wed, 09 Dec 2026 12:42:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796848974; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VT+pI8aJ0KDLKJkpvnD1bJMZLHbzGqynNvWmTzU2A7Hn99BAOWGRqSHwhcojM6YYpa
-         KP3byGAdPIgc0PDnSb2umxS0AjrMNEZtSv4bDrjXdm5J+cDmiBvUOb9Te3cSMVGXNMSB
-         KTSoAksj0rin79ZLhwIKO2Sc+WMbv52aFB56wmwmA1ompSG8nL6BoPwTJAtZkyk41xZj
-         Wtp//LIVwmqJBT3ZcGECAfTmtMBYAVW0hJJCfy1uO8QW+gZ6CmgpGCCqZ6xXuOwQ65Lm
-         hpXLwY59crQ3d2tZhwOB8jzfu+83bCUh6RyTRJEf5WvGPfbhp9fsVTu7LVjabh7jcGyl
-         RbQQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=sC/3venxQPm2w6ZGWLQ0aRsIt5Q8bH/0F+HvRZJW6CY=;
-        fh=OAEd/Zl8XQijFFiBiTFzXgkXL6IIy9KHPJ8Luim+oD8=;
-        b=OJcF3zQNHl/UOICiZ+3xE+p3UJwciQbNKT6no3BcXRygyShRXFHVlXQcC1jL50kSIq
-         Z6lj8Lghlo/0b7hjuvcZCXJY72J+a/DQnbXwtgvsVekNi4eV35KwVP1cZDN6yWBG6RS6
-         7BtnIXT64Jk6u+AfFmHH2tn+QbGg8YKIbP8TshHb2yj4xnt45T0blCPtx6nE64EaxOeN
-         XS2W3lWZ/cCyi4iK81GiBHYbkIpgpv7viXpnSHaEO0AGNinkayVjDTrT6CAme7wqXPMA
-         sOeEkbfkFFQCKUu7dbss+iqYJmlysnk2lm9rcjCzV4pHlRMxqh/Vuy5zcWpoPUjHpZTs
-         ytrg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vZj6f4TR
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c4d28f75d62so5579466b.0
+        for <linux-remoteproc@vger.kernel.org>; Wed, 09 Dec 2026 14:07:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796848974; x=1797453774; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=sC/3venxQPm2w6ZGWLQ0aRsIt5Q8bH/0F+HvRZJW6CY=;
-        b=R9ttLFmLoai7wBeJtdm5ej25On6i4HkgG5mJYU5cr7ItfxVkM7EKV2xKIhG/JTa3gJ
-         TE01eNnWI1Z78nqmzOBoG97RhPwIYt46anQF0J0S++QkFj091ZeVWewpHzeWA2t2zQss
-         Cb/NEeKGathbyMvAs/8Y6BTgmrXj5vFvmkzhPYcRC9QI/gyKgDxvMcI8ckWqvZi5vJQv
-         9yxKnP7ssj6gbfZO3RpCy/95tN6SSTHkZsl3HwL5oK/wNQ48ZkhmhTaSHeCFCUmpBGo/
-         /Njhz4hn3DYsvxkf36LqfTe066NJNuFDuY2ElK1a5/BviMCKNuaaxWvrNqbDrOODPX8y
-         OyVQ==
+        d=gmail.com; s=20260707; t=1796854064; x=1797458864; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=KHrBWgeu99MvuuEeN2NI28G+Ht21TMZDzSti36SaPFg=;
+        b=vZj6f4TRmFDh0mULJbCuMaCBchEl2ESahLmjyWXgwfbdjWx1wBsZ+v9KaIf/tn3FQo
+         FynxYCw4zQhW0Wh89S/GUtFhkEJ+QS3Ug4kjS6Lh+kkH/mV5+MpBPQci/BxImxnkb7gJ
+         a3z3n9RECk2btg63m5B/11AuOSNm8HclwzIpUwl9pkS+hUQ3alVAh432pq0aMk8GuxHt
+         7P3crlMdQLzXQ5BsGkL3Co4qORW8AJRYX1hV5z9f1smu+vAhfEEArd8SG3ye0auuaagI
+         EMYAE5PjZVDOK3oFKkbhyH0BOq80Z9/Yt9+1s5rLI860HCIJoHdTXkaSt31XiW2wGk3t
+         mEhA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796848974; x=1797453774;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sC/3venxQPm2w6ZGWLQ0aRsIt5Q8bH/0F+HvRZJW6CY=;
-        b=Nbr6de/j/RIT4jm9e0f0rnt8kXxNjuzYyG4bqKeKjeWNzsuuPiS1QIRvTEZqdLIzev
-         OaGeMzcL1ZYqEiI9m8ooQi+V5scKmQOlMMAEqJhkJ8MKOGPtqZxFpzX9KZ8eYbncRFsr
-         i68PhmOYoKwAok6arNwgznYsrqKBMw2qcchs55kEEccuq9vrQ8UXZ/15ENlIEg9HxKlf
-         YKqBMiZ0Vwx17+Cu4qhWHdhCE91ahOmjvPWuUA96b1/xDrqgM+B4cV+qs97u7847OeBR
-         rNHSzu1l/eIa5Bshce5Pz+qvIafJPlEYZPRRdDchcOtlKLP8exTPRE/ZqyGgWAtauJSM
-         LgkQ==
-X-Forwarded-Encrypted: i=1; AL+hErGfXKy0802FSwMr1VWvDKtl4BL8aCD2iuUhRFUGzYA7Zu+fIXH3kk8JLyHOTMRtwrfsmWV/hVo2gOzbNoLdn8MS@vger.kernel.org
-X-Gm-Message-State: APuU4Z8qC9u7eeL7OJmxswETtaKAVWsHnHuKYV6Yp5w9G8Wy1aZeK2yJ
-	Jd6DKZdcQw+EqKF3qw5EE8eVzp1I+Gm47mHPepuqcGRsW0loCJ6YdaY109kjB6YpOFy37wJgiyO
-	BnK3SU4glrQUqLb3Tzk+7M01I8g/6+Mc=
-X-Gm-Gg: AZFdTZe/gBbp8YYIfkSbmLrRG2M2X+2swvFolF8spzQFddJ6qBZsoqcwRSvGaC85Xy7
-	ZeKvq3nlP6NaGM3Dp8K0BcMafQ5sa8upntQKuob4XiHWDHD218HJOrXilO6/gvo8CMTbEvzo8wt
-	3NK2vh5OtddpDjof8iKUqTo/DIL0Cwqw0+NDZNLJZywt05769WP2VfHdYDGUdQ4y0ARKyhkZZ9F
-	6YvPf+wRSydgrcfHq1V7mGIWdftiRq7/uv8rogCc6B3jUyAedB1AcBZLD81N3Soc8HDprsR1gXB
-	2LeREzf7+J2Uhj86j0BOO6higdO9g69a85r2SXGQ1fbC0x6NoT1TOIk9Wt+Rb/dYkbzL1jLxrY8
-	RPzGgGygJd3iTgZDyEWDCn9somxgccX/BstxdgPsSrxWgYjlS7dhFid4uk6nwWtybQluOZ+E=
-X-Received: by 2002:a17:906:f856:b0:c55:71e9:cd85 with SMTP id
- a640c23a62f3a-c5596c632f4mr269800866b.1.1796848973604; Wed, 09 Dec 2026
- 12:42:53 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796854064; x=1797458864;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=KHrBWgeu99MvuuEeN2NI28G+Ht21TMZDzSti36SaPFg=;
+        b=l/Lc3ngC7JTMxz5KAG/tFphFD0q0NZcR5s4/fsjDjv485EMm2hmMy6TlvnM6R/z+sA
+         uKlVH2klkAVOBMHMe3Ja8ra49jgXoojcCf+mRZ7jUlBoqGq5e3nXbVfcJ3DiZZHb3GoH
+         pKWhZYxWJGzw1Vccsvks9KcXI1Wocgxc1EI7kR9YYrlMhjCUelWwM4pO8A+D+t8eR59+
+         avGoZNFDYDWkR0lJFTI6UTxvprOaOaKKyraXFxP5bq215/uS+uPE5v9EDQAlDuNyN/ek
+         skdafnhUEvNIN9mtwgZtFoRJaWwNpxHMbB5TtHvSg5D3vLCBfwMDQNWRW3o5ESeOV6tG
+         YPZg==
+X-Forwarded-Encrypted: i=1; AL+hErF+3Sr4MGveakx+hN+acEhhUa/C/bsfDFo0gK1QcB9lWqKU2BXe/PBMOAL5haIB/BqDG8yDseb8xfab5WXB4MlW@vger.kernel.org
+X-Gm-Message-State: AB4q+uGfrFlSzVY7/8ivOuzNpAVzU/T24mvTFmzfubY5AyeFtMXHdxK0
+	nQPtaZALbQ5/t7tjRBue92NV9cIXxMreWtPvYJmuaf3XHMYtVX9bpBhd
+X-Gm-Gg: AZFdTZfZlZlGSsks8XziLS+hxd13twZsOheOYNF+/lazDBigSyFIlWGbwWp+nHnDuGt
+	gZlTqnhkTLBLCOHOISfPjfYbK0ALS16Q1gpdJTh0fzsvP0LFg6/8W9+gU50ZAvD5SH9bnE5e6B4
+	en+WyLIQrTlMD1jRelFSBeg3fb8+b/4Aewb3ZhjlJSCu6xvlhNywByR3UqAhgrD21lqG/JVcC3T
+	ZfZ1vKH4AG1g2JG8agtQjrXmPtq6+WLOX6VF2EbbkR5YMCp2Xe/ijNhsn8UyHpOz9k0vO7ZEAFC
+	73PiJUtRb6tUZIukSBZcvYC1wCg/MnerrmIfLzvDGF/vd3BxspjR77FuQn1SR5n2yxhQbhf7vyE
+	hUhdGEp6VbUAeBkWmhisHihAnDaSJefoRvTcho/g8udek0BgcfgVwQgE6IWYUOi4uUzRfRSGmOL
+	Qgw0cRD2uzWG2t8bYufRFRDNE9yytgdev/tClCflmkY3B7NE8AAdaKTfZsqlhqwokvV4OEf2KAY
+	zF/bFaWizqw1YocQGxB3qkGweyIfEuFoyshPsnzVPe772VpAyJu5004ObtAXQ6nqjI/2zP0dcGE
+	gmQLpbihoqHVQmwsqDg2wRCbFOvsjSkSUXVdChPWrmQ=
+X-Received: by 2002:a17:906:1710:b0:c55:8bbc:fb with SMTP id a640c23a62f3a-c559642acc5mr259631166b.9.1796854063718;
+        Wed, 09 Dec 2026 14:07:43 -0800 (PST)
+Received: from crispy-cucumber.local ([79.133.247.80])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597bc7c13sm116321966b.20.2026.12.09.14.07.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 14:07:43 -0800 (PST)
+From: Erikas Bitovtas <erikas99876@gmail.com>
+Subject: [PATCH v3 0/7] arm64: dts: qcom: sm7125-samsung: enable
+ remoteprocs
+Date: Thu, 10 Dec 2026 00:07:35 +0200
+Message-Id: <20261210-sm7125-samsung-remoteprocs-v3-0-1362e367ffa3@gmail.com>
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -104,53 +92,96 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261029-ti-keystone-rproc-v2-1-7fac1d72f4b3@gmail.com> <179449169755.340135.1858110679427620923.robh@kernel.org>
-In-Reply-To: <179449169755.340135.1858110679427620923.robh@kernel.org>
-From: Bhargav Joshi <j.bhargav.u@gmail.com>
-Date: Thu, 10 Dec 2026 02:12:42 +0530
-X-Gm-Features: Aa3M54qSNNyi0UoYAX8-3GMCctADttQ-Awwxul1LC8GPrsYQpSuelXcKyz7I-PM
-Message-ID: <CAOWyW_6RNmsF5=-WosGB=dUKRpmwn0pKOLgFzJkYUXQwRODWtQ@mail.gmail.com>
-Subject: Re: [PATCH v2] dt-bindings: remoteproc: ti,keystone-rproc: Convert to
- DT schema
-To: "Rob Herring (Arm)" <robh@kernel.org>
-Cc: devicetree@vger.kernel.org, m-chawdhry@ti.com, 
-	linux-remoteproc@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, simona.toaca@nxp.com, 
-	Mathieu Poirier <mathieu.poirier@linaro.org>, Bjorn Andersson <andersson@kernel.org>, 
-	linux-kernel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
-	Suman Anna <s-anna@ti.com>, daniel.baluta@gmail.com, goledhruva@gmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33N0Q6CIBTG8VdxXEcDVKCueo/WBeFJaSEOlNWc7
+ x7Y2rzy6uzbzn7/GQXwBgI6FzPyEE0wrk+jPBRId6pvAZsmbcQI45SRGgcrKEtH2TD1LfZg3Qi
+ Ddzpgqog4cV0T4BVKwODhYd4rfr39dpjuT9BjFvNHZ8Lo/GetR5r//iG+F4oUU0xKKaGuZAm6u
+ bRWmddRO4tyKLItJXYpligALpKkqZRkSy3L8gVurKtFIQEAAA==
+X-Change-ID: 20261205-sm7125-samsung-remoteprocs-1a0796c50e64
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, cros-qcom-dts-watchers@chromium.org, 
+ Mathieu Poirier <mathieu.poirier@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org, 
+ Erikas Bitovtas <erikas99876@gmail.com>, linux-remoteproc@vger.kernel.org, 
+ Vitalii Skorkin <nikroksm@mail.ru>, 
+ Vitalii Skorkin <nikroks@mainlining.org>
+X-Mailer: b4 0.15.2
 
-On Thu, Nov 12, 2026 at 7:25=E2=80=AFPM Rob Herring (Arm) <robh@kernel.org>=
- wrote:
->
->
-> On Thu, 29 Oct 2026 04:47:18 +0530, Bhargav Joshi wrote:
-> > Convert TI Keystone DSP remoteproc binding from legacy text format to D=
-T
-> > schema. No functional changes are introduced during conversion.
-> >
-> > Signed-off-by: Bhargav Joshi <j.bhargav.u@gmail.com>
-> > ---
-> > Changes in v2:
-> > - Removed unnecessary refferences.
-> > - Rebased to latest mainline.
-> > - Link to v1: https://lore.kernel.org/r/20261006-ti-keystone-rproc-v1-1=
--41f7f078b44e@gmail.com
-> > ---
-> >  .../bindings/remoteproc/ti,keystone-rproc.txt      | 182 -------------=
---------
-> >  .../bindings/remoteproc/ti,keystone-rproc.yaml     | 126 +++++++++++++=
-+
-> >  2 files changed, 126 insertions(+), 182 deletions(-)
-> >
->
-> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
->
-Hi,
-Gentle ping on this patch, Rob has already reviewed the patch. I just wante=
-d to
-check if this is good to merge.
+List firmware files needed for ADSP, CDSP, MPSS, IPA firmwares, as
+well as reserved memory in the common tree, and enable remoteprocs and
+Venus video decoder in Samsung Galaxy A52 and A72.
 
-thanks,
-bhargav
+This version is bigger than the previous ones. Since I have to edit base
+SC7180 files anyway, I took the liberty of including the other changes
+mentioned in the previous versions - adding CDSP remoteproc and marking
+ADSP as non-secure.
+
+Signed-off-by: Erikas Bitovtas <erikas99876@gmail.com>
+---
+Changes in v3:
+- Rebased against next-20261208.
+- Moved IPA properties to the base SC7180 dtsi and deleted reserved
+  memory region where applicable. (Konrad)
+- Marked SC7180 ADSP as non-secure so it can be used by userspace
+  applications like hexagonrpcd.
+- Added SC7180 CDSP remoteproc support, as well as respective protection
+  domain.
+- Added protection domain mapper support for SM7125.
+- Enabled CDSP remoteproc for SM7125 Samsung devices.
+- Link to v2: https://patch.msgid.link/20261207-sm7125-samsung-remoteprocs-v2-1-ee67548c1880@gmail.com
+
+Changes in v2:
+- Mentioned enabling Venus in the commit message (sashiko)
+- Added "qcom,gsi-loader" to IPA node (sashiko)
+- Converted the vendor name in firmware paths to lowercase
+- Link to v1: https://patch.msgid.link/20261206-sm7125-samsung-remoteprocs-v1-1-0388e5483ecd@gmail.com
+
+To: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: cros-qcom-dts-watchers@chromium.org
+To: Mathieu Poirier <mathieu.poirier@linaro.org>
+To: Manivannan Sadhasivam <mani@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-remoteproc@vger.kernel.org
+
+---
+Erikas Bitovtas (3):
+      arm64: dts: qcom: sc7180: set GSI loader explicitly
+      dt-bindings: remoteproc: document SC7180 CDSP PAS
+      arm64: dts: qcom: sm7125-samsung: enable remoteprocs
+
+Vitalii Skorkin (4):
+      arm64: dts: qcom: sc7180: Mark ADSP as non-secure
+      soc: qcom: pd-mapper: Add CDSP domain to SC7180
+      soc: qcom: pd-mapper: Add SM7125 support
+      arm64: dts: qcom: sc7180: Add CDSP remoteproc
+
+ .../bindings/remoteproc/qcom,sm6350-pas.yaml       |  19 ++--
+ arch/arm64/boot/dts/qcom/sc7180-acer-aspire1.dts   |   4 +
+ arch/arm64/boot/dts/qcom/sc7180-ecs-liva-qc710.dts |   4 +
+ arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi       |   4 +
+ arch/arm64/boot/dts/qcom/sc7180.dtsi               | 104 +++++++++++++++++++++
+ arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts   |  28 ++++++
+ arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts   |  28 ++++++
+ .../arm64/boot/dts/qcom/sm7125-samsung-common.dtsi |   5 +
+ arch/arm64/boot/dts/qcom/sm7125-xiaomi-common.dtsi |   1 +
+ drivers/soc/qcom/qcom_pd_mapper.c                  |   2 +
+ 10 files changed, 192 insertions(+), 7 deletions(-)
+---
+base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
+change-id: 20261205-sm7125-samsung-remoteprocs-1a0796c50e64
+
+Best regards,
+--  
+Erikas Bitovtas <erikas99876@gmail.com>
+
