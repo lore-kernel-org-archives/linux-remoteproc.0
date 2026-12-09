@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796834239;
-	b=uwNXzG/LoTG2h7aWCsE4+pLgRE95KfOmFDyiMBc0y3CRDMYfnpGsQ8KxP5qM+x97oW0/
-	 chFwkov/WXyXKTkIbw5SGc+TEsp3HJIXSvTGVoYtmduUAwVFS3fBQhf2ekvF7ikQPj47b
-	 nJMdedL8QAR29r/1pLAYXbsaOtq5RQFaKk7+hTCa6V0VEpbMWdevD1zkEE6YoaMcVSUbS
-	 i+g93BHsNFlO76TDaD4LVJHP9oQghJc4ZvApZZkg307YSeFvQJqcUSQwMmVTG0CzBn4Oh
-	 y+nZnv+otJqZ3ZESok4KBXk15M295pAr2ZBdKv8sj+YG8SvyKe/UNE0h82kiqfjRGBQ==
+	t=1796834805;
+	b=I+vkWs3GrNv0QTf4ZcmWOi2pIzjjIWWYhLdJaSmwhV0+97ERw07n+sJAhOo4Aw/noNOn
+	 io7ZWaK7kTuCu/mC1I/ajLPOouNYapoFA1DaWtIxpf180SVOY8wkhqocbhabp2tzWMDy8
+	 KJxx3r/aE1HqNdA2sE9ZNSrvDms96U5CbRzeiLYjsmbi0sx/tm5QDFDNauLMrwvuzahSG
+	 kK2YAzyq66Bnm5ZFGO/Mo7fy8s+X9CmZTUnbKLT1vJJKydrvr/EJXg+MXupqvbj+LxWuJ
+	 VXa8709S+f24B/GciQTTs9S7YCQGHGh/VqrxOO/G3i7Jal6BpcQH+b3x2Pp94VDySKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834239;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834805;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=qvvzN79+j3BPJuFRxFER2Qb+/P3CMO4+vr0UNllBnbI=;
-	b=IGsdw76fNigB7/98PMf3F1tKWzwhsGyPXMXJadSWEjkNz8nfsGCs49SZuk6Y89NZ1Ae4
-	 89bC1oa7ctb64vjcGWw3XOhEYW3+iNTftlkEY8niE6r6/wZhbVnQA/jZlJNPTUmbvWoGG
-	 avfyuPaYOb+nyCKVxQ0Q/jt7Tj2oJq+ueUiAbsrrZxUuwKTb9MnscXQqlC7uS9Wc8d3Vp
-	 5SCPw9fYTFrPV1hGAbzRD3jhdHW13WtmgkPxYCjA9IOMIu2QmH756L/St/TBOgke5O9Y2
-	 GIDn8pC6F2/DuamXm0A06sx5kkqI6s1sAM7cvO69BHw+XOvLNKMm2h7/hlAiXk38Hxw==
+	bh=hRi/Lc8HU4Cl0DOBa2I22MMxyTLN14s8pJkwSdGj43w=;
+	b=kYUMNr0JxWsLFas/0byrYgf1pHvzuj01E9UcW7MhKt2AjX9J4zvb8+BWih4ACM0Jg7rT
+	 NGLclgKOXC6HdVAsvIweJEmx2F+oydQ4whSweZNX07PY4coPTXx3FyMOEEK60+J42Vj/H
+	 VqtVOS+Zzi6HzWC4kx+NxqaIMIH3cufG7N/UB3R8DtqxXjj4ieqop5mkVMNzfINBMlLKs
+	 EK5oRNNrce9YVPTT5miVoQDYnms7j1ZCAYKi9mq+3KGziu2suxUUxXm4wtWbVqKMKGOJF
+	 ZXQeHREzsaWJwRAO13lRb6uLLuJn93PgQD2ldcefar/S4YBqOzmwT95/6frFvM2RhTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=DhXI0HFo;
-	arc=none smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MHQbao4l;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6131B606A32F
-	for <linux-remoteproc@vger.kernel.org>; Wed,  9 Dec 2026 16:37:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6131B606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0944606A32D
+	for <linux-remoteproc@vger.kernel.org>; Wed,  9 Dec 2026 16:46:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0944606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=DhXI0HFo
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce17a3fffaeso299214a12.2
-        for <linux-remoteproc@vger.kernel.org>; Wed, 09 Dec 2026 08:37:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MHQbao4l
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8b6b22be970so591510b3a.1
+        for <linux-remoteproc@vger.kernel.org>; Wed, 09 Dec 2026 08:46:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796834239; x=1797439039; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796834804; x=1797439604; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=qvvzN79+j3BPJuFRxFER2Qb+/P3CMO4+vr0UNllBnbI=;
-        b=DhXI0HFooMrAKT2kGZuRI8JBd1dp+sAa27ZFe/1u8ubiT5b6U60mDMow+reVJv2vEd
-         /6C4rol6DxucepLfyD9sHqAfONsQongR1SRjljuetx2CTteQcVWf8maNcp7Pp0VkKJZk
-         tnloqDJlhHNL8tiWRIWKS1g7GETXqknIr0VvaYT7hXawKyRJt7L82sqexusJaUCdlRIV
-         vU3tkitkxtiaglCfLwIIpjBlmBqSzqbAsQJY2b/zSK1yYgyYxzjuO3rIjNwrATDZj6Ne
-         EVBfusoA7f0eOb2crlLn/Q1i0pq/WWBua3Hzhz6aurK2JtKBnThP9uWLktxdKVh/2IvK
-         cgCg==
+        bh=hRi/Lc8HU4Cl0DOBa2I22MMxyTLN14s8pJkwSdGj43w=;
+        b=MHQbao4lwXpXHBlq3OMal0OlouD0aPBPV/dBknALlQl1oFK6yiUnqO4eBE66ZYQEvb
+         3Wtwi29J1l6bZFPrAz51amX4S0tMFLkG9ijXpkOR64hr9TdF5r/0ZpeNM82hk/pl4LtC
+         eAoHMFr8JflHgG1yqUoexIz6U8nw/vzq7b5kIFM+xFAgTRZmojSEFvKLuQ76azzjzqPu
+         kpHWe90BEx0RmzQGWC7it+bGbTH/wjaov8SL92q+tZNP1vlnpkINurNIljUrwAW3qozS
+         MAuLJRdmopCAemGERoGINJELBstZRTwajhJtufmsqCczA8C9WJtoXnm8sQGgzLWtERRk
+         DcFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796834239; x=1797439039;
+        d=1e100.net; s=20260707; t=1796834804; x=1797439604;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qvvzN79+j3BPJuFRxFER2Qb+/P3CMO4+vr0UNllBnbI=;
-        b=ulHESmB34TiBgwk1++lcsyN+quIeo5+aFgU8/gULjjzxlvJdiBuFRWTvHBeDOmYMKa
-         wPoqnWTDC01ek/ZahGLLEdLeKB/mXlM4wYPgKv8jEumoDDtFkkcKNF4wiMTONwQmOXs0
-         pdNsgDXrwrNBqBFCAj08CRnp/yg22Q503+gPZ0fX2MCpEARN2EIqI7yzn3I5h4uFVV0e
-         rN+RdM2VY2HpaMMcI1Ti/oCSV2KQ2JpqaFE4IF/Wbsop+qIaDFG24WwVTwXQrgHfxIZW
-         5cnIzdCPcncKBHypVIEcRU1wdYf6ijm9Tv6GCudXYyMsNyglRni6pqT75HBo6bs5puks
-         kwPA==
-X-Forwarded-Encrypted: i=1; AL+hErGvFjm6kdxFopH1qJjeo0Oj2Llgah6q9/+rlI2WzkMkXFqsmuBug8w91VeM52a1x4N1x4oRJiYZ//V50wMV98X5@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ALomZBxbh0ZinQMw795d2HuarLEtVGaKeCkc6QK2CCYyl1ATE
-	5b88PacyEIQxVFBrLqum1A0rTVhcilKXhf2U+8bfYaNotj4hxdpv5kNofWpd1nlOrh0=
-X-Gm-Gg: AZFdTZd7+n0oEU0Kl0NvAH17i1Jfdx46/NEw1H1ISkhBeKIcR3tSJrZyddvm4R1ismK
-	86GyaTA5QIaz0wDddmJcsHqYon5P39JTnA0QohQwT2xsvvTLpM7v0g12coEu5JfUv6p5XKakpqN
-	lr+4ymEohqvemy01JvGKqDNRxogHVvJ2mkWjFVvsVPoDe9jceGb4Px58uvk4PCMNNApRbz4vCEQ
-	GuZ2MaADZ28NPHniDL+0S/tacT9BCgsQpDfN8KWvbnTTLYSwIhi222CAV7q5vPJYnhxTcTInzTe
-	L6rp7qJ4/8ZMywK3qj+2tprevNRwjNe8fFA6IAT/gIk9XtYO8eT/dfsl6A0TvDaCCZ5Xs4ca1b4
-	rPo/5NxTGO0RNNDvVwLpviBsPoWN5FdHdHg9PnuHIBRJruBJ9GSn5DnzH3sBM7RYI4UFoQqoCTG
-	R2xwUjzBWtnpv7jpM7lvwdmeiuVGRAvvkfHgImvdvJITCukRFkHhywXgqv/9g+9L7tvp6fC5WAa
-	X6CPED/IbX81MuZ7/kGIgqoewiTUJmf3M6TPxCYDt/FYPgsHAJ3x1mAz8c/s8rFTxz2wIQFReh2
-	07O7jSLZrUymxhpryHbo1kMRkaSsWwES5QTQbxkzTboFLq3nr+4A
-X-Received: by 2002:a05:6a21:9102:b0:414:254c:866a with SMTP id adf61e73a8af0-41c5c9a0a26mr3353809637.73.1796834238577;
-        Wed, 09 Dec 2026 08:37:18 -0800 (PST)
+        bh=hRi/Lc8HU4Cl0DOBa2I22MMxyTLN14s8pJkwSdGj43w=;
+        b=V6derKMyG2+G/ewrEI9sHdoOAMzaMS1Uj1gJQO21aggSldRJModdTsBlQOvW3Wa6N1
+         6fBoXu5zJAuaKyA/GAYca3eapi38Y3uf1wjlkKzvQzgQBBwmwCivh09I7WZIiREoUXHk
+         HXxIvxH59tMngmSwkLbQchdBooPYK53tQExFrMs66veyz4X0znjZAnYrJUSnTujD2fBR
+         hCUWFgRCGY/LhqiNdFpSBzfJHHhY6xdXxmGVY1dgZcLBmxKaX5mJkFykVP5jkHQjCU9L
+         hqRzWq8P2OtkOqgnOOJLQjH6tl4Wp5s4AFHdQKv8RH9uNek6zasF14/AE2sbJv7vswW+
+         5oRA==
+X-Forwarded-Encrypted: i=1; AL+hErE6YPikumGgSIWg096yk8Ol4KkkctE1GGsMPZna/XLuJD0vnNC7xbxVd9Krm5bit2LWG0L3wNXFtIiQTKlDARcn@vger.kernel.org
+X-Gm-Message-State: APuU4Z9z7inczoBIhk57I1/GFOq7CiMgjkr5kw5xQOFnLr5XYFqflflS
+	u7GU/JRnBF3t1y6PZlb/KWyw552LZ0Wj+u5VsLb08SgSIvLLDowN1iR5JwyzDiWvN2M=
+X-Gm-Gg: AZFdTZcoQXTF9fmqeRYLYORsSRvwh9ahJIvVGGQLImvD/fdh0qoHPDahpXUb7bxOmba
+	aztLrgDXbwhqfL8kepbxMyhHIGHvx5OHPH5Qskk28GAyuU1aGbA1DqQNjjLjsynqSzJahiCogMT
+	XcGAI61aWyydff0aVv/digkjPK5PSuRUNTukltPH2p6XZZy/tUouC36RHRKG46/HlEYDyS6yEN4
+	mB4BkqkZPAPJPM6Wwvr4i7/XMGvGMr7MMno7euuWQIcgrUfka8lCreryIOOeXAH9RFzJXsoFaVD
+	zl6Wm/lQDyukapIjdl55sA6OMOOELeb1Um7Bk/bFTGvDYbsjBDdYZCDcGpK2FkSQslF3gHtyLcT
+	tot8s4y0hd9UCoXSlkY+RJuh/fENnIYRZxpFQP67ywdtmeXZ3I2YT11I4osxQGJDBu/pIzNAkdc
+	QsgCXH6BDaJgsVH16NzbzpKBhwnHWdg0schKM7e+KZ51Adx3/AWX+PCuHMShMV/KEZdCW4HBrnu
+	obUS6PDMxm+5HDzC6kFqIBC59bEmxQQTgx8fxM0PqzKAR5cjKOHH9p7hWLxB4y3pmxJoZI9XwjM
+	LVGAOnifUojPobOILAlZ8utfVsATUGY=
+X-Received: by 2002:a05:6a00:2387:b0:8b5:94e0:91a2 with SMTP id d2e1a72fcca58-8e4fef06cd8mr3812605b3a.10.1796834803973;
+        Wed, 09 Dec 2026 08:46:43 -0800 (PST)
 Received: from p14s ([2604:3d09:148c:c800:e9f1:78b2:5f84:ec43])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce174704b96sm1812035a12.13.2026.12.09.08.37.17
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fb1d03c0sm2048279b3a.20.2026.12.09.08.46.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 08:37:18 -0800 (PST)
-Date: Wed, 9 Dec 2026 10:37:15 -0600
+        Wed, 09 Dec 2026 08:46:43 -0800 (PST)
+Date: Wed, 9 Dec 2026 10:46:41 -0600
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
-To: weidongw@illinois.edu
+To: Chrispine Tinega <dev@chrispinetinega.com>
 Cc: Bjorn Andersson <andersson@kernel.org>,
-	linux-remoteproc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org, Zijie Zhao <zijie4@illinois.edu>
-Subject: Re: [PATCH] remoteproc: elf_loader: Bound the program header table
-Message-ID: <axmDuw7WeryMh4CA@p14s>
-References: <20261111-c3-n021-v1-1-17c9151d0245@illinois.edu>
+	linux-remoteproc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] rpmsg: char: Drop messages that arrive while the
+ device is closed
+Message-ID: <axmF8ZenKkS8JqyO@p14s>
+References: <20261209065551.1292545-1-dev@chrispinetinega.com>
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -99,67 +99,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261111-c3-n021-v1-1-17c9151d0245@illinois.edu>
+In-Reply-To: <20261209065551.1292545-1-dev@chrispinetinega.com>
 
-On Wed, Nov 11, 2026 at 11:30:25PM -0600, Weidong Wang via B4 Relay wrote:
-> From: Weidong Wang <weidongw@illinois.edu>
+On Wed, Dec 09, 2026 at 09:55:51AM +0300, Chrispine Tinega wrote:
+> A char device bound to an rpmsg channel reuses the channel's default
+> endpoint, and that endpoint stays bound when the last file is closed.
+> rpmsg_ept_cb() keeps running and appends an skb to eptdev->queue for
+> every message, with no limit. The queue is purged only on release, so
+> nothing frees it while the device stays closed.
 > 
-> rproc_elf_sanity_check() checks that e_phoff lies inside the image, but
-> not that the e_phnum program headers after it do.
-> rproc_elf_load_segments() then walks all of them, so an image that
-> declares more program headers than it contains is read past the end of
-> the firmware buffer. Both fields come from the image.
+> An endpoint created through RPMSG_CREATE_EPT_IOCTL does not have this
+> problem: it is destroyed on release, and messages sent to it while the
+> device is closed are dropped by the bus.
 > 
-> Commit b32177ead5f8 ("remoteproc: elf_loader: Bound the section header
-> table") added the same bound for section headers. Do the same for the
-> program header table.
+> On a TI AM62x whose M4F core sends about four 64-byte messages a
+> second, kernel memory that cannot be reclaimed grew by 2.2 MB in the
+> 10 minutes the reading process was stopped, about 850 bytes a message.
+> At that rate a reader that is down for a day holds about 320 MB.
 > 
-> Found by an AI code review agent (an LLM-based bug-finding tool
-> developed by Zijie Zhao and the submitter) and confirmed on an
-> unmodified kernel, without error injection, on x86_64 under QEMU with
-> KASAN, using an out-of-tree test module that registers a remote
-> processor with the stock ELF helpers (rproc_elf_sanity_check,
-> rproc_elf_load_segments, rproc_elf_get_boot_addr) and a da_to_va backed
-> by a kernel buffer. Booting it with a 120-byte ELF64 image whose header
-> claims 64 program headers at e_phoff 64 gives
+> Drop messages while eptdev->ept is NULL, as the bus already does for an
+> endpoint that does not exist. This also drops a message that a
+> transport delivers from inside rpmsg_create_ept(), before
+> rpmsg_eptdev_open() sets eptdev->ept, which was queued until now. The
+> device is not open yet at that point.
 > 
->   BUG: KASAN: vmalloc-out-of-bounds in rproc_elf_load_segments+0x4e5/0x6a0
->   Read of size 4 at addr ffffc90000035078 by task run/72
+> Hold eptdev->queue_lock (irqsave) around the check and enqueue in
+> rpmsg_ept_cb() and around updates to eptdev->ept, and purge the queue
+> in rpmsg_eptdev_release() before releasing eptdev->ept_lock. This
+> prevents an in-flight callback from enqueuing an skb after release has
+> purged the queue, and prevents a concurrent open from racing with the
+> purge. Release already discards whatever the last reader left unread,
+> so delivery across a close is not something a reader can depend on
+> today.
 > 
-> i.e. the first byte past the image, in the buffer allocated by
-> kernel_read_file(). The same image with e_phnum 1 boots cleanly.
-> 
-> With this patch the oversized image is rejected with "Program headers
-> are out of bounds", and the e_phnum 1 image still boots.
-> 
-> The reproducer, fix and changelog were drafted with AI assistance
-> (Claude), then reviewed and tested by the submitter.
-> 
-> Fixes: 400e64df6b23 ("remoteproc: add framework for controlling remote processors")
-> Cc: stable@vger.kernel.org
-> Cc: Zijie Zhao <zijie4@illinois.edu>
-> Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+> Fixes: bc69d1066569 ("rpmsg: char: Introduce the "rpmsg-raw" channel")
+> Signed-off-by: Chrispine Tinega <dev@chrispinetinega.com>
 > ---
-> Tested on v7.4-rc1 (05441d697f7f), x86_64, KASAN, QEMU/KVM, with an
-> out-of-tree test module that registers a remote processor using the
-> stock ELF helpers and a da_to_va backed by a kernel buffer. Firmware
-> is a 120-byte ELF64 image, program headers at e_phoff 64:
+> Changes in v3:
+> - Drop the eptdev->default_ept condition, as Mathieu asked: check
+>   eptdev->ept alone. A message that a transport delivers from inside
+>   rpmsg_create_ept(), before rpmsg_eptdev_open() sets eptdev->ept, is
+>   now dropped on a non-default endpoint too, where v2 still queued it.
+> - Reword the comment in rpmsg_ept_cb() and the commit message to match.
 > 
->                e_phnum 64                      e_phnum 1 (control)
->   unpatched    KASAN vmalloc-out-of-bounds     boots
->                read in rproc_elf_load_segments,
->                first byte past the image
->   patched      "Program headers are out of     boots
->                bounds", -EINVAL
+> v2: https://lore.kernel.org/all/20261123191453.1172967-1-dev@chrispinetinega.com/
+> v1: https://lore.kernel.org/all/20261115110040.363306-1-dev@chrispinetinega.com/
 > 
-> No KASAN/UBSAN reports on the patched kernel. The code is unchanged in
-> mainline, linux-next (next-20261111) and rproc-next.
-> 
-> The reproducer is not attached (AI-found issue, see security-bugs.rst)
-> and can be shared on request.
-> ---
->  drivers/remoteproc/remoteproc_elf_loader.c | 9 ++++++++-
->  1 file changed, 8 insertions(+), 1 deletion(-)
+>  drivers/rpmsg/rpmsg_char.c | 32 +++++++++++++++++++++++++++-----
+>  1 file changed, 27 insertions(+), 5 deletions(-)
 >
 
 Applied.
@@ -167,40 +154,109 @@ Applied.
 Thanks,
 Mathieu
  
-> diff --git a/drivers/remoteproc/remoteproc_elf_loader.c b/drivers/remoteproc/remoteproc_elf_loader.c
-> index da3cddbe7..54e1fd4bd 100644
-> --- a/drivers/remoteproc/remoteproc_elf_loader.c
-> +++ b/drivers/remoteproc/remoteproc_elf_loader.c
-> @@ -46,7 +46,7 @@ int rproc_elf_sanity_check(struct rproc *rproc, const struct firmware *fw)
->  	struct elf32_hdr *ehdr;
->  	u32 elf_shdr_get_size;
->  	u64 phoff, shoff;
-> -	size_t shend;
-> +	size_t shend, phend;
->  	char class;
->  	u16 phnum, shnum, shstrndx;
+> diff --git a/drivers/rpmsg/rpmsg_char.c b/drivers/rpmsg/rpmsg_char.c
+> index d8868faacdc3..fb03adac5fd8 100644
+> --- a/drivers/rpmsg/rpmsg_char.c
+> +++ b/drivers/rpmsg/rpmsg_char.c
+> @@ -77,6 +77,7 @@ struct rpmsg_eptdev {
+>  int rpmsg_chrdev_eptdev_destroy(struct device *dev, void *data)
+>  {
+>  	struct rpmsg_eptdev *eptdev = dev_to_eptdev(dev);
+> +	unsigned long flags;
 >  
-> @@ -126,6 +126,13 @@ int rproc_elf_sanity_check(struct rproc *rproc, const struct firmware *fw)
->  		return -EINVAL;
+>  	mutex_lock(&eptdev->ept_lock);
+>  	if (!eptdev->rpdev) {
+> @@ -89,7 +90,9 @@ int rpmsg_chrdev_eptdev_destroy(struct device *dev, void *data)
+>  		/* The default endpoint is released by the rpmsg core */
+>  		if (!eptdev->default_ept)
+>  			rpmsg_destroy_ept(eptdev->ept);
+> +		spin_lock_irqsave(&eptdev->queue_lock, flags);
+>  		eptdev->ept = NULL;
+> +		spin_unlock_irqrestore(&eptdev->queue_lock, flags);
 >  	}
+>  	mutex_unlock(&eptdev->ept_lock);
 >  
-> +	/* rproc_elf_load_segments() walks all e_phnum program headers */
-> +	phend = size_add(size_mul(elf_size_of_phdr(class), phnum), phoff);
-> +	if (phend > fw->size) {
-> +		dev_err(dev, "Program headers are out of bounds\n");
-> +		return -EINVAL;
+> @@ -108,19 +111,32 @@ static int rpmsg_ept_cb(struct rpmsg_device *rpdev, void *buf, int len,
+>  {
+>  	struct rpmsg_eptdev *eptdev = priv;
+>  	struct sk_buff *skb;
+> +	unsigned long flags;
+>  
+>  	if (!eptdev)
+>  		return 0;
+>  
+> +	spin_lock_irqsave(&eptdev->queue_lock, flags);
+> +	/*
+> +	 * No file has the endpoint open. A channel's default endpoint stays
+> +	 * bound while the device is closed, so this callback keeps running,
+> +	 * and queuing now would grow the queue without limit until the device
+> +	 * is opened again. Drop the message.
+> +	 */
+> +	if (!eptdev->ept) {
+> +		spin_unlock_irqrestore(&eptdev->queue_lock, flags);
+> +		return 0;
 > +	}
 > +
->  	dev_dbg(dev, "Firmware is an elf%d file\n",
->  		class == ELFCLASS32 ? 32 : 64);
+>  	skb = alloc_skb(len, GFP_ATOMIC);
+> -	if (!skb)
+> +	if (!skb) {
+> +		spin_unlock_irqrestore(&eptdev->queue_lock, flags);
+>  		return -ENOMEM;
+> +	}
+>  
+>  	skb_put_data(skb, buf, len);
+> -
+> -	spin_lock(&eptdev->queue_lock);
+>  	skb_queue_tail(&eptdev->queue, skb);
+> -	spin_unlock(&eptdev->queue_lock);
+> +	spin_unlock_irqrestore(&eptdev->queue_lock, flags);
+>  
+>  	/* wake up any blocking processes, waiting for new data */
+>  	wake_up_interruptible(&eptdev->readq);
+> @@ -149,6 +165,7 @@ static int rpmsg_eptdev_open(struct inode *inode, struct file *filp)
+>  	struct rpmsg_endpoint *ept;
+>  	struct rpmsg_device *rpdev = eptdev->rpdev;
+>  	struct device *dev = &eptdev->dev;
+> +	unsigned long flags;
+>  
+>  	mutex_lock(&eptdev->ept_lock);
+>  	if (eptdev->ept) {
+> @@ -180,7 +197,9 @@ static int rpmsg_eptdev_open(struct inode *inode, struct file *filp)
+>  	}
+>  
+>  	ept->flow_cb = rpmsg_ept_flow_cb;
+> +	spin_lock_irqsave(&eptdev->queue_lock, flags);
+>  	eptdev->ept = ept;
+> +	spin_unlock_irqrestore(&eptdev->queue_lock, flags);
+>  	filp->private_data = eptdev;
+>  	mutex_unlock(&eptdev->ept_lock);
+>  
+> @@ -191,19 +210,22 @@ static int rpmsg_eptdev_release(struct inode *inode, struct file *filp)
+>  {
+>  	struct rpmsg_eptdev *eptdev = cdev_to_eptdev(inode->i_cdev);
+>  	struct device *dev = &eptdev->dev;
+> +	unsigned long flags;
+>  
+>  	/* Close the endpoint, if it's not already destroyed by the parent */
+>  	mutex_lock(&eptdev->ept_lock);
+>  	if (eptdev->ept) {
+>  		if (!eptdev->default_ept)
+>  			rpmsg_destroy_ept(eptdev->ept);
+> +		spin_lock_irqsave(&eptdev->queue_lock, flags);
+>  		eptdev->ept = NULL;
+> +		spin_unlock_irqrestore(&eptdev->queue_lock, flags);
+>  	}
+> -	mutex_unlock(&eptdev->ept_lock);
+>  	eptdev->remote_flow_updated = false;
+>  
+>  	/* Discard all SKBs */
+>  	skb_queue_purge(&eptdev->queue);
+> +	mutex_unlock(&eptdev->ept_lock);
+>  
+>  	put_device(dev);
 >  
 > 
-> ---
-> base-commit: 05441d697f7f9a927264f4058cbbc6a03dfcac9d
-> change-id: 20261111-c3-n021-7607944e28a6
-> 
-> Best regards,
-> --  
-> Weidong Wang <weidongw@illinois.edu>
-> 
+> base-commit: 965089d20d55154ccb9949dc6a8dc0e40ced067e
+> -- 
+> 2.53.0
 > 
