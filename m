@@ -1,91 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797026858;
-	b=k9v4aM0awpKx2aOk5BuPj248Iln4RtvmPYVlZw0p29hDa/mh6lUs8uq1mB/8P0hpCK/z
-	 KRCvEOIJuQnpUfv+eyotpqvpqQCT2dREl4yy0WRh9CD+SlThNr/Ba7f82EiaEq3pmBGmy
-	 LJeoNDTVuKTzJHyV66mEI0+ZRXrxAULGnabkrxcDcy8NL9wOne1tKS2qgxogdwllUaybu
-	 bORiplq5ylzVLK7+klKue7sXOMQCDDX3SRdadsqZ37mJ3K7MII/9KRr1PD0otZjrlu2SJ
-	 GsGw/N0HTxlC5smKhkZjNRRnAxpEy8yaJrQgzyhbUV37Gx1ls1y5bwa8T9tbwRH3Veg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797026858;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=XKMDMQq0PHSuvQHv0/CsPMPHxtI9HQw6lQXAd83QUFI=;
-	b=qqb/jtdK7ysdEvLXcvBwXGXxwm2QfsslMH4B0VcvQRgqFVOnJgwqmwCEynG64V0opBXu
-	 cZu7dyAaACqmNguWKXefwxu3kdbFgBKZ5mV9X0PYJss6Br0NiGFBI+3SnnkrUs/1298qw
-	 mjRs94x6LvZpQaU/++56Ni4i2qFoSi0dduN4r2bp40NV/3mvBQl9mm1Bl/jfiRYwLKD8y
-	 5Kbc8YUbqNFxOfxDemFAc2pc5eMsdTBXce6hIcWazxYNlWu+JJriBLeF88wi3S/XFyCfa
-	 N6VS4pupj18Q/5OgX8K0X+tMosJqYvxRRwqb7+aYD4ymWJOMgQzAqkxVoWCfyQkhdqA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SG23hzu1;
-	arc=none smtp.remote-ip=209.85.210.44
-Received: from mail-ot1-f44.google.com (mail-ot1-f44.google.com [209.85.210.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797059161;
+	b=k+o9lJZQ4JOK9g/k698NMeatVDsclXhiTMFoKKS8oyH1gAP9p2SFtZMR6xw+SKWVRQyz
+	 mGTzBWgmx31fcvAvhf5vGXaGZbwIy6v6/l5vTf3r3MT+3/u+ZPpZbmrKW2h+JEteFojJN
+	 lhKwK+/jDqCj44ltrU068UFRw6RsRL7/RTqDO0+kDociHUCQUVP0dNLle/Ki0EGhmi5QI
+	 c3YCwP4/ucpsvzur+X9f5eJ10xdDUlm/iEYK/FKuWKKtNzVERswbvp/e2YF6XDVD69Tix
+	 eFRViJoOFY7IqPykDiVdpVC2dG70Tm7VMHHUsLdtOdXUWPupmUfFv8e8xR3IB8F2v4A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797059161;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=anJTZ7uRBhC2GSM7ozYVclMpDpf4aeLBDEKbbOcpBGs=;
+	b=1evxSgK1Pm8xtvZbyMbfyPl7BQNv7LQI4cInMFq19z064o+IkAQCsO9xCM/vcUftBEt+
+	 +tbzq53Jjb1LSWniaOZ5zr04lVtzo5C9jPFHkt+PpM253oKNMpIGKr79W4LCXw/NU5St/
+	 LIurVJoQTnVrmxSRCB9kmhRCWUbpfY78gCdm1F7Ipj15icRqvJ2Ptl6VycHiOallAlRIj
+	 xoOo2Kym8hr5LhJtr0xqCiJd/xUshU4wuj/P+0JdP9/ys+eO6FM7ZivahztlMLn7RxeNS
+	 VQ4OTEKiAdJNQm4poaSH7+QBYMxApiHdWcVlaNNEgVRo2h1NJ31V5jSJyawKWKWvEEA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKnkjMgL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A73606A31A;
+	Sat, 12 Dec 2026 07:06:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKnkjMgL
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797059161;
+	b=Tn60dCZOxblVhg/MiqclLLEg36xgfVZqBaN1nPfotq0FvjYNgy/njsYEa2YrNRhyqzBU
+	 woyHRuViWKWPbP3QwHH3X8Z9Kb6PWZACrZ/KluJpWVN7Dc5ygOqb9r2i7MduofJMo5UAs
+	 CDko15UFpGors1c3Re9xDkQMSh0SjRCkUrlHTU7VYsyhQAXCQYprLFbwzr9dcArBpFRfb
+	 NhQROeOdH6z/JCNeZONWdcy1tez8Z9NykThvTzsXnEPPXq5jBsFbKGQVRssnGhazLY1Hg
+	 Wb5m3NivWq+5rkt4Vj1O7fAVr9PaT0kSbKpORt537QosnDHWrb2fTLDj7kXus3zZqtA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797059161;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=anJTZ7uRBhC2GSM7ozYVclMpDpf4aeLBDEKbbOcpBGs=;
+	b=PdQuElWA+U11MJjKgavxvpbMAP56MSN674Ur7bKWeet+3StoKbcElgcPsoz6kcTYtWKe
+	 +5+U24Y0dxoRYMxGORDhvOXe8hsX5n60f+GlRrHZMJzq+87Z32rXt6ma5sARQgKM4Fasa
+	 jKaMQA0JNXH1z/UrSk2qoCu70LduAmc1cH5qKyGAmD+EnAwFrvjm925e0YBLCyE73Teiq
+	 IZ4bMyTW9cbDZ5eYkHIobFf28aYNZa6SCobzvNO3+FagKnvPIGq1xlYaNZeyqdCMiXfjz
+	 qR563PI9P/x/OWxB7tFpHqHUH/2Ka5KtEe0ew+MVLWLY1eCbQdfTzZ6dKwN8ebThxDg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 626B8606A31A
-	for <linux-remoteproc@vger.kernel.org>; Fri, 11 Dec 2026 22:07:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 626B8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SG23hzu1
-Received: by mail-ot1-f44.google.com with SMTP id 46e09a7af769-862bb0a189aso588836a34.1
-        for <linux-remoteproc@vger.kernel.org>; Fri, 11 Dec 2026 14:07:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797026857; x=1797631657; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XKMDMQq0PHSuvQHv0/CsPMPHxtI9HQw6lQXAd83QUFI=;
-        b=SG23hzu1TekpFeF8pTVdWQ5ccXRt5mMuOa89zC80syo2XiubnxZwUlefhEod/RpuIc
-         KrqdGknF1/lxyJB4txfjJW0WVXkvaW1AUd6xvB+2a8MoBoEU5N/JwtUYQR7dDtt4mk9m
-         75ezUA78DzN9drnji9sSe66YmxB5+qNhC1038feYjTDJoNSessb7LhXnmD/UgHctSzAs
-         Hy1ecJXijlYUc9PT8im54jrlCfqggTRmauH8wsSlWY8WSDgzxGtoWmA3F59xsK60CTkV
-         0owY0jYZH9t1YczgRTQbTf90v2jl5/VcNx2IA3qeJbCXFyFzGmGhe5mjChEWqmr45Zm1
-         0fmw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797026857; x=1797631657;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XKMDMQq0PHSuvQHv0/CsPMPHxtI9HQw6lQXAd83QUFI=;
-        b=Ei+mFkaFjh85f3shnUjHYnwAJCn4zsfkMXXU6LdqEGH58dVbp6NRYlqcR0Jgeu6tY7
-         ka2q7awqv453pjKlcJ4T1UqhyQcU2pmcCTxAhpkKswQcW2I6Jifuk0fFJ5bCVRNdeib9
-         B+J5G3CiRHJ/RwZQ68vH8OBReipdPXS5Keogofl51+D0g4oO92fFGg1jiLk1bBcaMcZW
-         Trph645MjxZG1wHmhLW7p+SQhCPRYYCvqIVa18Di/JWhOa/IqXjhSzRbXfuYResu45Kb
-         zYRr22t4Zd/zAvtBog0EAu+Vx76u8S9DF5DJpXCCFv9Gu+opNhyc7Lagzqw7TC30iJ6J
-         Z99Q==
-X-Gm-Message-State: APuU4Z+CLjtw9tg+RjC/LJ+tSslAxsSMKMH/FntzbcFlIF6cCqVobRsd
-	81CghBWsKoehfLS0lU/gBGzVASdQnFeWr3K3mDqYSWz/3ZfEcrn2TFHZ
-X-Gm-Gg: AZFdTZdNuAAfMBAjUpQohL2XXEcPDNo599pwIOmjIWuhysvlNU0XtwSwB3BQezyZzzp
-	6pURAgE/6y+cTQdulKlqPe6PXevSjCasV/7wq4xAGzqO8NtQKOys1jhZfxbHPlLA4BPy5JZgNJp
-	Y82PckwEjvhqH13tpXLtZieLogzQ6TVCMAt9xdxpbimM7Xc+I1XvaZsZaQmWut9tQrjiGMyEs6s
-	mcDDCsXqGUlyI6k2KSuWJyhA8f8qijto3z7me13UurPCjNVNYQ1/WnxZ82bUX0QtN150xc1torp
-	CxQ691OYTq09GzFMegUftok0XYUt+iSWyHaSbMF4tSpeNnd2WSbBoVfr9BtsQHc/T02r8eIELfG
-	LO6ZcsJ0kzmHGGdMBHUmqmB1y/x55SYTRKCTZpRQmshNakPTpIdWkDyjesiaMijY02202FB6YZf
-	O4SPbvvvmYA9v8xzzfXBg7CD7ve4vp0O4KZ4BDn1Zrg0PV9kd+pqr1luc/4gF1netKe9cUXcxQy
-	n4RtIJvQI8fabC4vS38oEVScP1IeJ/BCXW8+FI4Qjh/AeODyFD90xh2KvW/hdAeZEwjLDJUyFQv
-	P3fc8LHoy11J62nd2sD40Xn+Htjms6pvbHue5xhyjn1asbmDFqvHa4XoaWnB1BEzCILh6B+kF+K
-	Lkx3iKbgaIKsy5YaGIjwsXvkLBNMbyBnA6lPy4u5sAufCxOabpbv3mat8kKH9avrCD70=
-X-Received: by 2002:a05:6830:6764:b0:85a:e0c5:dc9c with SMTP id 46e09a7af769-8645bfa641bmr4201086a34.29.1797026857224;
-        Fri, 11 Dec 2026 14:07:37 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646bfc2893sm368817a34.19.2026.12.11.14.07.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 14:07:36 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>
-Cc: linux-remoteproc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH] rpmsg: virtio: Reset device before deleting virtqueues on probe failure
-Date: Fri, 11 Dec 2026 22:07:20 +0000
-Message-ID: <20261211220733.705932-2-oss.patchbox@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	by smtp.kernel.org (Postfix) with ESMTPS id B313F1F00936;
+	Sat, 12 Dec 2026 07:06:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797059161;
+	bh=anJTZ7uRBhC2GSM7ozYVclMpDpf4aeLBDEKbbOcpBGs=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=IKnkjMgLLZEcX8bo4+eE1alhtggmP/D6gUhBHcTI7z/+Nt9KCzRoH3z+FrfHgl3de
+	 IUr/8m1jeCw369OxOOICzgjcUGu+eUpXdn32ApCCod+Ie7XhRDLlzYQaNPmQmfINDw
+	 TWNGvz2HphbTN7x8NDttvbctB3VuKqfhpZVgRuBqoFc4RldW+L+CmiE7H8NrW7WnWa
+	 P0yhaLtIv/ecsKu700PJemHSeSfQQkGSgzgGNHiOfd3i0Z9rp7fRPvmDQiRxCHq04P
+	 Hi74lOs4g3O0SRrQkje4pNds7Rg1YL3a/dtg5AwDGNMpcCpWlTXwu5dejIhI8giTtj
+	 5j+B/ShBNoiRw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1027352D00;
+	Sat, 12 Dec 2026 07:06:00 +0000 (UTC)
+From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
+Subject: [PATCH v2 0/3] Add MSM8937 ADSP/LPASS remoteproc and APR support
+Date: Sat, 12 Dec 2026 08:05:58 +0100
+Message-Id: <20261212-msm8937-adsp-v2-0-ea68e838b441@proton.me>
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -95,48 +83,59 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHQUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0ND3dziXAtLY3PdxJTiAt1kY4sUE0sT49TENFMloJaCotS0zAqwcdG
+ xEH5xaVJWanIJyAyl2loA5pJIL3AAAAA=
+X-Change-ID: 20261211-msm8937-adsp-c38d4943eaf5
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Mathieu Poirier <mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+ Abel Vesa <abelvesa@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org, 
+ devicetree@vger.kernel.org, Devon Openheim <devopenm@proton.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797059158; l=1039;
+ i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
+ bh=iYQFJINDTJzFM/jjpi+ZcjVgXWFHTnpZKmOq4v154bE=;
+ b=sIvR28xoXrxCdlYN7EL/dAB0U15vCbUSzBgCHjlITh0PgbcWG8oZ9O3fYyepLIWKmIYkhwwdX
+ WTL6SoFm0r2CAqHCyEXaUC0kYverDhQb0uW9rUDxp2DGM3af5kjVzF3
+X-Developer-Key: i=devopenm@proton.me; a=ed25519;
+ pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
+X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
+ auth_id=1792
+X-Original-From: Devon Openheim <devopenm@proton.me>
+Reply-To: devopenm@proton.me
 
-When rpmsg_probe() fails after finding the virtqueues, it deletes them
-without resetting the device, and the virtio core does not reset it
-after a failed probe either. On virtio-pci modern the queues then stay
-enabled, so every later probe of the device fails in setup_vq() with
--ENOENT. Reset the device before deleting the virtqueues, as
-rpmsg_remove() does.
+Add remoteproc and APR support for the ADSP/LPASS Hexagon core on
+MSM8937. The node is left disabled for boards to enable.
 
-Fixes: bcabbccabffe ("rpmsg: add virtio-based remote processor messaging bus")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
 ---
-An LLM helped me write and run the reproduction test.
+Changes in v2:
+- Fix lpass reg size to 0x4040 (Konrad Dybcio)
+- Put interrupt-names one per line (Konrad Dybcio)
+- Use RPMPD_VDDCX
+- Shorten commit messages (Konrad Dybcio)
+- Link to v1: https://lore.kernel.org/r/20261211-msm8937-adsp-v1-0-769130a489df@proton.me
 
-Tested on rpmsg-next e4a3ce840f78 in a QEMU/KVM guest with a local,
-test-only virtio-pci device with ID 7 (QEMU has none). A test-only
-module parameter made rpmsg_probe() fail once, after virtio_find_vqs()
-or after posting the RX buffers; then the device was bound again
-through sysfs. Without this patch every bind failed (3/3 runs each):
+---
+Devon Openheim (3):
+      dt-bindings: remoteproc: qcom,adsp: Add MSM8937 ADSP compatible
+      remoteproc: qcom_q6v5_pas: Add MSM8937 ADSP compatible
+      arm64: dts: qcom: msm8937: Add ADSP remoteproc and APR nodes
 
-  virtio_rpmsg_bus virtio0: probe with driver virtio_rpmsg_bus failed with error -2
+ .../devicetree/bindings/remoteproc/qcom,adsp.yaml  |   3 +
+ arch/arm64/boot/dts/qcom/msm8937.dtsi              | 113 +++++++++++++++++++++
+ drivers/remoteproc/qcom_q6v5_pas.c                 |   1 +
+ 3 files changed, 117 insertions(+)
+---
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+change-id: 20261211-msm8937-adsp-c38d4943eaf5
 
-With it the first bind succeeded each time. remoteproc's transport
-does not check for enabled queues, so it is not affected.
+Best regards,
+--  
+Devon Openheim <devopenm@proton.me>
 
- drivers/rpmsg/virtio_rpmsg_bus.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/rpmsg/virtio_rpmsg_bus.c b/drivers/rpmsg/virtio_rpmsg_bus.c
-index ab960057ab30..2a967aa17825 100644
---- a/drivers/rpmsg/virtio_rpmsg_bus.c
-+++ b/drivers/rpmsg/virtio_rpmsg_bus.c
-@@ -1018,6 +1018,7 @@ static int rpmsg_probe(struct virtio_device *vdev)
- 	dma_free_coherent(vdev->dev.parent, total_buf_space,
- 			  bufs_va, vrp->bufs_dma);
- vqs_del:
-+	virtio_reset_device(vdev);
- 	vdev->config->del_vqs(vrp->vdev);
- free_vrp:
- 	kfree(vrp);
-
-base-commit: e4a3ce840f78363d281bf1ff4da1961b63b58bd1
--- 
-2.56.1
 
