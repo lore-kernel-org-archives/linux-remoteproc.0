@@ -1,105 +1,133 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797195437;
-	b=Jhb/r25BOlFe1gOJ2dQBdnuC8yv0tOOUdVZlVJr9jGy4UFQysX+CV3wXENPCZSz0Mtmp
-	 Ki0mT7Sw8O6qjZALkPGFtqnV2puP3IpXFbNItiBPThWs941kMz7AAiKxBOOp0NfOzUfkP
-	 yoY+GO/Gh+38uuuNni6OHgHX1IOMBVUGtd05pxzDchdBsSGFuqRDtHmJKihDRQ4LCICU4
-	 KAPfS0Qo1MPP8dUQjKtZfy8s99cD1y1cNy7hkQ13xWr27NVHMNnlm+xyKdL0//2ZMstRo
-	 QBQUkMKqeZ8mxcvLvLOPA9hmtENCFSmh/InaLw+wITLUfRgljTtdYeWdcrvyAdItoRg==
+	t=1797214220;
+	b=xrfylLCzo+0pb+DOoVVxGWdzwRNawvydW13RysrET7uJMx2kdjtQsDeVY3LUp4+Kqn5e
+	 07vt7S26c/X2JHEdgm81sJGcJcG6o3B4WhDDAP08f1tUt+j7r96eZXm8zgFo5kQ+CMsO/
+	 ZsH4E8Sh/K8fgR0S80oLoEqQjO5WROJDqbxfQGAN0MhHzHbhjtGCS5LtelBBQOwlQRJTb
+	 eFaSANdLer4Hz2dQ/Az3hPrVRTvwDRu+SGLYc3E5AlGPUCBnBOltt0ut7C/FaTlYoBgPP
+	 d0A6QxqNFiqZ/OxzkQpLf2w97QiVqlb17VTxqaCa8M00SMRsN4Y8GNhYtsEBM26tqzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797195437;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797214220;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=6IBW+wcNUqBJ5CdaVX0b0gDvQxu7Z41efMVmjSQiJIA=;
-	b=yaXnInUMFOOOTstlOm5SMWq7pRd6E6zbOkSa199rjC1tkEL+I9mYsQrpTqV4BJ5xmQbr
-	 8U48HDjcJSH3k9GITRJxr40O4wieW9xPcE/aqUOm8EUMbugTTDOnQOjjUbrB2LM3HEBYN
-	 sejlYCyQB6z4fGm6aqnKQN+YNvReUru3LGpz/7x+kwSAyya5BxcUbkCetraXoi7ZAqcgt
-	 +fnT8+i0zGkQtNewDeJGo178jO2xq7cHzMSpKr6wtpYNnAWcR7gvSxhzkaVT9OYAfSbtv
-	 O0lgeDgF8T/hdpdHnBc4MtTJzZxHksrhBfmcAebCu8+fFAx+40qouhDNs9ZPhHsWCTQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=PAoh0oY9W199HxkiTACR5uPxEdEQOt1u5YDEjixEHLA=;
+	b=jQnK/Q3DXmjx/JdH0ZlsU4cm1TNbjZqSybpblrcgu/ffC9Zd6KiRl4em55CdftFnQ8w+
+	 jsn+P+2BBcdKeNbLyKJn9ygWKdT1J7AfkDG01QgveD9TMkZRl3/1IRDslQA/jqDz4Fgme
+	 DVJy81R4EVZ2PDSIgrOKiktrgRRlfCh2tdSX7Uv2bMWcqgATyuuTSZrAp3itkJ6eW5N4o
+	 wB2nc2Ne/taU4Jiv1Y1Hn0Tclzjon7/avA4REcvAXDNMKEqb+n0skiIIjeXyACwL56OnR
+	 6uRSuDXrGa1l27I1EJQaTp5HVpCI5b+20rLz2EPKFuecBw2gKKbIw6IyK4zsCFYdvDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=teslabs.com;
-	spf=fail smtp.mailfrom=teslabs.com;
-	dkim=pass header.d=teslabs-com.20260707.gappssmtp.com header.i=@teslabs-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tEx7b092;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T7O0VFEw;
+	arc=none smtp.remote-ip=209.85.160.42
+Received: from mail-oa1-f42.google.com (mail-oa1-f42.google.com [209.85.160.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D44A7606A327
-	for <linux-remoteproc@vger.kernel.org>; Sun, 13 Dec 2026 20:57:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D44A7606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=teslabs.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=teslabs.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74F9E606A32F
+	for <linux-remoteproc@vger.kernel.org>; Mon, 14 Dec 2026 02:10:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74F9E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=teslabs-com.20260707.gappssmtp.com header.i=@teslabs-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tEx7b092
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so27021825e9.3
-        for <linux-remoteproc@vger.kernel.org>; Sun, 13 Dec 2026 12:57:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T7O0VFEw
+Received: by mail-oa1-f42.google.com with SMTP id 586e51a60fabf-4d3796f9f13so1570343fac.2
+        for <linux-remoteproc@vger.kernel.org>; Sun, 13 Dec 2026 18:10:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=teslabs-com.20260707.gappssmtp.com; s=20260707; t=1797195435; x=1797800235; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6IBW+wcNUqBJ5CdaVX0b0gDvQxu7Z41efMVmjSQiJIA=;
-        b=tEx7b092oycPeoCZtNjeMd1PrMZfTHFGczIzGwm0G2dp6ho8rMihspGqvAR+QwgCzi
-         IKYj8VRhRu5pdHaxypHInviNd8PFXD9SFTZEVNAp8/u1gwzu6iCuuEC8jfFZzbStx/XF
-         nrZWxV70nnJ7BwWoysl7FYRt7xJJecFKutOFG6reAFXEoCAjTDUmOtHu3QnJfDuqnz1H
-         0ulcKZeY/dr9LroZmz0MLhCNS0lHLkH8s3Sfx0obtDTNiap8oHojU/MuAZVAZ+AwJ122
-         /nZB0BJe5JC1mcOLdQsCesCH5vO/PdcpdZ/fztawjVQwkWI1ZXSVVphLi+Dl0hIaugJs
-         ZiQA==
+        d=gmail.com; s=20260707; t=1797214219; x=1797819019; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=PAoh0oY9W199HxkiTACR5uPxEdEQOt1u5YDEjixEHLA=;
+        b=T7O0VFEw9MP/B9gXCHz83gTrZ886TR0Ach1NMz1egjup5Exte1v8HZEtyCSmAo17wi
+         SAfSdGroymMTDX9w+/PD6hcB/QfqifvyTHn5PixQvY+SWSTzzS71vaTfZaaYKoWtvxYE
+         qGKRqt0M/hk17qvFgZzWOs8eaNt0ayfQhEbaciiUAgR8j7/DpuYGxQha5vZP54cGYiEV
+         vIGnSBStVlBEMSsS3zUJVcVERktKzSVK/VU6Rgz1C2DFUV8sc7J3lfqgY0jrCPblkYzu
+         rxOVQA5TFMjJVRt9SJf5jfR22RzvdoPA8I/b14bHG9Ti6JTEPeM53egN316DgYhawND0
+         e9Pw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797195435; x=1797800235;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6IBW+wcNUqBJ5CdaVX0b0gDvQxu7Z41efMVmjSQiJIA=;
-        b=pSbi9ITTfEKII9ZKrnnNU65hH4y2hcalBhTG/BczNSOaJbbN0w+J4jM0cK5tqOSgPS
-         EiDPAXYWVGR4I/o/6ahbtc4VpHTh9CRGAhv+GSwqriM7FHLgQjkD8BAPT62xETCi4r7B
-         aR8f2fGoSRaBHEvxh8Nd74bV3PHTlj1AjaIZO0CPl6JAbkeOG8VxizD0Jau6/Rroy7av
-         sjAbjLQcQ0ZfTiCnQx69BiWNkYih9WBqssXwx1WkzPxRv46VsFgX+3R+tKUXs0Y1GUTO
-         EsrCFzSLOJxjrb9JtjfkP4L7hgPnlNRQwggH13PFE2hfU4MNo5B9cuHJnKwkk6FCYNxJ
-         +aXw==
-X-Forwarded-Encrypted: i=1; AL+hErHptN+xE/wRBcA7A6/91MleeHdTBz5Q2xlhdpUtKWQ6N88zD5KWkCrAX+QHIJxVsLvt3p7/5P09zosnlFHwxJ/6@vger.kernel.org
-X-Gm-Message-State: APuU4Z9v8wikiLl9wfcJ10I8kZe2TtAFhUyQShq7cSyYvcRrEiv9WJF5
-	P+ps17Tbo9FsrHsaXiM4et1MWD3LYz9u1ZA+LiFzb5X+CFUW9CRSencofR8gC7+kzC4=
-X-Gm-Gg: AZFdTZd6M5aFE6i3cP36wQuLmgScVvQ3cuuRp5DdVGoYH7MS1lgczilyTLsYWQGYEED
-	18xQHAObyMFyv1M0n6WHeki5iN2PyXjm/0ueBmH821le9eKQ39D7LSFH+7jN1gZiKhqzGUa0wy5
-	Hik4zPdumRDbzMEA/f8OakJDMlXbPE5QJHFVj7dNYOtIAr8vVtdtNpj3N3ocfiOe6H+k/gwhjYs
-	yew/gb3ab7JyuWirLhoPgKmaV/9rrkc6DnYr+Q3hR+jjaZu6Eqjvqf0XYGS9IImmj4k6zX1plsd
-	I9/TJURQ7o9yD/OO1885W3Y6MdJ8PpT1zRRX80xDblLMwTz4oLXFOBDoRRg8H0aGkSpPMCbdVR2
-	T7HGZumL//3U0QjIlNvJj5cVMwWdohgLfad4iK/JbseKJz35pCOcODiKaIUIP9wtyPZYVWRvEzp
-	HmVs8+VTT+6fTzSymCyfK+Fo7e8mckcXovAP4gDQGcX6dg5g31sA1lyAx9kDqYmfjzMLLn7MPqX
-	ac81L1vyLLXYLtYu0D+RaNQSX2mcbu5BASCELJmT3pe7DT/f+xe7lcG/h9KupZRC87a1PvwSq0Q
-	YB27r9Ccuqdfgg5tl8TcYzWHU7BntEKowQkzaDoKXn+JH0Pg4X0H/NWR9LBQSxGFdPaA3Mlwlvy
-	Tlual/HcOlAw=
-X-Received: by 2002:a05:600c:b8d:b0:4a1:6992:f861 with SMTP id 5b1f17b1804b1-4bc368171bdmr84697125e9.1.1797195435186;
-        Sun, 13 Dec 2026 12:57:15 -0800 (PST)
-Received: from localhost.localdomain ([139.47.121.129])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd7f355eeesm55901735e9.2.2026.12.13.12.57.14
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 13 Dec 2026 12:57:14 -0800 (PST)
-From: Gerard Marull-Paretas <gerard@teslabs.com>
-To: Arnaud POULIQUEN <arnaud.pouliquen@foss.st.com>
-Cc: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	andersson@kernel.org,
-	jassisinghbrar@gmail.com,
-	fabien.dessenne@foss.st.com,
-	baolin.wang@linux.alibaba.com,
-	mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com,
+        d=1e100.net; s=20260707; t=1797214219; x=1797819019;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PAoh0oY9W199HxkiTACR5uPxEdEQOt1u5YDEjixEHLA=;
+        b=VwQuiTq6/84u9wh3NAAlQu+3v2eOxfBb7+5KqwKgetR/ZcgdXO7oj8J1lLEhiV7GMB
+         joYcuVv7joGCQtb8yNhGQ1B0ZudNv5fRNSgmtThKzN2jhWOEvW/xZlRWVLm9+byzsc73
+         5mp6hsglSY2R95uJOpZAcpiLu6CKJo2+bdRe4sXTFG40BFt9XZ9W1BxOgQUFg93+D1aL
+         O1qA6mQ6rDo4HBPWg4Plk/1R9EFeAgxVaLuRYSiVMfXWOfpGlLjD34RSNsziiINgJOUO
+         baESmCAYuVixfBpbxlW17up4U1awOgkWAeguZezisj4IqTwvapXUKz7+4lpXRxBb84L6
+         PLdg==
+X-Forwarded-Encrypted: i=1; AL+hErGxBjoSrBtiEtvlQloc7bWaXTbBxuhziYfChP/yIo+CmCYArRKE5YLaECocjkKEdVj0XEgNFvWqnQ4oLr5KQLcv@vger.kernel.org
+X-Gm-Message-State: APuU4Z83ecQx6Xj+qtdK6jWLOVLw9Xv/L3DTzBFip8uNHJjs2Xhb25Vj
+	7tZ8lYPE7CiesvSVshEQwNA6BRij63JoO+S58GxVNkUGYcxQPsMJrk9S
+X-Gm-Gg: AZFdTZcQLygi21eo02DS6oAgrT1d/fa0+4yihI9Utv8P/TNCOF6i+NbSXXq25gt/Zoa
+	ZxMMiDlzJzOMlE6sIHPbjlGxLRBpT92EiAQfaG3BYnMCkwDnNA3os4OTURxK0J+vnCqbIiY79Zc
+	SkGqk7D49abfQIlIk1xKbUs2d8oGLgJ0mxOlgyn2DXObuuumf1AqeQb4tNyBW8h9F5Cu6KJRnFh
+	wwJU2PuJVT1/A6ltUDCH/Cen/1uXNOcqCilA+2Ng+tZOfPCQbKY0HvLL6qkUoooZQkEMw2IqOb0
+	70NwwulmAkhwr5a+fJ2UKuH78mlVXDSxTV6cIpISBJboIbg09Lkg/uSbVGxODdopMJt91EGVMIG
+	T+iVdQm1/WDu34zKCN42wv/nawMteIf0LTMzOToJVp3lubi+1LEBtdxNFmdyijFWgPDXmLyvx90
+	NNDk44YJLAnjt6ULLfJ63bYO11o3iqd04Jjm5J84emKf+CGQB99rlFCUdAjtYhT1ne97QwjrFIs
+	sagCHsdn1bg2Sn2rHogDa6O67HuuUKr8OQriUNY5ARze7gQvJobehRq/bkvFXDcZotu8u34G6iq
+	d4r1VAhjvuC7TBQNfxQpwsctwID9a1xAvLvhJppuDwREqmlZKcAAo8q6M8lp6pgHgjggrK6rokw
+	RI7OGVoZ3+F/StXJxN43ApoDlj98eZ3nqK+ojft1GRAHQCADXJs0=
+X-Received: by 2002:a05:6870:2c8f:b0:494:988d:1a50 with SMTP id 586e51a60fabf-4fef42e3e7cmr4594574fac.30.1797214219512;
+        Sun, 13 Dec 2026 18:10:19 -0800 (PST)
+Received: from desktop.. (S01063c2d9e67a48e.wp.shawcable.net. [50.70.126.132])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4ff5ba8c856sm3928046fac.14.2026.12.13.18.10.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 18:10:19 -0800 (PST)
+From: Jassi Brar <jassisinghbrar@gmail.com>
+To: muzafferkadir@mainlining.org
+Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Krishna Manikandan <quic_mkrishn@quicinc.com>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Kees Cook <kees@kernel.org>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
+	David Heidelberg <david@ixit.cz>,
+	phone-devel@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	iommu@lists.linux.dev,
 	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
 	linux-remoteproc@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] dt-bindings: hwlock: st,stm32-hwspinlock: add mailbox cells and interrupt
-Date: Sun, 13 Dec 2026 21:57:13 +0100
-Message-ID: <20261213205713.3260-1-gerard@teslabs.com>
-X-Mailer: git-send-email 2.45.2
-In-Reply-To: <366d3049-248d-4f3c-bcfd-ca66cf8a69d2@foss.st.com>
-References: <20261125135231.98914-1-gerard@teslabs.com> <179666299634.1007109.8835763286712470402.robh@kernel.org> <366d3049-248d-4f3c-bcfd-ca66cf8a69d2@foss.st.com>
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v9 3/8] dt-bindings: mailbox: qcom: Add MSM8952 APCS compatible
+Date: Sun, 13 Dec 2026 21:10:15 -0500
+Message-ID: <20261214021015.2367509-1-jassisinghbrar@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261201-msm8952-initial-support-v9-3-06eea7c97f69@mainlining.org>
+References: <20261201-msm8952-initial-support-v9-0-06eea7c97f69@mainlining.org> <20261201-msm8952-initial-support-v9-3-06eea7c97f69@mainlining.org>
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -109,30 +137,13 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Arnaud,
+Applied to for-next branch, thanks.
 
-On Tue, Dec 08, 2026 at 05:59:48PM +0100, Arnaud POULIQUEN wrote:
-> This binding seems to be for Zephyr, which uses the HSEM peripheral as
-> a mailbox on the STM32H7 series.
+[3/8] dt-bindings: mailbox: qcom: Add MSM8952 APCS compatible
+      commit: 7045c2c5d3eb
 
-It is for PebbleOS, as said in the commit message. Its STM32H747 port
-runs on both cores and uses the semaphores as doorbells between them.
-
-> The HSEM Linux driver defined in drivers/hwspinlock/stm32_hwspinlock.c
-> does not implement the mailbox support.
->
-> In consequence, do these mailbox bindings make sense here?
-
-Right, no Linux driver uses them today. The binding describes the
-hardware, though, and the doorbell is a function of the HSEM block
-itself: releasing a semaphore raises the interrupt of each core that
-enabled it, whatever OS runs there. The interrupt line is not described
-at all today, even though each core has one.
-
-These are the only additions needed to describe it, and they don't
-change anything for the existing hwspinlock users.
-
-Regards,
-Gerard
+Best regards,
+Jassi
