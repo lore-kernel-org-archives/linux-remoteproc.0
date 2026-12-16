@@ -1,45 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417183;
-	b=hllZa92PjlkgJhl2ZkU24Jm+uQ/CE9AgcMDg55WeD9k7ADXZdq4o3EdCrCTqNezokhdF
-	 aArFPqSdXmvBHhclrNple2v9nYn0pL5HDYjJaAWWN7rQMy/As48YzcUqFDYCXm8fOa45w
-	 RHZbzq6Vx69vuhXv38T8nFw0MAtsSa2uHC2jP4zmOhiRWx9ZgxybCW/0LEcRzCjFchgu7
-	 v6eaVOe1GJdB9o6gMWVHKNB3uV96Hb26B96UUoyUfzaX9cvd56eE1U/nlPLtlUW0qVwzS
-	 CIEjWLjLcmYJ8zd1vXekfSWUJ8UnSfdGNJRImaW2/zRdF8VGyJU7d1xrO4pxrpeo6VA==
+	t=1797417688;
+	b=R5OwYd/z5GZUO9RWWLdPx3BCAZ/sfMcYK+Bl944d8D9gsk1mxzDzpjrthOq7Yn4hup8o
+	 lttfPNFB5uD7vUC9KCPgKgts5MyoW1yy6F2Yxe1YNLJANBjaJGRALG08Gt9QeFWlLWa67
+	 +99kolzKgyxuGsZX4ePDMV+xdkBdcQ+fLo/nXAtKr6ZHR1CosnzMsmu65xTBf4Ez1vvLd
+	 sLesUEVBTpxSo9XCEoNG8FHKZmRjp1rtZmrYYRrUNYh1V/JfiqrPUWR4LbxmKZz3CUK9y
+	 YPZQBuU8hsh82sciYAqJS3qyGr9A+bAEFLBdw45pQwy8B2ovJgUwB86h7hHCLiP8BQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417183;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=yq/UOvwgSBo/eV/Fq9j+9NeuDP73Ze8AnGBWllzh3VY=;
-	b=qLawq8/s0dibU5eRI5u0kdum2yMlm/a94+xxabxt1krcE2DyVfwcT5dfbYIfNFLKjP3/
-	 1DL7P6aVdx4OAEKHfeb3Mma37NTVQ13ehhnfghVo3dru0dfFNCuIS+j1sN/2mf/PxmQrb
-	 AWcPoliiF2GAVoB813tRVXo7Gtc80RgJ2lHm64tiQFPgES569NFkuvfhx//PY31mQ8j2k
-	 rqCZpJX6YO9ZMhwI7LsC+bnTr2gkh9bzMHq9wG5K4r5iTi2PTPMxuOzwjzJKWsEd7WXgj
-	 z1lZmNBkmSQLGk7XVigx3IhaKTCBfBp9KhK7p7k8UzvOunOic3Q6SqzNG1sLQuvm2xA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417688;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=FvTPmdBZHbE6CRHmDiqICp/LKizlmwXaQXilUNXQAH4=;
+	b=j4c72hYsfyzADnApfBaL5cRsJnCs4K7BhNyXex/Gr+RW5VX+EuXhhPFECqCT2EfbaRr/
+	 L+QehUn348OQuld7rB175LDefAj/EUzTb4hxeYsLErZvVfHUSHS6Zb+LMglZCT9UK9K1p
+	 PUcLFfGuRrmXp81YUbotveqZycAc5bA75TAUAH3T0nm8xw1JYQge0pwPACuXaI8dWz57p
+	 YLFzmOCvp9XiXe8OMu2CUxWg2jbWsghyufkH1ranCZVk8/PfOZrv24wbdjlrz+XuyvAxg
+	 rYlD3CEZDlkFxUuaj5HAqv5YD2JoS6YgP+cSPnwCrUqiLrhi7f5E3nY9V/LcBxiudlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3pDEEXV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=QXXImvVz;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F84D606A339;
-	Wed, 16 Dec 2026 10:33:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E347F606A320
+	for <linux-remoteproc@vger.kernel.org>; Wed, 16 Dec 2026 10:41:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E347F606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3pDEEXV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D26081F0156D;
-	Wed, 16 Dec 2026 10:33:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797417182;
-	bh=yq/UOvwgSBo/eV/Fq9j+9NeuDP73Ze8AnGBWllzh3VY=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=D3pDEEXVWSIRMXddiANOqdBSfel4uCaYhmZqI0sv8RYH4+e9URQ/yfHduIouW+pJf
-	 neJRcSYYUTWt2ZwIKzS0pW+995v8U/0QFtxkYk7cpcfEvTLkcG5O9xFGENhknANzAo
-	 aNV92BnNwxhjhHxfZGSsou35+2v0EAIq4KEMDiyW/ufXyfYioxCEyOQVk8hhy2AMgc
-	 FNoFE/1zPmxl5Z/MgAB0W3t+wWOnO8FLEJ6JfJFt575s/B7PHz0Rl8KGQI1KZ51+95
-	 dQ6XSQbztGzB+Bi2m5GYA3MNqEyIKdsLz1sgxAxogl36vZv6UQyk5a8sdJqkZu9aVL
-	 lzR8ch7OfHbMw==
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=QXXImvVz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=FvTP
+	mdBZHbE6CRHmDiqICp/LKizlmwXaQXilUNXQAH4=; b=QXXImvVzE+DytcHFhMAv
+	jnDlkmdZUUgNvPu4xvKTW7ir7PCtx4xfNhqS1bUEuQHih0eSJRVAU1bYizi7WsWF
+	KX+xTl83L2JjE3Ce+qtrfeTKnlQMckc7BDRSECUt9BdyHuCRS53WfwqX6ydPDea5
+	uERV0Hs9pfaSM7vwfV5Q/yUFZ/9VqZP5Yn/WSbIcMKgiiLkYJbqi74kMtE5e48wM
+	xwQs0CBMKIyqsLP7JaFWudDYD2tc80cKyr/RMpZx7bJS9s8cZjeR2eIa0WmWn+sa
+	o92aDLQ3yf4aB5OszgNZ+ifbe8fYcSToORj+R2zkKXPoKZ4r3DqTxIFKPdl86sGG
+	Aw==
+Received: (qmail 1009504 invoked from network); 16 Dec 2026 11:41:25 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 16 Dec 2026 11:41:25 +0100
+X-UD-Smtp-Session: l3s3148p1@21Kp6r1iSIsujnvj
+Date: Wed, 16 Dec 2026 11:41:25 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: =?utf-8?B?TMOqIFZp4buHdCDEkOG7qWM=?= <levietduc0712@gmail.com>
+Cc: Marek Vasut <marek.vasut@mailbox.org>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>,
+	linux-renesas-soc@vger.kernel.org, geert+renesas@glider.be,
+	linux-remoteproc@vger.kernel.org
+Subject: Re: R-Car V4H remoteproc and RPMsg support
+Message-ID: <ayJq1bgU1gglT0aR@shikoro>
+References: <CANLsYky79gbFQ0Ogf6fN_7zZjN6grgvTWXprBW_y4N8LLgofSQ@mail.gmail.com>
+ <axGVGtUN8744vafx@ninjato>
+ <08d4990b-6d58-4755-87c3-0ca68f133657@mailbox.org>
+ <CAFQZb6L4=RTWsrjniYhbtEp84-XdQenTD5JaTNf-1TwZ6osYpw@mail.gmail.com>
+ <1d1fcbde-37a8-4ce2-8284-2e3d2e845282@mailbox.org>
+ <CAFQZb6LixZ3MLMB=opjQnsKs14q2bh3UdKXTeUw0LrByjqqoHg@mail.gmail.com>
+ <ec1ab266-672d-4400-91ed-d1b0e879f7be@mailbox.org>
+ <CAFQZb6KisxmLH=TdO3UDGj6R819tTOKzpEucRoC7vomUEjhDaQ@mail.gmail.com>
+ <08dba4ed-2e7c-445e-b703-1c07c9e13d80@mailbox.org>
+ <CAFQZb6Je8QqJqWJzMLg+tVCZ9xof9MXV5FsAv16y_82XCBQMqg@mail.gmail.com>
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -49,46 +74,35 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 2/3] dt-bindings: remoteproc: qcom,milos-pas: Add
- Camano CDSP, MPSS and WPSS
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
- Mathieu Poirier <mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
- Luca Weiss <luca.weiss@fairphone.com>, linux-arm-msm@vger.kernel.org, 
- linux-remoteproc@vger.kernel.org, devicetree@vger.kernel.org, 
- Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261214-camano-remoteproc-v2-2-a04dc8dc8d0f@inferno0230.in>
-References: <20261214-camano-remoteproc-v2-0-a04dc8dc8d0f@inferno0230.in>
- <20261214-camano-remoteproc-v2-2-a04dc8dc8d0f@inferno0230.in>
-Date: Wed, 16 Dec 2026 11:32:59 +0100
-Message-Id: <179741717925.18224.14033337323206999235.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAFQZb6Je8QqJqWJzMLg+tVCZ9xof9MXV5FsAv16y_82XCBQMqg@mail.gmail.com>
 
-On 2026-12-14 18:45 +0000, Aditya Choudhury wrote:
-> Document the CDSP, MPSS and WPSS Peripheral Authentication Services on
-> the Qualcomm Camano SoC.
+
+> Regarding MFIS, the issue is that Linux and the CR cores share the
+> same write-protection mechanism. A protected register write requires
+> an authorization write followed by the actual register write.
+
+Yes, this is sadly cumbersome. Later MFIS revisions seem to be better.
+
+> I'm using the Bakery lock to serialize this sequence across
+> processors, including the readback before releasing the lock. On the
+> CR side, the lock is managed by EL2 rather than Zephyr.
+
+"the Bakery lock"? Is that one you implemented or is there a hardware
+based one?
+
+> This works in my tests, but I'm not sure how to establish which
+> firmware components may use the shared write-protection mechanism.
 > 
-> The MPSS and WPSS are fully compatible with the ones on Milos, so use
-> those as fallback. The CDSP uses the MXC power domain instead of MX, so it
-> gets its own compatible.
-> 
-> Switch the allOf blocks from enum: to contains: so the constraints also
-> apply to the fallback form.
-> 
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
-> ---
->  .../bindings/remoteproc/qcom,milos-pas.yaml        | 57 +++++++++++++++++-----
->  1 file changed, 44 insertions(+), 13 deletions(-)
+> Wolfram, do you have any thoughts on this?
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+My idea was to define a contract between all components that one HW
+spinlock is used to serialize the write-protection mechanism. Getting a
+HW lock requires only a read, so I thought this should work. For U-Boot
+and Linux, the special lock should be described in DT. For earlier
+components, well, you just pray they keep the contract :/
 
-Best regards,
-Krzysztof
+I never had the time to implement something in this direction, though.
+So, I am very excited to see you working on this!
 
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
