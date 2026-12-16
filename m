@@ -1,112 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436259;
-	b=Lj8J76lOdDm1qWsORUz7HRLkGCQKpuxApIy6SDMywtshN2reYwATJJTrhpdS8klu4SgV
-	 n1ioxy4hk4AFSE8wME4RuwPtOya2VwMADvWxGLPnBXlgBONlqE4698jIkP1i4LKvT0FKW
-	 kZkiTXoEeVNcYjrKgTql5m00qpLmJEOyiFC6MP5hS5T4ZI8THSoFaypGKOAlY6NdxHp+4
-	 0RmfHvC4bmZVYkReG1F6brE7G6qC4XH9QJkusFH4FDM97Wf6g5SOd8PTnRXpZXu48esWG
-	 2XJyhdK7x79yD0+I0V/aiQXhsk43ZehYRm5PbfUfrpJutpc8eSN3zShBW6g711AIgxQ==
+	t=1797436570;
+	b=pQxHsjCOFuYOzbKnwjOwGjVqTuXv7TeJRl8znqP5cfjYSPqYBpLfU9SfZDDbAXa2xrpZ
+	 Ae1nge2ShABiVavkuiMlu5iO1Ds1dTHmb/JYBplA2ZKGzZd8G3fJC2sEeflj0H3ZAzRRy
+	 XWxvaEytsDtQJHjAnRImm5ZRlwPhvwdE3R0KbUYRsYBIBtN+xl3UNWJVkFfvieEV9Ehe5
+	 si1e/hQSqiKWn9N6+I30fJxGenG7AfYJqxRYpfnzt4KqiC/BhrOPBqhXcWfGjMfDHmLYJ
+	 47GzNrpTdfubNN3SMzv/WybPIHEczTXM0EJ/JGJenm1n3ZUFUMa86KKhDfczpd/l3cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436259;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=WMZX2nxkrFx4KsWsYqcw7l3kHfj07zjZDtYL8PzS5hE=;
-	b=Zu9QUCe5SrtT4k1/ciNxKtzsya7AlMgBEaor7/BvOmLn1C41nrOn/QYl2dgyXUWy1NMb
-	 IF1R48grdJETEvc50UREWWMJeXyAczXTQX2Miw1HIcDcl059EuprPDU4m779BB+s4bFFg
-	 oc6CIRHHPeCMuPgwqGYFe0nKmuATI8xAaPO44lxK+r7NiJplTOeUpU8QhqHZrS5gxEMqP
-	 P69bHsJD1klTp3vvqza3Vl28OmROgq4oFqMAetbJLFT841GRNslDYuff+1Sv0JN8B9AV/
-	 D4KFMgcaTm4tBo3r3RIxI8ItgwjVJH88EIR4BPo0RaLHzO+aptesNIKIg6LX3E9jbYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436570;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=7mhk3mrXshr/ys5NdNBfM0tj/zsF7NOJ3bwljjyBp5g=;
+	b=USUOu9VNMQvRaNhQH+5MfDufdslzQ71Q0fDMhUnvVqU5N8NXu/AERCFJCbhFWY/pPryw
+	 2m6YbPY8FNLgV4OKPZWQ4hfteLTinTwSxm9YJ3XEyewg7rGmDOHaiHz5Q+jYmkIggXp+M
+	 fp3nrpiLxbZTuYz+EoAHCmjuY4a2rjgRkyv3ACzxLa+SC+OweSzsNBf+fjv+deQ6G3AL2
+	 pHXpvK1Dv/ChTqlt9Qq+VBfk0mRdxLfx83qEp2S4dS/OVDeeElxO7+fHZJsHCOIR0VLUP
+	 XU17gOdrCc6DqjBY+02d7UPrU+12QqdIN/z8l8smVFvGy6Ow92BXoh06m2yhayd7v/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CXdOma1K;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="fkvjiS/3";
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oppp0UvB;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C9FF60A2614
-	for <linux-remoteproc@vger.kernel.org>; Wed, 16 Dec 2026 15:50:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C9FF60A2614
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E7B8606A33B
+	for <linux-remoteproc@vger.kernel.org>; Wed, 16 Dec 2026 15:56:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E7B8606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CXdOma1K;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fkvjiS/3
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFoqE92893398
-	for <linux-remoteproc@vger.kernel.org>; Wed, 16 Dec 2026 15:50:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	WMZX2nxkrFx4KsWsYqcw7l3kHfj07zjZDtYL8PzS5hE=; b=CXdOma1KJnLHfxuC
-	paXroRTLU+ZL68qccG4xjT87nZshZlNPGuSdbpH/aWMy43GTzZF9/DluaxkBvSi/
-	mrIP6HGSwpkfViiPTjukY03sZH+jIqgfJN2vFjfwIgAv2/Dc5WTKCRisOwyGzPrd
-	/WqSmfvlBZnN932Ptqh7eshHw4bKWYKM6oeKoXQFV1N+WuE3FjqSPt6RP6ELpTpr
-	vgIMT8u/9KFbGdviLX0Pxd62tWVtT+E2S072454kM4jUeBkiQVZsG8woWDIxk7PT
-	V7X+kHzDge506vw4k1QtHxL4Aaj17xGFExtBog7/nUyxAb29rFjd3bbZcT1PezLS
-	bE6uNQ==
-Received: from mail-vk1-f199.google.com (mail-vk1-f199.google.com [209.85.221.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkv9crbu0-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-remoteproc@vger.kernel.org>; Wed, 16 Dec 2026 15:50:56 +0000 (GMT)
-Received: by mail-vk1-f199.google.com with SMTP id 71dfb90a1353d-5f01662579cso152930e0c.1
-        for <linux-remoteproc@vger.kernel.org>; Wed, 16 Dec 2026 07:50:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oppp0UvB
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f037bc348dso15835565ad.0
+        for <linux-remoteproc@vger.kernel.org>; Wed, 16 Dec 2026 07:56:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797436255; x=1798041055; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WMZX2nxkrFx4KsWsYqcw7l3kHfj07zjZDtYL8PzS5hE=;
-        b=fkvjiS/3cXEXg7K8x95sX94pvn9IJjPzqIhKYvLljKPTZYfZaE6jVSOD4rP05cNNoN
-         tJfL0Q6D8vJLvzllJpgDc6He3/TqlH0TFhMU+NojSfQBgobsT2lkP/zIM9WU4TSOgQFX
-         488LNyqaI+QSQgCLzMWIi/j+fJ2ofuX5Q8uCcufE10kpAUUEHaUBWpVfe1/N/+SeMBhs
-         2aQgDSIv2M4bQSWfjYEYHre1ttEF2JHqPuJJplOPXNBk2aIyqDaK2Mf0oLAeNumI2LSl
-         2kT0HGgCxfHbbMljha/q8Rmjo37gfuvoDR67Dvp/y4Q8SRGDxLl4Tn/at6Jw2vuZCmZI
-         qXzQ==
+        d=gmail.com; s=20260707; t=1797436570; x=1798041370; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7mhk3mrXshr/ys5NdNBfM0tj/zsF7NOJ3bwljjyBp5g=;
+        b=Oppp0UvBROQMrS8zrEG+unrypYutIH3Mr13M8g0ig7wP3wa79dc8hmNIchZBZKB8jR
+         zbUz8BVZHikuc5ll7IXaD9pyLgnjjLHufVvL+0FUkRACiTdjVp2BU8++rH1rfVfs9ggT
+         92lvtUuLvKwzI3al25lumlTjUm+Fbg3cs+hoQ6Wh+lJPvHX9t9suhI6pKbe6ZCdX173I
+         23ZdYxz9KFcFAQ3EY10Rl7fR6sfnlhKJUVi4XEJ8G9jKNWPvJE+y3kG33hPNQQ1G6DQZ
+         CRqMoXipckkD8AxVqWc7nIYteLye2i6z+6zs2TXfr5H7ARv0YSD3oW11CLAQMvcTgXTD
+         ofZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797436255; x=1798041055;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WMZX2nxkrFx4KsWsYqcw7l3kHfj07zjZDtYL8PzS5hE=;
-        b=R8yBTzP27nzCaimc4OdphLCBvFln1pWA4qSKOvaFRW8X9nMRputPdck8CmFSwJsaLb
-         YhVPYGL5n2jjA+ZE3IMPWdMWd7i+8Euc0mgjXYz8km2ayilWrhkWD0OFBKeehh593ZIr
-         vji33Bq4m2fzKxIdTPEwVuYCMWWY5XQFOgGBCzN8ANCRF6e+XOVEjAYYZpo2KrrKFN9j
-         W8/OvMd2Ytg5jfd6HLeqjnUAoScateArEVYjT1c8CnpjY012+m4BezGBwfYGEu32REhl
-         BhleD8lufK3LwKUC4XRoWBCQcoeU5D0lU1jXIyKXVNnKv/6kD3+ovJlsSaQyx4alHt3N
-         7DOQ==
-X-Forwarded-Encrypted: i=1; AL+hErGBGaN1GJex2kFgRISxiWZ6cmyomaa/UObo3KyQ+frAFdpZp8gsw2r5wD0iHs/EbjwcHYlgm9KaSEjbPIQ8HhDl@vger.kernel.org
-X-Gm-Message-State: AB4q+uGHx/ix7f0oeVZGoa5G35tBxt3CvyAqInPEZgqEnh+3EKvZ8QrD
-	n1u23+0o/YnHAt8sEhSnN1pA4DuS5fjjcb378xr4Hu00xfC329pfVI698QaHE8KVNWdM8rCT5VO
-	LdbSfzTmoxJofZLG4+gb/oEFmcvckwV3Q/0qXiwFiHT/y8GoKjB4a6xvU+AAA4rDoRWQ7zcRL
-X-Gm-Gg: AZFdTZcgUXxwNdmeHY4QH4ho5ZtYZJFalzEqMg8GRFqNIuRhzZqsZWCTpgq8Qlbl/gO
-	2OaADIATtFDMkOaqLYXNHhNO2a7BNsSlW9g1n1ED3svY6j/hzzHqsnZQcw5CDCYY8TaB3XTQdWO
-	TJdkUJi9yIYzaaI9rBJkLv1A9sp2FSTvytU1KGmcRoywhSgfssCAKqowxFNhPTUd7bH9vW3HIXw
-	O/6C6oSZUcNnR32lNKkp0ystZsL+i2G01v0Mvf2dsD4lWAb5ocZBOJ6IB3jjQMKmqF7q7EpKH/E
-	80ZB56JxrJR1f9I6JgXGgUfRNeEEQPHgxbRYTchKPBku9mpga4ESh6U3cBfJVYrHfJsMLve7wN+
-	hMaN5Y1HLfDr6X5WqMfbWd/o9Uf3TSVM6dq6FYZTvjYUgOjqprN69MVG0hQwjkfqlAI3V+dMVBr
-	c945PJZQ==
-X-Received: by 2002:ac5:cdb2:0:b0:5f0:3528:df2 with SMTP id 71dfb90a1353d-5f1ab6c0712mr1702656e0c.5.1797436255154;
-        Wed, 16 Dec 2026 07:50:55 -0800 (PST)
-X-Received: by 2002:ac5:cdb2:0:b0:5f0:3528:df2 with SMTP id 71dfb90a1353d-5f1ab6c0712mr1702620e0c.5.1797436254585;
-        Wed, 16 Dec 2026 07:50:54 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cae2f2sm92471266b.9.2026.12.16.07.50.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 07:50:53 -0800 (PST)
-Message-ID: <95b99275-e63f-4bcc-9e40-c8680caf16f5@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 16:50:50 +0100
+        d=1e100.net; s=20260707; t=1797436570; x=1798041370;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7mhk3mrXshr/ys5NdNBfM0tj/zsF7NOJ3bwljjyBp5g=;
+        b=TAViMLFMucVn+5IFCyoXcdRChWIKDysCq1YqXDG+CNJn6RXQQnVbvd7s6ixa7fDSWf
+         DK8AAozET8IT6Lm9y79VYQ3yeQxJu8yZkmYQV5oUcqY3SzltXRkZGQovsD+46pbWCVl2
+         FPSGVVgu8obWpeEA7tr4KGGQZGKaqT+3jkG0kumH0zmBgA4J8JCBCCMFT5050KHq9DEY
+         2ClMIj9c5R6ZFSSjNfne4woXHMuukFkZbCurXfJ0sDR1X7c8sP0EP1BMU5vgWWhHSL5O
+         8BNZQDGN2Kl514ZRlPGrk78RxEdu9hzbbG+OiSbFYE5BgJnqN2FS3duQTLp2CASAWWdF
+         e4hQ==
+X-Forwarded-Encrypted: i=1; AL+hErF/jUcXwMNuSipgpZ8zL8XS69gqSvJYPw99meBYswTEbMD7+map1uHhaeEsuFwZcSyieZiSoNCZXKwUQSSuAAxh@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmbLpe5d2XkXjXurdCQmlpadVxCeBjC6ACbb5PLG6iTh1FouDU
+	FNtBj7jiq6LGmiGDMwHXZX9ip9LKJRMQdVvUQ517LnutQgdLKt+Z1aPh/nCq839+RC0=
+X-Gm-Gg: AZFdTZeWnkkiPaMdz1NBwXRSc6R/lDcQzMhXRRlEQLy3LW4t8pXPqJ1ki+O6dt/pU6Q
+	FULJ/Nedu5TI8/aBd8jK2kiZ3dFU/L+uRJZZrLyQmaLEyjjbKs8nJzgZVSfXwhehkA1vaIkoU4f
+	jCzjvvOJvqxzlmYd65gpKR/D0cpsJ9X1TVJLEv7pRbwzVFqiUuhFG/IH2ecrUm2CHUUkDQDZ5+p
+	RYcxo9OIOWd82gcgcgdPVASkoXd5TRk0A3NtY202oYh0UyqEvEi46gAbbfvoahmVsym0M1quYoY
+	GoGUd+AE7Uzk/Dh7YGSGcA3qUnjgYjfIVbeuZ7vqRZUrPwLA8lehVLwn8CurtvaznkhIyrr+k1w
+	7tgYbiu/ELYKoZeKRx0ro6P+IpWNk03pcqd31n7ZfmaaR/JeIAvMk8WP5kLOwit2oLczBJ8mVjR
+	f6Ah+RKwFshjmzakeiDj8nHfajrUsDDp5BId6NhjvrDfuzruZQ+x0aaOE6HJOrA49wM1ZIQdxgf
+	+eBCf/sY6sHoljf7XjKP7IeBrBv90bHqXLJZHCcC06JLP7at1vyHrnOEGQvmNPifde5j1hGwBwP
+	s+IFFo//3neKQZq4VzwGebo0KAfBIMdXONOTEbkIzpvN
+X-Received: by 2002:a17:903:1b26:b0:2f0:8799:415f with SMTP id d9443c01a7336-2f51ff920cemr33154415ad.44.1797436569039;
+        Wed, 16 Dec 2026 07:56:09 -0800 (PST)
+Received: from gmail.com ([183.12.113.150])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9ca1dsm51614875ad.46.2026.12.16.07.56.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 07:56:08 -0800 (PST)
+Date: Wed, 16 Dec 2026 23:56:03 +0800
+From: Yonghao Zhang <hyz3367@gmail.com>
+To: Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: andersson@kernel.org, linux-remoteproc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 4/4] remoteproc: core: Clean up after a failed recovery
+Message-ID: <20261216155603.bhmoic3cyswviy37@gmail.com>
+References: <20261124071409.972-1-hyz3367@gmail.com>
+ <20261124071409.972-5-hyz3367@gmail.com>
+ <axgjGXH-ZWPKKe7G@p14s>
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -116,98 +98,139 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC 2/2] remoteproc: qcom: pas: Unbind the remote
- processors across hibernation
-To: Abel Vesa <abel.vesa@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Mathieu Poirier <mathieu.poirier@linaro.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Danilo Krummrich <dakr@kernel.org>,
-        Saravana Kannan <saravanak@kernel.org>, Birk Skyum <birk.skyum@pm.me>,
-        driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261207-b4-remoteproc-qcom-pas-hibernation-v1-0-86f0c1345aeb@oss.qualcomm.com>
- <20261207-b4-remoteproc-qcom-pas-hibernation-v1-2-86f0c1345aeb@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261207-b4-remoteproc-qcom-pas-hibernation-v1-2-86f0c1345aeb@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=G+aJgNk5 c=1 sm=1 tr=0 ts=6b22b361 cx=c_pps
- a=+D9SDfe9YZWTjADjLiQY5g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=EUspDBNiAAAA:8 a=-6JnGd8Gj8usJDHp5KEA:9 a=QEXdDO2ut3YA:10
- a=vmgOmaN-Xu0dpDh8OwbV:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2MyBTYWx0ZWRfXwTxOcQbqvtVr
- YhgwCZHLaUOZ4QYCu1nmsx9nUdamyGeY58w2ZTc47jOg+ayY+sLQbS/62fw1ChnPMOAqLfgclIP
- EJf6mCkmTqyUXMpNG52dfo/db3Xq+/I=
-X-Proofpoint-ORIG-GUID: MQMqj04JYa2hN_aD1ToKrvf0jfDOAB9t
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2MyBTYWx0ZWRfX/ZVrU+LxoTfh
- ofwO/jGRwemQv/0zGpu6pWLjNhcefIWIv5enMbsaK3zc0TmvrQ+17ibMIB6vbqT7dxHnmJX+3r3
- WXpOEThfPrEjxByr0Xi/B9dvlgRrWFWh3EQgafWweouKFHYxWv89yZUJPa4Z1C3EL7zqPqNwLE3
- zOEfC+6bf+c0uJVIv1OiIPdwNqOWeOrRPFA++Tf3zGSe3VnsCxoRSoyGj+vULSgC2HNzcxylpFh
- zouAXs1V0TRFPSIakjJGrwqoOoaQcMoK7tVb1cFF/9iZWbVSob+o8LH0OZGd3uPMfO7fLNLj5Ty
- efASpOhHRPOmPSH0pSaIRYUyAxkqmWIDE9oRVgrz68HB/x3zRJYAJ89AV+l0mXpo39KDYhnG6ux
- Uc71GTFlMQpMDdpdS4eE3uAfOc6yH5m39WRJRR4Yx0UfnOpTlFmLn78Ep6HSqvTAp5Pn+jnw/TG
- 2/3UzmmQJ3IDj8rm+7Q==
-X-Proofpoint-GUID: MQMqj04JYa2hN_aD1ToKrvf0jfDOAB9t
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 adultscore=0 priorityscore=1501
- lowpriorityscore=0 phishscore=0 impostorscore=0 bulkscore=0 suspectscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160063
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axgjGXH-ZWPKKe7G@p14s>
 
-On 12/7/26 5:17 PM, Abel Vesa wrote:
-> A hibernation image is restored after a power cycle, by a kernel that
-> may have started or attached to the remote processors itself. Neither
-> the processors nor the shared memory, smp2p and GLINK state they use
-> match what the image remembers, so the restored kernel cannot talk to
-> them, and cannot stop them either:
-> 
->   qcom_q6v5_pas d00000.remoteproc: fatal error received: xport_smem.c:709:Assertion 0 failed
-> 
-> Make sure a hibernation image holds no session with a remote processor.
-> Before the image is created, and before the kernel that loads an image
-> jumps into it, unbind the remote processors. The ones we attached to
-> are detached from by the remove callback rather than stopped, once the
-> devices depending on them are unbound, so that they keep running. Once
-> the restored kernel runs again, or if the hibernation or restore fails,
-> bind them again.
-> 
-> If a remote processor cannot be detached from, or the devices to bind
-> again cannot be remembered, give up on the hibernation. A remote
-> processor that probes while the others are unbound is not bound, it is
-> probed again once the hibernation is over.
-> 
-> Unbinding rather than just stopping them matters for the devices that
-> depend on what a remote processor provides. fw_devlink makes the
-> remote processor the supplier of the consumers of nodes below it, like
-> the LPASS macros using the clocks of the ADSP, as those nodes only get
-> devices once the remote processor runs. Stopping the ADSP alone takes
-> those clocks away from under the macros and resets the machine, while
-> unbinding it unbinds the macros first and probes them again once it is
-> bound again.
-> 
-> The kernel that loads the image must not have attached to a remote
-> processor that it cannot restart, as that processor will not accept a
-> new GLINK session afterwards. For the same reason, a hibernation that
-> is given up on after the remote processors were unbound leaves such a
-> processor unusable until the next boot.
-> 
-> Signed-off-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-> ---
+Hi Mathieu
 
-The idea seems good, but as Sashiko points out this implementation
-is a bit wobbly.. 
+Thanks for the review.
 
-I'm wondering if we could """"simply"""" use PM ops here?
+On Tue, Dec 08, 2026 at 09:32:41AM -0600, Mathieu Poirier wrote:
+> On Tue, Nov 24, 2026 at 03:14:09PM +0800, Yonghao Zhang wrote:
+> > Release the resources on the failure paths of rproc_boot_recovery(),
+> > the same way rproc_shutdown() does, and void the power count in
+> > rproc_trigger_recovery() when a failed recovery leaves the processor
+> > offline or detached.
+> > 
+> > Fixes: ba194232edc0 ("remoteproc: Support attach recovery after rproc crash")
+> > Signed-off-by: Yonghao Zhang <hyz3367@gmail.com>
+> > ---
+> >  drivers/remoteproc/remoteproc_core.c | 31 +++++++++++++++++++++++++++-
+> >  1 file changed, 30 insertions(+), 1 deletion(-)
+> > 
+> > diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/remoteproc_core.c
+> > index 8c3fc85b8f04..3e700c94110d 100644
+> > --- a/drivers/remoteproc/remoteproc_core.c
+> > +++ b/drivers/remoteproc/remoteproc_core.c
+> > @@ -1800,7 +1800,7 @@ static int rproc_boot_recovery(struct rproc *rproc)
+> >  	ret = request_firmware(&firmware_p, rproc->firmware, dev);
+> >  	if (ret < 0) {
+> >  		dev_err(dev, "request_firmware failed: %d\n", ret);
+> > -		return ret;
+> > +		goto clean_up_resources;
+> >  	}
+> >  
+> >  	/* boot the remote processor up again */
+> > @@ -1808,6 +1808,24 @@ static int rproc_boot_recovery(struct rproc *rproc)
+> >  
+> >  	release_firmware(firmware_p);
+> >  
+> > +	if (ret < 0)
+> > +		goto clean_up_resources;
+> > +
+> > +	return 0;
+> > +
+> > +clean_up_resources:
+> > +	/*
+> > +	 * rproc_stop() has already switched the remote processor off;
+> > +	 * release the resources of the boot this recovery was trying to
+> > +	 * restore.
+> > +	 */
+> > +	rproc_resource_cleanup(rproc);
+> > +	/* release HW resources if needed */
+> > +	rproc_unprepare_device(rproc);
+> > +	rproc_disable_iommu(rproc);
+> > +	kfree(rproc->cached_table);
+> > +	rproc->cached_table = NULL;
+> > +	rproc->table_ptr = NULL;
+> 
+> I would rather leave it to users to trigger a shutdown via sysfs/debugfs to
+> recover a remote processor that failed to recover properly.
+> 
 
-Konrad
+In rproc_boot_recovery(), rproc->state is already set to RPROC_OFFLINE 
+after rproc_stop() suceeds.  And rproc_attach_recovery() is also like that,
+meaning __rproc_detach() sets rproc->state to RPROC_DETACHED, and
+rproc_attach_recovery() cleans up the resources before calling
+rproc_attach().
+
+So if request_firmware(), rproc_start(), or rproc_attach() fails after that,
+the user can't shutdown or recover the remote core:
+ - writing "stop" to sysfs state calls __rproc_shutdown(), which returns
+   -EINVAL because state is not RUNNING/ATTACHED/CRASHED (and
+   debugfs has no shutdown entry).
+ - writing "recover" to sysfs (or debugfs) recovery calls
+   rproc_trigger_recovery() , which does nothing because state is not
+   RPROC_CRASHED.
+ - writing "start" to sysfs state calls rproc_boot(), which sees
+   rproc->power > 0 and returns 0 without starting anything.
+ - rproc_del() also calls __rproc_shutdown(rproc, true), which hits the
+   same state check and skips cleanup, leaking the resources.
+
+And if rproc->state is set to RPROC_CRASHED on failure so the user
+could call rproc_shutdown(), __rproc_shutdown() would call rproc_stop()
+one more time on an already stopped core.
+
+Given this, would you prefer cleaning up here (similar to
+rproc_attach_recovery()) so the device is cleanly offline and the user
+can write "start" again, or do you have another way in mind to let them
+shut it down from that state?
+
+> >  	return ret;
+> >  }
+> >  
+> > @@ -1848,6 +1866,17 @@ int rproc_trigger_recovery(struct rproc *rproc)
+> >  	else
+> >  		ret = rproc_boot_recovery(rproc);
+> >  
+> > +	/*
+> > +	 * A failed recovery leaves the remote processor offline or
+> > +	 * detached, where rproc_shutdown() cannot release the power
+> > +	 * references: void them.
+> > +	 */
+> > +	if (ret && (rproc->state == RPROC_OFFLINE ||
+> > +		    rproc->state == RPROC_DETACHED)) {
+> > +		dev_err(dev, "failed to recover %s: %d\n", rproc->name, ret);
+> > +		atomic_set(&rproc->power, 0);
+> 
+> There is a number of failure path in rproc_attach_recovery() and
+> rproc_boot_recovery() that will leave the remote processor in a CRASHED state.
+> 
+> Thanks,
+> Mathieu
+> 
+
+This condition is equivalent to (ret && rproc->state != RPROC_CRASHED).
+When rproc_stop() or __rproc_detach() fails in rproc_boot_recovery() or
+rproc_attach_recovery(), rproc->state stays RPROC_CRASHED. That is why
+atomic_set(&rproc->power, 0) is only done for RPROC_OFFLINE and
+RPROC_DETACHED: when it is still RPROC_CRASHED, the power count is kept
+so users can still run rproc_shutdown() or recovery.
+
+The comment in v2 was a bit misleading since it sounded like every
+failed recovery ends up offline or detached, and dev_err() should
+probably be moved outside the state check so it prints for CRASHED
+failures too.
+
+Thanks,
+Yonghao
+
+> > +	}
+> > +
+> >  unlock_mutex:
+> >  	mutex_unlock(&rproc->lock);
+> >  	return ret;
+> > -- 
+> > 2.34.1
+> > 
