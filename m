@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797454442;
-	b=IrH2gQLfMnMJcKTo3T84ubDKUHUDGCiBXjOwCDlA8rGFhYc0/pX4KGUhnS13WAmoJ1ht
-	 kAk7pzW8nTdjl3KUPBZwax8xBfAHOW1n0KbBTLRIWJMlKwGhs5PBrBoJttefgIk8T5q0H
-	 B4aJshA0/iAjD7DYioaVKyMds8VrXKIqs5UzoDyPvUWzKORkiyyjaHBSMD6WCp1otEfWN
-	 tLqCoYdMnlafj4NkHRlZNyseJWqCJ8xYQF9vCk0L7t/75O0yc1rpXHAuoRAdtjlUMTTAy
-	 Ae1DnwvBuyVizNUeBU6JFSu7kmzFcuDuMNUcLGYTxQp5Bxc3uUhaDPlMuf+QP5ihIzw==
+	b=y7VVwad9JE3EngU1KiayPwz5h5tv2tjkvIFHQKoBi1c3dLK/jnnfWLCDag/SC1ZkvAlS
+	 Vp3r2ED5KsLd8B6Dfg+7llT+w5eXI8vmtWFuvf4n8af2KY63eI5Xhi3Dh67h3+hLFylkK
+	 CeWR4uY4IbHxdFTWmtEnH5u02hILy4e3/h58WYqD5XjX7XHKZjWIc8Ra9TTZ/kHU8Dbgf
+	 n1z4NMW8N0jvzzn5pt4FEcrEPfESEQamHD1hTkxDs8cMFTtf2Tu/0y6jdp6jwWUzcpkip
+	 EasUvV903XCYK1G3a44nxXTjTxT3dGqn02P+aBKzTmBqqOs3Q6RkmdcTQOIQtLvjDqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797454442;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
@@ -16,98 +16,98 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=djQOTDhcjmvB2Pi11tZJuWrbcJzO51DY8moNEJVDy3Y=;
-	b=GUq9ZY/vVqHqB156ubnYTeg3KXtRdPrNaoZDqWv72OCs1mrGQolDOMB1MRlyUk1qicYT
-	 VohmNU7h1LcpqdwB7ediWykqFQNVPgf40tP+ZyVkRwlmHOhhIAxdfev/8QfC6yOdOHd48
-	 5JQ7VaKcGSL4WRt2HIqVHU7ecnt/Ldk46H91U7ILgSK9J7Tw1R+TeNbTf7cQEtUTiXgNz
-	 /cJb31vf60UaTw+UCmYITkqpdRt2ve8qcV1ZSmGJewzFuS6knOn7cXNdvxU5937qAZOPr
-	 0OIhXLCnw0IoPcqsoaHr/bdjk7wqc6McmUtQE7zuELqax4iLAh3M8Hj0w/s/HKj5zvg==
+	bh=SkuYBTH+PfSzF7bWTM3tKVZ0QlX+oH4AHLDZATuQylo=;
+	b=lp1OBQaL/8n7fu0xLoZMzSO2cJdV1fXseipQiWa20WtOlja1Uw6eomr0GT0wVg1Faxn4
+	 Ks1OTtgNwkK4qUCPsHL5Veu3nbbj38Pb5r8IdmcuclUqxmMXKgmBtokBP32zJRuWboKbr
+	 fDJRkEhc0x/Y50g14TjyHPeEaQcvS3PfNYtAtKToxncOLHx7VINN6zdw8YAAGJ6x+heql
+	 3xU4iiTDIJbc1UIkXzMRiekFyiBBtA/X1xObA7iuH3pQPhCOxQ2wVHBc6vjlNGVW1KL0F
+	 iCUxqlXVH3TZctstTDdReL1iVkP3bqcmxIqb2oYTT049nuusLNG27Sgpq0mk1+LUIyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZqCnieSL;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WWkV67Vs;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="U/oJtMrF";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AFwg+GY3;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB59F606A6BF
-	for <linux-remoteproc@vger.kernel.org>; Wed, 16 Dec 2026 20:54:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB59F606A6BF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DE79606A33E
+	for <linux-remoteproc@vger.kernel.org>; Wed, 16 Dec 2026 20:53:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DE79606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZqCnieSL;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WWkV67Vs
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=U/oJtMrF;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AFwg+GY3
 Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGK6uJT2040060
-	for <linux-remoteproc@vger.kernel.org>; Wed, 16 Dec 2026 20:54:00 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGK6x6n2040082
+	for <linux-remoteproc@vger.kernel.org>; Wed, 16 Dec 2026 20:53:59 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	djQOTDhcjmvB2Pi11tZJuWrbcJzO51DY8moNEJVDy3Y=; b=ZqCnieSLtqB4HS+z
-	ongbXUELh4YoIGlQ+J28gM1XwzB4Z3lmfISCJyLcCsNY6nI6cFuw4d0vYpOUEc+w
-	Zwa6wJ1MVv32epnPN1TxiqNtwcAo7gvdcfB/Oj8ncg6L+JV/IHwTxJ1qGVYLwH4f
-	+BBaoSC7kY4aMxYZKaiTgY14ZJehXBHe3CE8Vt5OVpYrH9ZBlD2XG4d8lAuTRcVm
-	Tjg81zEZhuFG2nV1VE4+zDwGCQvYcswgVXSzaJqNDjcFUQmmDI8GgOOdZVQz/u7G
-	lXCv1HMGcoJD3u0OhFnov0qEs/yb3IzyXI/2Peneer/d/9fhukkJEyI+peweMyxu
-	PBy2Hw==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm01c8jqb-1
+	SkuYBTH+PfSzF7bWTM3tKVZ0QlX+oH4AHLDZATuQylo=; b=U/oJtMrFbpGF+jr4
+	TckEGY0bbUVrCCE2apO75QCRi+DipluJxDl5/RPDRSatKPzpbEi4Xrh/HJa57gXw
+	KWds3D8IAqrhE105HHUD8NCQVnfEgQ+82VeTdjMx9+XaRr6Kg7bSyX7gHNcJ5FN9
+	J7wLMMBboGDhfyz1jNvzra8/17qgXC1c6cOiH6wVmJgCLTk3kmiomzIwXiMQ7Dyp
+	Fwg+SXgM5nYtttMJw6WoSnRhWjuE+/BfqJX2Shv+TpVjDA9DpgMVv3ELw0lpNGMj
+	ppYK7tum2dauP7sP58c0RTQesMJs/iJGWMkx48MTy1pI6UfnofDnwCHY3pf81J4G
+	eQWIGA==
+Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com [209.85.217.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm01c8jq5-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-remoteproc@vger.kernel.org>; Wed, 16 Dec 2026 20:54:00 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-54af6c38092so1345611cf.0
-        for <linux-remoteproc@vger.kernel.org>; Wed, 16 Dec 2026 12:54:00 -0800 (PST)
+	for <linux-remoteproc@vger.kernel.org>; Wed, 16 Dec 2026 20:53:58 +0000 (GMT)
+Received: by mail-vs1-f71.google.com with SMTP id ada2fe7eead31-7b206156cc6so1627286137.1
+        for <linux-remoteproc@vger.kernel.org>; Wed, 16 Dec 2026 12:53:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797454440; x=1798059240; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797454438; x=1798059238; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=djQOTDhcjmvB2Pi11tZJuWrbcJzO51DY8moNEJVDy3Y=;
-        b=WWkV67Vs+POs8i+pLR5u96zjvoNvEK74dxO8SoixxmIDxQVOxijWh6MhnKIbmIwd3O
-         JkuPdooJI5ziycrWWe4A2+6yyj4ViSc2xADUhmHA/yGzlLw4l/TY3ShCGtG8eWctGwWR
-         5h12SgNilYY9ew8Xu+6WRLU0nt2qJgnqjbJopdCGCkH1+FE+ZjCt3aq+b5mlKsEslSpK
-         b/slAXBpdx99UDOJHabSMaUmC3p1CKgWxQNZ/tM6mI6CimpRJW3PH6BY5jCISuTYq4Oy
-         kiUqdPSYDEiFALXEpOPD/m6ZWN+MEQvwsTOF//+HNNiG/bXtMQQ6uJQhw6ljEZRXcE3i
-         JvDQ==
+        bh=SkuYBTH+PfSzF7bWTM3tKVZ0QlX+oH4AHLDZATuQylo=;
+        b=AFwg+GY3qFWxxYYUxNbFfu1aURCHkj3wNA5DiMIoozti5oRpUFxhk47Tb0zx7X75DJ
+         BRIIz8No3zXI8KyN/VAHq/vqOdJZqbrwWmh5v51Oa+7CDrkS2haE5TUYl4TUs9R8x3hI
+         qAK7NhC1Y9xN1FZ/OPEDSRRolGy331j/dnOAL0EtqHhS0Y+3feyuLJNDJxkaZrHWcgMC
+         K5+xV2FUgzz1Lb0m5iFIIOZpTIuw/LAfKAAVMNZjZyeTV3KqLXc5qNAx56nhqNuIQtRx
+         P8WvbZWVK0e3Yra0rWzDEsE5IjAw5dNsV0sQQTZ0/7QOzXc+zf/nuuzlRKfLxVXzzWWV
+         3/RQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797454440; x=1798059240;
+        d=1e100.net; s=20260707; t=1797454438; x=1798059238;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=djQOTDhcjmvB2Pi11tZJuWrbcJzO51DY8moNEJVDy3Y=;
-        b=NTi6CrQ/D5ymLJ2pkodRYk06rRuWAemYSHyDRhtcAucBgjvcFKVfff+7cmPMp01ZYY
-         30ni+CRyW6nY6wWxwlERLlLNf6A4co7Kq14ZaLXk+1OesPB3CV3P0bSDtcEnLaX5Xn4x
-         Y296/lnWJnTYlZW5+jSfSEZcUympOB/ECWnuz9DSeHZN4ACp+ysmor3VS5klt4/dSwrH
-         EO2mZNH3lKjlwnQXSbeSTjKtfzxR8z2Ay2wRUm5HLQ0qBqRXDEv+4O7jPBJBSJsVpOrR
-         Whi64ziu76j4jfoGdrHxTfuY0a7kveJn2cN40yne3/yg5iOFRNq8yfD6DSy03fGyl4P4
-         wicg==
-X-Gm-Message-State: AB4q+uGEaTSBqJUJgaBlCLBLnJVRZ5+cuz0jfWWfC6+GEwdd1a0k19Fl
-	NOKh9eXqTFhNktX1x6sv/VWgCVMFu7cdZIOoXRSWrvExX4wntf87lE9snM/ZnzlJIzfWs3o5bsq
-	PtgfQ6L0JkhoAQJ7E+TtdcYOHG2S9lAMySI+oxtSGwMFeCH6B5HAWJ9lLr2nswM/1grP1jD0Riv
-	7EquVd8yo=
-X-Gm-Gg: AZFdTZfGBUErITk4qn+10mx65UEr3fa1zPODVta1mydC8ydQHVvjp0xz4/1EdJZgPly
-	rulTDL6JGww6DAPg3auCx8wLfduwIuqiU74rZdM2v9dmIS/8NBo9dDQ5yq+GWCo+mUrClSRdJnF
-	oGwyIOS/Tk7wkSiJLUMTkUw5GZy3QwIgTuaPNGrFAm5dTUUylYAFk24b4k3wlFpAtigwIhEiRa5
-	C6RInObLo5kc9qsj/qtuihMz/93qDeNDiev21w/ExNd7pg8AtjdKFXUnFX/RGqy/Fzw4NQXupCG
-	LARRhq9yksQQsYZhXLld4etkf+OWQwCqmDrD5ImC32jW7x/5b5zws/0JCgjfsgEI914waV/txUg
-	8yr5seR+xfREOHJVlDlcbwC/jA79X2EixQPmUm6woHvNiT+P4/5d7pxH4Y74hmMlXI114gtLuT4
-	Oyl67ZQmyhmla1a5zmUmOdXvWuy9XxvdoXMzcDQoNSSDzsFBFH+QeelPnMvHrSbfHxXkSNxM/Ey
-	9eRnBgbHSHaDw==
-X-Received: by 2002:a05:622a:1a8b:b0:55e:638e:b462 with SMTP id d75a77b69052e-5603fe45bb7mr58437721cf.33.1797454439629;
-        Wed, 16 Dec 2026 12:53:59 -0800 (PST)
-X-Received: by 2002:a05:622a:1a8b:b0:55e:638e:b462 with SMTP id d75a77b69052e-5603fe45bb7mr58437301cf.33.1797454438929;
+        bh=SkuYBTH+PfSzF7bWTM3tKVZ0QlX+oH4AHLDZATuQylo=;
+        b=D8l289eaHWM0EQWyR++iRfVWnVPs7zfhYJevpRiXJhMi1y5kAIcJ+Krr16rtfMW712
+         9/WOeLBNnp4xXY70HBZFVRzOIZSliIy4dde3s0s+N+3vlmskS8zMVW6rHkMywoWJEQJx
+         sB1BYH1Ddj3yWXCZgAPAvwKe6m0yR3/RQtZ3CF7oiyf/h/PrvKFRtM3hXPihFzBRlnkI
+         Uusj7pNJ2N5Ma7RNulzw/y5vFEhrAC1pFm67Z/ybWDMo1lOVWD3x+X8zVRHngzk2OJo8
+         T4LGXgffELBqQ9y5bNpy3PaP9k2WhikgjbX+At8/PaZx6+0Nzv7Xm1Ei+rju8XW6/YCh
+         VSaw==
+X-Gm-Message-State: AB4q+uH9W3dmLOwW5aIeHmGoESPDlQLWITRNt24apFSSqgCZQUlHiZd8
+	zVvxoYwiT3h4DR8RfXXmjneSV9ul7YL1I8X9gbMKTlQY8rHc+wB/jCf+dhOrLQixydP4B8YrO2s
+	Ep9x/beXVZ1HpbHtVT4GERpv84Regaz77a5y0r3D5UTMbr1I5m2DVSJxrbc0H1epmVU0E+zylXr
+	CNTCZe1Xo=
+X-Gm-Gg: AZFdTZdklQEatHLKZ6clAHoQdmQtgBMZFP1YmQapELpGMBGkxC8fGaJn9ca+KxquzmT
+	6QDN0cZvzH30qjnijsr9NJkuLcoE5Myi28Txh7EtaFjmYLe1POYCTuVelSxpnMcHCyYawIw0Vhn
+	w1oe+b0ShWJJZrMfUROFr6vo47yx6vprsKprnvlyr/7XdQ7TLiCzbdT/uszR+NE05TEr00elu+W
+	VNLOScnIFDlrPblg+ncRaLThI1NTknKUtHh5B2ZNj5iyh53PD4CJZ0rCtzRNYQpuSAlBpQGWkAP
+	lBk42KJYEXJL0SEmBYnbTxEVI89NVY2hjxrcETbUKNyqRpC0dbZZulGug5+hD7x8rYrw04ucN1n
+	Z4rI4cotk2sOzsFUiiZMBwljXNznI4Hp4BzrUcqQZeE98wj6EMllG+8O24bdfNdQJ0ejlcLmik+
+	lwbWrqYLKmyqQ5swOJ1RGsMfj+Q2olEtnkpTRgvtV8B3+uLTqkqXjoEjIl5Kch0yslD270Osoed
+	0Ap8F7oBP/jXg==
+X-Received: by 2002:a05:6102:8652:20b0:7db:1bef:f801 with SMTP id ada2fe7eead31-7dbd01a03b3mr1755978137.9.1797454438045;
         Wed, 16 Dec 2026 12:53:58 -0800 (PST)
+X-Received: by 2002:a05:6102:8652:20b0:7db:1bef:f801 with SMTP id ada2fe7eead31-7dbd01a03b3mr1755970137.9.1797454437563;
+        Wed, 16 Dec 2026 12:53:57 -0800 (PST)
 Received: from localhost (2a01cb0807de0d00b3e43f06996e032e.ipv6.abo.wanadoo.fr. [2a01:cb08:7de:d00:b3e4:3f06:996e:32e])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfd31e9sm164310905e9.14.2026.12.16.12.53.58
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5bf52882sm8115024f8f.32.2026.12.16.12.53.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 12:53:58 -0800 (PST)
+        Wed, 16 Dec 2026 12:53:56 -0800 (PST)
 From: =?utf-8?q?Lo=C3=AFc_Minier?= <loic.minier@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 21:53:37 +0100
-Subject: [PATCH 3/4] misc: fastrpc: Factor out returning the remote heap to
- HLOS
+Date: Wed, 16 Dec 2026 21:53:36 +0100
+Subject: [PATCH 2/4] misc: fastrpc: Drop in-flight contexts only after the
+ DSP has shut down
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261216-b4-fastrpc-ssr-defer-v1-3-f8c02fdbc0e1@oss.qualcomm.com>
+Message-Id: <20261216-b4-fastrpc-ssr-defer-v1-2-f8c02fdbc0e1@oss.qualcomm.com>
 References: <20261216-b4-fastrpc-ssr-defer-v1-0-f8c02fdbc0e1@oss.qualcomm.com>
 In-Reply-To: <20261216-b4-fastrpc-ssr-defer-v1-0-f8c02fdbc0e1@oss.qualcomm.com>
 To: arnd@arndb.de, gregkh@linuxfoundation.org, andersson@kernel.org,
@@ -130,42 +130,42 @@ Cc: linux-remoteproc@vger.kernel.org, linux-arm-msm@vger.kernel.org,
         shengchao.guo@oss.qualcomm.com, linux-kernel@vger.kernel.org,
         regressions@lists.linux.dev, dri-devel@lists.freedesktop.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5230;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10633;
  i=loic.minier@oss.qualcomm.com; h=from:subject:message-id;
- bh=qFQtRU7PfwLeRTe1LjEhu3w9/MbvtimWQ1p7kXFAkvY=;
- b=owEBbAKT/ZANAwAKAfEUCEwIYRERAcsmYgBrIvpdeueKLztzC5i8e59WbBdwF2mqbjfTfk3+6
- kkxIHa1RDqJAjIEAAEKAB0WIQTqch7pmdMTXwhg5UXxFAhMCGEREQUCayL6XQAKCRDxFAhMCGER
- Eb5UD/jWBj7QmY/eHFp+wiPl8Om1sy1wNFF1aIARNH+nHgE4BoT2Y+NabJt0i9CWl9CxDgGg3ng
- JqbLQhpP+utBr5S++6uhMCWvfx5g7gNvi75Fi/tzesL54HfF1VyEVkqkLQjyr6P7zZCgq3Vv4Fv
- mT5YPBQ4Iro+e+UqGTIq0A4zhCXweI14bMQyA5VyQVJuRw+Nx59X5ePouGRXB8lqAM/eDed3KxY
- RTlQX8jeyd7goS7XlJJtHZTRztyXTH0fi3aN6hVG9ADwUBmHPzXuWUQVZL1jkpAufMUmooEnCP0
- BNbwcLQx5ag/472PdWl+dhkHrSQm2ZQymlbW0gDVAtpSF2fklAyBK9fx/33/tZJdqQaVbBejL+o
- n+pdEar47eo3yW2syS9UPrdnkF+lEiYyoXv3sO+ncWhV481kfxxpfgyh3uMlocS5RdKrhmAOl75
- fOVektYSHG/TFAhNN1ROUki38wQIdDgvnGhdGgDZc2rRuT2ercTKR/MyY5srcFT02mo31hWfBQH
- r+Xls5hVotxmgi7g2h4NfAt8ZWBpmaaCY/t8BmzVrVCFgcDNaLVJPMY5WZ7RDCuQ2+ca/MP5ejY
- MCEd2gBbqCIOiyiJZ6q+fycBCIp1DUM+Ed74iqXHb34iLwoBplARrsTsW8doqrkyfj1uX8ayvSj
- fXye7AbjDVEod
+ bh=rAzv8NK0/5RJM1C4FB/ZS1HzWigtdrbsE7gCmg1iSKk=;
+ b=owEBbQKS/ZANAwAKAfEUCEwIYRERAcsmYgBrIvpcm+KfYeWHSF5YnlyX9AZ7O5nMFPJ1oC6jX
+ 0f0SZFelVuJAjMEAAEKAB0WIQTqch7pmdMTXwhg5UXxFAhMCGEREQUCayL6XAAKCRDxFAhMCGER
+ EUoCD/9OA7QIMiq2J9RaAl/TkFEUgP3+jRXU5HosilZuqOdG+pCARe4i4BP2Q1QzSpmRlpIzVPN
+ +LqOGQCsnidLp+aLACL4QL9T2Xd3w6dHrsc8IW2uQBVrQaUeb1nAAF/hDVjvWEPTyPUpIzcvHwh
+ bfy+iJF2/1KR0phBy3J6YDrztvi5gQlU2wyBLzsNxYjTN+DqxfrnsDO/z1UBtYdum6Sogi/E9Pr
+ LpHyd+zOhAtNiQgH0vrNgRJIxIae/Fsa3vmy5tVHL7ypUDTmTAcuTGGJZByCua3zVhZXZeBpeo/
+ 918DlsJAvbzErpQWnfxEQc6JMhsKRZNt7cEpD86tDXrMR6vb5t9miWGgG2k+HbqoCnpfE4QuZbF
+ Ht4d4JP/kHK/Pw3D5yWPgv7o3fzWr9sVywoDrUlFLyu/A5FtxG7tii8z1m1z+qrbKRXcfU0asNL
+ N0Wo/sehZi018qr/Drf9ujb1vj3Onvtwkt1izKgTUdDDUeYR6zeCtK6eg3LV50OeIYR3yEgixiQ
+ JJ+bucCxZdipTzpiiRANNzdXl+JpE4sl3Ur0i7JrwoWopA6rJz9ZRwq9fU0zVL1jxNZq2HukwtQ
+ ZD3hz6RA+SEYX5d3UHykamm0Eq5iVX486PDtmyXwscmN64Bkf8srD4aZEccmQLF6lObxZnQi6aT
+ Noa7EzatMd4caXA==
 X-Developer-Key: i=loic.minier@oss.qualcomm.com; a=openpgp;
  fpr=EA721EE999D3135F0860E545F114084C08611111
-X-Proofpoint-GUID: 376kVM1TzZg3ZW1hNaXtxDqKX4ZYQohP
-X-Authority-Analysis: v=2.4 cv=LKPz05W9 c=1 sm=1 tr=0 ts=6b22fa68 cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Proofpoint-GUID: l6XVB2B4c6GPmL1KiO2PmJlTnRPMLfZw
+X-Authority-Analysis: v=2.4 cv=LKPz05W9 c=1 sm=1 tr=0 ts=6b22fa66 cx=c_pps
+ a=P2rfLEam3zuxRRdjJWA2cw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=E2Jj7a9teeFqodN3ZycA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfX7jqAF+jAQPcr
- gYjIncc9hIc/OzaAq67JT8pGKhDGjNH3sbacgt/IHVUI5LsIuiQo4Vwy7fNnTuDQszqIAEyrazT
- 0iHoPgswH4JIv2LO7vyUjMbz3P/UtKs=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfX+R4O1GZGWDif
- RUt7V2PJenXkaMqnJ8jYP9QyGWDv7WMfjiF53QEnIKH1YkevnzXz9o5w+rLpPEc7gZzP0gaXjU8
- kQ7yg0YIpqXInK2MmWZATfl9aEIdf3oGQiUCgeqbPm9vnROQpg7dhQX3RKab+wdJAgMN8E3NizA
- C3yKA1xL0EZN+0QexAu2h8TZc0nAzN+S3KhB0XM6mCnucU9Tjgi15tfdCh3FveIE7LruqprQsy7
- y5e6IzfLPeCxjS3/bLpggYrmYnfAaQhlxVRveN4JxuGozOY1oItfCZzrSzbj360Dk+aRdruktKp
- V4vpSw1pZBnTj7qNd88pK30Nvxw9Mdouax/YU8Sm9l2aL/G6fRCCIdR/8WMoVZY/FtNIdh6lplj
- bpYoDRsIoMRgfqw3Y7l8yEjc8fNsUkeutEHhhHspwg/nMabBAxlPAzPlJzW1AI4Ef9/QggxBI+r
- x4GmntNTTMt20+l65pw==
-X-Proofpoint-ORIG-GUID: 376kVM1TzZg3ZW1hNaXtxDqKX4ZYQohP
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=vtRYDbiKIiOtAPMssEsA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=ODZdjJIeia2B_SHc_B0f:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfXy/Bok8x6YDGg
+ L/KleF7oOOl6OMBX8eYrbpFfw3jl5UirnB7IgKK6Iv443Xj0s6W5Jiu4ao5tx0hT64SXhnIcV94
+ ggPHcxSlNhyovLE1JV2bXKU64uzSl6U=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfX8536oIGFVykR
+ n8AJPVMnQz7eOzj6Q65+OtRg/XmO/J8PiI9CjrKAL/z0A7GU1AThcbuye0YpLkbkMuLRxggOdQ1
+ giF5rRZ3+b5HiQbMC+YqFAVDrVDAROInJz9r9sQGVQkli0osuIkwZPtHD2c5f93LMVUO/pZ568U
+ DHuaMJP6fLmwf50Oxyk4CXflorWEibWW1n84kVdalp6/YIk7t0EKUlq+SaC5m7YllHv+Wv7xOlM
+ yH/FFN3J070l8Ga8L/8I71A93L+kEp2dpAf9fbokMnz4NIWD9TO5m8JVyPuxAJCesJAH6jRwX+V
+ Hh48RxFpYVU0ad8L9JVceDQmrljoLFacrsDtKRXfYz6qvILtHXE7xlOeEc2QlaVDMHvV4XJ7Lm4
+ OE+waxDz3P7Sq0TvWtGPiea3Lkk6C37+sYvjmJp0dmlYYpKvyIGc4qaQmG7y6B6fpN6lEVoVeG7
+ imNeijDAAs6GH7r/naw==
+X-Proofpoint-ORIG-GUID: l6XVB2B4c6GPmL1KiO2PmJlTnRPMLfZw
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
@@ -175,159 +175,298 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160083
 
-Returning the Audio PD remote heap to HLOS needs its channel: the
-remoteproc device, whose IOMMU domain maps the heap, is looked up from
-the channel device, and the messages are printed against it.
+fastrpc_rpmsg_remove() runs from rproc_stop_subdevices(), before
+rproc->ops->stop() powers the remote processor off, 250 to 300 ms
+earlier on a Glymur CRD. Since commit 5cb8f2410bee ("misc: fastrpc: drop
+the DSP-response reference on channel removal") for the pending
+contexts, and commit 28b1f55cba43 ("misc: fastrpc: fix context leak and
+hang on signal-interrupted invoke") for the interrupted ones,
+fastrpc_notify_users() drops their DSP-response reference at that point.
+This frees their buffers and maps, and unmaps them from the compute-cb
+IOMMU domains, while the DSP may still be using them.
 
-To allow returning the heap once the channel is gone, move unmapping it
-from the remoteproc IOMMU domain, or assigning it back from the DSP VMs,
-to fastrpc_remote_heap_return(). It takes the heap, the remoteproc device
-and a name for its messages as parameters.
+On recovery of a crashed ADSP with the FastRPC daemons attached, the
+DSP's late accesses then raise SMMU context faults on a compute-cb SID,
+and the ADSP reports a NoC error on its next start and stays offline:
 
-No functional change, other than the messages being printed with pr_*()
-and the channel name instead of dev_*().
+  arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0xfff92680, fsynr=0x50013, cbfrsynra=0x1004, cb=31
+  [... 9 more on the same context bank ...]
+  remoteproc remoteproc1: stopped remote processor adsp
+  qcom_q6v5_pas 6800000.remoteproc: watchdog received: NOC_error.c:346:NOC ERROR DETECTED.
+  remoteproc remoteproc1: can't start rproc adsp: -110
 
+Take over the DSP-response reference of these contexts when the channel
+is removed, and drop it on QCOM_SSR_AFTER_SHUTDOWN, once the remote
+processor is down. The put_work_scheduled flag tells whether the
+response handler already scheduled the put of that reference: whichever
+of the handler and the removal sets it owns the reference, so a context
+cannot be freed while it waits.
+
+The subsystem restart (SSR) state is per remote processor and lives as
+long as the module, as the event comes after the channel and its context
+are gone. Its notifier is registered under the SSR name that
+qcom_rproc_ssr_name() finds for the channel. Without SSR events, e.g.
+without QCOM_RPROC_COMMON, the references are only dropped at module
+exit: leaking the in-flight contexts of a removed channel is better than
+freeing memory the DSP may write to.
+
+This depends on the compute-cb devices outliving the channel, as the
+deferred put frees memory allocated against them, so backports also need
+"misc: fastrpc: Keep compute-cb devices across channel removal".
+
+Fixes: 5cb8f2410bee ("misc: fastrpc: drop the DSP-response reference on channel removal")
+Fixes: 28b1f55cba43 ("misc: fastrpc: fix context leak and hang on signal-interrupted invoke")
+Closes: https://lore.kernel.org/all/axxy2eHhgMi4rvXo@tern/
+Cc: stable@vger.kernel.org
 Signed-off-by: Loïc Minier <loic.minier@oss.qualcomm.com>
 ---
- drivers/misc/fastrpc.c | 106 ++++++++++++++++++++++++++++---------------------
- 1 file changed, 61 insertions(+), 45 deletions(-)
+ drivers/misc/Kconfig   |   1 +
+ drivers/misc/fastrpc.c | 157 ++++++++++++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 156 insertions(+), 2 deletions(-)
 
+diff --git a/drivers/misc/Kconfig b/drivers/misc/Kconfig
+index 61eeca556c0f..9d1879f88da4 100644
+--- a/drivers/misc/Kconfig
++++ b/drivers/misc/Kconfig
+@@ -269,6 +269,7 @@ config QCOM_FASTRPC
+ 	tristate "Qualcomm FastRPC"
+ 	depends on ARCH_QCOM || COMPILE_TEST
+ 	depends on RPMSG
++	depends on QCOM_RPROC_COMMON || !QCOM_RPROC_COMMON
+ 	select DMA_SHARED_BUFFER
+ 	select QCOM_SCM
+ 	help
 diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index e55d182bd79b..f5a9d7cf865c 100644
+index 8df69ca393c6..e55d182bd79b 100644
 --- a/drivers/misc/fastrpc.c
 +++ b/drivers/misc/fastrpc.c
-@@ -2743,70 +2743,86 @@ static int fastrpc_remote_heap_map(struct device *rdev,
- 	return ret;
- }
+@@ -24,6 +24,7 @@
+ #include <linux/firmware/qcom/qcom_scm.h>
+ #include <uapi/misc/fastrpc.h>
+ #include <linux/of_reserved_mem.h>
++#include <linux/remoteproc/qcom_rproc.h>
+ #include <linux/bitfield.h>
+ #include <linux/bits.h>
+ #include <linux/bitops.h>
+@@ -290,6 +291,8 @@ struct fastrpc_invoke_ctx {
+ 	atomic_t put_work_scheduled;
+ 	struct kref refcount;
+ 	struct list_head node; /* list of ctxs */
++	/* in fastrpc_ssr.ctxs while the DSP-response put waits for shutdown */
++	struct list_head ssr_node;
+ 	struct completion work;
+ 	struct work_struct put_work;
+ 	struct fastrpc_msg msg;
+@@ -336,6 +339,8 @@ struct fastrpc_channel_ctx {
+ 	u64 remote_heap_size;
+ 	/* set when remoteproc has an IOMMU; use iommu_map instead of hyp_assign */
+ 	bool use_iommu_map;
++	/* subsystem restart state of the remote processor, see fastrpc_ssr */
++	struct fastrpc_ssr *ssr;
+ 	u32 dsp_attributes[FASTRPC_MAX_DSP_ATTRIBUTES];
+ 	struct fastrpc_device *secure_fdevice;
+ 	struct fastrpc_device *fdevice;
+@@ -378,6 +383,30 @@ struct fastrpc_user {
+ 	struct kref refcount;
+ };
  
--static void fastrpc_remote_heap_unmap(struct rpmsg_device *rpdev,
--				      phys_addr_t addr, u64 size)
-+/* The remoteproc device of a channel, with a reference */
-+static struct device *fastrpc_get_rproc_dev(struct device *dev)
- {
--	struct device_node *rproc_node;
- 	struct platform_device *rproc_pdev;
--	struct iommu_domain *domain;
--	size_t unmapped;
-+	struct device_node *rproc_node;
- 
--	rproc_node = fastrpc_get_rproc_node(rpdev->dev.of_node);
--	if (!rproc_node) {
--		dev_warn(&rpdev->dev, "failed to find remoteproc node for heap unmap\n");
--		return;
--	}
-+	rproc_node = fastrpc_get_rproc_node(dev->of_node);
-+	if (!rproc_node)
-+		return NULL;
- 
- 	rproc_pdev = of_find_device_by_node(rproc_node);
- 	of_node_put(rproc_node);
--	if (!rproc_pdev) {
--		dev_warn(&rpdev->dev, "failed to find remoteproc platform device for heap unmap\n");
--		return;
--	}
- 
--	domain = iommu_get_domain_for_dev(&rproc_pdev->dev);
--	if (!domain) {
--		dev_warn(&rpdev->dev, "no IOMMU domain for remoteproc during heap unmap\n");
--		put_device(&rproc_pdev->dev);
--		return;
--	}
--
--	unmapped = iommu_unmap(domain, addr, size);
--	if (unmapped != size)
--		dev_warn(&rpdev->dev, "partial/failed heap unmap: requested=0x%llx unmapped=0x%zx\n",
--			 size, unmapped);
--
--	put_device(&rproc_pdev->dev);
-+	return rproc_pdev ? &rproc_pdev->dev : NULL;
- }
- 
--static void fastrpc_remote_heap_release(struct fastrpc_channel_ctx *cctx,
--					 struct rpmsg_device *rpdev)
--{
--	if (!cctx->remote_heap_size)
--		return;
 +/*
-+ * Return the remote heap to HLOS: unmap it from the IOMMU domain of
-+ * @rproc_dev when @use_iommu_map, or assign it back from the @vmperms VMs.
++ * A channel is removed from rproc_stop_subdevices(), before the remote
++ * processor is powered off, and the DSP may still access the buffers of the
++ * invocations it was handling. The DSP-response reference of these contexts,
++ * which frees and unmaps their buffers, is therefore only dropped once the
++ * remote processor is down, on QCOM_SSR_AFTER_SHUTDOWN.
++ *
++ * There is one instance per remote processor, named after its SSR name and
++ * kept for as long as the module is loaded, as that event comes after the
++ * channel and its context are gone.
 + */
-+static void fastrpc_remote_heap_return(const char *name, bool use_iommu_map,
-+				       struct device *rproc_dev,
-+				       phys_addr_t addr, u64 size,
-+				       const struct qcom_scm_vmperm *vmperms,
-+				       int vmcount)
-+{
-+	if (use_iommu_map) {
-+		struct iommu_domain *domain;
-+		size_t unmapped;
++struct fastrpc_ssr {
++	struct list_head node;
++	const char *name;
++	struct notifier_block nb;
++	void *notifier;
++	/* Protects ctxs */
++	spinlock_t lock;
++	struct list_head ctxs;
++};
 +
-+		domain = rproc_dev ? iommu_get_domain_for_dev(rproc_dev) : NULL;
-+		if (!domain) {
-+			pr_warn("%s: no IOMMU domain for remoteproc during heap unmap\n",
-+				name);
-+			return;
-+		}
++static LIST_HEAD(fastrpc_ssr_list);
++static DEFINE_MUTEX(fastrpc_ssr_mutex);
++
+ /*
+  * Prepare the consolidated iova to send to DSP by prepending the SID
+  * to smmu PA at the appropriate position
+@@ -767,6 +796,7 @@ static struct fastrpc_invoke_ctx *fastrpc_context_alloc(
+ 		return ERR_PTR(-ENOMEM);
  
--	if (cctx->use_iommu_map) {
--		fastrpc_remote_heap_unmap(rpdev, cctx->remote_heap_addr,
--					  cctx->remote_heap_size);
--	} else if (cctx->vmcount) {
-+		unmapped = iommu_unmap(domain, addr, size);
-+		if (unmapped != size)
-+			pr_warn("%s: partial/failed heap unmap: requested=0x%llx unmapped=0x%zx\n",
-+				name, size, unmapped);
-+	} else if (vmcount) {
-+		struct qcom_scm_vmperm dst_perms;
- 		u64 src_perms = 0;
- 		int err, i;
--		struct qcom_scm_vmperm dst_perms;
+ 	INIT_LIST_HEAD(&ctx->node);
++	INIT_LIST_HEAD(&ctx->ssr_node);
+ 	ctx->fl = user;
+ 	ctx->nscalars = REMOTE_SCALARS_LENGTH(sc);
+ 	ctx->nbufs = REMOTE_SCALARS_INBUFS(sc) +
+@@ -2832,6 +2862,123 @@ static int fastrpc_init_reserved_mem(struct fastrpc_channel_ctx *cctx,
+ 				  cctx->vmperms, cctx->vmcount);
+ }
  
--		for (i = 0; i < cctx->vmcount; i++)
--			src_perms |= BIT(cctx->vmperms[i].vmid);
-+		for (i = 0; i < vmcount; i++)
-+			src_perms |= BIT(vmperms[i].vmid);
- 
- 		dst_perms.vmid = QCOM_SCM_VMID_HLOS;
- 		dst_perms.perm = QCOM_SCM_PERM_RWX;
- 
--		err = qcom_scm_assign_mem(cctx->remote_heap_addr,
--					  cctx->remote_heap_size, &src_perms,
--					  &dst_perms, 1);
-+		err = qcom_scm_assign_mem(addr, size, &src_perms, &dst_perms, 1);
- 		if (err)
--			dev_err(&rpdev->dev,
--				"Failed to assign memory back to HLOS: addr %pa size %#llx err %d\n",
--				&cctx->remote_heap_addr, cctx->remote_heap_size, err);
-+			pr_err("%s: Failed to assign memory back to HLOS: addr %pa size %#llx err %d\n",
-+			       name, &addr, size, err);
++/* Drop the DSP-response references held until the remote processor stopped */
++static void fastrpc_ssr_release(struct fastrpc_ssr *ssr)
++{
++	struct fastrpc_invoke_ctx *ctx, *n;
++	unsigned long flags;
++	unsigned int count = 0;
++	LIST_HEAD(ctxs);
++
++	spin_lock_irqsave(&ssr->lock, flags);
++	list_splice_init(&ssr->ctxs, &ctxs);
++	spin_unlock_irqrestore(&ssr->lock, flags);
++
++	list_for_each_entry_safe(ctx, n, &ctxs, ssr_node) {
++		list_del_init(&ctx->ssr_node);
++		fastrpc_context_put(ctx);
++		count++;
++	}
++
++	if (count)
++		pr_debug("fastrpc: %s: released %u in-flight contexts\n",
++			 ssr->name, count);
++}
++
++static int fastrpc_ssr_notify(struct notifier_block *nb, unsigned long event,
++			      void *data)
++{
++	struct fastrpc_ssr *ssr = container_of(nb, struct fastrpc_ssr, nb);
++
++	if (event == QCOM_SSR_AFTER_SHUTDOWN)
++		fastrpc_ssr_release(ssr);
++
++	return NOTIFY_OK;
++}
++
++/*
++ * The SSR state of the remote processor of channel @rpdev. Without SSR events
++ * for it, the state is only looked up by the channel @label and gets no
++ * notifier.
++ */
++static struct fastrpc_ssr *fastrpc_ssr_get(struct rpmsg_device *rpdev,
++					   const char *label)
++{
++	const char *ssr_name = qcom_rproc_ssr_name(&rpdev->dev);
++	const char *name = ssr_name ?: label;
++	struct fastrpc_ssr *ssr;
++	void *notifier;
++
++	guard(mutex)(&fastrpc_ssr_mutex);
++
++	list_for_each_entry(ssr, &fastrpc_ssr_list, node)
++		if (!strcmp(ssr->name, name))
++			return ssr;
++
++	ssr = kzalloc_obj(*ssr);
++	if (!ssr)
++		return NULL;
++
++	ssr->name = kstrdup_const(name, GFP_KERNEL);
++	if (!ssr->name) {
++		kfree(ssr);
++		return NULL;
++	}
++	spin_lock_init(&ssr->lock);
++	INIT_LIST_HEAD(&ssr->ctxs);
++	ssr->nb.notifier_call = fastrpc_ssr_notify;
++
++	/*
++	 * Without a notifier, the references are dropped at module exit: for
++	 * the in-flight contexts of a channel, a leak is better than freeing
++	 * memory the DSP may write to.
++	 */
++	notifier = ssr_name ? qcom_register_ssr_notifier(ssr->name, &ssr->nb) :
++			      ERR_PTR(-ENODEV);
++	if (IS_ERR(notifier))
++		dev_warn(&rpdev->dev,
++			 "no SSR notifier for %s (%pe), deferred releases wait for module exit\n",
++			 ssr->name, notifier);
++	else
++		ssr->notifier = notifier;
++
++	list_add_tail(&ssr->node, &fastrpc_ssr_list);
++
++	return ssr;
++}
++
++static void fastrpc_ssr_destroy_all(void)
++{
++	struct fastrpc_ssr *ssr, *n;
++
++	list_for_each_entry_safe(ssr, n, &fastrpc_ssr_list, node) {
++		if (ssr->notifier)
++			qcom_unregister_ssr_notifier(ssr->notifier, &ssr->nb);
++		fastrpc_ssr_release(ssr);
++		list_del(&ssr->node);
++		kfree_const(ssr->name);
++		kfree(ssr);
 +	}
 +}
 +
-+static void fastrpc_remote_heap_release(struct fastrpc_channel_ctx *cctx,
-+					 struct rpmsg_device *rpdev)
++/*
++ * Called on channel removal, with the user lock held. The DSP will never
++ * answer @ctx, but may still access its buffers until it is shut down: take
++ * over the DSP-response reference, unless the response handler already
++ * scheduled its put, and drop it once the remote processor is down.
++ */
++static void fastrpc_context_put_after_shutdown(struct fastrpc_invoke_ctx *ctx)
 +{
-+	struct device *rproc_dev = NULL;
++	struct fastrpc_ssr *ssr = ctx->cctx->ssr;
 +
-+	if (!cctx->remote_heap_size)
++	if (atomic_xchg(&ctx->put_work_scheduled, 1))
 +		return;
 +
-+	if (cctx->use_iommu_map) {
-+		rproc_dev = fastrpc_get_rproc_dev(&rpdev->dev);
-+		if (!rproc_dev) {
-+			dev_warn(&rpdev->dev, "failed to find remoteproc platform device for heap unmap\n");
-+			return;
-+		}
- 	}
++	spin_lock(&ssr->lock);
++	list_add_tail(&ctx->ssr_node, &ssr->ctxs);
++	spin_unlock(&ssr->lock);
++}
 +
-+	fastrpc_remote_heap_return(dev_name(&rpdev->dev), cctx->use_iommu_map,
-+				   rproc_dev, cctx->remote_heap_addr,
-+				   cctx->remote_heap_size, cctx->vmperms,
-+				   cctx->vmcount);
-+	put_device(rproc_dev);
+ static void fastrpc_notify_users(struct fastrpc_user *user)
+ {
+ 	struct fastrpc_invoke_ctx *ctx;
+@@ -2840,7 +2987,7 @@ static void fastrpc_notify_users(struct fastrpc_user *user)
+ 	list_for_each_entry(ctx, &user->pending, node) {
+ 		ctx->retval = -EPIPE;
+ 		complete(&ctx->work);
+-		fastrpc_context_schedule_put_work(ctx);
++		fastrpc_context_put_after_shutdown(ctx);
+ 	}
+ 	/*
+ 	 * Invoker ref for a parked context is released by fastrpc_user_free()
+@@ -2849,7 +2996,7 @@ static void fastrpc_notify_users(struct fastrpc_user *user)
+ 	list_for_each_entry(ctx, &user->interrupted, node) {
+ 		ctx->retval = -EPIPE;
+ 		complete(&ctx->work);
+-		fastrpc_context_schedule_put_work(ctx);
++		fastrpc_context_put_after_shutdown(ctx);
+ 	}
+ 	spin_unlock(&user->lock);
  }
+@@ -2923,6 +3070,11 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
+ 	idr_init(&data->ctx_idr);
+ 	data->domain_id = domain_id;
+ 	data->rpdev = rpdev;
++	data->ssr = fastrpc_ssr_get(rpdev, domain);
++	if (!data->ssr) {
++		err = -ENOMEM;
++		goto err_free_data;
++	}
+ 	dev_set_drvdata(&rpdev->dev, data);
  
- static int fastrpc_init_reserved_mem(struct fastrpc_channel_ctx *cctx,
+ 	err = fastrpc_cb_devices_create(rpdev);
+@@ -3119,6 +3271,7 @@ module_init(fastrpc_init);
+ static void __exit fastrpc_exit(void)
+ {
+ 	unregister_rpmsg_driver(&fastrpc_driver);
++	fastrpc_ssr_destroy_all();
+ 	/* Exported dma-bufs and open fastrpc files pin the module, none is left */
+ 	device_for_each_child_reverse(&platform_bus, NULL, fastrpc_cb_device_destroy);
+ }
 
 -- 
 2.53.0
