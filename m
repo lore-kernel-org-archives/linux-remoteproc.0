@@ -1,113 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797454439;
-	b=n7+hyygVawAtTJWOBy51gaDT2AWYyOOlgvkKMWAqLkKBONobIYGG7s8KZGE6Gne5vNrn
-	 oI1F996bZrvGReCLSbBlZAhU5dbQN0/4NCkoq4Zxy3CSk0HdSMFNvAp++21d411LPKpXb
-	 uXkVfoCD9FcDhFCtBbRaFfsVpis2ZpCf8K977vjKKTM9zz4SEbXMtBJg3uO4/3fL1c8X7
-	 f2vGGJd+9B6OCCQERfrF1rc6gAUdhMk52A0euF/sDt94d0Tv7NcX4H5gaC0hO0sk8qdN1
-	 8OyQJnE19EPeQa6FzOz7LJsBp6zFR7whIF2OPm4b/yaQpg8brL1CPJdo+tTsSBMrsRg==
+	t=1797454442;
+	b=IrH2gQLfMnMJcKTo3T84ubDKUHUDGCiBXjOwCDlA8rGFhYc0/pX4KGUhnS13WAmoJ1ht
+	 kAk7pzW8nTdjl3KUPBZwax8xBfAHOW1n0KbBTLRIWJMlKwGhs5PBrBoJttefgIk8T5q0H
+	 B4aJshA0/iAjD7DYioaVKyMds8VrXKIqs5UzoDyPvUWzKORkiyyjaHBSMD6WCp1otEfWN
+	 tLqCoYdMnlafj4NkHRlZNyseJWqCJ8xYQF9vCk0L7t/75O0yc1rpXHAuoRAdtjlUMTTAy
+	 Ae1DnwvBuyVizNUeBU6JFSu7kmzFcuDuMNUcLGYTxQp5Bxc3uUhaDPlMuf+QP5ihIzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454439;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454442;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=pKFTsvw/RvhGYBZhlQkGxQiqbuD4xR24LKtrLeRPn/E=;
-	b=xlS5pmDfDw98uhg3+EHjtS7EhFHZ3aloiK2Y3PAX0mhnaSWsDY7EdFg4pYZemBV8mCoC
-	 bnqAc36L/Bhe9RGp7jq2b6W9MTwZ+hSg6TNyNbT92Aof06VM9IpeW1vC+XIq7AWekTVPH
-	 9YmmecDrY13j6MHUeTd8VXqabT0fqVp99qErNpaQrDGdCfqhYNA00Tbm84E75xQo5WTFF
-	 YJDSeeyegRRbTfpWp7dDWa0CcHMiyDg2IFO0yE7R9b9tJV7t8SNJd/Kf/Cwrm5mjTv3oG
-	 9Nb55kzWs6jUD5zCM6IJ2njUqzVVDms0xvFj3olYHVq9gomcu40ZDWFaPSSBMH/rD0g==
+	bh=djQOTDhcjmvB2Pi11tZJuWrbcJzO51DY8moNEJVDy3Y=;
+	b=GUq9ZY/vVqHqB156ubnYTeg3KXtRdPrNaoZDqWv72OCs1mrGQolDOMB1MRlyUk1qicYT
+	 VohmNU7h1LcpqdwB7ediWykqFQNVPgf40tP+ZyVkRwlmHOhhIAxdfev/8QfC6yOdOHd48
+	 5JQ7VaKcGSL4WRt2HIqVHU7ecnt/Ldk46H91U7ILgSK9J7Tw1R+TeNbTf7cQEtUTiXgNz
+	 /cJb31vf60UaTw+UCmYITkqpdRt2ve8qcV1ZSmGJewzFuS6knOn7cXNdvxU5937qAZOPr
+	 0OIhXLCnw0IoPcqsoaHr/bdjk7wqc6McmUtQE7zuELqax4iLAh3M8Hj0w/s/HKj5zvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Fc3UuMPi;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="TCs/uTtv";
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZqCnieSL;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WWkV67Vs;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28291606A33E
-	for <linux-remoteproc@vger.kernel.org>; Wed, 16 Dec 2026 20:53:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28291606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB59F606A6BF
+	for <linux-remoteproc@vger.kernel.org>; Wed, 16 Dec 2026 20:54:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB59F606A6BF
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Fc3UuMPi;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TCs/uTtv
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGK6tBS4080023
-	for <linux-remoteproc@vger.kernel.org>; Wed, 16 Dec 2026 20:53:57 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZqCnieSL;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WWkV67Vs
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGK6uJT2040060
+	for <linux-remoteproc@vger.kernel.org>; Wed, 16 Dec 2026 20:54:00 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	pKFTsvw/RvhGYBZhlQkGxQiqbuD4xR24LKtrLeRPn/E=; b=Fc3UuMPiM3VCzQB5
-	DxTfb3uxnjMSOKxv0Kz2dhpQEYyBv3QzjOKnrLMy8tLfgyZPecWM/drgh6CMgZHC
-	KtbcP4CN9D9wtq2kCR81vJBHCMbEAW2cYSwsVYjUEjhwKCPrys6a9Zur0xP465lC
-	nXcWM5uG3dHPJhwU6LKrXfXGx0KUDIIrogr0j7vbVFHFMFlDxgrJk/86eF1U19No
-	KhX7ATR5xOYC4p0lMIR/bK46LoT94Xs0GcdYBFH6GlSB4htWmdyRjNkTjNvKVrjg
-	U9RABWmIyt246kQm4bV3W2a49zCsGOwu0E6ljI2fLUXUoBqtxlxpUx/dGDxEl/GK
-	rtyW2w==
-Received: from mail-vs1-f69.google.com (mail-vs1-f69.google.com [209.85.217.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkr46jyc7-1
+	djQOTDhcjmvB2Pi11tZJuWrbcJzO51DY8moNEJVDy3Y=; b=ZqCnieSLtqB4HS+z
+	ongbXUELh4YoIGlQ+J28gM1XwzB4Z3lmfISCJyLcCsNY6nI6cFuw4d0vYpOUEc+w
+	Zwa6wJ1MVv32epnPN1TxiqNtwcAo7gvdcfB/Oj8ncg6L+JV/IHwTxJ1qGVYLwH4f
+	+BBaoSC7kY4aMxYZKaiTgY14ZJehXBHe3CE8Vt5OVpYrH9ZBlD2XG4d8lAuTRcVm
+	Tjg81zEZhuFG2nV1VE4+zDwGCQvYcswgVXSzaJqNDjcFUQmmDI8GgOOdZVQz/u7G
+	lXCv1HMGcoJD3u0OhFnov0qEs/yb3IzyXI/2Peneer/d/9fhukkJEyI+peweMyxu
+	PBy2Hw==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm01c8jqb-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-remoteproc@vger.kernel.org>; Wed, 16 Dec 2026 20:53:57 +0000 (GMT)
-Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7cc37ee6562so479855137.1
-        for <linux-remoteproc@vger.kernel.org>; Wed, 16 Dec 2026 12:53:57 -0800 (PST)
+	for <linux-remoteproc@vger.kernel.org>; Wed, 16 Dec 2026 20:54:00 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-54af6c38092so1345611cf.0
+        for <linux-remoteproc@vger.kernel.org>; Wed, 16 Dec 2026 12:54:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797454436; x=1798059236; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797454440; x=1798059240; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pKFTsvw/RvhGYBZhlQkGxQiqbuD4xR24LKtrLeRPn/E=;
-        b=TCs/uTtveBl3v3KexiS0/89FVNa2Ut08/XmBytjnIrFR46Db50io/T93k/oo89GvE7
-         bzK5gpq6iKKujy5RcKW9T1RAE17JhmS+w7bRY0GjMwU0OwC36rHO92+xqqkvcoU+OZm5
-         5SnOIZXKjsSLOJsULvjif7f3dhqNqHFvJuP186pRknHv4QRa6R9Sn3lqTPnpnm0o0nGg
-         6r4gmftBDlhYxRO6Rdfjxj8jHfHae/9HXyajDzEdJIzkirAtlwTgSyAmeQ5o+JaA/t4c
-         CTcXund2jMpPE1LXDz7z9uJyHXs45pxThxaX+RM2PIRohh0OFzY30tvzt0+fhitiLw/2
-         tIQA==
+        bh=djQOTDhcjmvB2Pi11tZJuWrbcJzO51DY8moNEJVDy3Y=;
+        b=WWkV67Vs+POs8i+pLR5u96zjvoNvEK74dxO8SoixxmIDxQVOxijWh6MhnKIbmIwd3O
+         JkuPdooJI5ziycrWWe4A2+6yyj4ViSc2xADUhmHA/yGzlLw4l/TY3ShCGtG8eWctGwWR
+         5h12SgNilYY9ew8Xu+6WRLU0nt2qJgnqjbJopdCGCkH1+FE+ZjCt3aq+b5mlKsEslSpK
+         b/slAXBpdx99UDOJHabSMaUmC3p1CKgWxQNZ/tM6mI6CimpRJW3PH6BY5jCISuTYq4Oy
+         kiUqdPSYDEiFALXEpOPD/m6ZWN+MEQvwsTOF//+HNNiG/bXtMQQ6uJQhw6ljEZRXcE3i
+         JvDQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797454436; x=1798059236;
+        d=1e100.net; s=20260707; t=1797454440; x=1798059240;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pKFTsvw/RvhGYBZhlQkGxQiqbuD4xR24LKtrLeRPn/E=;
-        b=sskWoJyMeQn81Rx7t3PQCEUVggPslvhkKB+6/3QYG+wmNt7c7bzimKMBu/AixunFuH
-         RB8dquRY9XhtSi8NPxM4mwubAwkMIu4kyiPMin3dU+DC1nYlI6S9/b9lCd0AXrVd8TLa
-         n6lZx3pssjzcr6tDTPShCaEIxTtCSnbTAPbJ82LQE8TXFrIf6MPF/eacE3b9LEgawFn1
-         unb6oLZJraTTb6yazscFbzzT5AKN66EgNjN09owZAZWlERFuki+BNfYk0X0ye7X4e9Mv
-         aRvSd+bhdW8Rp7lPblzdkUpOxJ9NYWD+wTokd3BoWYlYYybTa4i7Tk63YpM8h1Apt0nw
-         LVwg==
-X-Gm-Message-State: AB4q+uEd2YILVU0pZXcEPBdugvn9kK6yr1FQKtj3Rh9svdoE5sLGcZzS
-	wGeS4pYdilmVzIfotM5qAjlvb+KLCdf/FdrGOMkBbHlDZH9xUiH+P7ApwtruxJFB16vJK8Z+URn
-	D5J6o6RW/+FV40RJ++cCs15zzr1X307o4wH8i/vSOKFDux4OM9L3q6v6ZoXVj6GhbbQu856PJI5
-	aKK5l2dgc=
-X-Gm-Gg: AZFdTZeD8tV/V3c16/iEAlkCcbzYYyHhk8Ta6LHN7uwRvKJ+shEK8Chc/zuIKmmQN3Z
-	5Q7lM/3MxeXbBkHzTjhx6IPvGr2nLxhIaQe361WgFlx5j4UUx7obIPWd2iHbtKV5p4OW3pnxJRS
-	9g4zwqf8q3+KBnDTczYY866ei9lpiDsxNmCAEltsR1J1yg01UZJResf1Q945sT3/sRWReH7Q36o
-	ZnbIwC6ajZwOwqWonwmL251iyt1hENfsEIpAtCcewslNJ0Bl3LcAR0zQtASwir9zTcZOefhREeu
-	L/yGFdv5KgWW/3yGRfr8whhF2DdlKd4j1r5R/aIbg/AePGAStZt9FQ4WydFjqfgq++GB2M2nkoA
-	3c/fUGS3WJG1Z+aM4KIcM13YlR15uwj44H4Mk4nJHGSUsNJkWtK1izCdDVRZNorhoC22j4MWE1i
-	eYP2W2jendz1FN2KfQx9jsWM1NGgWOiNbAPxZwqX76DRHOzbwOAWIKwAUkUOAgUs90FjP5kpCxz
-	vdhOk1kApxZcg==
-X-Received: by 2002:a05:6102:2c0b:b0:7db:38e7:a6f2 with SMTP id ada2fe7eead31-7dbd205c39cmr1392555137.1.1797454436385;
-        Wed, 16 Dec 2026 12:53:56 -0800 (PST)
-X-Received: by 2002:a05:6102:2c0b:b0:7db:38e7:a6f2 with SMTP id ada2fe7eead31-7dbd205c39cmr1392544137.1.1797454435879;
-        Wed, 16 Dec 2026 12:53:55 -0800 (PST)
+        bh=djQOTDhcjmvB2Pi11tZJuWrbcJzO51DY8moNEJVDy3Y=;
+        b=NTi6CrQ/D5ymLJ2pkodRYk06rRuWAemYSHyDRhtcAucBgjvcFKVfff+7cmPMp01ZYY
+         30ni+CRyW6nY6wWxwlERLlLNf6A4co7Kq14ZaLXk+1OesPB3CV3P0bSDtcEnLaX5Xn4x
+         Y296/lnWJnTYlZW5+jSfSEZcUympOB/ECWnuz9DSeHZN4ACp+ysmor3VS5klt4/dSwrH
+         EO2mZNH3lKjlwnQXSbeSTjKtfzxR8z2Ay2wRUm5HLQ0qBqRXDEv+4O7jPBJBSJsVpOrR
+         Whi64ziu76j4jfoGdrHxTfuY0a7kveJn2cN40yne3/yg5iOFRNq8yfD6DSy03fGyl4P4
+         wicg==
+X-Gm-Message-State: AB4q+uGEaTSBqJUJgaBlCLBLnJVRZ5+cuz0jfWWfC6+GEwdd1a0k19Fl
+	NOKh9eXqTFhNktX1x6sv/VWgCVMFu7cdZIOoXRSWrvExX4wntf87lE9snM/ZnzlJIzfWs3o5bsq
+	PtgfQ6L0JkhoAQJ7E+TtdcYOHG2S9lAMySI+oxtSGwMFeCH6B5HAWJ9lLr2nswM/1grP1jD0Riv
+	7EquVd8yo=
+X-Gm-Gg: AZFdTZfGBUErITk4qn+10mx65UEr3fa1zPODVta1mydC8ydQHVvjp0xz4/1EdJZgPly
+	rulTDL6JGww6DAPg3auCx8wLfduwIuqiU74rZdM2v9dmIS/8NBo9dDQ5yq+GWCo+mUrClSRdJnF
+	oGwyIOS/Tk7wkSiJLUMTkUw5GZy3QwIgTuaPNGrFAm5dTUUylYAFk24b4k3wlFpAtigwIhEiRa5
+	C6RInObLo5kc9qsj/qtuihMz/93qDeNDiev21w/ExNd7pg8AtjdKFXUnFX/RGqy/Fzw4NQXupCG
+	LARRhq9yksQQsYZhXLld4etkf+OWQwCqmDrD5ImC32jW7x/5b5zws/0JCgjfsgEI914waV/txUg
+	8yr5seR+xfREOHJVlDlcbwC/jA79X2EixQPmUm6woHvNiT+P4/5d7pxH4Y74hmMlXI114gtLuT4
+	Oyl67ZQmyhmla1a5zmUmOdXvWuy9XxvdoXMzcDQoNSSDzsFBFH+QeelPnMvHrSbfHxXkSNxM/Ey
+	9eRnBgbHSHaDw==
+X-Received: by 2002:a05:622a:1a8b:b0:55e:638e:b462 with SMTP id d75a77b69052e-5603fe45bb7mr58437721cf.33.1797454439629;
+        Wed, 16 Dec 2026 12:53:59 -0800 (PST)
+X-Received: by 2002:a05:622a:1a8b:b0:55e:638e:b462 with SMTP id d75a77b69052e-5603fe45bb7mr58437301cf.33.1797454438929;
+        Wed, 16 Dec 2026 12:53:58 -0800 (PST)
 Received: from localhost (2a01cb0807de0d00b3e43f06996e032e.ipv6.abo.wanadoo.fr. [2a01:cb08:7de:d00:b3e4:3f06:996e:32e])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm7841425f8f.58.2026.12.16.12.53.55
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfd31e9sm164310905e9.14.2026.12.16.12.53.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 12:53:55 -0800 (PST)
+        Wed, 16 Dec 2026 12:53:58 -0800 (PST)
 From: =?utf-8?q?Lo=C3=AFc_Minier?= <loic.minier@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 21:53:35 +0100
-Subject: [PATCH 1/4] remoteproc: qcom: Add a helper to get the SSR name of
- a remote processor
+Date: Wed, 16 Dec 2026 21:53:37 +0100
+Subject: [PATCH 3/4] misc: fastrpc: Factor out returning the remote heap to
+ HLOS
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261216-b4-fastrpc-ssr-defer-v1-1-f8c02fdbc0e1@oss.qualcomm.com>
+Message-Id: <20261216-b4-fastrpc-ssr-defer-v1-3-f8c02fdbc0e1@oss.qualcomm.com>
 References: <20261216-b4-fastrpc-ssr-defer-v1-0-f8c02fdbc0e1@oss.qualcomm.com>
 In-Reply-To: <20261216-b4-fastrpc-ssr-defer-v1-0-f8c02fdbc0e1@oss.qualcomm.com>
 To: arnd@arndb.de, gregkh@linuxfoundation.org, andersson@kernel.org,
@@ -130,144 +130,204 @@ Cc: linux-remoteproc@vger.kernel.org, linux-arm-msm@vger.kernel.org,
         shengchao.guo@oss.qualcomm.com, linux-kernel@vger.kernel.org,
         regressions@lists.linux.dev, dri-devel@lists.freedesktop.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3281;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5230;
  i=loic.minier@oss.qualcomm.com; h=from:subject:message-id;
- bh=xp7U1loY/KK6pmFngHnEHo2eUWmCx72cC4sHO3x9y00=;
- b=owEBbQKS/ZANAwAKAfEUCEwIYRERAcsmYgBrIvpb5QPjkiBlKVTR4FpsTg9yfjKE5wTfkhDf4
- aLiZZG94ReJAjMEAAEKAB0WIQTqch7pmdMTXwhg5UXxFAhMCGEREQUCayL6WwAKCRDxFAhMCGER
- EZOgD/0YtFvcX9veVsJTDK79ZCW/Af3l/4aLMBXXwC5xlJwy9JKsSbbk7ktpZqVlrW7qG4YfLq3
- 9X2OVDusU6DfmDB8VoYDSQH9u5ZdCBEin3h8t0gWzLwEwlhXCBHtxaXkWoVp5DjAjHn9E5fmylN
- PQ3TFEhu4IPjAHU/2KhQIz3rft45+WfNUM/mn1A5Z2Amu6tQQGMsq4d1FcQcinMeREN6XBjHMlL
- nCw28Hs4V2EQvadYa9Qd1oE2xgjEJRWA2ZdS9rpdVrf2wABqreN3Hm+6rFyPSmN85v7gN4hAY/0
- 3ggMnyJXp+fTkdqEUFJDSw+J20Dpc6cw4Nfg6N1rdo87rFbCjcv8g+ZI1PW39GMNCoC79kJ7i3n
- bvbSYbVTZne3BpzRBiTu64aETtp2HFBoYzkRGS6ApsDJipugTyNGyCKMXK0KOvVPBrIX51BKJQF
- EVGfFQjZWgQPWaPdLsav8xtXMeRWPfmqdxeDj1P+N56+KTtOvjcj/nZLDgJg2+j20zqECYX6SOd
- ymj2HC5Exrs4KYnKwNScJfiL40XFSTix2yPppKfgHH6e76YJp0EB6OWbHwszdkmBrNU0UR/qVs9
- CLkE/wiRYEe4IzwnsyjLkbUXCmiB3YCcJrlijmi856LbGYD7DL/SfTWgxyHJYKjZ7ZujRJ6lHLP
- jcnhnx6F/3j0n2Q==
+ bh=qFQtRU7PfwLeRTe1LjEhu3w9/MbvtimWQ1p7kXFAkvY=;
+ b=owEBbAKT/ZANAwAKAfEUCEwIYRERAcsmYgBrIvpdeueKLztzC5i8e59WbBdwF2mqbjfTfk3+6
+ kkxIHa1RDqJAjIEAAEKAB0WIQTqch7pmdMTXwhg5UXxFAhMCGEREQUCayL6XQAKCRDxFAhMCGER
+ Eb5UD/jWBj7QmY/eHFp+wiPl8Om1sy1wNFF1aIARNH+nHgE4BoT2Y+NabJt0i9CWl9CxDgGg3ng
+ JqbLQhpP+utBr5S++6uhMCWvfx5g7gNvi75Fi/tzesL54HfF1VyEVkqkLQjyr6P7zZCgq3Vv4Fv
+ mT5YPBQ4Iro+e+UqGTIq0A4zhCXweI14bMQyA5VyQVJuRw+Nx59X5ePouGRXB8lqAM/eDed3KxY
+ RTlQX8jeyd7goS7XlJJtHZTRztyXTH0fi3aN6hVG9ADwUBmHPzXuWUQVZL1jkpAufMUmooEnCP0
+ BNbwcLQx5ag/472PdWl+dhkHrSQm2ZQymlbW0gDVAtpSF2fklAyBK9fx/33/tZJdqQaVbBejL+o
+ n+pdEar47eo3yW2syS9UPrdnkF+lEiYyoXv3sO+ncWhV481kfxxpfgyh3uMlocS5RdKrhmAOl75
+ fOVektYSHG/TFAhNN1ROUki38wQIdDgvnGhdGgDZc2rRuT2ercTKR/MyY5srcFT02mo31hWfBQH
+ r+Xls5hVotxmgi7g2h4NfAt8ZWBpmaaCY/t8BmzVrVCFgcDNaLVJPMY5WZ7RDCuQ2+ca/MP5ejY
+ MCEd2gBbqCIOiyiJZ6q+fycBCIp1DUM+Ed74iqXHb34iLwoBplARrsTsW8doqrkyfj1uX8ayvSj
+ fXye7AbjDVEod
 X-Developer-Key: i=loic.minier@oss.qualcomm.com; a=openpgp;
  fpr=EA721EE999D3135F0860E545F114084C08611111
-X-Authority-Analysis: v=2.4 cv=V4roQuni c=1 sm=1 tr=0 ts=6b22fa65 cx=c_pps
- a=5HAIKLe1ejAbszaTRHs9Ug==:117 a=mpKhjw5kR-zmzE6V:21 a=xqWC_Br6kY4A:10
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=AzTlluPnwXtcn1ImYSQA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=gYDTvv6II1OnSo0itH1n:22
-X-Proofpoint-GUID: -FqejeajxF1tqi0ape-5_zTCOxHewJLY
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfX2DQg8iLfqmIh
- f9v4w4eBtAbgqLdlJRGpdASeuE6dbJIy58jx+fTOxBMoweN0g55uA1ZdcnC1g2zPVzAeJ+HPbdJ
- +EVnhBHBM7Hy6WF4RjOEXMi5TccLPsE=
-X-Proofpoint-ORIG-GUID: -FqejeajxF1tqi0ape-5_zTCOxHewJLY
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfXzfSYxOjFQg/f
- hA5U2Z7Y9U6igLf0jm6TXLrcTyA5A2aLbE62Bz8hMuW7v1nibVcylhPotY3o5P9D1/yCSTU8/jF
- t7nt6TIz8FE+8yqc+FvLgp8qmrqC6JAuOD1k/ZraE13XXE3I57Yhm28T0wQWKnsguBmIXWALrgM
- dxQTEAw/FDtMHc3VfgNL/0t7LqKrAbs0LXrFeVa5KEUWGSwp4rGBiLW1Lb9lOBFsOOvqcoNLRTt
- G4AZ7ZlVB0zSd+GL7udiePmg1YT5uDptRss1tAFsmyrmI/7n3B0mUQYjc0nJ8W3iPyiDkhym7WP
- 5pzGfxSRIzQV3p2XwQ9Z9JNJ0Fl1TOJsITSroFZKvZ6FjUsPFKFxxjyhNvQqvTiIeVSQxi980/d
- k8zzLPqJNkDj9E3UX9zpYQrLAHBEB5QxJk0ybRJQ4XG33mq+TsGIUsBLsnvN+weYLZnyQgOFkJK
- +1ljxKnOCyTZEUlCHfA==
+X-Proofpoint-GUID: 376kVM1TzZg3ZW1hNaXtxDqKX4ZYQohP
+X-Authority-Analysis: v=2.4 cv=LKPz05W9 c=1 sm=1 tr=0 ts=6b22fa68 cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=EUspDBNiAAAA:8 a=E2Jj7a9teeFqodN3ZycA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=uxP6HrT_eTzRwkO_Te1X:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfX7jqAF+jAQPcr
+ gYjIncc9hIc/OzaAq67JT8pGKhDGjNH3sbacgt/IHVUI5LsIuiQo4Vwy7fNnTuDQszqIAEyrazT
+ 0iHoPgswH4JIv2LO7vyUjMbz3P/UtKs=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfX+R4O1GZGWDif
+ RUt7V2PJenXkaMqnJ8jYP9QyGWDv7WMfjiF53QEnIKH1YkevnzXz9o5w+rLpPEc7gZzP0gaXjU8
+ kQ7yg0YIpqXInK2MmWZATfl9aEIdf3oGQiUCgeqbPm9vnROQpg7dhQX3RKab+wdJAgMN8E3NizA
+ C3yKA1xL0EZN+0QexAu2h8TZc0nAzN+S3KhB0XM6mCnucU9Tjgi15tfdCh3FveIE7LruqprQsy7
+ y5e6IzfLPeCxjS3/bLpggYrmYnfAaQhlxVRveN4JxuGozOY1oItfCZzrSzbj360Dk+aRdruktKp
+ V4vpSw1pZBnTj7qNd88pK30Nvxw9Mdouax/YU8Sm9l2aL/G6fRCCIdR/8WMoVZY/FtNIdh6lplj
+ bpYoDRsIoMRgfqw3Y7l8yEjc8fNsUkeutEHhhHspwg/nMabBAxlPAzPlJzW1AI4Ef9/QggxBI+r
+ x4GmntNTTMt20+l65pw==
+X-Proofpoint-ORIG-GUID: 376kVM1TzZg3ZW1hNaXtxDqKX4ZYQohP
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 phishscore=0 lowpriorityscore=0
- priorityscore=1501 adultscore=0 clxscore=1011 malwarescore=0 bulkscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160083
+ malwarescore=0 suspectscore=0 lowpriorityscore=0 impostorscore=0 spamscore=0
+ priorityscore=1501 phishscore=0 clxscore=1015 bulkscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160083
 
-Clients register for the SSR events of a remote processor with
-qcom_register_ssr_notifier(), by the SSR name its remoteproc driver
-defines. The device tree doesn't carry this name, and the labels it has
-for the processor don't match it reliably: e.g. on SC8280XP, the glink
-edge of the first NSP is labeled "nsp0" and its FastRPC channel "cdsp",
-while its SSR name is "cdsp0"; on Nord, the glink edges of the four CDSPs
-are all labeled "cdsp". The current users hardcode the name of the one
-processor they care about.
+Returning the Audio PD remote heap to HLOS needs its channel: the
+remoteproc device, whose IOMMU domain maps the heap, is looked up from
+the channel device, and the messages are printed against it.
 
-Add qcom_rproc_ssr_name(), which returns the SSR name of the remote
-processor that a device is a child of, such as an rpmsg device of its
-glink edge, so a driver that serves channels of several remote
-processors can find their SSR events.
+To allow returning the heap once the channel is gone, move unmapping it
+from the remoteproc IOMMU domain, or assigning it back from the DSP VMs,
+to fastrpc_remote_heap_return(). It takes the heap, the remoteproc device
+and a name for its messages as parameters.
 
-Cc: stable@vger.kernel.org
+No functional change, other than the messages being printed with pr_*()
+and the channel name instead of dev_*().
+
 Signed-off-by: Loïc Minier <loic.minier@oss.qualcomm.com>
 ---
- drivers/remoteproc/qcom_common.c      | 28 ++++++++++++++++++++++++++++
- include/linux/remoteproc/qcom_rproc.h |  7 +++++++
- 2 files changed, 35 insertions(+)
+ drivers/misc/fastrpc.c | 106 ++++++++++++++++++++++++++++---------------------
+ 1 file changed, 61 insertions(+), 45 deletions(-)
 
-diff --git a/drivers/remoteproc/qcom_common.c b/drivers/remoteproc/qcom_common.c
-index 5294e327f158..5cd4045b3369 100644
---- a/drivers/remoteproc/qcom_common.c
-+++ b/drivers/remoteproc/qcom_common.c
-@@ -528,6 +528,34 @@ void qcom_add_ssr_subdev(struct rproc *rproc, struct qcom_rproc_ssr *ssr,
+diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
+index e55d182bd79b..f5a9d7cf865c 100644
+--- a/drivers/misc/fastrpc.c
++++ b/drivers/misc/fastrpc.c
+@@ -2743,70 +2743,86 @@ static int fastrpc_remote_heap_map(struct device *rdev,
+ 	return ret;
  }
- EXPORT_SYMBOL_GPL(qcom_add_ssr_subdev);
  
-+/**
-+ * qcom_rproc_ssr_name() - SSR name of the remote processor of a device
-+ * @dev:	device below a remoteproc, e.g. an rpmsg device of its glink edge
-+ *
-+ * The SSR name of a remote processor is defined by its remoteproc driver and
-+ * may differ from the names of its other devices, such as its glink edge or
-+ * the clients of its channels.
-+ *
-+ * Return: the name to pass to qcom_register_ssr_notifier() for the SSR events
-+ * of the remote processor that @dev is a child of, or NULL if there is none.
-+ */
-+const char *qcom_rproc_ssr_name(struct device *dev)
-+{
-+	struct rproc_subdev *subdev;
-+	struct rproc *rproc;
-+
-+	rproc = rproc_get_by_child(dev);
-+	if (!rproc)
+-static void fastrpc_remote_heap_unmap(struct rpmsg_device *rpdev,
+-				      phys_addr_t addr, u64 size)
++/* The remoteproc device of a channel, with a reference */
++static struct device *fastrpc_get_rproc_dev(struct device *dev)
+ {
+-	struct device_node *rproc_node;
+ 	struct platform_device *rproc_pdev;
+-	struct iommu_domain *domain;
+-	size_t unmapped;
++	struct device_node *rproc_node;
+ 
+-	rproc_node = fastrpc_get_rproc_node(rpdev->dev.of_node);
+-	if (!rproc_node) {
+-		dev_warn(&rpdev->dev, "failed to find remoteproc node for heap unmap\n");
+-		return;
+-	}
++	rproc_node = fastrpc_get_rproc_node(dev->of_node);
++	if (!rproc_node)
 +		return NULL;
-+
-+	list_for_each_entry(subdev, &rproc->subdevs, node)
-+		if (subdev->prepare == ssr_notify_prepare)
-+			return to_ssr_subdev(subdev)->info->name;
-+
-+	return NULL;
-+}
-+EXPORT_SYMBOL_GPL(qcom_rproc_ssr_name);
-+
- /**
-  * qcom_remove_ssr_subdev() - remove subdevice as restart notification source
-  * @rproc:	rproc handle
-diff --git a/include/linux/remoteproc/qcom_rproc.h b/include/linux/remoteproc/qcom_rproc.h
-index 82b211518136..f855d5722551 100644
---- a/include/linux/remoteproc/qcom_rproc.h
-+++ b/include/linux/remoteproc/qcom_rproc.h
-@@ -1,6 +1,7 @@
- #ifndef __QCOM_RPROC_H__
- #define __QCOM_RPROC_H__
  
-+struct device;
- struct notifier_block;
+ 	rproc_pdev = of_find_device_by_node(rproc_node);
+ 	of_node_put(rproc_node);
+-	if (!rproc_pdev) {
+-		dev_warn(&rpdev->dev, "failed to find remoteproc platform device for heap unmap\n");
+-		return;
+-	}
  
- /**
-@@ -28,6 +29,7 @@ struct qcom_ssr_notify_data {
- 
- void *qcom_register_ssr_notifier(const char *name, struct notifier_block *nb);
- int qcom_unregister_ssr_notifier(void *notify, struct notifier_block *nb);
-+const char *qcom_rproc_ssr_name(struct device *dev);
- 
- #else
- 
-@@ -43,6 +45,11 @@ static inline int qcom_unregister_ssr_notifier(void *notify,
- 	return 0;
+-	domain = iommu_get_domain_for_dev(&rproc_pdev->dev);
+-	if (!domain) {
+-		dev_warn(&rpdev->dev, "no IOMMU domain for remoteproc during heap unmap\n");
+-		put_device(&rproc_pdev->dev);
+-		return;
+-	}
+-
+-	unmapped = iommu_unmap(domain, addr, size);
+-	if (unmapped != size)
+-		dev_warn(&rpdev->dev, "partial/failed heap unmap: requested=0x%llx unmapped=0x%zx\n",
+-			 size, unmapped);
+-
+-	put_device(&rproc_pdev->dev);
++	return rproc_pdev ? &rproc_pdev->dev : NULL;
  }
  
-+static inline const char *qcom_rproc_ssr_name(struct device *dev)
+-static void fastrpc_remote_heap_release(struct fastrpc_channel_ctx *cctx,
+-					 struct rpmsg_device *rpdev)
+-{
+-	if (!cctx->remote_heap_size)
+-		return;
++/*
++ * Return the remote heap to HLOS: unmap it from the IOMMU domain of
++ * @rproc_dev when @use_iommu_map, or assign it back from the @vmperms VMs.
++ */
++static void fastrpc_remote_heap_return(const char *name, bool use_iommu_map,
++				       struct device *rproc_dev,
++				       phys_addr_t addr, u64 size,
++				       const struct qcom_scm_vmperm *vmperms,
++				       int vmcount)
 +{
-+	return NULL;
++	if (use_iommu_map) {
++		struct iommu_domain *domain;
++		size_t unmapped;
++
++		domain = rproc_dev ? iommu_get_domain_for_dev(rproc_dev) : NULL;
++		if (!domain) {
++			pr_warn("%s: no IOMMU domain for remoteproc during heap unmap\n",
++				name);
++			return;
++		}
+ 
+-	if (cctx->use_iommu_map) {
+-		fastrpc_remote_heap_unmap(rpdev, cctx->remote_heap_addr,
+-					  cctx->remote_heap_size);
+-	} else if (cctx->vmcount) {
++		unmapped = iommu_unmap(domain, addr, size);
++		if (unmapped != size)
++			pr_warn("%s: partial/failed heap unmap: requested=0x%llx unmapped=0x%zx\n",
++				name, size, unmapped);
++	} else if (vmcount) {
++		struct qcom_scm_vmperm dst_perms;
+ 		u64 src_perms = 0;
+ 		int err, i;
+-		struct qcom_scm_vmperm dst_perms;
+ 
+-		for (i = 0; i < cctx->vmcount; i++)
+-			src_perms |= BIT(cctx->vmperms[i].vmid);
++		for (i = 0; i < vmcount; i++)
++			src_perms |= BIT(vmperms[i].vmid);
+ 
+ 		dst_perms.vmid = QCOM_SCM_VMID_HLOS;
+ 		dst_perms.perm = QCOM_SCM_PERM_RWX;
+ 
+-		err = qcom_scm_assign_mem(cctx->remote_heap_addr,
+-					  cctx->remote_heap_size, &src_perms,
+-					  &dst_perms, 1);
++		err = qcom_scm_assign_mem(addr, size, &src_perms, &dst_perms, 1);
+ 		if (err)
+-			dev_err(&rpdev->dev,
+-				"Failed to assign memory back to HLOS: addr %pa size %#llx err %d\n",
+-				&cctx->remote_heap_addr, cctx->remote_heap_size, err);
++			pr_err("%s: Failed to assign memory back to HLOS: addr %pa size %#llx err %d\n",
++			       name, &addr, size, err);
++	}
 +}
 +
- #endif
++static void fastrpc_remote_heap_release(struct fastrpc_channel_ctx *cctx,
++					 struct rpmsg_device *rpdev)
++{
++	struct device *rproc_dev = NULL;
++
++	if (!cctx->remote_heap_size)
++		return;
++
++	if (cctx->use_iommu_map) {
++		rproc_dev = fastrpc_get_rproc_dev(&rpdev->dev);
++		if (!rproc_dev) {
++			dev_warn(&rpdev->dev, "failed to find remoteproc platform device for heap unmap\n");
++			return;
++		}
+ 	}
++
++	fastrpc_remote_heap_return(dev_name(&rpdev->dev), cctx->use_iommu_map,
++				   rproc_dev, cctx->remote_heap_addr,
++				   cctx->remote_heap_size, cctx->vmperms,
++				   cctx->vmcount);
++	put_device(rproc_dev);
+ }
  
- #endif
+ static int fastrpc_init_reserved_mem(struct fastrpc_channel_ctx *cctx,
 
 -- 
 2.53.0
