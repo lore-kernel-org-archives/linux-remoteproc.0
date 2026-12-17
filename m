@@ -1,94 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526508;
-	b=lvVEB74yYq6df8bajgjCUtU+Wmso7EAWC+XVZ+yIdjwLDM8NBsNA/+IsqbVEvgLG6BX+
-	 Sl4EI/QZ75a8bNzKrqIyYn0ljUCsTpZ6dkE6nN8aWMKyhKshRVMFeWQ9tCVV6JvqNVMS5
-	 ew9UcHYnCcQjVviRlV/sxtvDMaenWf2ZxEQus4dM01n+ILJEQHCTL9WBD2DimT/kbVW7t
-	 4F+NqxvogTE3CimulCyJZT/xPw6sTtHhqJ+gVGVvWidzhYS0y7chR0QjfW2HkVMe/Hwy3
-	 T6/kbSjSEujkjE8GnDeTzjR8rXbyN9vTyd8JuNbDF/68UvGMtSG8EnBfFQKXLtq+1rA==
+	t=1797527006;
+	b=xK2iYWPLMdop6XOoM5H2XM/hka/YUSuWHGIm2tq10bjfWdHnIsRHcOa05DmqsDts4zJf
+	 t8942NMHjXnzS4+fG7COOmiOjmM6Dlt2YqW+eoaXcRdgDzLQIfU2PC1IJqswZC0Je/zvN
+	 nn/xH6nUWUnrByPewY7Zr3kMwnfFoLNCXL721e7dbjf7Cr+6PjS2k6b09Yx33HWVgKcqx
+	 1QAm7vGs5lMRX0PN8qxwew4l82w1g5h1vVmcJInxr/c1ADQoK8DWx5JcousQFEJpRdk+W
+	 +trFgYSzgDJhrvIJx4dgT0C+GNB1KVXAOb47gg0PAHo6ijKhLWv9dRm1VDaVH9leVRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526508;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527006;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=xqcDeV0ElJhzS7dmdteiFnJo6sG1rosjz/YTjYhHS24=;
-	b=v7Ogs+NUnY4ee55f5p+vBkOHPbiL+n4HiJMtfcMb7U1cAe9FSxfpcysLAy3nvef+6V0+
-	 JiP6YNgwoG+oieRoPjOzHy77Fvls2xDEPa+IxNef/UdiVH/ToHKzDFEwtAhxMvslOGBke
-	 vnpw+2itWFCx+Ob7ERk1FaBP+whK4kDLDC3C8h3QBAZe3XSTUa7aub9hhP+RDUS7wpJYK
-	 G+JTvmNN9JXXfVtP9kk5cMp6jGyb05bSuztnIeX0TzFjFZ0PHTEgV9BGF5AmkW1P/fwXg
-	 DwyYxddwRxDpsSuxvc//9ICuyA90AuVpoc5zpJQzOkLhJgKm5ktRswxAWNH9zE4NtNw==
+	bh=YMNrwaQAgd+Trpq1/DdNZR54gE6xPZwT6xEef15DeEg=;
+	b=2Dzr4iCsBPaEZp3CHZhqKYW/SGFLkzOmu88JJs4lpTZxZDyNwrNyr5o6/oDq2LBGiALu
+	 9W+v7h74G1Cmje1iIwI0qZBSA2OHN+nCW5JIXGPQMV93Or9HWTY3Pg21C5R0QEbRamayv
+	 Ej/ZAqgn9FOhEwaXGNeHb7A6VJmVR/6yazaCS2HZGaob94roiihaEXP4EV515tGTz3F7l
+	 trj/olkgHxb8d9XKYQTU2ojzbrf74DF/MhGI5bECJ5/VyRW5Jle0HuLhg+2E0cDC4xFHw
+	 fH5sKhCTw8ugJIuaRXFcL2vQG+8sKACUS32/Wjts+Gq9ohLhOwg9rXInuxJCUKsQOwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=g53IVpYl;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Jfy8x2Yk;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13B3A606A32C
-	for <linux-remoteproc@vger.kernel.org>; Thu, 17 Dec 2026 16:55:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13B3A606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 548DE606A6A5
+	for <linux-remoteproc@vger.kernel.org>; Thu, 17 Dec 2026 17:03:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 548DE606A6A5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=g53IVpYl
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ecbcb9b17fso327531f8f.0
-        for <linux-remoteproc@vger.kernel.org>; Thu, 17 Dec 2026 08:55:06 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Jfy8x2Yk
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b413997581so526578a91.2
+        for <linux-remoteproc@vger.kernel.org>; Thu, 17 Dec 2026 09:03:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797526505; x=1798131305; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797527006; x=1798131806; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=xqcDeV0ElJhzS7dmdteiFnJo6sG1rosjz/YTjYhHS24=;
-        b=g53IVpYlKuqlo9saks5ALQHo3cRVrDF4/nbnqC8c+QbEqad0EjPuF/L9IP8N7CSBnG
-         ycQlqS8J/5VZTOXISzEQ9j4a5JtI3jG176U6yFcx7odZpOHpr80Cv+hGeQ8Bt13+1OFh
-         B1w5sfesRZ3roUaCjlI9qnEMt1pMlwsUIKE4H0sjEzKmBRSfbW6GdbBMQts3p/xFljdz
-         SzDK9M+M6wzjCogjcNdgadjxrX95GaWuCbchslPJF6yi77mtArjjyAVwKE+ff2+3FPco
-         QFTMBTO2d5MDInZXFqBwV+45Wa2/Bd9XdWt1WI9W4lvJHvmRGEFhYtSgMW1RUCQgRRTz
-         0Q2w==
+        bh=YMNrwaQAgd+Trpq1/DdNZR54gE6xPZwT6xEef15DeEg=;
+        b=Jfy8x2Ykru026IIlRuApArknOAvvKCIgxCQpXJuD4sRNlpv4o9GGkaSFHR8Kf2/s5J
+         7CMAyMfC7xABLHrH5NObvk2BAp21DGHTBrEq3jIE0T2VMSo5UZ3bBCkrqNl2NSzL9grY
+         jSpDachcBe2HkZXegsD5l0Q5imdlmgqCTA0VWV0VYh+hA0Lqek9KfUzWTX5nVCiP4bLm
+         zOCWoYriNVtwZMOh2+bYgSFmjNzyIrvgalmLqSw0lgMv0bdIWHechUSE/two1dHotUKX
+         d25il6Aby81xwX2X1+GUpG/QnjfSkefBgZpFFH4hUKy5XJUGxnlugRPzhL1LGXmSZL33
+         8NEw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797526505; x=1798131305;
+        d=1e100.net; s=20260707; t=1797527006; x=1798131806;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xqcDeV0ElJhzS7dmdteiFnJo6sG1rosjz/YTjYhHS24=;
-        b=bMGHpYG/400hgRwRQbne0n3ubBJEVsk4EVdMddXLTSmIsLPz62XRKTF5nPDexMleLl
-         vEzc9Lzb8XjgrCsRPTukfeshMJeQEPSfjmIDCekfSoEjKg6pmqtNSR5Kc794n+nfRUQP
-         LqA5enuBhLGTY5KzrhGGkrcvJtqvK1hivvkhm5Mh1RtKlNQ1FEgr0zvIiF8watDWIDv3
-         Tw+ewWifFtALUksV6yxWRPSoCmWdjFcnPrkLFhuBT+AN1KOlazwN95enZEVuyMbRQI8Q
-         SqCE+Dq5y3o/n0zamr0pn+QcLIEoEeWY/2xjVD/zIFZmfeDJkoEvMPGcEV5ANpRJvGDD
-         CfMg==
-X-Forwarded-Encrypted: i=1; AL+hErFiLwyaaNHVfKbBlSdIfmslxxP+SkpnZ6NmJ+URyW81TBpMFlRx07oYRLieV9qvwVrHk0pnCY8zzcmhj5T09uIk@vger.kernel.org
-X-Gm-Message-State: AB4q+uFz8TEHzf8bqwEeF9XsSaglXY7w4tXJPKLmUVOOCZuLW5f2Xt7n
-	/D/HjjTYheMheefC3J5xCWqfhFgbK8Cj2tAHWUjxCpi4leygQAh50VazyCOBiLNrYcY=
-X-Gm-Gg: AZFdTZcBsgmswlsmLTKs13+4hlxDeBBBJ76f/1mQ+M/8unnMwFCgO5CJtAwBYmUilOB
-	cL+pa4eCR3aj6thLNnsfDWtGCdY11m9jVTDi0/c3k6lSOOh9IQsy1YzmEOFkN6rVTaNEAjzbXqk
-	kkofPQlPN8fEPK8m/MIPev7/Oa4t5yAion6ghQyBJ0hyrv+OYv1u7o8u10UPmvDfwAd5om7MXHS
-	QqmrZgvG8GkUPukTJCojrByWXfF8QfC7n4+OlkvxOMEb9LMeXAEBScBRLgq/yImBrugx8kNK4Cv
-	YByelrCSa9pSAXBb/ZxMplFCiFTrFI6mKPtjoRzJMJEz9EcDgForo9u///WxXM+MS2gDO276xTG
-	mzgr1JAScaUWGu5RmdOlAdQyf8n6ayevYL/Y7Pbm41pp0zoNy+t8zCa2fuYaPz+EMRSfc3YTDiv
-	6S+ez9frfAjWPovyjhiZXcSIc3tqqNM0WocdPRo4LL8nU686qI0BLjJhwIEeqjQ+Nbsc7owMAGB
-	jzZxFah7akqQ7ZhwsDLsZWy8iA/XaZAqYrD2eKkSla/qKPyDrmD9sfUH16YgGbWKXMEhua3Ys8e
-	Y/dTiDH6RzIN6i4znbHQddIxuvF0H+2wlKEyELr0Ltnh4QC37Ifb6+qD85NLpw==
-X-Received: by 2002:a05:6000:25c3:b0:4e0:f861:2ac0 with SMTP id ffacd0b85a97d-4ec1e7ff8acmr4517872f8f.41.1797526504839;
-        Thu, 17 Dec 2026 08:55:04 -0800 (PST)
-Received: from linaro.org ([2a02:2454:ff25:4f10:1482:71d3:5be7:26b4])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb84ef5ae2sm8454550f8f.34.2026.12.17.08.55.02
+        bh=YMNrwaQAgd+Trpq1/DdNZR54gE6xPZwT6xEef15DeEg=;
+        b=TXwdQ6NFEZWR9mpGXoM5dR2xByR5c14FG9h6zCpvdeI1sPRhtvKxz82RRjLuIQ4yhh
+         RhRovqUR4oUc20PIFNDmhLIiVinpZVBpBKmw4h8p8kvGjid/aJXDxg8m8IPj3WhdGdSs
+         C1veCxMyQUtXZJHqgoKsFyY8qFgDCfvZrNx7ULwK7sKrycJklumd10zMQK+DmG1YImW3
+         xjjBPYG1sE1NjPjHE0Z4cOclLlK1Ex3TU7jAJRpm22OyxeWM2g1FdXnL8ZAxJoN12OpR
+         ExVA6g4qyneSHZ/QgdFauHdnj0WJmhcmJRu+NP0nFPHhBWO8nEd9GN3ZI8lORQxiPO+I
+         rXsA==
+X-Forwarded-Encrypted: i=1; AL+hErFUkIhPHBLiZ7ux5keLELB+Gdq8IEtzCNqs6we3EaAldJESbFW0Vfx4m9GXbMWrBe6puyMOZoLNhSL6WBEBZpla@vger.kernel.org
+X-Gm-Message-State: AB4q+uFcMBOi/+sAKerNDIvqJP/2kXOuw583Sx/VR3H1n4uRzlyuKbEt
+	2qrZZmMEn3FbtxERT1DaqwvRI8MJoqd953SxchSsWmI69nI5O0lMsHOtE9L2WPBdvPM=
+X-Gm-Gg: AZFdTZfJE7onEQvznHKmdcmiACDfhtdvzr1o2A0yBfQC43I4tNErJ3Q262DtlghY3FG
+	5hPvERIH3umakIUCuz+RLCiM/Zv95B27cj8ALEGx+Zf23H9PsBw3c+npY88a2+RK0coffN/wuWD
+	sS1HzvUOLKvNQkdgH/nNWpTjXkDzEOMbdcP6IPFiDBucySqQZ96rYzlNQ5fimVoSRp4MxJfWhhN
+	omzJwwPOUJT591/1A6KXe78rcvKDT3fytPmy4GvWGOLC9Yl++5Sr6YWZzKHv2W8jADJlY6nLiyl
+	4nVN6OIhGWgoqrIbeUkRKVwwE0exq4LOKJD8ctH3HeJgY689yAFD98tW1gCKIU4kpwI/fd7a+Vd
+	xU60Aj5jjL2O72E5i9umd7sV0lNap9ZASRKjpLn0vV5vxeDdU/TduUqGwUsJy6eyCVphvVDQtS3
+	WPQdAc3OtfGxNN7uVNnRcoSa5MhmDFmT1F/kxlvRpQRPWRjiPketd1aWUS+D9Ip5Yu0Q1JbfZor
+	lXIj5p+ZE8QQSJpuNHnFElFdbP6rJ2y6Q2J+zmm9IK2OhaFUvMUYr28Zmt4n/vRgI/Rk9RBHvqx
+	+bHVpq50tlrRpodgiZNvjPwFZ2EEWgSDunecqS5y0jFUcNdchKxhGg==
+X-Received: by 2002:a17:90b:5284:b0:3b8:b73b:7338 with SMTP id 98e67ed59e1d1-3b9702562acmr2034698a91.32.1797527005175;
+        Thu, 17 Dec 2026 09:03:25 -0800 (PST)
+Received: from p14s ([2604:3d09:148c:c800:7411:473e:e9cc:6c79])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbc445sm17592294a91.14.2026.12.17.09.03.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 08:55:02 -0800 (PST)
-Date: Thu, 17 Dec 2026 17:54:50 +0100
-From: Stephan Gerhold <stephan.gerhold@linaro.org>
-To: Andrey Derkach <gabin278@gmail.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	linux-remoteproc@vger.kernel.org, linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH v2] rpmsg: glink: set up the endpoint before sending the
- open-ack
-Message-ID: <ayQT2j9nFUc50mJv@linaro.org>
-References: <20261217144223.1402454-1-gabin278@gmail.com>
+        Thu, 17 Dec 2026 09:03:24 -0800 (PST)
+Date: Thu, 17 Dec 2026 11:03:22 -0600
+From: Mathieu Poirier <mathieu.poirier@linaro.org>
+To: Yonghao Zhang <hyz3367@gmail.com>
+Cc: andersson@kernel.org, linux-remoteproc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 4/4] remoteproc: core: Clean up after a failed recovery
+Message-ID: <ayQV2u8LbcdD9xGt@p14s>
+References: <20261124071409.972-1-hyz3367@gmail.com>
+ <20261124071409.972-5-hyz3367@gmail.com>
+ <axgjGXH-ZWPKKe7G@p14s>
+ <20261216155603.bhmoic3cyswviy37@gmail.com>
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -100,92 +101,148 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261217144223.1402454-1-gabin278@gmail.com>
+In-Reply-To: <20261216155603.bhmoic3cyswviy37@gmail.com>
 
-On Thu, Dec 17, 2026 at 04:42:23PM +0200, Andrey Derkach wrote:
-> qcom_glink_create_ept() opens the channel first and sets the endpoint
-> callback only after that. The remote can send data as soon as it has
-> our open-ack, but the callback is set only when qcom_glink_create_ept()
-> runs again after its wait for the remote's open-ack.
-> qcom_glink_rx_data() drops every packet that arrives before that,
-> without any message.
+On Wed, Dec 16, 2026 at 11:56:03PM +0800, Yonghao Zhang wrote:
+> Hi Mathieu
 > 
-> This breaks qrtr-smd when it is loaded on demand. The modem sends its
-> QRTR HELLO right after the channel is open. If the HELLO is dropped, the
-> modem never learns about our services and crashes 40 seconds later. On
-> a Redmi Note 5 Pro (sdm636) it happened on 1 of 20 boots:
+> Thanks for the review.
 > 
->   16.874579  we send the open-ack and our open request
->   16.874846  the modem's open-ack arrives
->   16.875049  the HELLO arrives, ept.cb is still NULL, dropped
->   16.875062  qcom_glink_create_ept() returns
->   56.881829  qcom-q6v5-mss: fatal error without message
+> On Tue, Dec 08, 2026 at 09:32:41AM -0600, Mathieu Poirier wrote:
+> > On Tue, Nov 24, 2026 at 03:14:09PM +0800, Yonghao Zhang wrote:
+> > > Release the resources on the failure paths of rproc_boot_recovery(),
+> > > the same way rproc_shutdown() does, and void the power count in
+> > > rproc_trigger_recovery() when a failed recovery leaves the processor
+> > > offline or detached.
+> > > 
+> > > Fixes: ba194232edc0 ("remoteproc: Support attach recovery after rproc crash")
+> > > Signed-off-by: Yonghao Zhang <hyz3367@gmail.com>
+> > > ---
+> > >  drivers/remoteproc/remoteproc_core.c | 31 +++++++++++++++++++++++++++-
+> > >  1 file changed, 30 insertions(+), 1 deletion(-)
+> > > 
+> > > diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/remoteproc_core.c
+> > > index 8c3fc85b8f04..3e700c94110d 100644
+> > > --- a/drivers/remoteproc/remoteproc_core.c
+> > > +++ b/drivers/remoteproc/remoteproc_core.c
+> > > @@ -1800,7 +1800,7 @@ static int rproc_boot_recovery(struct rproc *rproc)
+> > >  	ret = request_firmware(&firmware_p, rproc->firmware, dev);
+> > >  	if (ret < 0) {
+> > >  		dev_err(dev, "request_firmware failed: %d\n", ret);
+> > > -		return ret;
+> > > +		goto clean_up_resources;
+> > >  	}
+> > >  
+> > >  	/* boot the remote processor up again */
+> > > @@ -1808,6 +1808,24 @@ static int rproc_boot_recovery(struct rproc *rproc)
+> > >  
+> > >  	release_firmware(firmware_p);
+> > >  
+> > > +	if (ret < 0)
+> > > +		goto clean_up_resources;
+> > > +
+> > > +	return 0;
+> > > +
+> > > +clean_up_resources:
+> > > +	/*
+> > > +	 * rproc_stop() has already switched the remote processor off;
+> > > +	 * release the resources of the boot this recovery was trying to
+> > > +	 * restore.
+> > > +	 */
+> > > +	rproc_resource_cleanup(rproc);
+> > > +	/* release HW resources if needed */
+> > > +	rproc_unprepare_device(rproc);
+> > > +	rproc_disable_iommu(rproc);
+> > > +	kfree(rproc->cached_table);
+> > > +	rproc->cached_table = NULL;
+> > > +	rproc->table_ptr = NULL;
+> > 
+> > I would rather leave it to users to trigger a shutdown via sysfs/debugfs to
+> > recover a remote processor that failed to recover properly.
+> > 
 > 
-> Set up the endpoint before we send the open-ack, both when the remote
-> opened the channel and when we did. If opening fails, clear the
-> endpoint again, so that it is as it was before the call. SMD already
-> does things in this order.
-> 
-> The callback can now run before the driver's probe. That could already
-> happen in the short time between create_ept() and probe, and it is
-> normal on SMD. Of the drivers that use GLINK channels, qrtr-smd,
-> fastrpc, qcom_sysmon, rpmsg_char and rpmsg_wwan_ctrl handle it.
-> pmic_glink, pmic_pdcharger_ulog, apr/gpr, smd-rpm and qcom_glink_ssr
-> don't, but as far as I know their remotes only send something after
-> we have asked for it, so nothing reaches them before probe. No GLINK
-> remote is known to offer an rpmsg-tty channel.
-> 
-> qrtr-smd can also drop a packet that arrives during its probe; that is
-> fixed in a separate patch.
-> 
-> Fixes: b4f8e52b89f6 ("rpmsg: Introduce Qualcomm RPM glink driver")
-> Signed-off-by: Andrey Derkach <gabin278@gmail.com>
-> ---
-> Changes in v2:
-> - clear the whole endpoint when opening fails, not only the callback
->   (found by the review at sashiko.dev)
-> - rebased on rpmsg-next
-> 
-> v1: https://lore.kernel.org/r/20261203170512.3597156-1-gabin278@gmail.com/
-> 
-> [...]
-> 
->  drivers/rpmsg/qcom_glink_native.c | 60 ++++++++++++++++++++++++-------
->  1 file changed, 48 insertions(+), 12 deletions(-)
-> 
-> diff --git a/drivers/rpmsg/qcom_glink_native.c b/drivers/rpmsg/qcom_glink_native.c
-> index 55793fc18293..33c67208dd6d 100644
-> --- a/drivers/rpmsg/qcom_glink_native.c
-> +++ b/drivers/rpmsg/qcom_glink_native.c
-> @@ -1241,9 +1241,46 @@ void qcom_glink_native_rx(struct qcom_glink *glink)
->  }
->  EXPORT_SYMBOL(qcom_glink_native_rx);
->  
-> +/*
-> + * The remote may send data on the channel once it has received our
-> + * open-ack, possibly before qcom_glink_create_ept() has returned. Set up
-> + * the endpoint before the open-ack is sent, so that such a packet is not
-> + * dropped for lack of a callback.
-> + */
-> +static void qcom_glink_set_ept(struct glink_channel *channel,
-> +			       struct rpmsg_device *rpdev,
-> +			       rpmsg_rx_cb_t cb, void *priv)
-> +{
-> +	struct rpmsg_endpoint *ept = &channel->ept;
-> +	unsigned long flags;
-> +
-> +	spin_lock_irqsave(&channel->recv_lock, flags);
-> +	ept->rpdev = rpdev;
-> +	ept->cb = cb;
-> +	ept->priv = priv;
-> +	ept->ops = &glink_endpoint_ops;
+> In rproc_boot_recovery(), rproc->state is already set to RPROC_OFFLINE 
+> after rproc_stop() suceeds.  And rproc_attach_recovery() is also like that,
+> meaning __rproc_detach() sets rproc->state to RPROC_DETACHED, and
+> rproc_attach_recovery() cleans up the resources before calling
+> rproc_attach().
 
-Sashiko has some new concerns here about setting ept->ops. Do we need to
-move the ept->ops assignment at all? AFAICT qcom_glink_rx_data() doesn't
-use it, so keeping the assignment where it was should address Sashiko's
-first two concerns.
+I took another look at this and agree with you assessment.  Moreover, calling
+rproc_resource_cleanup() here makes sense for Arnaud's work on interfacing a
+remote processor with a TEE.
 
-https://sashiko.dev/#/patchset/20261217144223.1402454-1-gabin278%40gmail.com
+> 
+> So if request_firmware(), rproc_start(), or rproc_attach() fails after that,
+> the user can't shutdown or recover the remote core:
+>  - writing "stop" to sysfs state calls __rproc_shutdown(), which returns
+>    -EINVAL because state is not RUNNING/ATTACHED/CRASHED (and
+>    debugfs has no shutdown entry).
+>  - writing "recover" to sysfs (or debugfs) recovery calls
+>    rproc_trigger_recovery() , which does nothing because state is not
+>    RPROC_CRASHED.
+>  - writing "start" to sysfs state calls rproc_boot(), which sees
+>    rproc->power > 0 and returns 0 without starting anything.
+>  - rproc_del() also calls __rproc_shutdown(rproc, true), which hits the
+>    same state check and skips cleanup, leaking the resources.
+> 
+> And if rproc->state is set to RPROC_CRASHED on failure so the user
+> could call rproc_shutdown(), __rproc_shutdown() would call rproc_stop()
+> one more time on an already stopped core.
+> 
+> Given this, would you prefer cleaning up here (similar to
+> rproc_attach_recovery()) so the device is cleanly offline and the user
+> can write "start" again, or do you have another way in mind to let them
+> shut it down from that state?
+> 
+> > >  	return ret;
+> > >  }
+> > >  
+> > > @@ -1848,6 +1866,17 @@ int rproc_trigger_recovery(struct rproc *rproc)
+> > >  	else
+> > >  		ret = rproc_boot_recovery(rproc);
+> > >  
+> > > +	/*
+> > > +	 * A failed recovery leaves the remote processor offline or
+> > > +	 * detached, where rproc_shutdown() cannot release the power
+> > > +	 * references: void them.
+> > > +	 */
+> > > +	if (ret && (rproc->state == RPROC_OFFLINE ||
+> > > +		    rproc->state == RPROC_DETACHED)) {
+> > > +		dev_err(dev, "failed to recover %s: %d\n", rproc->name, ret);
+> > > +		atomic_set(&rproc->power, 0);
+> > 
+> > There is a number of failure path in rproc_attach_recovery() and
+> > rproc_boot_recovery() that will leave the remote processor in a CRASHED state.
+> > 
+> > Thanks,
+> > Mathieu
+> > 
+> 
+> This condition is equivalent to (ret && rproc->state != RPROC_CRASHED).
+> When rproc_stop() or __rproc_detach() fails in rproc_boot_recovery() or
+> rproc_attach_recovery(), rproc->state stays RPROC_CRASHED. That is why
+> atomic_set(&rproc->power, 0) is only done for RPROC_OFFLINE and
+> RPROC_DETACHED: when it is still RPROC_CRASHED, the power count is kept
+> so users can still run rproc_shutdown() or recovery.
+> 
+> The comment in v2 was a bit misleading since it sounded like every
+> failed recovery ends up offline or detached, and dev_err() should
+> probably be moved outside the state check so it prints for CRASHED
+> failures too.
 
-Thanks,
-Stephan
+Yes, ->power should be set to 0 when the remote processor is either offline or
+detached.  And an error messages should be printed if ret != 0, regardless of
+the state.
+
+> 
+> Thanks,
+> Yonghao
+> 
+> > > +	}
+> > > +
+> > >  unlock_mutex:
+> > >  	mutex_unlock(&rproc->lock);
+> > >  	return ret;
+> > > -- 
+> > > 2.34.1
+> > > 
