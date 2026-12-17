@@ -1,47 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516232;
-	b=eP5kxxQm2+3TG2mO96VMhFM6iqIV4EVpOCQmxIKNtbqWUy2I/UKsBrHKWs7HTECku9nw
-	 uB2/aA7KoSKmtVrwyKWGN4x8dv/1EQlhNm/hE20rFL2NVzyRSIVGurkRiI6rEVayz+b1B
-	 avrDzGVvMgGxAXurbQjVS8ilJi7JRk5U6thidaJ3x/p7wJfVzeevcg1YhiZlrT4MjFofc
-	 029ya6dO3aFo4z3fnaxmPVDBYLvO8trWImTrzFdYWhUMmAqz7ivfda5+08OJxjBy82F5T
-	 moAtH36L+EVogGWCPQdhGY0a1YlcOoYEl2PHk+m0rkgPEkp15EjaARAAkSfbiYyqN/A==
+	t=1797518551;
+	b=fLR/gYcK/dREcY7BXBthnUjVXl9lL7d/vKALQnz4i7/iwmVVbknXR9XWfiKRGLxzBws4
+	 tRuJa8dDu/mcajfjZ17DEJ+cEuDcRgPLcVQPlMMlj5iW3Xw+HSPKQ9UQGnzWEuoDR5MsL
+	 gdKaGKzODZm45m9hrztRo/3OAN3aqlh9QlMr9lam6ChUM3eiJNMJvqoBhkvULVkExVfdY
+	 Crqrcmj+49kjexuUEcYh7lnmPjPJXUPI5WdiM52ZWpb4O7Nf1HgSr6NEsf40PO9uReiTk
+	 EDr+bEKVdXmBcwN3bEF3wghidoVEbyPrFplXDeklyNb/6J7YSAtMRA16nFmqBamEFnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516232;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=CoRzMX/BxCk4ptU5Vn7p0uqKkc3k5JjC2e17eJ0l0x0=;
-	b=pZLIk1akV2REkrRPXcgYNevKiIszAnLAYllI7IY+9gcRmsQOex1zXBfBrq+iHR1MSHgH
-	 CStK2FXFJpiSRfIlbw86SUfFLk4t3bmLkm3MAvJjqXKl9XK97PEH/TGUi97SEuASWjC/d
-	 PfMYy6aZNTY59JMqiERSlSsy9DQLau2BEyMD1+bPkgdGNVqZ+sEChV1Ep/+0VGIJQ1/yS
-	 m0A+0XMI8yH6kgSHIWPYMZNad+36s9s1+zACEs994VoYnaE0GOHyQhoHuaKqRe5GkIfsc
-	 GRXxe97Cbo9+jVVbjgamFqfTjI51rRQsnxVDZC7PU9Gn1NN2F+QLDwWAH93ivpADLNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518551;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jlRTvC7Km4SLCNSwrajznK9Vo4sioKQrGleRN59z3Qg=;
+	b=D7sPbtQMF8VeO1ulhz2GmWsix4N0VJB+CDMqKvQ6S1nRDT1RE0wno7xHc201yZ4T6TV+
+	 VsnxAHNu9I421Aa+cNlHtmMOGWf/F/dfE7F3twj5KpVScy96y/iR2SRdGFIq8eGLssXH9
+	 LwU3R+351vwDgI+PO7eaSRZ85PPRfF1W7VH5HUw+PL1CFi15o0cSArzaFN4wCBh77u/9X
+	 QyqxQhPLETVe5SZ9gHejcIlJ5j0Kc8u22svY+9rwCYFkxZcA4fe9drNGYDPLUzZtcA1Ay
+	 d0HfVQ8/wTfnspoW3f7If19PJoCkaC1j8GvNmx2eTOjxtRXwkNjPFx2hpz34T7IDxFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i/nUl/TS";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=udDLG7ia;
+	arc=none smtp.remote-ip=209.85.167.41
+Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAC71606A31D;
-	Thu, 17 Dec 2026 14:03:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0280606A323
+	for <linux-remoteproc@vger.kernel.org>; Thu, 17 Dec 2026 14:42:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0280606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i/nUl/TS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC0961F00936;
-	Thu, 17 Dec 2026 14:03:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797516231;
-	bh=CoRzMX/BxCk4ptU5Vn7p0uqKkc3k5JjC2e17eJ0l0x0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=i/nUl/TSyd9eROXIfn7mvLsnByEtNiG/9A/TeAvA34oDxJwepjBA7xsNW290VB8MI
-	 aoVVYr5ODf/LsVPcSVXEkbOneU7MchV0Jn7rZLLZYFDdca86QxdnxqGmeLYp2kZeDZ
-	 E6cr4Wxyh9DxbJ/HN55EBINLyNYfSQBRZH+UY5ZAG9ZRC6gJIjvHdfFu4ODxTalWF+
-	 +jVBmKdlTpLA7PfPGGCLboMnRZGXa06pl6gSs21XuYTKUxj0p5XXuv/7PoWpHahDsU
-	 GsIBN15gknb0Qn2k7wfEF9zDOU6MXdtg+LhcZ5Of1qIUhT5bQS/5HlwFe2X+VfCcfA
-	 K25o8Qp5o6dzw==
-Message-ID: <3c6f1f21-a46b-4dc4-8541-1232a56559b1@kernel.org>
-Date: Thu, 17 Dec 2026 15:03:43 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=udDLG7ia
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c3a2facce9so564356e87.2
+        for <linux-remoteproc@vger.kernel.org>; Thu, 17 Dec 2026 06:42:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797518549; x=1798123349; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jlRTvC7Km4SLCNSwrajznK9Vo4sioKQrGleRN59z3Qg=;
+        b=udDLG7iaZEmMYvjzrz7az2QqEOCW5+tBMI0cXZrMxJDOILPvBx/O6RD3CzgBPgX12i
+         alG30HhIA6wtoJNv8atLZeohx1FcTIt3+3ykxuhkAsecD5h1R3sYaj+WojZzY9KDqT40
+         KH6PzNBr9V8AJ2yLvbi5XCfnrZyxwYYC2+PlfQAGi7LCFJCN9loRbfn/djFBryyUBoyn
+         nlonVf3169X+yPwgDDI8VMPzw8oLijwVEMTG89AvfDYyycIXZS1bK7TC4o17z9r8Att3
+         DJaRHWwoGk5ggI93ZxxuS43qgYKRD47IQNmgovZBkbC2UDci/5JqZAYNn+h1biYyiQGY
+         bfQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797518549; x=1798123349;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jlRTvC7Km4SLCNSwrajznK9Vo4sioKQrGleRN59z3Qg=;
+        b=n3ZIQF8h5oQsWHsBdEbZGNRJDvDSrU//fL0HK8gz5pOxaz6zMNZY1lX10iLgEyE20d
+         kqYNVZt1AX40tcTxRAQVF87P9+Dmo2w/FVUX6dCnNOoXT6kEKP7HLxz08vsYRqgUBXx8
+         n4XoP/HLHeR93/UJioBIvhJk+sZ1l3dhxSznRkHYY4pAxmDwtzXuKlyIvE4yTX5barfX
+         tJJJEX6ItkhY/YSsGzFGJ2cI8sKEqmqUkgI1UNYN6nYFZXze1GM37tmd9baRzM/1i5zy
+         +FzaTxLDGAj+S6Ka5gBGgedIMzWGHfCacjJJAlzLYaaDnDxK7Ldg2ROyiiXnV54dCPnC
+         cHww==
+X-Forwarded-Encrypted: i=1; AL+hErHzshUDowDBwfpWS2V+AJBpa/cna8B5PpSEJxNFeb+LplBATd9ze2legOakySRlyXRZimTh7KN3yLTaOl9axZKn@vger.kernel.org
+X-Gm-Message-State: AB4q+uG4GVEE5YiSgAwe2umvQ0QXYBarDyuWgwqSTafspoWgjuoIYzoz
+	RrPZrCsC+Mpdu8CEwo4eXK79kbzf8qqOc0kZA2cEiTjWEuCDKB1qsvAUL6FHaYPl
+X-Gm-Gg: AZFdTZe8zpbpkT1rsQjU2VB8J7Te0iltfGgG6C4YU5qMfECYXt+WFP+sJCO+jd+9P1G
+	J0OP7vIwUVd6h2kIjoe3VfD6GsWMLwf78ZiTa/cc1MlDyrAUS20MOuEfnXJIjdjf/NT/IQpswJe
+	ISskSJdOw60imJaWLyPaAARYQ0xYuH88O5HqHafgvP4BPXFPMI45YBNA/nnzID8IyK65TVp6kis
+	tg925yLXEfIpEwXASbWqxIpglYv4tOtFaYHlJvyfJHd8IyInC8WelIsBt1e1qcBc7I9elk0wctf
+	uA5SBhGhR9FvYzHtsJAxVK7sVpeeCcPZn458Ska0kkjCRznRuFUXO3U/WzOnkle4iotwD8oCfLz
+	J4lr4mVRsO9PAMd24bu4DiH8jgWur2XNXbGFqGjNCUOPh5pJz9QnLabKBnwGAQnT+wvsOxocrh3
+	LSPRLm2FyWj1brIlOU6bCing/OwtvGO/fY/CHhxXo9LdZB5XtrLRV4q0mXNkk2FtAQD8u4l6nYM
+	yhJRgX98UDfN5cLtPItoA3iZXji0dl2+OLjVh7GvjO+5wrCHEgeR6M949YklHomCmJigYprTx/g
+	b5D9QBTd8PfdVKWgoPrFQu4udjaifV3IjWrqIal8ZHcs7VPqLug32DTY6OQnYl1nR9Vc+rNQiOp
+	GiVEa+epr+Aj7fVW9UJK5+6UDeroQCHDaEvIh8dKlVmgNHB8mShOswt+cWVxwTJ0R/TGAEzIdz8
+	EVSeDYY5zzdtHhSCIHZxF5xVAoHr0qGr9WggBfTRHX9sJH7D0Jf0/1
+X-Received: by 2002:a05:6512:10d3:b0:5c5:4c6b:fce3 with SMTP id 2adb3069b0e04-5c55ac7bab7mr650424e87.10.1797518548778;
+        Thu, 17 Dec 2026 06:42:28 -0800 (PST)
+Received: from kompukter-Systems ([193.25.177.41])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c557fc4314sm450690e87.65.2026.12.17.06.42.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 06:42:28 -0800 (PST)
+From: Andrey Derkach <gabin278@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: Stephan Gerhold <stephan.gerhold@linaro.org>,
+	linux-remoteproc@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org
+Subject: [PATCH v2] rpmsg: glink: set up the endpoint before sending the open-ack
+Date: Thu, 17 Dec 2026 16:42:23 +0200
+Message-ID: <20261217144223.1402454-1-gabin278@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -51,74 +98,211 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v2 0/3] remoteproc: Add ASPEED AST2600 SSP support
-To: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>,
- Bjorn Andersson <andersson@kernel.org>,
- Mathieu Poirier <mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
- Andrew Jeffery <andrew@codeconstruct.com.au>
-Cc: Ryan Chen <ryan_chen@aspeedtech.com>,
- Billy Tsai <billy_tsai@aspeedtech.com>, linux-remoteproc@vger.kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
-References: <20261216033659.46486-1-prasanth.padarthi10@gmail.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261216033659.46486-1-prasanth.padarthi10@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 16/12/2026 04:36, Prasanth Kumar Padarthi wrote:
-> 
-> AI assistance was used for driver revisions and patch text. Hardware
-> tests were run by the submitter
-"by submitter", so LLM is speaking to us? OK, fair, we can ignore
-postings and discussions with you from now on.
+qcom_glink_create_ept() opens the channel first and sets the endpoint
+callback only after that. The remote can send data as soon as it has
+our open-ack, but the callback is set only when qcom_glink_create_ept()
+runs again after its wait for the remote's open-ack.
+qcom_glink_rx_data() drops every packet that arrives before that,
+without any message.
 
-Best regards,
-Krzysztof
+This breaks qrtr-smd when it is loaded on demand. The modem sends its
+QRTR HELLO right after the channel is open. If the HELLO is dropped, the
+modem never learns about our services and crashes 40 seconds later. On
+a Redmi Note 5 Pro (sdm636) it happened on 1 of 20 boots:
+
+  16.874579  we send the open-ack and our open request
+  16.874846  the modem's open-ack arrives
+  16.875049  the HELLO arrives, ept.cb is still NULL, dropped
+  16.875062  qcom_glink_create_ept() returns
+  56.881829  qcom-q6v5-mss: fatal error without message
+
+Set up the endpoint before we send the open-ack, both when the remote
+opened the channel and when we did. If opening fails, clear the
+endpoint again, so that it is as it was before the call. SMD already
+does things in this order.
+
+The callback can now run before the driver's probe. That could already
+happen in the short time between create_ept() and probe, and it is
+normal on SMD. Of the drivers that use GLINK channels, qrtr-smd,
+fastrpc, qcom_sysmon, rpmsg_char and rpmsg_wwan_ctrl handle it.
+pmic_glink, pmic_pdcharger_ulog, apr/gpr, smd-rpm and qcom_glink_ssr
+don't, but as far as I know their remotes only send something after
+we have asked for it, so nothing reaches them before probe. No GLINK
+remote is known to offer an rpmsg-tty channel.
+
+qrtr-smd can also drop a packet that arrives during its probe; that is
+fixed in a separate patch.
+
+Fixes: b4f8e52b89f6 ("rpmsg: Introduce Qualcomm RPM glink driver")
+Signed-off-by: Andrey Derkach <gabin278@gmail.com>
+---
+Changes in v2:
+- clear the whole endpoint when opening fails, not only the callback
+  (found by the review at sashiko.dev)
+- rebased on rpmsg-next
+
+v1: https://lore.kernel.org/r/20261203170512.3597156-1-gabin278@gmail.com/
+
+The review's other point, packets that rpmsg_char gets during a failed
+open, is covered by e4a3ce840f78 ("rpmsg: char: Drop messages that
+arrive while the device is closed").
+
+The same HELLO can also be lost in qrtr-smd while it probes. That fix,
+"net: qrtr: smd: hold packets that arrive before probe has finished",
+was applied to net-next:
+https://lore.kernel.org/r/20261210112606.345505-1-gabin278@gmail.com/
+The two patches don't depend on each other.
+
+Tested on a Redmi Note 5 Pro (sdm636), 7.3-based kernel, qrtr-smd
+loaded by udev when the modem opens IPCRTR. A kprobe counted packets
+that qcom_glink_rx_data() got for a channel without a callback: 0 in
+114 boots with v1. Without it, 1 of 20 normal boots lost the HELLO
+this way (the trace above). With v1 but without the qrtr-smd fix, the
+HELLO was still lost later, in qrtr-smd: 9 of 16 boots with udevd held
+off its CPU during probe (test only), 4 of 4 with a 50 ms delay in
+probe. With both patches: 0 of 52 boots bad. With Stephan Gerhold's
+qrtr-smd fix instead and without this patch, 1 of 5 boots with udevd
+held off its CPU still lost the HELLO in GLINK.
+With v2: 0 such packets in 12 boots. With the open made to fail after
+the open-ack (test only), v1 sent a second CLOSE on remove, v2 none.
+
+Not tested: a full mainline kernel. GLINK only on sdm636 (the modem
+and ADSP edges).
+
+Who is affected: this window needs the channel's driver to be probed
+from udev while the remote sends right away, as qrtr-smd and the modem
+do when qrtr-smd is a module and the modem opens the first IPCRTR
+channel. With the ADSP booting by itself, the ADSP opened IPCRTR 1.5 s
+before the modem on all 13 boots; qrtr-smd was loaded for the ADSP's
+channel and the modem's channel was probed later in the GLINK worker.
+The ADSP sent its HELLO about 42 ms after it opened IPCRTR, long after
+qcom_glink_create_ept() had returned (8-16 ms).
+
+ drivers/rpmsg/qcom_glink_native.c | 60 ++++++++++++++++++++++++-------
+ 1 file changed, 48 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/rpmsg/qcom_glink_native.c b/drivers/rpmsg/qcom_glink_native.c
+index 55793fc18293..33c67208dd6d 100644
+--- a/drivers/rpmsg/qcom_glink_native.c
++++ b/drivers/rpmsg/qcom_glink_native.c
+@@ -1241,9 +1241,46 @@ void qcom_glink_native_rx(struct qcom_glink *glink)
+ }
+ EXPORT_SYMBOL(qcom_glink_native_rx);
+ 
++/*
++ * The remote may send data on the channel once it has received our
++ * open-ack, possibly before qcom_glink_create_ept() has returned. Set up
++ * the endpoint before the open-ack is sent, so that such a packet is not
++ * dropped for lack of a callback.
++ */
++static void qcom_glink_set_ept(struct glink_channel *channel,
++			       struct rpmsg_device *rpdev,
++			       rpmsg_rx_cb_t cb, void *priv)
++{
++	struct rpmsg_endpoint *ept = &channel->ept;
++	unsigned long flags;
++
++	spin_lock_irqsave(&channel->recv_lock, flags);
++	ept->rpdev = rpdev;
++	ept->cb = cb;
++	ept->priv = priv;
++	ept->ops = &glink_endpoint_ops;
++	spin_unlock_irqrestore(&channel->recv_lock, flags);
++}
++
++/* Undo qcom_glink_set_ept() when opening the channel fails */
++static void qcom_glink_clear_ept(struct glink_channel *channel)
++{
++	struct rpmsg_endpoint *ept = &channel->ept;
++	unsigned long flags;
++
++	spin_lock_irqsave(&channel->recv_lock, flags);
++	ept->rpdev = NULL;
++	ept->cb = NULL;
++	ept->priv = NULL;
++	ept->ops = NULL;
++	spin_unlock_irqrestore(&channel->recv_lock, flags);
++}
++
+ /* Locally initiated rpmsg_create_ept */
+ static struct glink_channel *qcom_glink_create_local(struct qcom_glink *glink,
+-						     const char *name)
++						     const char *name,
++						     struct rpmsg_device *rpdev,
++						     rpmsg_rx_cb_t cb, void *priv)
+ {
+ 	struct glink_channel *channel;
+ 	int ret;
+@@ -1265,6 +1302,7 @@ static struct glink_channel *qcom_glink_create_local(struct qcom_glink *glink,
+ 	if (!ret)
+ 		goto err_timeout;
+ 
++	qcom_glink_set_ept(channel, rpdev, cb, priv);
+ 	qcom_glink_send_open_ack(glink, channel);
+ 
+ 	return channel;
+@@ -1286,10 +1324,13 @@ static struct glink_channel *qcom_glink_create_local(struct qcom_glink *glink,
+ 
+ /* Remote initiated rpmsg_create_ept */
+ static int qcom_glink_create_remote(struct qcom_glink *glink,
+-				    struct glink_channel *channel)
++				    struct glink_channel *channel,
++				    struct rpmsg_device *rpdev,
++				    rpmsg_rx_cb_t cb, void *priv)
+ {
+ 	int ret;
+ 
++	qcom_glink_set_ept(channel, rpdev, cb, priv);
+ 	qcom_glink_send_open_ack(glink, channel);
+ 
+ 	ret = qcom_glink_send_open_req(glink, channel);
+@@ -1305,6 +1346,8 @@ static int qcom_glink_create_remote(struct qcom_glink *glink,
+ 	return 0;
+ 
+ close_link:
++	qcom_glink_clear_ept(channel);
++
+ 	/*
+ 	 * Send a close request to "undo" our open-ack. The close-ack will
+ 	 * release qcom_glink_send_open_req() reference and the last reference
+@@ -1325,7 +1368,6 @@ static struct rpmsg_endpoint *qcom_glink_create_ept(struct rpmsg_device *rpdev,
+ 	struct glink_channel *parent = to_glink_channel(rpdev->ept);
+ 	struct glink_channel *channel;
+ 	struct qcom_glink *glink = parent->glink;
+-	struct rpmsg_endpoint *ept;
+ 	const char *name = chinfo.name;
+ 	int cid;
+ 	int ret;
+@@ -1339,22 +1381,16 @@ static struct rpmsg_endpoint *qcom_glink_create_ept(struct rpmsg_device *rpdev,
+ 	spin_unlock_irqrestore(&glink->idr_lock, flags);
+ 
+ 	if (!channel) {
+-		channel = qcom_glink_create_local(glink, name);
++		channel = qcom_glink_create_local(glink, name, rpdev, cb, priv);
+ 		if (IS_ERR(channel))
+ 			return NULL;
+ 	} else {
+-		ret = qcom_glink_create_remote(glink, channel);
++		ret = qcom_glink_create_remote(glink, channel, rpdev, cb, priv);
+ 		if (ret)
+ 			return NULL;
+ 	}
+ 
+-	ept = &channel->ept;
+-	ept->rpdev = rpdev;
+-	ept->cb = cb;
+-	ept->priv = priv;
+-	ept->ops = &glink_endpoint_ops;
+-
+-	return ept;
++	return &channel->ept;
+ }
+ 
+ static int qcom_glink_announce_create(struct rpmsg_device *rpdev)
+
+base-commit: e4a3ce840f78363d281bf1ff4da1961b63b58bd1
+-- 
+2.53.0
+
