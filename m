@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516188;
-	b=VISoGnZm1bM6QcXpZgCq1DdaNFmGl5r3bzig2PyuY75vYxXHf8RHzG2MU1UPoOV1NuU2
-	 he9PKwrsceekjfmbDaQ2sm1UCV7z172koR+ECFYXVUyn+8qq96+JhcSB6QzboUkGSjvUH
-	 VWc3ajuATnEkgGulw75cBKutds8V7duR5v4Uv0F3mAjd8lyE/3rCWYSGhy8svJS6l8Zwn
-	 0JuQQj6ihpxfW+7hoEgjepKjFPIdn/wxWmrBQWv2cENi7RcX2akBF1J6mWDwtvxn4Kamq
-	 Gs7PMdWKEucT2PM7I0LmwNk4r0El2m8ufPanoJg6SWApAD4QM9sRmExdu8K6TXa0AvA==
+	t=1797516232;
+	b=eP5kxxQm2+3TG2mO96VMhFM6iqIV4EVpOCQmxIKNtbqWUy2I/UKsBrHKWs7HTECku9nw
+	 uB2/aA7KoSKmtVrwyKWGN4x8dv/1EQlhNm/hE20rFL2NVzyRSIVGurkRiI6rEVayz+b1B
+	 avrDzGVvMgGxAXurbQjVS8ilJi7JRk5U6thidaJ3x/p7wJfVzeevcg1YhiZlrT4MjFofc
+	 029ya6dO3aFo4z3fnaxmPVDBYLvO8trWImTrzFdYWhUMmAqz7ivfda5+08OJxjBy82F5T
+	 moAtH36L+EVogGWCPQdhGY0a1YlcOoYEl2PHk+m0rkgPEkp15EjaARAAkSfbiYyqN/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516188;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516232;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=5htPt6twcHhVtYjmFHlh/FHAO2mrf3yjDAaceXGoowA=;
-	b=4hXLA7Vk8vhGG5Evbq/qIEOrTW/tn9hNVYGXotnBdrjOta0k2IEXMsny+KXcsBQLAo+S
-	 zbHwEiKBq7PPR5iKxCe6uYTjZddkiqvx0+HA61Fq30UOexv9VFA5WKmHuzkXPo7abVHJG
-	 6g9+vGoHu9t28HRqTE2jJAOs6F3eSvz3BfsuGyzl2l8M/A5tbEmAqxj7aGsbCQNn8Ervf
-	 XDPwFZxRfcfWnUViuNC2iT4oB6MDbA1K8E9R6c10mBqw0WsPLk5jTcSM/ZH/kyxtdNP/n
-	 zLbhDdXyphYIGGzQHUDG8zElcmS2Bh9NCOivu2qE4eExI65NPM9hMXU233BguRLZdoA==
+	bh=CoRzMX/BxCk4ptU5Vn7p0uqKkc3k5JjC2e17eJ0l0x0=;
+	b=pZLIk1akV2REkrRPXcgYNevKiIszAnLAYllI7IY+9gcRmsQOex1zXBfBrq+iHR1MSHgH
+	 CStK2FXFJpiSRfIlbw86SUfFLk4t3bmLkm3MAvJjqXKl9XK97PEH/TGUi97SEuASWjC/d
+	 PfMYy6aZNTY59JMqiERSlSsy9DQLau2BEyMD1+bPkgdGNVqZ+sEChV1Ep/+0VGIJQ1/yS
+	 m0A+0XMI8yH6kgSHIWPYMZNad+36s9s1+zACEs994VoYnaE0GOHyQhoHuaKqRe5GkIfsc
+	 GRXxe97Cbo9+jVVbjgamFqfTjI51rRQsnxVDZC7PU9Gn1NN2F+QLDwWAH93ivpADLNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JvjQ69lk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i/nUl/TS";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A5C8606A323;
-	Thu, 17 Dec 2026 14:03:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAC71606A31D;
+	Thu, 17 Dec 2026 14:03:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JvjQ69lk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39BE61F00936;
-	Thu, 17 Dec 2026 14:03:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i/nUl/TS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC0961F00936;
+	Thu, 17 Dec 2026 14:03:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797516188;
-	bh=5htPt6twcHhVtYjmFHlh/FHAO2mrf3yjDAaceXGoowA=;
+	s=k20260515; t=1797516231;
+	bh=CoRzMX/BxCk4ptU5Vn7p0uqKkc3k5JjC2e17eJ0l0x0=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=JvjQ69lkib/1yCjZ6Q6AY/k3bObwIPEwAGO0w+45vu/W39r8wO9WEhUF3PRvFmT6W
-	 UKSUdycXEo6djsZDyX0nWlPZcJH8bCBjC+mvk7JdB0fJVk6gwnpqlmv7lrK2L4X0q/
-	 vAoa/WBodY9DsSMdakt0ciYoRbT6HibIyuKYLbO1fjEhHT7hH+xKWPwCndODxw84uv
-	 5X6SQG0p7sIznLtHOFl2z6315RM0J3ctdQhUO57hJGu1UyIlZ8pTX+bcCFooBSa+kK
-	 VGzCDRPjDC7ufDBgwbe+h6iqI2T2FvLG88ZnpSCq2R8yutoIr40k4gokOzGlzVy2Gu
-	 lSuPxnPI2/t+g==
-Message-ID: <b3f084bc-fe53-4440-bb1c-0b6607944556@kernel.org>
-Date: Thu, 17 Dec 2026 15:02:59 +0100
+	b=i/nUl/TSyd9eROXIfn7mvLsnByEtNiG/9A/TeAvA34oDxJwepjBA7xsNW290VB8MI
+	 aoVVYr5ODf/LsVPcSVXEkbOneU7MchV0Jn7rZLLZYFDdca86QxdnxqGmeLYp2kZeDZ
+	 E6cr4Wxyh9DxbJ/HN55EBINLyNYfSQBRZH+UY5ZAG9ZRC6gJIjvHdfFu4ODxTalWF+
+	 +jVBmKdlTpLA7PfPGGCLboMnRZGXa06pl6gSs21XuYTKUxj0p5XXuv/7PoWpHahDsU
+	 GsIBN15gknb0Qn2k7wfEF9zDOU6MXdtg+LhcZ5Of1qIUhT5bQS/5HlwFe2X+VfCcfA
+	 K25o8Qp5o6dzw==
+Message-ID: <3c6f1f21-a46b-4dc4-8541-1232a56559b1@kernel.org>
+Date: Thu, 17 Dec 2026 15:03:43 +0100
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -52,8 +52,7 @@ List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v2 1/3] dt-bindings: remoteproc: Add ASPEED AST2600
- SSP
+Subject: Re: [RFC PATCH v2 0/3] remoteproc: Add ASPEED AST2600 SSP support
 To: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>,
  Bjorn Andersson <andersson@kernel.org>,
  Mathieu Poirier <mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>,
@@ -65,7 +64,6 @@ Cc: Ryan Chen <ryan_chen@aspeedtech.com>,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
 References: <20261216033659.46486-1-prasanth.padarthi10@gmail.com>
- <20261216033659.46486-2-prasanth.padarthi10@gmail.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -111,45 +109,16 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261216033659.46486-2-prasanth.padarthi10@gmail.com>
+In-Reply-To: <20261216033659.46486-1-prasanth.padarthi10@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 16/12/2026 04:36, Prasanth Kumar Padarthi wrote:
-> +if:
-> +  properties:
-> +    status:
-> +      not:
-> +        const: disabled
-
-What is all this?
-
-> +then:
-> +  required:
-> +    - memory-region
-> +    - mboxes
-> +    - mbox-names
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +
-> +    reserved-memory {
-> +        #address-cells = <1>;
-> +        #size-cells = <1>;
-> +        ranges;
-> +
-> +        ssp_memory: ssp-memory@99000000 {
-> +            reg = <0x99000000 0x02000000>;
-> +            no-map;
-> +        };
-> +    };
-
-That's RFC, so maybe you do not expect review, but just in case - your
-example should not have any irrelevant nods beside the device.
-
+> 
+> AI assistance was used for driver revisions and patch text. Hardware
+> tests were run by the submitter
+"by submitter", so LLM is speaking to us? OK, fair, we can ignore
+postings and discussions with you from now on.
 
 Best regards,
 Krzysztof
