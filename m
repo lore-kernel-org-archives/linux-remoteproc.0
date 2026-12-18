@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797611167;
-	b=3tK2owmG10t3wlev0JVN1hAW4gEXlHxcSwL5toojzP6AGdmpZuOSNzhZ43aYSkPxmKOm
-	 BuKcxsXPgOXTVpFdIPbJAZw+FQbOtruA8B4Vqc2MH7G4noaTl5cdOH9XH2dupZfIYiB7J
-	 /0uLH0Kvfg+pALFI4sweSGG3KD2Anpmz6VZHDsUHLY5nZNV0oNqLKykZciegN7SuwAcBs
-	 DtZqZpE6vruKk0n6DKlacngANBwiWC65IPRGbM1cO1MMZ0ebyynKlcYZrh/N1BtUNxbUg
-	 2/OEXvxsAxnBUOwQIEuSrmNEqIVsWO37VeJOnq18q8XSS2bVZzw4v4YQO8CR683zEWg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797611167;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=bhp5eajM4VBQGYVKuE3XmOgRcUEfFrMWNGf5Pd1owJ4=;
-	b=u8LlGOA2dh9SyaF0IcxDWHub1hTeC5uzswszB0A1rZ0XtrQOt+P6Tmb4CCS/B/uFrtM8
-	 s32AKojLDilWHKBlptX6VTnxjoSHnXflYIKPe7+KsXvr937YkoQr7AjzfaUkwMi6g3pmu
-	 epmiuUm21FoU8WQFee+4suNxBSCzAK7mbMLkpBYppRv8xWS3jZ9qEchW1Jw8cz1pvr+M9
-	 QUeaMbeMQd5VAG3D29jGtCxfju1CJFR7wdUtIV/w8/7baya6eIWi8bifEUygXGDV4w9UW
-	 +xNOeMMTrb2EPp0Y224gDXGTZzBu+aZRlXpb+kSKjtKN9HJwpdyQVfA/1bFK2z7QUzQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=H6t9TkOt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.14
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011014.outbound.protection.outlook.com [52.101.70.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797611792;
+	b=txBN+mJSxq+HW/ZyLNvJECDBzl0NT5wVnjeDgFpsBEvZ2MyTLJzS7oCP+iy0eDvYsv6M
+	 +EVyoqe0yXsPOQpevqBsPAOubJsWDf6Pl9tnqjTPvbhulUsRUrkeIyJkkyCtkzVuNlMEw
+	 1vXX0k6j3wGAmuY7rjRN7KJ+ECkaPU5iKJ5eVUGbfAofYFFN7LOSWCYAsoQzAcjhLxXp8
+	 7IM58e3GJGrHgxePg81dp+FCvNqA2QE88I/bppxEIPus7aDOr1Zu7kvnDZSB66ZwE57Dz
+	 MzlrGojJttR5HTUvWTcfDRlk3sehy4s50Fyht1+dEzZVyvkSsaVwEZJU9HbpaKy3lWQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797611792;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=4jTPz8e3ZDtqZq4V6moNMedssL+xOjiuCMyK4beilUI=;
+	b=2GpVArJ+HQn1tV3te9lLFKzdaoXauZMxStBXFIGgkJBoVJwszCUtBWETI6mIZlS4nohD
+	 K7q3i5vHvraFS9O5QBD5lXW4uj1UWHuTvK4IaTGObN9G1b0DQeZV4qt9XKe8RVpWfUQf3
+	 GKn2hoJXVj6OGbc2OPOZp+ZqrOX5S0d0EX5a3PN1c/m/Ll8sqwZ9VOd/+HK58sG4z17K4
+	 n7GLEfqIJgVL9Q9fQOBsPfV30ZcLz9P/qUjr3WhEWFTtanUHlag39K+tPngdfarZl8pGB
+	 3FucTFPzmOwqcmn3W5nRowkFEhgq9LZsty+0jZQWkj2XjQNUFi/5mYJIn8jcOfNFzlw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=b710E3PZ;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE9BA606A69F;
-	Fri, 18 Dec 2026 16:26:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE9BA606A69F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61D5F606A684
+	for <linux-remoteproc@vger.kernel.org>; Fri, 18 Dec 2026 16:36:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61D5F606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=H6t9TkOt
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Ar3masrFk0CcFM5WUj5oLdkss4Sz/Lh/+6fJwCZWnfox3yt5ThBP223Yd9D7NdNSvwPYuqgtkbOb1Cnkr1po6Wx8nHC3yh/XufecsXNum6ndoJ0KGYWe0DJDDUz7V35s5Dg1E7Fiv9UiRrqqzBvptOvEkwpb+KC+yf9uHn6LjDVD0VAYZevuZG1oBDhDzHrJx2WR10/jh0/HSTMRN/ky7jHUgvPEFIcHP1Owr378ygL9264To99TjkGWr7YhUeN4LjLbrLFN++4M7lxlTvawSwZpIshpNu8O+aSChTMX599gRCDBwpTRIOTfJVyHLuWgqkBmEgoz6sqbuAODttAHlQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=bhp5eajM4VBQGYVKuE3XmOgRcUEfFrMWNGf5Pd1owJ4=;
- b=ei/U4mZpiE1Ao4OEBhvh1WBpgs6JpP/8og2wQk4xBoP9gBgU20t112ljbdObKxVZcOhN+VMlsGmPqtanOzLiLsWpjOopJ1aJhSh883BPeN83zPtBu69i41sonWroxJvnGNG64VcRfORnV9OPKSID2q2zfhw0xpX4zynzYy3ZPmRy9PWBONW1XGPmrP31DSg/o/2tYMjw2g79Ao7UTAqy1rrZUw7fiJ2V+SZPi8z1p3OpNSum3SzOVy4pDosTrPLvkGMFt8a9YM1CQY4BAkLj1m8cwSIgz/UkJ52fiO/kcg916vJwn7Vjd9QVpFxqC700A9wdvkZMudxzju70COZZpA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.60) smtp.rcpttodomain=linaro.org smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=bhp5eajM4VBQGYVKuE3XmOgRcUEfFrMWNGf5Pd1owJ4=;
- b=H6t9TkOtwzAJH739NWjPM8MRKAED1GQ1ZbHTEgVPNZfJ1jTwMBgGmu65XJ1nZ3pPmQCepp+psQ2ibogk7a00CfZWMmGxEGjTO1LqagR4ezednOaRHQroxB/X2XSJfot9kNm/S/GUA5izkehzhw/UW6BcWySjy3f+nAdTYsprYGH26BXA0mHGCtptorWu8gk8UOblIjiu/1pEt7aQBEUTZJn7uETeIszDFmMtW9oJHaATYWl1uB7pVclo7BwXvzp1Ti21C4g7KTqhg6FjmIELgg6B5hQXRR1oS6Bf0gEVlRouKmEgtNhXUC4zzduEgU8ZdAxMcOpD2a6XqiTqZWn8gQ==
-Received: from PR1P264CA0110.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:2cf::16)
- by VE1PR10MB451566.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:800:1fa::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
- 2026 16:25:56 +0000
-Received: from MAD0EPF000008BA.eurprd04.prod.outlook.com
- (2603:10a6:102:2cf:cafe::4a) by PR1P264CA0110.outlook.office365.com
- (2603:10a6:102:2cf::16) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
- 18 Dec 2026 16:25:56 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- MAD0EPF000008BA.mail.protection.outlook.com (10.167.241.169) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Fri, 18 Dec 2026 16:25:56 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 18 Dec
- 2026 17:27:31 +0100
-Received: from [10.48.87.127] (10.48.87.127) by STKDAG1NODE2.st.com
- (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 18 Dec
- 2026 17:25:55 +0100
-Message-ID: <d4b845b4-6247-4f3a-a476-7608076358ea@foss.st.com>
-Date: Fri, 18 Dec 2026 17:25:53 +0100
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=b710E3PZ
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f03f3631b2so11669245ad.2
+        for <linux-remoteproc@vger.kernel.org>; Fri, 18 Dec 2026 08:36:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797611789; x=1798216589; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4jTPz8e3ZDtqZq4V6moNMedssL+xOjiuCMyK4beilUI=;
+        b=b710E3PZUurzlfhH6rywUQck4bx5thor8Qa90M94wWiiTClh7vsYGv+mtN1p5HmISJ
+         vBTqbpXYgf2dKL1XKXm1bpa6/oJrjZGPXfdNcckX+dDo8qWqJfIEHazT7m6M7FNwX0Kg
+         kcV3VRlfX9qjaRbZhZVEm5wfj9OK9pz7B2/CcpsOiP9AOrBm1XEgi3L7EhV+748ewprx
+         /DD4rJQgr79I5HJj0711o0HgPqTocMJF/WI1xGE3FlMQrOqo/UecuMtduk6BIe1dFP5g
+         YKbp6BTu1J6gAlXj43AFtaRf13zwesXP/9imOW8UVxbbhy65E9jZpUEmhijpfEYILsxO
+         DSpg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797611789; x=1798216589;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4jTPz8e3ZDtqZq4V6moNMedssL+xOjiuCMyK4beilUI=;
+        b=argc+eogdIZeAhFEXD/yMIN2VhsUfR9J/RcvPcqq+v7/cQbNvYGLE628euOlzXIJbI
+         uEjVmhVbXZGPsyh4o0PFubpvWgpB21QmA/8xtKZhuWN3SqkA26i2iDc9IAzhO8K1UGMR
+         yjXqeXNJEndUJPN3OXv8ZDGBWGJWS/gLUxfUQJ4OyyThutHLxOyCH+/AobMh1AwgapEd
+         LGYg3G+cBZ67bBUa3q2JYy/1R9CPWjU2WYkdmAKPAbiqn5ucbY84KQeHL97HhfT1v2Np
+         r3sx44rJrOIyqZQEazlytSppimurAi9f8bOli7a9OHbKPRuliXwDibtjpJXSkitfYHon
+         y26g==
+X-Forwarded-Encrypted: i=1; AL+hErHVAnd0xW9mTpr+BqNFf+bZfa1UvVQeJedaBr6S9pDThmF++xP18pLikfDJFBfcYBdor8Qnjjbr2ASnAqCsxGoQ@vger.kernel.org
+X-Gm-Message-State: AB4q+uGetOknWtqaqU0qBVgjrbNkxTdaXDblkfPzJoxtTDiDiM7cu2gh
+	uwvaUfrj4+geacS0e9OTJVtWOVNUGn+b1Clb1PusIhEVRLk8fv9Vc8r912YYbYDwrUA=
+X-Gm-Gg: AZFdTZf9pm+RLKNT7KsNh23xdWLArUaEEBz4xN+tbPR4ApcIRgeopSbqRfegsYUUP06
+	nB69dajj2FjYk2lV79CgJVChE3MwAB7I7QZN2gXd1/11VKXZ5BpIB1Spdx+54GNisZeTXb/IZql
+	PtEO/crFGZn9cS8pqO+Iri1vtI03aB/a9AQaqM5eoZSM2ffvf0sFlAq8iOp7gkj8nyRnHWoc3jj
+	61g/KoXKAUDNLIg0ZNXuX6w/A5Zj6wAUDgmfs/YVR6B1CLhXLXm9xpO4COJXlGnnt9hr0CgStqb
+	HcJfR7cabY9fkSEaOo0i2fu6k/GxHpU3loaIZo8J4wtq5WCPitPhSR1TPesNdCHCOF5lYsFxYNt
+	niWXwYsmRIU2DWtI4SQ/Vr9nDtREdfHxmPl2cz9hBk7bJ24x9UkbM8XLy8gpM0wyJnreofOj/Ir
+	26NH6FehnMsWOnx+IAUr+50N2R41/JSnes88X+C6TZbD6yxaJ8hcEq2aJJW2POX/mDDPJmrI6pk
+	ixQj+5Z6RFl5cUzJy0gP9TdWjrZUurPB2/ocMg6Ca0T8qzpF1cReVbbzlmPLj0a4P9ezKzh9/Qe
+	w6KZDFOBMpVQsZegB1Q9nbgJXslDYUu6AL3Yxd/7O1km53A/Kg3T9mn9EN7GVq2bosQ9/hL+zXg
+	u
+X-Received: by 2002:a17:903:b83:b0:2f0:a904:dd15 with SMTP id d9443c01a7336-2f56b5380b4mr27437145ad.24.1797611788478;
+        Fri, 18 Dec 2026 08:36:28 -0800 (PST)
+Received: from p14s ([2604:3d09:148c:c800:34e4:bd70:3581:42ba])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f516ea1829sm89544305ad.1.2026.12.18.08.36.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 08:36:28 -0800 (PST)
+Date: Fri, 18 Dec 2026 10:36:25 -0600
+From: Mathieu Poirier <mathieu.poirier@linaro.org>
+To: Ben Levinsky <ben.levinsky@amd.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, michal.simek@amd.com,
+	tanmay.shah@amd.com, linux-remoteproc@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 4/4] remoteproc: amd_mbv_bram: Add RPMsg support
+Message-ID: <ayVhCRrvgtLZhFeD@p14s>
+References: <20261203175731.661503-1-ben.levinsky@amd.com>
+ <20261203175731.661503-5-ben.levinsky@amd.com>
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -104,361 +104,443 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/4] remoteproc: core: Clean up after a failed recovery
-To: Mathieu Poirier <mathieu.poirier@linaro.org>, Yonghao Zhang
-	<hyz3367@gmail.com>
-CC: <andersson@kernel.org>, <linux-remoteproc@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>
-References: <20261124071409.972-1-hyz3367@gmail.com>
- <20261124071409.972-5-hyz3367@gmail.com> <axgjGXH-ZWPKKe7G@p14s>
- <20261216155603.bhmoic3cyswviy37@gmail.com> <ayQV2u8LbcdD9xGt@p14s>
-Content-Language: en-US
-From: Arnaud POULIQUEN <arnaud.pouliquen@foss.st.com>
-In-Reply-To: <ayQV2u8LbcdD9xGt@p14s>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MAD0EPF000008BA:EE_|VE1PR10MB451566:EE_
-X-MS-Office365-Filtering-Correlation-Id: 03277fa0-cf75-4295-3224-08df5d2397cf
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|376014|82310400026|18002099003|22082099003|10067099003|261021121427099003|261021123027099003|261009223027099003|261022075727099003|261022105027099003|261026121527099003|261026140227099003|261028144727099003|261102123227099003|6133799003|5023799004|11063799006|4143699003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	S00aC/K1XLrrSN+m7/jH6B4JYEMOWXiEBtcoks5XpCKYX73OgyTtizHsLUtHEOk/90A4F6vD54lTTs17LTEbqRQAjT8arLj70RXSslEVZn40AIuy2ZchTDco0EFSe2Vo1PGYpcecalTxM3JqJtCI1cb4r/99zjCrSTDu5SjCngGpibwFhf12H7R8aKXkwS4P+wpe0FkORVLIqAE0ueeQoMjzYPY/f3SpijpPpURCOqJouca1Uc/1MhJPss84jIWym+fj6GPMtEFa6K1LtxIE6msTnQfHTWivMbGuTMu/oXpr+Zqmsgn6P6yfwNiQrcor+vhwrhQYKE/xqTqj6PsTWyQHfbkx4ChKNsUPXhItr8A+ba44ogUQRZFgGeWqIuWvG2+b0R+C33LyKffBeTgUdRWgOFevrvy/Nr+A2nhFwpd9QXhnHQAnFcWKi+dC4XXodI53PnBav/a/4Qs5J+tOSmUzI0FNIdnp9BzBi6rQVvLddbMqUtC9TZhUJtbcTAfmB92P/a0C4pzP123v2i34WYEepp8qKrti85L+YoTKcdiTi8byi4zLijc/T/2tSuDtOLDlXOHVAJLMm/fMGp4I8kXviK/cOCirS9i42qalRQXGdk0dR2Wntm+07k640DGCgez1IKx2VERuGqiKZRYFrmv9VqQC9NYrRT4qXCuoAYwJxHFuVDN/Pxo9hR/XDzJyUC6XHyOAkSMd6NBfwGsBNw==
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(82310400026)(18002099003)(22082099003)(10067099003)(261021121427099003)(261021123027099003)(261009223027099003)(261022075727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261028144727099003)(261102123227099003)(6133799003)(5023799004)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	W6Z257exRHQ/E3tg1qR7RWEEcOJqt8yuGNpBAmu0zzKiNpO1suJNzvx13DvFDBOUx/cVtC4hCskRinzrqanxtONM/wL9adT5iim8m1kMPq2OCkTKp7ZEwraYJelrWnFOP2KYZIntBQgOS1srR5GjCis8qNyea8s9cD6JPf0zd6z/JH3xw8aWky3PKgyFxkrLv0BXIEm4+8WwTF3joOCRjyUZGs5vQ0TQIJni/OSUcdvuxeek4Bu19swc4Xtzh1qlmGx/Qx3gJ3VYqL3LmfLfALV2lX+29OZOLcV5V6IBgDNAbLyRpi6TSIEQbJhIzabU6cSrP+2iT4ZpNMmYEVJVx55ivRFIj02Is5hH93HqM8/gmrItrTrw3+By+3DP8W9/V6J1DXWHXOMoK7flVy/pqCBiqmsexNP5myateICdALrx9IJfXi+e/gYCyxjPNJ99
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 16:25:56.0883
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 03277fa0-cf75-4295-3224-08df5d2397cf
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MAD0EPF000008BA.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VE1PR10MB451566
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203175731.661503-5-ben.levinsky@amd.com>
 
-
-
-On 12/17/26 18:03, Mathieu Poirier wrote:
-> On Wed, Dec 16, 2026 at 11:56:03PM +0800, Yonghao Zhang wrote:
->> Hi Mathieu
->>
->> Thanks for the review.
->>
->> On Tue, Dec 08, 2026 at 09:32:41AM -0600, Mathieu Poirier wrote:
->>> On Tue, Nov 24, 2026 at 03:14:09PM +0800, Yonghao Zhang wrote:
->>>> Release the resources on the failure paths of rproc_boot_recovery(),
->>>> the same way rproc_shutdown() does, and void the power count in
->>>> rproc_trigger_recovery() when a failed recovery leaves the processor
->>>> offline or detached.
->>>>
->>>> Fixes: ba194232edc0 ("remoteproc: Support attach recovery after rproc crash")
->>>> Signed-off-by: Yonghao Zhang <hyz3367@gmail.com>
->>>> ---
->>>>   drivers/remoteproc/remoteproc_core.c | 31 +++++++++++++++++++++++++++-
->>>>   1 file changed, 30 insertions(+), 1 deletion(-)
->>>>
->>>> diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/remoteproc_core.c
->>>> index 8c3fc85b8f04..3e700c94110d 100644
->>>> --- a/drivers/remoteproc/remoteproc_core.c
->>>> +++ b/drivers/remoteproc/remoteproc_core.c
->>>> @@ -1800,7 +1800,7 @@ static int rproc_boot_recovery(struct rproc *rproc)
->>>>   	ret = request_firmware(&firmware_p, rproc->firmware, dev);
->>>>   	if (ret < 0) {
->>>>   		dev_err(dev, "request_firmware failed: %d\n", ret);
->>>> -		return ret;
->>>> +		goto clean_up_resources;
->>>>   	}
->>>>   
->>>>   	/* boot the remote processor up again */
->>>> @@ -1808,6 +1808,24 @@ static int rproc_boot_recovery(struct rproc *rproc)
->>>>   
->>>>   	release_firmware(firmware_p);
->>>>   
->>>> +	if (ret < 0)
->>>> +		goto clean_up_resources;
->>>> +
->>>> +	return 0;
->>>> +
->>>> +clean_up_resources:
->>>> +	/*
->>>> +	 * rproc_stop() has already switched the remote processor off;
->>>> +	 * release the resources of the boot this recovery was trying to
->>>> +	 * restore.
->>>> +	 */
->>>> +	rproc_resource_cleanup(rproc);
->>>> +	/* release HW resources if needed */
->>>> +	rproc_unprepare_device(rproc);
->>>> +	rproc_disable_iommu(rproc);
->>>> +	kfree(rproc->cached_table);
->>>> +	rproc->cached_table = NULL;
->>>> +	rproc->table_ptr = NULL;
->>>
->>> I would rather leave it to users to trigger a shutdown via sysfs/debugfs to
->>> recover a remote processor that failed to recover properly.
->>>
->>
->> In rproc_boot_recovery(), rproc->state is already set to RPROC_OFFLINE
->> after rproc_stop() suceeds.  And rproc_attach_recovery() is also like that,
->> meaning __rproc_detach() sets rproc->state to RPROC_DETACHED, and
->> rproc_attach_recovery() cleans up the resources before calling
->> rproc_attach().
+On Thu, Dec 03, 2026 at 09:57:31AM -0800, Ben Levinsky wrote:
+> Add RPMsg support using the mailbox framework for virtqueue
+> notifications and reserved memory regions for the vrings and buffer
+> pool.  Both are optional, the driver can still be used to only load,
+> start and stop the remote processor.
 > 
-> I took another look at this and agree with you assessment.  Moreover, calling
-> rproc_resource_cleanup() here makes sense for Arnaud's work on interfacing a
-> remote processor with a TEE.
-
-
-I tested it with my remote TEE setup, and it works.
-you can add Tested-by: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
-
-Regarding the amount of release done, it seems that we can factorize it.
-
-Please find a patch at the end of this message. I have only tested 
-recovery and shutdown with the standard rproc and my remoteproc TEE 
-setup, with success.
-
-Please feel free to add it to your patch series after testing it on your 
-side. Otherwise, I can also push it later, after the Christmas period.
-
-Regards,
-Arnaud
-
-
-rproc_attach_recovery
-rproc_boot_recovery
-__rproc_shutdown
-rproc_detach
-
-Regards
-arnaud
-
+> Received notifications are processed in a work item since the mailbox
+> RX callback may run in atomic context and the virtio RPMsg receive path
+> takes a mutex.
 > 
->>
->> So if request_firmware(), rproc_start(), or rproc_attach() fails after that,
->> the user can't shutdown or recover the remote core:
->>   - writing "stop" to sysfs state calls __rproc_shutdown(), which returns
->>     -EINVAL because state is not RUNNING/ATTACHED/CRASHED (and
->>     debugfs has no shutdown entry).
->>   - writing "recover" to sysfs (or debugfs) recovery calls
->>     rproc_trigger_recovery() , which does nothing because state is not
->>     RPROC_CRASHED.
->>   - writing "start" to sysfs state calls rproc_boot(), which sees
->>     rproc->power > 0 and returns 0 without starting anything.
->>   - rproc_del() also calls __rproc_shutdown(rproc, true), which hits the
->>     same state check and skips cleanup, leaking the resources.
->>
->> And if rproc->state is set to RPROC_CRASHED on failure so the user
->> could call rproc_shutdown(), __rproc_shutdown() would call rproc_stop()
->> one more time on an already stopped core.
->>
->> Given this, would you prefer cleaning up here (similar to
->> rproc_attach_recovery()) so the device is cleanly offline and the user
->> can write "start" again, or do you have another way in mind to let them
->> shut it down from that state?
->>
->>>>   	return ret;
->>>>   }
->>>>   
->>>> @@ -1848,6 +1866,17 @@ int rproc_trigger_recovery(struct rproc *rproc)
->>>>   	else
->>>>   		ret = rproc_boot_recovery(rproc);
->>>>   
->>>> +	/*
->>>> +	 * A failed recovery leaves the remote processor offline or
->>>> +	 * detached, where rproc_shutdown() cannot release the power
->>>> +	 * references: void them.
->>>> +	 */
->>>> +	if (ret && (rproc->state == RPROC_OFFLINE ||
->>>> +		    rproc->state == RPROC_DETACHED)) {
->>>> +		dev_err(dev, "failed to recover %s: %d\n", rproc->name, ret);
->>>> +		atomic_set(&rproc->power, 0);
->>>
->>> There is a number of failure path in rproc_attach_recovery() and
->>> rproc_boot_recovery() that will leave the remote processor in a CRASHED state.
->>>
->>> Thanks,
->>> Mathieu
->>>
->>
->> This condition is equivalent to (ret && rproc->state != RPROC_CRASHED).
->> When rproc_stop() or __rproc_detach() fails in rproc_boot_recovery() or
->> rproc_attach_recovery(), rproc->state stays RPROC_CRASHED. That is why
->> atomic_set(&rproc->power, 0) is only done for RPROC_OFFLINE and
->> RPROC_DETACHED: when it is still RPROC_CRASHED, the power count is kept
->> so users can still run rproc_shutdown() or recovery.
->>
->> The comment in v2 was a bit misleading since it sounded like every
->> failed recovery ends up offline or detached, and dev_err() should
->> probably be moved outside the state check so it prints for CRASHED
->> failures too.
+> The mailbox client API doesn't provide stubs when MAILBOX is not
+> enabled, hence the new Kconfig dependency.
 > 
-> Yes, ->power should be set to 0 when the remote processor is either offline or
-> detached.  And an error messages should be printed if ret != 0, regardless of
-> the state.
+> Signed-off-by: Ben Levinsky <ben.levinsky@amd.com>
+> ---
+>  drivers/remoteproc/Kconfig              |   5 +
+>  drivers/remoteproc/amd_mbv_bram_rproc.c | 295 +++++++++++++++++++++++-
+>  2 files changed, 299 insertions(+), 1 deletion(-)
 > 
->>
->> Thanks,
->> Yonghao
->>
->>>> +	}
->>>> +
->>>>   unlock_mutex:
->>>>   	mutex_unlock(&rproc->lock);
->>>>   	return ret;
->>>> -- 
->>>> 2.34.1
->>>>
+> diff --git a/drivers/remoteproc/Kconfig b/drivers/remoteproc/Kconfig
+> index 70dec8c3fe4e..2d3c51cbcbad 100644
+> --- a/drivers/remoteproc/Kconfig
+> +++ b/drivers/remoteproc/Kconfig
+> @@ -26,10 +26,15 @@ config REMOTEPROC_CDEV
+>  config AMD_MBV_BRAM_REMOTEPROC
+>  	tristate "AMD MicroBlaze/V BRAM-based remoteproc support"
+>  	depends on OF && COMMON_CLK && (GPIOLIB || COMPILE_TEST)
+> +	depends on MAILBOX
+>  	help
+>  	  Say y or m here to support a MicroBlaze/V BRAM-based remote
+>  	  processor managed through the remoteproc framework.
+>  
+> +	  RPMsg communication additionally needs the mailbox controller
+> +	  referenced by the mboxes property, such as AMD_PL_MAILBOX, and
+> +	  RPMSG_VIRTIO.
+> +
+>  	  If unsure, say N.
+>  
+>  config IMX_REMOTEPROC
+> diff --git a/drivers/remoteproc/amd_mbv_bram_rproc.c b/drivers/remoteproc/amd_mbv_bram_rproc.c
+> index e4a103cf8455..0b54a6cc3e62 100644
+> --- a/drivers/remoteproc/amd_mbv_bram_rproc.c
+> +++ b/drivers/remoteproc/amd_mbv_bram_rproc.c
+> @@ -15,14 +15,19 @@
+>   * Reset is controlled via GPIO connected to Processor System Reset IP.
+>   */
+>  
+> +#include <linux/bitmap.h>
+>  #include <linux/clk.h>
+>  #include <linux/dma-mapping.h>
+>  #include <linux/gpio/consumer.h>
+> +#include <linux/mailbox/zynqmp-ipi-message.h>
+> +#include <linux/mailbox_client.h>
+>  #include <linux/module.h>
+>  #include <linux/of.h>
+>  #include <linux/of_address.h>
+> +#include <linux/of_reserved_mem.h>
+>  #include <linux/platform_device.h>
+>  #include <linux/remoteproc.h>
+> +#include <linux/workqueue.h>
+>  
+>  #include "remoteproc_internal.h"
+>  
+> @@ -31,13 +36,266 @@
+>   * @dev: device pointer
+>   * @reset: GPIO descriptor for reset control (active-low)
+>   * @clk: processor clock
+> + * @rproc: remote processor instance
+> + * @tx_client: mailbox client used for virtqueue kicks
+> + * @rx_client: mailbox client used for remote notifications
+> + * @tx_chan: transmit mailbox channel
+> + * @rx_chan: receive mailbox channel
+> + * @notify_msgs: persistent mailbox payload storage indexed by notify ID
+> + * @pending_notify_ids: notifications awaiting process-context dispatch
+> + * @rx_work: work item that dispatches received virtqueue notifications
+>   */
+>  struct amd_bram_rproc {
+>  	struct device *dev;
+>  	struct gpio_desc *reset;
+>  	struct clk *clk;
+> +	struct rproc *rproc;
+> +	struct mbox_client tx_client;
+> +	struct mbox_client rx_client;
+> +	struct mbox_chan *tx_chan;
+> +	struct mbox_chan *rx_chan;
+> +	struct zynqmp_ipi_message *notify_msgs[256];
+> +	DECLARE_BITMAP(pending_notify_ids, 256);
+> +	struct work_struct rx_work;
+>  };
+>  
+> +static void amd_bram_rproc_rx_work(struct work_struct *work)
+> +{
+> +	struct amd_bram_rproc *priv =
+> +		container_of(work, struct amd_bram_rproc, rx_work);
+> +	unsigned long notifyid;
+> +
+> +	for_each_set_bit(notifyid, priv->pending_notify_ids,
+> +			 ARRAY_SIZE(priv->notify_msgs)) {
+> +		clear_bit(notifyid, priv->pending_notify_ids);
+> +		if (rproc_vq_interrupt(priv->rproc, notifyid) == IRQ_NONE)
+> +			dev_dbg(priv->dev, "no virtqueue for notifyid %lu\n",
+> +				notifyid);
+> +	}
+> +}
+> +
+> +static void amd_bram_rproc_rx_callback(struct mbox_client *client, void *msg)
+> +{
+> +	struct amd_bram_rproc *priv =
+> +		container_of(client, struct amd_bram_rproc, rx_client);
+> +	struct zynqmp_ipi_message *mb_msg = msg;
+> +	size_t offset;
+> +	u32 notifyid;
+> +
+> +	if (!msg) {
+> +		dev_warn_ratelimited(priv->dev,
+> +				     "received mailbox notification without data\n");
+> +		return;
+> +	}
+> +
+> +	/* Each notification is one 32-bit notify ID. */
+> +	if (!mb_msg->len || mb_msg->len % sizeof(u32)) {
+> +		dev_warn_ratelimited(priv->dev,
+> +				     "malformed mailbox notification: %zu bytes\n",
+> +				     mb_msg->len);
+> +		return;
+> +	}
+> +
+> +	for (offset = 0; offset < mb_msg->len; offset += sizeof(u32)) {
+> +		memcpy(&notifyid, &mb_msg->data[offset], sizeof(notifyid));
+> +		if (notifyid >= ARRAY_SIZE(priv->notify_msgs)) {
+> +			dev_warn_ratelimited(priv->dev, "invalid notify id %u\n",
+> +					     notifyid);
+> +			continue;
+> +		}
+> +
+> +		set_bit(notifyid, priv->pending_notify_ids);
+> +	}
+> +
+> +	schedule_work(&priv->rx_work);
+> +}
+> +
+> +static void amd_bram_rproc_kick(struct rproc *rproc, int vqid)
+> +{
+> +	struct amd_bram_rproc *priv = rproc->priv;
+> +	struct zynqmp_ipi_message *msg;
+> +	int ret;
+> +
+> +	if (!priv->tx_chan) {
+> +		dev_warn_ratelimited(priv->dev,
+> +				     "cannot kick vq%d: no TX mailbox\n", vqid);
+> +		return;
+> +	}
+> +
+> +	if (vqid < 0 || vqid >= ARRAY_SIZE(priv->notify_msgs)) {
+> +		dev_err_ratelimited(priv->dev, "invalid notify id %d\n", vqid);
+> +		return;
+> +	}
+> +
+> +	/*
+> +	 * The mailbox core queues message pointers. Keep each notification word
+> +	 * in persistent storage until the controller reports TX completion.
+> +	 */
+> +	msg = priv->notify_msgs[vqid];
+> +	msg->len = sizeof(u32);
+> +	memcpy(msg->data, &vqid, sizeof(u32));
+> +	/* Order writes to WC vring mappings before notifying the remote. */
+> +	wmb();
+> +	ret = mbox_send_message(priv->tx_chan, msg);
+> +	if (ret < 0)
+> +		dev_err_ratelimited(priv->dev, "failed to kick vq%d: %d\n",
+> +				    vqid, ret);
+> +}
+> +
+> +static void amd_bram_rproc_free_mboxes(struct amd_bram_rproc *priv)
+> +{
+> +	if (priv->rx_chan) {
+> +		mbox_free_channel(priv->rx_chan);
+> +		priv->rx_chan = NULL;
+> +	}
+> +	if (priv->tx_chan) {
+> +		mbox_free_channel(priv->tx_chan);
+> +		priv->tx_chan = NULL;
+> +	}
+> +}
+> +
+> +static int amd_bram_rproc_request_mboxes(struct amd_bram_rproc *priv)
+> +{
+> +	int ret;
+> +
+> +	/* Without mailboxes the driver supports load, start, and stop only. */
+> +	if (!of_property_present(priv->dev->of_node, "mboxes"))
+> +		return 0;
+> +
+> +	priv->tx_chan = mbox_request_channel_byname(&priv->tx_client, "tx");
+> +	if (IS_ERR(priv->tx_chan)) {
+> +		ret = PTR_ERR(priv->tx_chan);
+> +		priv->tx_chan = NULL;
+> +		return dev_err_probe(priv->dev, ret,
+> +				     "failed to request tx mailbox\n");
+> +	}
+> +
+> +	priv->rx_chan = mbox_request_channel_byname(&priv->rx_client, "rx");
+> +	if (IS_ERR(priv->rx_chan)) {
+> +		ret = PTR_ERR(priv->rx_chan);
+> +		priv->rx_chan = NULL;
+> +		mbox_free_channel(priv->tx_chan);
+> +		priv->tx_chan = NULL;
+> +		return dev_err_probe(priv->dev, ret,
+> +				     "failed to request rx mailbox\n");
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +static void amd_bram_rproc_release_mboxes(void *data)
+> +{
+> +	struct amd_bram_rproc *priv = data;
+> +
+> +	/*
+> +	 * Free the channels before cancelling the receive work. RX channel
+> +	 * shutdown disables the controller interrupt synchronously, so no
+> +	 * notification can queue the work again once it has been cancelled.
+> +	 */
+> +	amd_bram_rproc_free_mboxes(priv);
+> +	cancel_work_sync(&priv->rx_work);
+> +}
+> +
+> +static int amd_bram_rproc_reserved_mem_count(struct amd_bram_rproc *priv)
+> +{
+> +	struct device_node *np = priv->dev->of_node;
+> +
+> +	if (!of_property_present(np, "memory-region"))
+> +		return 0;
+> +
+> +	return of_reserved_mem_region_count(np);
+> +}
+> +
+> +static int amd_bram_rproc_get_reserved_mem(struct amd_bram_rproc *priv, int i,
+> +					   const char **name,
+> +					   struct resource *res)
+> +{
+> +	struct device_node *np = priv->dev->of_node;
+> +	int ret;
+> +
+> +	ret = of_property_read_string_index(np, "memory-region-names", i, name);
+> +	if (ret)
+> +		return dev_err_probe(priv->dev, ret,
+> +				     "failed to read memory-region name %d\n", i);
+> +
+> +	ret = of_reserved_mem_region_to_resource(np, i, res);
+> +	if (ret)
+> +		return dev_err_probe(priv->dev, ret,
+> +				     "failed to parse memory-region %d\n", i);
+> +
+> +	/* The remote uses the physical address as device address. */
+> +	if (res->end > U32_MAX)
+> +		return dev_err_probe(priv->dev, -EINVAL,
+> +				     "memory-region %d %pR is above 4 GiB\n",
+> +				     i, res);
+> +
+> +	return 0;
+> +}
+> +
+> +/* Validate all regions so that nothing is registered if one is invalid. */
+> +static int amd_bram_rproc_check_reserved_mem(struct amd_bram_rproc *priv)
+> +{
+> +	struct resource res;
+> +	const char *name;
+> +	int count;
+> +	int ret;
+> +	int i;
+> +
+> +	count = amd_bram_rproc_reserved_mem_count(priv);
+> +	if (count < 0)
+> +		return count;
+> +
+> +	for (i = 0; i < count; i++) {
+> +		ret = amd_bram_rproc_get_reserved_mem(priv, i, &name, &res);
+
+Here we have a function with the word 'get' that is part of another function
+that is supposed to 'check' the reserved memory.  This his highly confusing.
+
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +static int amd_bram_rproc_add_reserved_mem(struct rproc *rproc)
+> +{
+> +	struct amd_bram_rproc *priv = rproc->priv;
+> +	struct rproc_mem_entry *mem;
+> +	int count;
+> +	int ret;
+> +	int i;
+> +
+> +	count = amd_bram_rproc_reserved_mem_count(priv);
+
+This is already called in function amd_bram_rproc_check_reserved_mem()... 
+
+> +	if (count < 0)
+> +		return count;
+> +
+> +	for (i = 0; i < count; i++) {
+> +		struct resource res;
+> +		const char *name;
+> +
+> +		ret = amd_bram_rproc_get_reserved_mem(priv, i, &name, &res);
+
+... and so is this.
+
+I left another comment below but otherwise I will not continue reviewing this
+set.  There is too much unchecked AI generated code and I do not have the
+bandwidth (nor the interest) to deal with that.
+
+> +		if (ret)
+> +			return ret;
+> +
+> +		if (!strcmp(name, "vdev0buffer"))
+> +			mem = rproc_of_resm_mem_entry_init(priv->dev, i,
+> +							   resource_size(&res),
+> +							   res.start, name);
+> +		else
+> +			mem = rproc_mem_entry_init(priv->dev, NULL,
+> +						   (dma_addr_t)res.start,
+> +						   resource_size(&res), res.start,
+> +						   rproc_mem_entry_ioremap_wc,
+> +						   rproc_mem_entry_iounmap,
+> +						   "%s", name);
+> +		if (!mem)
+> +			return -ENOMEM;
+> +
+> +		rproc_add_carveout(rproc, mem);
+> +		rproc_coredump_add_segment(rproc, res.start, resource_size(&res));
+> +		dev_dbg(priv->dev, "reserved memory carveout %pR\n", &res);
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+>  static int amd_bram_rproc_prepare(struct rproc *rproc)
+>  {
+>  	struct amd_bram_rproc *priv = rproc->priv;
+> @@ -68,6 +326,10 @@ static int amd_bram_rproc_prepare(struct rproc *rproc)
+>  		return ret;
+>  	}
+>  
+> +	ret = amd_bram_rproc_check_reserved_mem(priv);
+> +	if (ret)
+> +		return ret;
+> +
+>  	mem = rproc_mem_entry_init(priv->dev, NULL, (dma_addr_t)res.start,
+>  				   resource_size(&res), da,
+>  				   rproc_mem_entry_ioremap_wc,
+> @@ -79,7 +341,7 @@ static int amd_bram_rproc_prepare(struct rproc *rproc)
+>  	rproc_add_carveout(rproc, mem);
+>  	rproc_coredump_add_segment(rproc, da, resource_size(&res));
+>  
+> -	return 0;
+> +	return amd_bram_rproc_add_reserved_mem(rproc);
+>  }
+>  
+>  static int amd_bram_rproc_start(struct rproc *rproc)
+> @@ -116,6 +378,9 @@ static int amd_bram_rproc_stop(struct rproc *rproc)
+>  		dev_err(priv->dev, "failed to assert reset: %d\n", ret);
+>  		return ret;
+>  	}
+> +	cancel_work_sync(&priv->rx_work);
+> +	bitmap_zero(priv->pending_notify_ids,
+> +		    ARRAY_SIZE(priv->notify_msgs));
+>  
+>  	/* Disable clock after asserting reset */
+>  	clk_disable_unprepare(priv->clk);
+> @@ -139,6 +404,8 @@ static const struct rproc_ops amd_bram_rproc_ops = {
+>  	.sanity_check	= rproc_elf_sanity_check,
+>  	.get_boot_addr	= rproc_elf_get_boot_addr,
+>  	.parse_fw	= amd_bram_rproc_parse_fw,
+> +	.find_loaded_rsc_table = rproc_elf_find_loaded_rsc_table,
+> +	.kick		= amd_bram_rproc_kick,
+>  };
+>  
+>  static int amd_bram_rproc_probe(struct platform_device *pdev)
+> @@ -148,6 +415,7 @@ static int amd_bram_rproc_probe(struct platform_device *pdev)
+>  	const char *fw_name = NULL;
+>  	struct rproc *rproc;
+>  	int ret;
+> +	int i;
+>  
+>  	ret = rproc_of_parse_firmware(dev, 0, &fw_name);
+>  	if (ret < 0 && ret != -EINVAL)
+> @@ -161,6 +429,8 @@ static int amd_bram_rproc_probe(struct platform_device *pdev)
+>  
+>  	priv = rproc->priv;
+>  	priv->dev = dev;
+> +	priv->rproc = rproc;
+> +	INIT_WORK(&priv->rx_work, amd_bram_rproc_rx_work);
+>  
+>  	/* Get the processor clock */
+>  	priv->clk = devm_clk_get(dev, NULL);
+> @@ -178,6 +448,29 @@ static int amd_bram_rproc_probe(struct platform_device *pdev)
+>  		return dev_err_probe(dev, PTR_ERR(priv->reset),
+>  				     "failed to get reset gpio\n");
+>  
+> +	priv->tx_client.dev = dev;
+> +	priv->tx_client.tx_block = false;
+> +	priv->tx_client.knows_txdone = false;
+> +	priv->rx_client.dev = dev;
+> +	priv->rx_client.rx_callback = amd_bram_rproc_rx_callback;
+> +	for (i = 0; i < ARRAY_SIZE(priv->notify_msgs); i++) {
+> +		priv->notify_msgs[i] =
+> +			devm_kzalloc(dev, struct_size(priv->notify_msgs[i],
+> +						      data, sizeof(u32)),
+> +				     GFP_KERNEL);
+> +		if (!priv->notify_msgs[i])
+> +			return -ENOMEM;
+> +	}
+
+Move the above in amd_bram_rproc_request_mboxes().
+
+> +
+> +	ret = amd_bram_rproc_request_mboxes(priv);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* Registered before the rproc, so it runs after the rproc is stopped. */
+> +	ret = devm_add_action_or_reset(dev, amd_bram_rproc_release_mboxes, priv);
+> +	if (ret)
+> +		return ret;
+> +
+>  	rproc->auto_boot = false;
+>  
+>  	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(64));
+> -- 
+> 2.34.1
 > 
-
- From 6d1cdc476242f58de1fa571931b02cb751d4dd67 Mon Sep 17 00:00:00 2001
-From: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
-Date: Fri, 18 Dec 2026 15:42:09 +0100
-Subject: [PATCH] remoteproc: core: Factor out rproc_release_resources()
-
-The sequence releasing the resources acquired at boot or attach time
-(resource cleanup, device unprepare, IOMMU disable and release of the
-cached resource table) is duplicated in rproc_attach_recovery(),
-rproc_boot_recovery(), __rproc_shutdown() and rproc_detach().
-
-Factor it out into rproc_release_resources() so that the teardown
-sequence is defined in a single place, and simplify the
-rproc_boot_recovery() error path accordingly.
-
-Signed-off-by: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
----
-  drivers/remoteproc/remoteproc_core.c | 67 +++++++++-------------------
-  1 file changed, 20 insertions(+), 47 deletions(-)
-
-diff --git a/drivers/remoteproc/remoteproc_core.c 
-b/drivers/remoteproc/remoteproc_core.c
-index 462d9849a779..1d3cbf3afedc 100644
---- a/drivers/remoteproc/remoteproc_core.c
-+++ b/drivers/remoteproc/remoteproc_core.c
-@@ -1829,15 +1829,9 @@ static int __rproc_detach(struct rproc *rproc)
-  	return 0;
-  }
-
--static int rproc_attach_recovery(struct rproc *rproc)
-+/* Release the resources acquired at boot or attach time */
-+static void rproc_release_resources(struct rproc *rproc)
-  {
--	int ret;
--
--	ret = __rproc_detach(rproc);
--	if (ret)
--		return ret;
--
--	/* clean up all acquired resources */
-  	rproc_resource_cleanup(rproc);
-
-  	/* release HW resources if needed */
-@@ -1849,6 +1843,17 @@ static int rproc_attach_recovery(struct rproc *rproc)
-  	kfree(rproc->cached_table);
-  	rproc->cached_table = NULL;
-  	rproc->table_ptr = NULL;
-+}
-+
-+static int rproc_attach_recovery(struct rproc *rproc)
-+{
-+	int ret;
-+
-+	ret = __rproc_detach(rproc);
-+	if (ret)
-+		return ret;
-+
-+	rproc_release_resources(rproc);
-
-  	return rproc_attach(rproc);
-  }
-@@ -1870,7 +1875,7 @@ static int rproc_boot_recovery(struct rproc *rproc)
-  	ret = request_firmware(&firmware_p, rproc->firmware, dev);
-  	if (ret < 0) {
-  		dev_err(dev, "request_firmware failed: %d\n", ret);
--		goto clean_up_resources;
-+		goto release_resources;
-  	}
-
-  	/* boot the remote processor up again */
-@@ -1879,23 +1884,13 @@ static int rproc_boot_recovery(struct rproc *rproc)
-  	release_firmware(firmware_p);
-
-  	if (ret < 0)
--		goto clean_up_resources;
-+		goto release_resources;
-
-  	return 0;
-
--clean_up_resources:
--	/*
--	 * rproc_stop() has already switched the remote processor off;
--	 * release the resources of the boot this recovery was trying to
--	 * restore.
--	 */
--	rproc_resource_cleanup(rproc);
--	/* release HW resources if needed */
--	rproc_unprepare_device(rproc);
--	rproc_disable_iommu(rproc);
--	kfree(rproc->cached_table);
--	rproc->cached_table = NULL;
--	rproc->table_ptr = NULL;
-+release_resources:
-+	/* rproc_stop() has already switched the remote processor off */
-+	rproc_release_resources(rproc);
-  	return ret;
-  }
-
-@@ -2099,18 +2094,7 @@ static int __rproc_shutdown(struct rproc *rproc, 
-bool force)
-  		goto out;
-  	}
-
--	/* clean up all acquired resources */
--	rproc_resource_cleanup(rproc);
--
--	/* release HW resources if needed */
--	rproc_unprepare_device(rproc);
--
--	rproc_disable_iommu(rproc);
--
--	/* Free the copy of the resource table */
--	kfree(rproc->cached_table);
--	rproc->cached_table = NULL;
--	rproc->table_ptr = NULL;
-+	rproc_release_resources(rproc);
-  out:
-  	mutex_unlock(&rproc->lock);
-  	return ret;
-@@ -2191,18 +2175,7 @@ int rproc_detach(struct rproc *rproc)
-  		goto out;
-  	}
-
--	/* clean up all acquired resources */
--	rproc_resource_cleanup(rproc);
--
--	/* release HW resources if needed */
--	rproc_unprepare_device(rproc);
--
--	rproc_disable_iommu(rproc);
--
--	/* Free the copy of the resource table */
--	kfree(rproc->cached_table);
--	rproc->cached_table = NULL;
--	rproc->table_ptr = NULL;
-+	rproc_release_resources(rproc);
-  out:
-  	mutex_unlock(&rproc->lock);
-  	return ret;
--- 
-2.43.0
-
