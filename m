@@ -1,97 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797760896;
-	b=2rCXMz8BOrSTeloYT6dFPVF2kn1evTGFSTQzJTbnVrVBOyX210/lnVuq2K2tjHZ7KJ6M
-	 F8Vm9+CoSaFDzNux0eqCz/cFEUa+jj35SkpEBxNIuNPxcAZMX98XORbgBg+MPWIPFtAPW
-	 klNzGB4t2TqJFpgzX8QNSsLEUDvvqloglm0U38qAGAd4GbUndEU3okt1Dw2IR71Jkgrft
-	 /0Oy/JxP74hh4nEv6t8lgZamKC//3uwOsYMQgK3i9D3g8DgFB6srZ97W7GaYorc1ZJzol
-	 Cai2nZeroNozoNp7ilgP29dZSGe036tI0QowJ76CpCNVuhII8xC+fangOGs/AcmnNlg==
+	t=1797783439;
+	b=cl4mzuil4HqJK+VPcjleHTQgX1l6tAuVay9PNWMiND0wrLEWKV9aQMV0EV5wmM7G4YRv
+	 PXEDqFbjuPNmQqMPl5ZYnoRftDsT5IslB7n/hmdo3q5KnDtBHj059KU2bjTdd5kbmPcEs
+	 5b4VQg2LQi5gvDUfJmsB73UOBfYBkk6G/J5xhoqpHKwjLudLFwqJTGXDWxmysPpVzL5gT
+	 p3p59MGm4WbEYt8qZ1omxgXa5QNcbIXwnrXkjk+pxChJf/mpPJ8IO/qhglqXKx8ICVwza
+	 YY7arRNN0yqBII+03KbmIwjy5+0LBLOGeI+p+yzYyHZZCxWX7nwnLayh1YvALkvJH6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797760896;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:From:To:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-MTK;
-	bh=xW1OWKypJRTIHYLjW6EWulGDVfpJi32YNuTHpB+v4ac=;
-	b=f4fC6b5v/f8wJ8+6Z+0shjRP89G1WYSCDiLHFCSNj9vteeN8wvpUOuWej1GvqMnQWwiU
-	 vV8NyXvlMfhJvLxfH2nZFgD4cgORTbBI39CxeS2/awOiK8eXNsL0wsPhsH8wAshzslrxs
-	 jDUET8wej8Mso/redjCxJOiJgYou3ysFFWN40OsfyRd7nWYhP7HLGg+zMD3Ub1cjMgnQH
-	 OmHT2VXckuwQm/G8FYLDS8xVio4YhEn1rQynQGPHoJy0INvf+QzBV/XWR+n0+h3qc/4jw
-	 YFGMG9gm/PKnsHQD3HJsrjBX3AM3jgINtdMQrTxXA6a5lnxrs1lxGevvLtS6Ncg9k7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797783439;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+HjgNGs2ix/X0hG2w546+p3h6kyqkswUnkIF3hFm67Y=;
+	b=yoWg94h+QUGSJcqYZywRz5bb7reVgfp+NnWjS0OpLFgqeoiiH5mCkaxBnYNXLzx0l1S8
+	 eHHtIMAJCinIISiTR2NkH2s1CuisAVpZQq+1qWqFd5DXqBfV0ZUcXC6aIkLYvUoezlLsG
+	 WDF3EqjaYTdaLKX/BY/TW7uFDX00hKe8fLZWSl8lFzhuBsln5h8U8DpcDPJSH0Dfk+jdU
+	 ZT6Hd+eOhiBhcGpx17eLsxfaJtW8IjGv/RGOFRkCo16iTHBJNksG27KEZNhm7cGLyvjMX
+	 zRehBmA0J69VWq1QEv6m90EoDIqwklG0eZRXlN1pn8QMFy4mJf+mXYBJkLFj0IX0nTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=IZofaWTc;
-	arc=none smtp.remote-ip=210.61.82.184
-Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J1jrWHcn;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF4AE606B46D;
-	Sun, 20 Dec 2026 10:01:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF4AE606B46D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35D50606A325
+	for <linux-remoteproc@vger.kernel.org>; Sun, 20 Dec 2026 16:17:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35D50606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=IZofaWTc
-X-UUID: 555988fefc5c11f1a7aecdb2598be72c-20261220
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From; bh=xW1OWKypJRTIHYLjW6EWulGDVfpJi32YNuTHpB+v4ac=;
-	b=IZofaWTcUCLh67dJDD5tvYMZRpXvIoMLK1wOIOCbHQ3/cZwJ0t15zlykvEMtAZKJU7WknIonkyiqlG4T8SSf485UmuBhQ0s5J77MO9GMuoAYkBz4vSaGKgkDWtIF76lUMJmuMverSnhEh/CEvpGiktnXo+9KInrVIMRjoGbBp+Y=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:8c66ace7-6a3c-4bab-9047-043ee9321159,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:6cf1aa54-9102-4070-9a67-1b2d072c6e82,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|136|160|836|865|888|898,TC:-5,Conten
-	t:0|15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:ni
-	l,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:
-	0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 555988fefc5c11f1a7aecdb2598be72c-20261220
-Received: from mtkmbs09n2.mediatek.inc [(172.21.101.94)] by mailgw02.mediatek.com
-	(envelope-from <kyrie.wu@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1710206232; Sun, 20 Dec 2026 18:01:32 +0800
-Received: from mtkmbs11n1.mediatek.inc (172.21.101.185) by
- mtkmbs11n2.mediatek.inc (172.21.101.187) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sun, 20 Dec 2026 18:01:31 +0800
-Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
- mtkmbs11n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:01:29 +0800
-From: Kyrie Wu <kyrie.wu@mediatek.com>
-To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>, Sakari Ailus
-	<sakari.ailus@linux.intel.com>, Laurent Pinchart
-	<laurent.pinchart@ideasonboard.com>, Mauro Carvalho Chehab
-	<mchehab@kernel.org>, Tiffany Lin <tiffany.lin@mediatek.com>, Andrew-CT Chen
-	<andrew-ct.chen@mediatek.com>, Yunfei Dong <yunfei.dong@mediatek.com>,
-	Minghsiu Tsai <minghsiu.tsai@mediatek.com>, Houlong Wei
-	<houlong.wei@mediatek.com>, Nathan Chancellor <nathan@kernel.org>, "Nick
- Desaulniers" <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>, Nicolas Dufresne
-	<nicolas.dufresne@collabora.com>, Kyrie Wu <kyrie.wu@mediatek.com>, "Hans
- Verkuil" <hverkuil+cisco@kernel.org>, Sebastian Fricke
-	<sebastian.fricke@collabora.com>, Guangshuo Li <lgs201920130244@gmail.com>,
-	Michael Bommarito <michael.bommarito@gmail.com>, Haoxiang Li
-	<lihaoxiang@isrc.iscas.ac.cn>, Qianfeng Rong <rongqianfeng@vivo.com>,
-	Tzung-Bi Shih <tzungbi@kernel.org>, Alexandre Courbot
-	<acourbot@chromium.org>, Xiaoyong Lu <xiaoyong.lu@mediatek.com>, George Sun
-	<george.sun@mediatek.com>, <linux-remoteproc@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <linux-media@vger.kernel.org>,
-	<llvm@lists.linux.dev>
-Subject: [PATCH 34/34] media: mediatek: vcodec: pin decoder state across media requests
-Date: Sun, 20 Dec 2026 18:00:28 +0800
-Message-ID: <20261220100028.2627682-35-kyrie.wu@mediatek.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
-References: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J1jrWHcn
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bdab617ee9so1633305e9.3
+        for <linux-remoteproc@vger.kernel.org>; Sun, 20 Dec 2026 08:17:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797783438; x=1798388238; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+HjgNGs2ix/X0hG2w546+p3h6kyqkswUnkIF3hFm67Y=;
+        b=J1jrWHcnmahZCnKkoQqtlGxb5KEqJoQ2gtWRKQzU/yfP6pounxWstoHaf7SMpU35+P
+         18sWzmC4JpMgDbJ2on++39mCp7jK2fMX9e1zBWvo0Gp7ntQRl9nt8VOsA6Rd3WTIxuDE
+         iNS21owVe5AvL6w4CzZHA1+pcmGoOD+MpU0DWx3KnIARRX0/6Rvqz8hHgDa73ybAm9AK
+         2SjdoZSqdtQX3hviTGeo3XOH93dq448FbZKPuKyMKMwtxhuOml5bBj5rwnTM/tTJtWve
+         9ZF07s8FrEryos+/ks9whX3HZtm3QLI2gvm0dW7HabfHMTMO6XV0zH+4PPppWVg6OJsS
+         RREg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797783438; x=1798388238;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+HjgNGs2ix/X0hG2w546+p3h6kyqkswUnkIF3hFm67Y=;
+        b=eU99bFODGhte1joCKUzu+zjaBy1dsOQmcCiV4RgAoSd1OFwRuQTa55TizubMNYpq19
+         VeE5QxrSaT0Yyuv985dwgYhlMIv63EuVqUQw+n4GCJ7DJkpg8vyV8DKkNxYhZaL9XBK1
+         pG+RdApN6v20Pkf6mLzp7e4kKHJAk5cuyISPVqxSz4jo3vk29Lx11zxTY1UQ7Q2FuVSs
+         E8FSTZtl9yZMeTvdYR97fVUzbWn25dnqy7gF7Tgkjm+Uvfy+TaxMKG96UE0jccO/k6eR
+         vsBk9gqIdm/cilSGnvhTXLhJomPNnGyZgokS1m6gnOrAUsAEUhNvq+ORz4Ht6Z8Lg/aq
+         xkQw==
+X-Forwarded-Encrypted: i=1; AL+hErGgIxgNzyI9uMKEC/DPnfQdTEoxrvq3FvUxgwXaq64P0r3C3hqY7rW84Z+0PNeMw7g5AxSxpyagOHL6Z/h877jt@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgcD0JfrbSeum5uipkIK58SpN7Y9jFuppUYhw/pFtpQ7JD6R+V
+	5fUpugZuf1q656/iQeXUFkgXHA0ZW3O4be0aXJBO6Aehvsz0kSjd5em8
+X-Gm-Gg: AZFdTZdSUbaGyFruePKj7n23DA/ugJTFIUFFAECAJvlkTlCcwrO+DmDrswLiILApclH
+	jO8ZgbqMD7i3leabyJrCQvZWu5bJXj0TkkXlEmmyWi6qmUmE5DvVFn7xF095p38xvP6b5LWybV6
+	zP5qh2NwyJy+5DmuIelQbXwyKxHY842/46RUcYb+1qZSNUJYE9stfJSTcHkj35ON3UjVGQPDz6U
+	OTq2iV4L7hd4Lg53F5iTKbRgH3BTSrByFCF/2R7GC7+AyqAdk2RS9vWun39P3jXbqjj+R3dGyrB
+	RDD4n2xHmTUL5a4eWbGlqUkNkynD5uIk34aKRNWKU4y8qPzCDGI076eLOz8GmnMsLuziNqvzW7B
+	buJr+9hIgWGwBQIV92tfPg/zWsBi2/5zjbTydC2HevBFVn1I3tkHiXy+/OwByV0Mp6yb2UrsT8E
+	lfVBz+i5bry43l3SX2QggZf6iUYP1G1stmrmOpVUPhI7SH2QAtwloUnk0KpXGXO4hbVOOyhWACK
+	dKVm943cw0CLY5+V/gErwn/JXlR88v6NsCxUhToqzitJFaSAtPyBP6ifh4/F/RfRTs3CtnGKCYn
+	i5pyCeKmfKDVGnAlpQQulCoD9qwUxv3+GAjIOrjQipcmKttxTB08OqlLvx5Wg+IyHC60csyv7Q+
+	+lO//UzN28e5QqpPzYJI2hTRKRkrMI/x4uVI=
+X-Received: by 2002:a05:600c:21d1:b0:4bb:6c01:de9c with SMTP id 5b1f17b1804b1-4bdb2540cd5mr53069415e9.2.1797783437571;
+        Sun, 20 Dec 2026 08:17:17 -0800 (PST)
+Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm147496475e9.13.2026.12.20.08.17.16
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 08:17:17 -0800 (PST)
+Message-ID: <e6065176-faa9-4334-b6a7-6f81f4e7b11f@gmail.com>
+Date: Sun, 20 Dec 2026 18:17:15 +0200
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -101,192 +93,26 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-MTK: N
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/3] remoteproc: qcom: pas: Add Camano remoteproc
+ support
+To: Aditya Choudhury <mail@inferno0230.in>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Mathieu Poirier <mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
+ Luca Weiss <luca.weiss@fairphone.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org,
+ devicetree@vger.kernel.org
+References: <20261214-camano-remoteproc-v2-0-a04dc8dc8d0f@inferno0230.in>
+Content-Language: en-US
+From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+In-Reply-To: <20261214-camano-remoteproc-v2-0-a04dc8dc8d0f@inferno0230.in>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Retain a V4L2 device reference in each decoder media request and release it
-only when the request is freed. Reject allocation and validation after
-decoder shutdown while preserving the existing manual request completion
-refcount and queue serialization.
+Tested on a Motorola Edge 50 Pro (SM7550) with the Motorola-signed
+firmware: ADSP, CDSP, MPSS and WPSS all load and report "is now up", and
+the modem stops cleanly again.
 
-Keep a separate V4L2 reference for the registered media devnode until its
-final release, so an open media file keeps the embedded media state and
-locks alive after unregister. Preserve the media core's devnode driver data
-and derive the decoder from it in the release callback.
-
-Retain the video device containing the mem2mem source entity until
-media-controller teardown finishes. Otherwise unregistering a video node
-without open files can free the source entity before media cleanup.
-
-Serialize video and media registration, entity references and release
-callback publication with shutdown. Module ownership remains managed by
-media core independently of these device-memory references.
-Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
----
- .../vcodec/decoder/mtk_vcodec_dec_drv.c       | 39 ++++++++++++++-----
- .../vcodec/decoder/mtk_vcodec_dec_drv.h       |  4 ++
- .../vcodec/decoder/mtk_vcodec_dec_stateless.c | 21 +++++++++-
- 3 files changed, 52 insertions(+), 12 deletions(-)
-
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
-index 2d8752b7e81d..056ef9377687 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
-@@ -351,6 +351,15 @@ static void mtk_vcodec_dec_get_chip_model(struct mtk_vcodec_dec_dev *vdec_dev)
- 	vdec_dev->chip_model = vdec_dev->vdec_pdata->chip_model;
- }
- 
-+static void mtk_vcodec_dec_media_release(struct media_devnode *node)
-+{
-+	struct media_device *mdev = dev_get_drvdata(&node->dev);
-+	struct mtk_vcodec_dec_dev *dev =
-+		container_of(mdev, struct mtk_vcodec_dec_dev, mdev_dec);
-+
-+	v4l2_device_put(&dev->v4l2_dev);
-+}
-+
- static void mtk_vcodec_dec_video_release(struct video_device *vfd)
- {
- 	struct mtk_vcodec_dec_dev *dev = video_get_drvdata(vfd);
-@@ -451,6 +460,8 @@ static void mtk_vcodec_dec_unregister(struct mtk_vcodec_dec_dev *dev)
- 	if (dev->media_controller_registered) {
- 		v4l2_m2m_unregister_media_controller(dev->m2m_dev_dec);
- 		dev->media_controller_registered = false;
-+		put_device(&dev->media_vfd->dev);
-+		dev->media_vfd = NULL;
- 	}
- 	if (dev->dbgfs_initialized) {
- 		mtk_vcodec_dbgfs_deinit(&dev->dbgfs);
-@@ -583,32 +594,40 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
- 		v4l2_disable_ioctl(vfd_dec, VIDIOC_TRY_DECODER_CMD);
- 	}
- 
-+	mutex_lock(&dev->dev_mutex);
-+	if (dev->removed) {
-+		ret = -ENODEV;
-+		goto err_unlock;
-+	}
- 	ret = video_register_device(vfd_dec, VFL_TYPE_VIDEO, -1);
- 	if (ret)
--		goto err_unregister;
-+		goto err_unlock;
- 	dev->video_registered = true;
- 	if (dev->media_initialized) {
- 		ret = v4l2_m2m_register_media_controller(dev->m2m_dev_dec, vfd_dec,
- 							 MEDIA_ENT_F_PROC_VIDEO_DECODER);
- 		if (ret)
--			goto err_unregister;
-+			goto err_unlock;
-+		/* The mem2mem source entity is embedded in the video device. */
-+		get_device(&vfd_dec->dev);
-+		dev->media_vfd = vfd_dec;
- 		dev->media_controller_registered = true;
-+		v4l2_device_get(&dev->v4l2_dev);
- 		ret = media_device_register(&dev->mdev_dec);
--		if (ret)
--			goto err_unregister;
-+		if (ret) {
-+			v4l2_device_put(&dev->v4l2_dev);
-+			goto err_unlock;
-+		}
-+		dev->mdev_dec.devnode->release = mtk_vcodec_dec_media_release;
- 	}
- 	mtk_vcodec_dbgfs_init(dev, false);
- 	dev->dbgfs_initialized = true;
--	mutex_lock(&dev->dev_mutex);
--	if (dev->removed) {
--		mutex_unlock(&dev->dev_mutex);
--		ret = -ENODEV;
--		goto err_unregister;
--	}
- 	WRITE_ONCE(dev->ready, true);
- 	mutex_unlock(&dev->dev_mutex);
- 	return 0;
- 
-+err_unlock:
-+	mutex_unlock(&dev->dev_mutex);
- err_unregister:
- 	mtk_vcodec_dec_unregister(dev);
- 	return ret;
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.h b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.h
-index 1dd498efda85..2e6bdee8a724 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.h
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.h
-@@ -149,10 +149,12 @@ struct mtk_vcodec_dec_pdata {
-  * struct mtk_vcodec_dec_request - Media request private data.
-  * @refcount: Used to ensure we don't complete the request too soon
-  * @req: Media Request structure
-+ * @dev: Decoder state retained until the media request is freed
-  */
- struct mtk_vcodec_dec_request {
- 	struct kref refcount;
- 	struct media_request req;
-+	struct mtk_vcodec_dec_dev *dev;
- };
- 
- /**
-@@ -255,6 +257,7 @@ struct mtk_vcodec_dec_ctx {
-  * @v4l2_dev: V4L2 device to register video devices for.
-  * @vfd_dec: Video device for decoder
-  * @mdev_dec: Media device for decoder
-+ * @media_vfd: Video reference keeping the mem2mem source entity alive
-  *
-  * @m2m_dev_dec: m2m device for decoder
-  * @plat_dev: platform device
-@@ -304,6 +307,7 @@ struct mtk_vcodec_dec_dev {
- 	struct v4l2_device v4l2_dev;
- 	struct video_device *vfd_dec;
- 	struct media_device mdev_dec;
-+	struct video_device *media_vfd;
- 
- 	struct v4l2_m2m_dev *m2m_dev_dec;
- 	struct platform_device *plat_dev;
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c
-index da205fc8d338..5533dfff70c1 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c
-@@ -698,24 +698,41 @@ static int mtk_vcodec_dec_ctrls_setup(struct mtk_vcodec_dec_ctx *ctx)
- 
- static struct media_request *fops_media_request_alloc(struct media_device *mdev)
- {
-+	struct mtk_vcodec_dec_dev *dev =
-+		container_of(mdev, struct mtk_vcodec_dec_dev, mdev_dec);
- 	struct mtk_vcodec_dec_request *req;
- 
-+	mutex_lock(&dev->dev_mutex);
-+	if (!dev->ready || dev->removed) {
-+		mutex_unlock(&dev->dev_mutex);
-+		return NULL;
-+	}
- 	req = kzalloc_obj(*req);
--
--	return &req->req;
-+	if (req) {
-+		req->dev = dev;
-+		v4l2_device_get(&dev->v4l2_dev);
-+	}
-+	mutex_unlock(&dev->dev_mutex);
-+	return req ? &req->req : NULL;
- }
- 
- static void fops_media_request_free(struct media_request *mreq)
- {
- 	struct mtk_vcodec_dec_request *req = req_to_dec_req(mreq);
-+	struct mtk_vcodec_dec_dev *dev = req->dev;
- 
- 	kfree(req);
-+	v4l2_device_put(&dev->v4l2_dev);
- }
- 
- static int fops_media_request_validate(struct media_request *mreq)
- {
-+	struct mtk_vcodec_dec_dev *dev = req_to_dec_req(mreq)->dev;
- 	const unsigned int buffer_cnt = vb2_request_buffer_cnt(mreq);
- 
-+	if (!READ_ONCE(dev->ready) || READ_ONCE(dev->removed))
-+		return -ENODEV;
-+
- 	switch (buffer_cnt) {
- 	case 1:
- 		/* We expect exactly one buffer with the request */
+Tested-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com> # Motorola Edge 50 Pro
