@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797872264;
-	b=JLrHGEuL54LPfOcOlfT/H+DFzGy2MxOD5pN16eWsarqGO0s3FrfWZ6nWrfGbeezK6AyF
-	 BVg6GtOYCwkhSIhUHFKf/jxd1bWNDTMRMM1qjNJD7Xn7IhOxomjdValo51CvAlbIp86Ur
-	 xjbHAgPYO9LzOFRcEEB/R87iSLpwRvSeYbSNHymM0aW54d/mDmmGYvjV9BcPNgWOj6ctu
-	 T0M4d6tG8G0OCr99sAkEh7lK805qQYc0GCHtNGcKomLJcqRki90bYqvm9vl0FxMPREpKu
-	 nKxjeLGU7VXzhw5EPRZcPFNqbWYcV4m0K2b7bwlaF9A54OPifMOyMGNhak80m0pChqA==
+	t=1797872265;
+	b=pub6EkdNyueSqkogR9xyaSkKikw5F/hVLSpR9XQhuTwQg72NSUCXA4Cfg4iIrdHHApBP
+	 pVlfJ3QuCnzx4ECufK41g69INAhItV1Nja6Lk9zEh9eoRTjdyW9DCT8xpj9cOLv46+9jX
+	 b3Dt09eAoGv6v/SAqocqMowk2bawSa5H3/Mr4IyRhsV0+aClBoX52AeUIu/90nzanJ8NR
+	 jXnaKdDmiqeUN9C5mo0WM4TPZmfLIfBdn2LVu2qT7v616kC7Iv4PnrxulHksbBVj6sM/G
+	 JWTcyb3nQy3pZe7/7zITR+W2ML+0F0JnDO3KdqrY99RynLuw0S2oU5p5fsBnxTMwmfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797872264;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797872265;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+ihcRcF5rY8PERCQ1lvMVGuD5PWVdeDYRCIoF6g1x0E=;
-	b=Ytk+l7KIeDsXP15mi68GzIr+8ym0fSh5fZpo0N7aeUAaS/qYO62HOVyTHd6YOadnSz5Y
-	 LXFk+/SV8JCku2sctj9PnW5mJMRQ56En27DSoMTjX+elZN/6Prz1RWBNrkyDk5IOGCkLV
-	 p8ap8U3p0YNoX0zgrva5+8F1WQcsZOCa3y8yHTDctql6QjPs+esLNEJ0DqmPbYMjUit8j
-	 wXgkKci7vY9NwWU0HVXthqjSc2arq25MIwSMNwehd7NZqUxWFhP/qEgePSwB3OVfpoJZn
-	 S2YVPVr/xLfXI+/MVucQQEB6vl1Lb0EkW1KS3d+QT6fDHSPpX+hXKWI0EGSnu8XSnmg==
+	bh=aI0fQmzpWW28x+2EeaCHWJQqrMDxF+kOruWIt1yzHoo=;
+	b=iedgCcN20gACW5CLw7052sfFG/ty5rGuRdXfzygfuh5Z3qNi+BHBnrHzQo2hR9X8g6eW
+	 zURPmyS/syBtEZJg7cnZQ7ON6/m1XmguADiOJM9O4BM2TE39Rpzeor/4rIS3YioMSHP1o
+	 Ts48OUoTCKuEeJxL/8vjnVCinwDjIg9Wqz0MlyfU1lc/584RYi10WFMSZV83TBFCTi1No
+	 75ftd7lvYrb3ZnvfxWxXHEHJ0hQsGGgoLueZv3s+9UbeERbjh6YzvTR6Rl8gjP/EMkIlP
+	 RNGf1bsa8fw2N5YyqfGkn9l8a7pt0w95PKMWrNK/jy+z5HiJORTVwNdVYDte+ao2x0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dB2SJV0a;
-	arc=none smtp.remote-ip=209.85.161.49
-Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TQ2C7BN0;
+	arc=none smtp.remote-ip=209.85.161.54
+Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F1CF606A687
-	for <linux-remoteproc@vger.kernel.org>; Mon, 21 Dec 2026 16:57:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F1CF606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB99C606A33B
+	for <linux-remoteproc@vger.kernel.org>; Mon, 21 Dec 2026 16:57:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB99C606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dB2SJV0a
-Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-721a72788bcso1524394eaf.1
-        for <linux-remoteproc@vger.kernel.org>; Mon, 21 Dec 2026 08:57:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TQ2C7BN0
+Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-716b58a4365so2382815eaf.3
+        for <linux-remoteproc@vger.kernel.org>; Mon, 21 Dec 2026 08:57:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797872261; x=1798477061; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797872264; x=1798477064; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+ihcRcF5rY8PERCQ1lvMVGuD5PWVdeDYRCIoF6g1x0E=;
-        b=dB2SJV0aKky1koYcRCwOS3RD4ckN8pZYf2GXAG80YWhhDV8u4/Ri/Z3/oHxZVr+2Nz
-         pUNOODyYpC3ERTc15xegdnGdzwrTMD5E1hSXcRQcAIrhnns3/1ezdXeDQrtBjC6+r4/P
-         IUyTydITDuO8AhkXffg28zWwozMtN33M27RyhzS3Gnr1zCv5G6T8UHaz8+b0ryku41XG
-         M9IJfEFGflituD5mRD8/IPjLVjLW7DYDUBMzpeqSlFAIuGw1MKTW3giiN3gj0eWdmUbQ
-         CB5mbXWfTX9N/3LKvynjY8LMr6SvGfJj5mW/7RGk0rtydhmhX9PTwRZCJoc+7cm8vbbp
-         vpZA==
+        bh=aI0fQmzpWW28x+2EeaCHWJQqrMDxF+kOruWIt1yzHoo=;
+        b=TQ2C7BN0uCnAGKbVhNaDr5Uf3Uajp3WOsnj0rcmjw4Xu5y8hUPeG8F1DVH5TtDH/Zs
+         ybbKvwcpSz/9/WCX9tvlqP6sTc7tSSpn/3HACKkdyHSQdyJ/t2OnsSog044DqzMcBgV7
+         r35Okt1gq+k/LVu+lMBvvIYuPkdcAYil3AyXRdFsZg8IxhdByTMAuJ05lRfnfO2EM6YS
+         IdN+gJvVirXp6AoJl12wzg3Kv0zWKUeHlHC0e15uFYqMTXYivwgBFLbAkA0ESdRGOF2A
+         jKSah+xcS3Ha9ocYae45D3UaAbJcTY1mFReGViKzJIA1VeO8nrMGLyL+G+qNcZlhXGff
+         xE3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797872261; x=1798477061;
+        d=1e100.net; s=20260707; t=1797872264; x=1798477064;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+ihcRcF5rY8PERCQ1lvMVGuD5PWVdeDYRCIoF6g1x0E=;
-        b=R9ENigOyPxBOeA77QzTvFNKPbIo03CjXlmMbKvYArHHdqzVbFOxQGOWtOeaDdgG+IH
-         yMqSkB2t4GOSouLShzdIShlvJx5UqPr7qKQwqV14sUjJaOsP/ETclJoiz1K/IgXQFKnT
-         eybGFctVCh3bfv/8wOAkuji3b2/aTkX9nBabqGgX7kDP1p0ykD7v+NlVZnX45Ra6GXO0
-         CLorLrnYKA7rqrzhe+66tqCwn5lzDW1USTlsFC/tiXiQNnB2cLh3IVP+pJMKro1mHH+h
-         ToZNjhuYk45kVwvcXt7CQXsUZCod95wUPgxqB5XkxfUvRYrXZeZhNUMRQ+7vRbaCwB5S
-         igdQ==
-X-Forwarded-Encrypted: i=1; AL+hErHDgDRZvT6Hb2RdqKf5X/vpvODH9je+bSclVQr/QRTHfOOA0HWAHSeXP8E7J7XQCT7K9hc5r1GVI1VxRCJs8z+B@vger.kernel.org
-X-Gm-Message-State: AB4q+uEV882Pr4jBA9rBWvxEs86IYPKJCde+/llLbTVkJKLID/ICp2i7
-	IDH8LdNl1fM5MUFG56S6dbrssmGoaEgb23UWi5rnz0OkCLV69AwTJ7n7f3TySCVN
-X-Gm-Gg: AZFdTZdv80SsZHXcOr1K0iidDI2WbXe44Uco0JNMK9EuHqlyjWs82qO1aW/u5WT5KZz
-	ggzhgcmPPwHJqobwbB0QKfzFj8XtGebqa0TMcFJ4QgJF3VfDeKAWf51SvVthUu9zmg+gJWNTiMQ
-	vPYxmQjcxQkHNesBa0V5aaL0iC3hmWrAKLmQ9DakClWt/BjbV7Jp6VHJThlp0tg5khe0cr4G0RG
-	+T0Wt42oTPMbIgYVDUVaqsictY1dyip26ZHYMUZnxJH+DYbCL7RKqJWcOPBIUYqvUC+GwnIyVa4
-	vk8V7vEPc9NwOV8Y16L660xgKomz8O+OoqFf+euD2E3ZXnpOA7QcfdiSLqxOLSA9DjbK0XajG62
-	I1CY1cGpWL+WBTkwp4RM8dfVaI29KhXSq79H6Mg5a+jHeGRZl2qBEk3egTPNsRLKwXjDf2v1Z39
-	m48ionP958YDFGUdljRej0NmqJqkpEN0B6+gCDEBrMagpxNv3WlVoFSXIToAX7NkGwx1dY0V7+B
-	zHZS+2095UeZMP6HyX3BYYPpwTvP5UeTy2OQAW+rcoDJwJFRF/HeSKEjRN2YHtcOsQdDbnVDUcU
-	1g0R3Ip58D2trScmG/yfpXoSXGgxVapCo/DFWpjjnoqW92geRguHmXV7VUB7UnHhXiUKUdWZSn+
-	/iu3iUTpfpwE7
-X-Received: by 2002:a05:6820:1356:b0:721:7aa6:b09b with SMTP id 006d021491bc7-72ee187ed33mr5557397eaf.61.1797872261448;
-        Mon, 21 Dec 2026 08:57:41 -0800 (PST)
+        bh=aI0fQmzpWW28x+2EeaCHWJQqrMDxF+kOruWIt1yzHoo=;
+        b=a2sN8Sjw7PnqUwuow+H+Z9Y0H12tBzXpluMY2AZNo221GvNEpexwpJrQQjXE6QWgas
+         hIIOlYUs1LSi8ONXWaWHOq3j+Zprt0iQh3C/ielfx9Mg2fStXLQEPT4gKOxhRIbp2Nmm
+         5gXsHdM+gyRvXIk3rTDBKyzWptwzU1PcWl6uzBEynBUJMD4v1rnX/gALHRvJfQEprl8/
+         9s7BpfpOkqzFZtb7IvCplq3FTZo6ZJZqP9O2bRAW/qEbUdEOtSFpQtaHVqjxn3Au8qnc
+         Zvx7AEyfP5lND/szCyUls+HjdA1YxGZ2/DlsrP/aQ2NdTWkyNWItTNej1jhEoAzM9kyl
+         Hq2Q==
+X-Forwarded-Encrypted: i=1; AL+hErE6sDmGhdq9581uOIkZq+j5FkEGF7mbnCXJXVB+rayAnX0yTud7yqD0Ci/CT0CZVw38VY/ndZ5oD48c4bIKr2SM@vger.kernel.org
+X-Gm-Message-State: AB4q+uHQfycie1iIxy3DiPAB+MmBC880o8A1ScTNR+zf2E2HERE17o9j
+	6KuN0QrrDWkfh0RMDXnyVdav2yL6J9KacoFHdEO952dzDEufCG/fOAr5QCEfj/DW
+X-Gm-Gg: AZFdTZdma0ZYp+WyMVEt7U0adAcmeIQFVlOMmDnWLCC57Ltpor1HTK9nqQpoDN/ncQ1
+	7Nnetmu9c2P/ca930Gzr+0q+eRgMZpuRnlUGj5qQ0o5nVxhN7DZSUM3XU4MTYmSGvWhPSex56iG
+	BbI0QDZkzbpViRONPvmucQr1kATXvBSBLwKbTa9fnQvVL+1GIr1EUPyCWXgQ5yFpGhixIGaxs0E
+	w3392gwpcLSYx5fSUnOzBOrPMAATXeqj1X0DqzVcJnSgC6DHvEyKC6CpAXhcFjTZVXbt/SHVDXx
+	lFIKuFk65RWp9s3R2Bp6xVpdiRhGHFYkkCL0ogw3f476U41xiJu8Ex3wlloelX7gcFyGCRuRAmf
+	iMmm/ns2cjMb918eznGYf3DVUzYAORcXfhL46MqxMNr+k7xuvp7REKHxQOw9qgOtHP9CaAAzhtM
+	ESrrkQUAX4RQiq3PWiJcO1VPv7nCBDMZyXT79crQkHztUX0oqXlTi2wnFCfuJ/Qz8RlxegB/5Yo
+	sVyu+WhKAvLRA6i1Xt9T3JCavpfSDKyyuLYVbhAhp3LHauk5KvIhWWJl348qNz70Rf8ITJZjPTZ
+	6Dms7UTpKfWgMeuzQLhvVj9h5ks6UoooXtrBQfQCzZvP1e43zERiOWvwYYGEdgG2ab2zJh7yVg=
+	=
+X-Received: by 2002:a05:6820:4b97:b0:731:5798:3bdc with SMTP id 006d021491bc7-73157a77e84mr4337123eaf.49.1797872263477;
+        Mon, 21 Dec 2026 08:57:43 -0800 (PST)
 Received: from hp ([71.12.40.102])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e683e5a62sm5685590eaf.7.2026.12.21.08.57.39
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e683e5a62sm5685590eaf.7.2026.12.21.08.57.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:57:41 -0800 (PST)
+        Mon, 21 Dec 2026 08:57:43 -0800 (PST)
 From: Tim Michals <tcmichals@gmail.com>
 To: Jassi Brar <jassisinghbrar@gmail.com>,
 	Bjorn Andersson <andersson@kernel.org>,
@@ -96,9 +96,9 @@ Cc: Rob Herring <robh@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Tim Michals <tcmichals@gmail.com>
-Subject: [PATCH v4 1/7] dt-bindings: mailbox: Add Allwinner A523 message box
-Date: Mon, 21 Dec 2026 10:56:55 -0600
-Message-ID: <20261221165702.2096171-2-tcmichals@gmail.com>
+Subject: [PATCH v4 2/7] mailbox: sun55i: Add Allwinner A523 message box driver
+Date: Mon, 21 Dec 2026 10:56:56 -0600
+Message-ID: <20261221165702.2096171-3-tcmichals@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221165702.2096171-1-tcmichals@gmail.com>
 References: <20261221165702.2096171-1-tcmichals@gmail.com>
@@ -113,195 +113,869 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Allwinner A523, A527 and T527 (sun55i) message box connects the
-Cortex-A55 host with the HiFi4 DSP, the CPUS power management core and
-the XuanTie E906 RISC-V core. Each processor has its own register bank.
-A sender writes a message into the receiving processor's bank, and a
-channel has an 8-entry FIFO in each direction.
+Add a mailbox controller driver for the sun55i message box. Linux uses
+the Cortex-A55 host bank, which has 12 channels: 0-3 reach the CPUS,
+4-7 the HiFi4 DSP and 8-11 the XuanTie E906.
 
-The host bank has 12 channels, four for each remote processor. The
-binding lists all four banks, since the host writes to and reads the
-FIFO status of the remote banks, and lists the bank interrupts in the
-same order: the host bank read interrupt and the write interrupts of
-the three remote banks, which every A523 has. Each bank has its own bus
-clock and reset, and an unclocked bank drops writes, so all four are
-described.
+A message is sent by writing the remote processor's FIFO for the
+channel. Messages for the host raise the host bank interrupt; the
+handler drains each FIFO under the controller lock, bounded by the FIFO
+depth, clears the pending status, and delivers the messages after
+dropping the lock, so a client may send from its rx callback.
+
+TX done is signalled by the receiver bank's write interrupt, which is
+armed after every send and fires once the FIFO has room. A full FIFO is
+never written: send_data() holds the message and the write interrupt
+handler writes it once a slot is free. A remote bank's write interrupt
+is requested while a channel to that bank is started.
+
+Clocks and shared resets are enabled for all four banks, since the host
+writes into and reads status from remote banks; an unclocked bank drops
+writes; the shared resets are deasserted at probe and never asserted.
+
+Based on the vendor sunxi-msgbox driver by Allwinner Technology Co.,
+Ltd.
 
 Signed-off-by: Tim Michals <tcmichals@gmail.com>
 
 ---
 Changes in v4:
-- Drop allwinner,tx-done-irq: it only chose how the driver detects TX
-  done, on hardware every A523 has (Krzysztof, Sashiko)
-- The description covers only the hardware: the text on how the host
-  side uses the banks and the channels it exposes is removed
+- TX done always uses the receiver bank's write interrupt; the poll
+  mode, last_tx_done() and allwinner,tx-done-irq are removed
+  (Krzysztof, Sashiko)
+- A message for a full FIFO is held and send_data() returns 0; the
+  write interrupt handler writes it, which completes it. Returning
+  -EBUSY left the message queued in the core with no active request,
+  so a blocking send that timed out left its pointer behind (Sashiko)
+- The latched write status is cleared and the interrupt armed in the
+  same locked section as the FIFO write, so a stale status cannot
+  complete a message while the FIFO is full (Sashiko)
+- shutdown() marks the channel under the lock and send_data() refuses
+  it from then on (-ESHUTDOWN), so the write interrupt is never re-armed
+  after shutdown() has started (Sashiko)
+- The shared resets are deasserted one by one: the array helper asserts
+  the earlier ones again if a later one fails
+- Drop <linux/mod_devicetable.h> (Uwe)
 
 Changes in v3:
-- One compatible, allwinner,sun55i-a523-msgbox: the A523, A527 and T527
-  are the same die; the A733 entry is dropped
-- reg, clocks and resets list all four banks in a fixed order, with
-  clock-names and reset-names: every bank has its own bus clock and
-  reset
-- interrupts and interrupt-names are a fixed list (arm, dsp, cpus, rv),
-  all four required: every A523 has the four lines, and
-  allwinner,tx-done-irq only selects how TX done is detected. This
-  answers the v1 question of how an interrupt can be optional; no
-  free-form text (Krzysztof)
-- Remote bank interrupts in the example corrected to SPI 181/174/205
-  (T527 manual, Table 2-15; checked on the board)
-- reg: the DSP and CPUS bank addresses were swapped in v2
-  (0x07120000 is the DSP bank, 0x07094000 the CPUS bank)
-- Add allwinner,tx-done-irq
-- Description rewritten to describe the hardware; "schema" dropped from
-  the subject (Krzysztof)
-- Samuel Holland dropped from the maintainers
+- Enable the bus clocks and resets of all four banks: the host writes
+  into the remote banks, and an unclocked bank drops the writes
+- Interrupt handler: drain the FIFO, then clear the pending bit. The
+  hardware ignores the clear while the FIFO is not empty, so clearing
+  first raised a second interrupt for every message
+- last_tx_done() reports done while the receiver's FIFO has room
+  (count < 8), and send_data() never writes a full FIFO: in timer mode
+  it holds the message and last_tx_done() writes it once a slot is
+  free (the core polls only after a successful send). Sashiko flagged
+  "< FIFO_MAX" on v2 and v2 changed to count == 0; that made every
+  queued kick wait for the 1 ms poll. A kick is a doorbell and the data
+  is in shared memory, so it is done once the FIFO has taken it
+- Optional TX done by the receiver bank's write interrupt
+  (allwinner,tx-done-irq)
+- Request only the host bank interrupt unless tx-done-irq is set; no
+  array sized from the DT (Sashiko)
+- Handler drains under the controller lock, bounded by the FIFO depth
+  (Sashiko), and delivers outside it; shutdown() synchronizes with it
+- Startup and shutdown share one bounded flush
+- The host's write IRQs are disarmed at probe, and again in shutdown()
+  once a running TX-done handler has finished
+- Register access goes through sun55i_msgbox_readl()/_writel() so the
+  KUnit tests can model the hardware
+- Timer mode: send_data() and last_tx_done() check and write the FIFO
+  under the controller lock, so the poll timer writing a held message
+  and a new send cannot overfill it
+- A held message whose blocking send timed out is dropped at the next
+  send instead of being written after it
+- probe() sets the channels up before requesting the interrupt (the
+  handler walks them); devm_mutex_init()
+- probe() requires four clocks and four resets; the interrupts are
+  looked up by name; the TX-done lines are kept per remote bank and
+  named after it (-cpus, -dsp, -rv)
+- The receive handler reads each port's enable and status once
+- Allwinner's copyright line: the register definitions come from the
+  vendor driver
+- The shared reset is deasserted at probe and never asserted, as in
+  sun6i-msgbox: the other banks carry traffic between the other
+  processors
+- sun60i/A733 support dropped from this series
 ---
- .../mailbox/allwinner,sun55i-a523-msgbox.yaml | 136 ++++++++++++++++++
- 1 file changed, 136 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/mailbox/allwinner,sun55i-a523-msgbox.yaml
+ MAINTAINERS                     |   7 +
+ drivers/mailbox/Kconfig         |  12 +
+ drivers/mailbox/Makefile        |   2 +
+ drivers/mailbox/sun55i-msgbox.c | 607 ++++++++++++++++++++++++++++++++
+ drivers/mailbox/sun55i-msgbox.h |  95 +++++
+ 5 files changed, 723 insertions(+)
+ create mode 100644 drivers/mailbox/sun55i-msgbox.c
+ create mode 100644 drivers/mailbox/sun55i-msgbox.h
 
-diff --git a/Documentation/devicetree/bindings/mailbox/allwinner,sun55i-a523-msgbox.yaml b/Documentation/devicetree/bindings/mailbox/allwinner,sun55i-a523-msgbox.yaml
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 006c0f8075d1..433aba71209f 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -990,6 +990,13 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/hwlock/allwinner,sun6i-a31-hwspinlock.yaml
+ F:	drivers/hwspinlock/sun6i_hwspinlock.c
+ 
++ALLWINNER SUN55I MESSAGE BOX DRIVER
++M:	Tim Michals <tcmichals@gmail.com>
++L:	linux-sunxi@lists.linux.dev
++S:	Maintained
++F:	Documentation/devicetree/bindings/mailbox/allwinner,sun55i-a523-msgbox.yaml
++F:	drivers/mailbox/sun55i*
++
+ ALLWINNER THERMAL DRIVER
+ M:	Vasily Khoruzhick <anarsoul@gmail.com>
+ M:	Yangtao Li <tiny.windzz@gmail.com>
+diff --git a/drivers/mailbox/Kconfig b/drivers/mailbox/Kconfig
+index cd51b05b9ff3..552c4e3e1dd5 100644
+--- a/drivers/mailbox/Kconfig
++++ b/drivers/mailbox/Kconfig
+@@ -356,6 +356,18 @@ config SUN6I_MSGBOX
+ 	  various Allwinner SoCs. This mailbox is used for communication
+ 	  between the application CPUs and the power management coprocessor.
+ 
++config SUN55I_MSGBOX
++	tristate "Allwinner A523 Message Box"
++	depends on ARCH_SUNXI || COMPILE_TEST
++	help
++	  Mailbox driver for the message box in Allwinner A523, A527 and T527
++	  (sun55i) SoCs. It provides 12 hardware FIFO channels between the
++	  Cortex-A55 host and the CPUS, HiFi4 DSP and XuanTie E906 RISC-V
++	  processors.
++
++	  To compile this driver as a module, choose M here: the module will
++	  be called sun55i-msgbox.
++
+ config SPRD_MBOX
+ 	tristate "Spreadtrum Mailbox"
+ 	depends on ARCH_SPRD || COMPILE_TEST
+diff --git a/drivers/mailbox/Makefile b/drivers/mailbox/Makefile
+index e6c69e331003..abef0f5e65c4 100644
+--- a/drivers/mailbox/Makefile
++++ b/drivers/mailbox/Makefile
+@@ -74,6 +74,8 @@ obj-$(CONFIG_ZYNQMP_IPI_MBOX)	+= zynqmp-ipi-mailbox.o
+ 
+ obj-$(CONFIG_SUN6I_MSGBOX)	+= sun6i-msgbox.o
+ 
++obj-$(CONFIG_SUN55I_MSGBOX)	+= sun55i-msgbox.o
++
+ obj-$(CONFIG_SPRD_MBOX)		+= sprd-mailbox.o
+ 
+ obj-$(CONFIG_QCOM_CPUCP_MBOX)	+= qcom-cpucp-mbox.o
+diff --git a/drivers/mailbox/sun55i-msgbox.c b/drivers/mailbox/sun55i-msgbox.c
 new file mode 100644
-index 000000000000..f661f701394f
+index 000000000000..6aaccc865f1b
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/mailbox/allwinner,sun55i-a523-msgbox.yaml
-@@ -0,0 +1,136 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/mailbox/allwinner,sun55i-a523-msgbox.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
++++ b/drivers/mailbox/sun55i-msgbox.c
+@@ -0,0 +1,607 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Allwinner sun55i (A523) Message Box driver
++ *
++ * Copyright (C) 2020-2023 Allwinner Technology Co., Ltd.
++ * Copyright (C) 2026 Tim Michals <tcmichals@gmail.com>
++ * Based on vendor sunxi-msgbox driver by Allwinner Technology Co., Ltd.
++ */
 +
-+title: Allwinner A523 Message Box
++#include <kunit/static_stub.h>
++#include <kunit/visibility.h>
++#include <linux/bitops.h>
++#include <linux/clk.h>
++#include <linux/device.h>
++#include <linux/err.h>
++#include <linux/interrupt.h>
++#include <linux/io.h>
++#include <linux/limits.h>
++#include <linux/lockdep.h>
++#include <linux/mailbox_controller.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/platform_device.h>
++#include <linux/reset.h>
++#include <linux/spinlock.h>
++#include <linux/string.h>
 +
-+maintainers:
-+  - Tim Michals <tcmichals@gmail.com>
++#include "sun55i-msgbox.h"
 +
-+description:
-+  The message box on the Allwinner A523, A527 and T527 (sun55i) SoCs links
-+  four processors - the Cortex-A55 cluster, the HiFi4 DSP, the CPUS power
-+  management core and the XuanTie E906 RISC-V core. Each processor has its
-+  own register bank holding 8-entry receive FIFOs, four for each of the
-+  other three processors, and a sender writes into the receiver's bank.
-+  Each bank has its own bus clock and reset, and writes to a bank whose
-+  clock is off are lost. A bank's read interrupt goes to the processor that
-+  owns it; its write interrupt, raised while the FIFO has room, goes to the
-+  sender on a separate line.
++/*
++ * Hardware routing table for the Cortex-A55 host (bank SUN55I_PROC_ARM). The
++ * name is the remote bank's entry in "interrupt-names".
++ *   local_n = 0 -> CPUS (remote_n = 0) -> channels 0..3
++ *   local_n = 1 -> DSP  (remote_n = 0) -> channels 4..7
++ *   local_n = 2 -> RV   (remote_n = 2) -> channels 8..11
++ */
++static const struct sun55i_route sun55i_msgbox_routes[SUN55I_NUM_ROUTES] = {
++	[0] = { .remote_id = SUN55I_PROC_CPUS, .remote_n = 0, .name = "cpus" },
++	[1] = { .remote_id = SUN55I_PROC_DSP,  .remote_n = 0, .name = "dsp" },
++	[2] = { .remote_id = SUN55I_PROC_RV,   .remote_n = 2, .name = "rv" },
++};
 +
-+properties:
-+  compatible:
-+    const: allwinner,sun55i-a523-msgbox
++static inline struct sun55i_msgbox *to_sun55i_msgbox(struct mbox_chan *chan)
++{
++	return chan->con_priv;
++}
 +
-+  reg:
-+    items:
-+      - description: Cortex-A55 host bank
-+      - description: HiFi4 DSP bank
-+      - description: CPUS bank
-+      - description: XuanTie RISC-V bank
++/* All register access goes through these, so KUnit can model the hardware */
++VISIBLE_IF_KUNIT
++u32 sun55i_msgbox_readl(void __iomem *addr)
++{
++	KUNIT_STATIC_STUB_REDIRECT(sun55i_msgbox_readl, addr);
++	return readl(addr);
++}
++EXPORT_SYMBOL_IF_KUNIT(sun55i_msgbox_readl);
 +
-+  reg-names:
-+    items:
-+      - const: arm
-+      - const: dsp
-+      - const: cpus
-+      - const: rv
++VISIBLE_IF_KUNIT
++void sun55i_msgbox_writel(u32 val, void __iomem *addr)
++{
++	KUNIT_STATIC_STUB_REDIRECT(sun55i_msgbox_writel, val, addr);
++	writel(val, addr);
++}
++EXPORT_SYMBOL_IF_KUNIT(sun55i_msgbox_writel);
 +
-+  clocks:
-+    items:
-+      - description: Cortex-A55 host bank bus clock
-+      - description: HiFi4 DSP bank bus clock
-+      - description: CPUS bank bus clock
-+      - description: XuanTie RISC-V bank bus clock
++/* @chan_idx comes from the core, which only passes its own channels */
++VISIBLE_IF_KUNIT
++void sun55i_msgbox_chan_to_route(int chan_idx, int *local_n, int *p,
++				 int *remote_id, int *remote_n)
++{
++	*local_n = chan_idx / SUN55I_CHANS_PER_PROC;
++	*p = chan_idx % SUN55I_CHANS_PER_PROC;
++	*remote_id = sun55i_msgbox_routes[*local_n].remote_id;
++	*remote_n = sun55i_msgbox_routes[*local_n].remote_n;
++}
++EXPORT_SYMBOL_IF_KUNIT(sun55i_msgbox_chan_to_route);
 +
-+  clock-names:
-+    items:
-+      - const: arm
-+      - const: dsp
-+      - const: cpus
-+      - const: rv
++/*
++ * Read what is queued for the host on one channel (at most FIFO_MAX, so a
++ * runaway remote cannot lock up the CPU) into @msgs, then clear its pending
++ * bit.
++ * Returns the number of messages read.
++ */
++static int sun55i_msgbox_rx_drain(struct sun55i_msgbox *mbox, int local_n,
++				  int p, u32 *msgs)
++{
++	void __iomem *base = mbox->regs[SUN55I_PROC_ARM];
++	int count = 0;
 +
-+  resets:
-+    items:
-+      - description: Cortex-A55 host bank reset
-+      - description: HiFi4 DSP bank reset
-+      - description: CPUS bank reset
-+      - description: XuanTie RISC-V bank reset
++	lockdep_assert_held(&mbox->lock);
 +
-+  reset-names:
-+    items:
-+      - const: arm
-+      - const: dsp
-+      - const: cpus
-+      - const: rv
++	while (count < SUN55I_FIFO_MAX &&
++	       (sun55i_msgbox_readl(base +
++				    SUN55I_MSGBOX_MSG_STATUS(local_n, p)) &
++		SUN55I_MSGBOX_MSG_NUM_MASK))
++		msgs[count++] = sun55i_msgbox_readl(base + SUN55I_MSGBOX_MSG_FIFO(local_n, p));
 +
-+  interrupts:
-+    items:
-+      - description: Cortex-A55 bank read interrupt, messages for the host
-+      - description: HiFi4 DSP bank write interrupt for the host
-+      - description: CPUS bank write interrupt for the host
-+      - description: XuanTie RISC-V bank write interrupt for the host
++	/*
++	 * The pending bit follows "FIFO not empty": the hardware ignores the
++	 * clear while a message is still waiting. Clearing it before the drain
++	 * left it set and raised a second interrupt for every message. A
++	 * message that arrives after this clear sets it again.
++	 */
++	sun55i_msgbox_writel(SUN55I_MSGBOX_RD_IRQ_PEND_BIT(p),
++			     base + SUN55I_MSGBOX_READ_IRQ_STATUS(local_n));
 +
-+  interrupt-names:
-+    items:
-+      - const: arm
-+      - const: dsp
-+      - const: cpus
-+      - const: rv
++	return count;
++}
 +
-+  '#mbox-cells':
-+    const: 1
-+    description:
-+      Host channel number. Channels 0-3 reach the CPUS, 4-7 the DSP and
-+      8-11 the RISC-V core.
++VISIBLE_IF_KUNIT
++irqreturn_t sun55i_msgbox_irq(int irq, void *dev_id)
++{
++	struct sun55i_msgbox *mbox = dev_id;
++	void __iomem *base = mbox->regs[SUN55I_PROC_ARM];
++	u32 msgs[SUN55I_CHANS_PER_PROC][SUN55I_FIFO_MAX];
++	int count[SUN55I_CHANS_PER_PROC];
++	irqreturn_t ret = IRQ_NONE;
++	int local_n, p, i;
 +
-+required:
-+  - compatible
-+  - reg
-+  - reg-names
-+  - clocks
-+  - clock-names
-+  - resets
-+  - reset-names
-+  - interrupts
-+  - interrupt-names
-+  - '#mbox-cells'
++	for (local_n = 0; local_n < SUN55I_NUM_ROUTES; local_n++) {
++		struct mbox_chan *chans =
++			&mbox->controller.chans[local_n * SUN55I_CHANS_PER_PROC];
++		unsigned long flags;
++		u32 pending;
 +
-+additionalProperties: false
++		spin_lock_irqsave(&mbox->lock, flags);
++		pending = sun55i_msgbox_readl(base + SUN55I_MSGBOX_READ_IRQ_ENABLE(local_n)) &
++			  sun55i_msgbox_readl(base + SUN55I_MSGBOX_READ_IRQ_STATUS(local_n));
++		for (p = 0; p < SUN55I_CHANS_PER_PROC; p++)
++			count[p] = pending & SUN55I_MSGBOX_RD_IRQ_PEND_BIT(p) ?
++				   sun55i_msgbox_rx_drain(mbox, local_n, p, msgs[p]) : -1;
++		spin_unlock_irqrestore(&mbox->lock, flags);
 +
-+examples:
-+  - |
-+    #include <dt-bindings/clock/sun55i-a523-ccu.h>
-+    #include <dt-bindings/clock/sun55i-a523-mcu-ccu.h>
-+    #include <dt-bindings/clock/sun55i-a523-r-ccu.h>
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    #include <dt-bindings/reset/sun55i-a523-ccu.h>
-+    #include <dt-bindings/reset/sun55i-a523-mcu-ccu.h>
-+    #include <dt-bindings/reset/sun55i-a523-r-ccu.h>
++		/*
++		 * Outside the lock: a client may send from its rx callback,
++		 * and send_data() takes the lock. shutdown() waits for this
++		 * handler before the channel goes away.
++		 */
++		for (p = 0; p < SUN55I_CHANS_PER_PROC; p++) {
++			if (count[p] < 0)
++				continue;
++			for (i = 0; i < count[p]; i++)
++				mbox_chan_received_data(&chans[p], &msgs[p][i]);
++			ret = IRQ_HANDLED;
++		}
++	}
 +
-+    mailbox@3003000 {
-+        compatible = "allwinner,sun55i-a523-msgbox";
-+        reg = <0x03003000 0x1000>,
-+              <0x07120000 0x1000>,
-+              <0x07094000 0x1000>,
-+              <0x07136000 0x1000>;
-+        reg-names = "arm", "dsp", "cpus", "rv";
-+        clocks = <&ccu CLK_BUS_MSGBOX>,
-+                 <&mcu_ccu CLK_BUS_MCU_DSP_MSGBOX>,
-+                 <&r_ccu CLK_BUS_R_MSGBOX>,
-+                 <&mcu_ccu CLK_BUS_MCU_RISCV_MSGBOX>;
-+        clock-names = "arm", "dsp", "cpus", "rv";
-+        resets = <&ccu RST_BUS_MSGBOX>,
-+                 <&mcu_ccu RST_BUS_MCU_DSP_MSGBOX>,
-+                 <&r_ccu RST_BUS_R_MSGBOX>,
-+                 <&mcu_ccu RST_BUS_MCU_RISCV_MSGBOX>;
-+        reset-names = "arm", "dsp", "cpus", "rv";
-+        interrupts = <GIC_SPI 0 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 181 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 174 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 205 IRQ_TYPE_LEVEL_HIGH>;
-+        interrupt-names = "arm", "dsp", "cpus", "rv";
-+        #mbox-cells = <1>;
-+    };
++	return ret;
++}
++EXPORT_SYMBOL_IF_KUNIT(sun55i_msgbox_irq);
++
++static u32 sun55i_msgbox_tx_count(struct sun55i_msgbox *mbox, int remote_id,
++				  int remote_n, int p)
++{
++	return sun55i_msgbox_readl(mbox->regs[remote_id] +
++				   SUN55I_MSGBOX_MSG_STATUS(remote_n, p)) &
++	       SUN55I_MSGBOX_MSG_NUM_MASK;
++}
++
++/*
++ * The write IRQ of a channel lives in the receiver's bank and is raised while
++ * at least one FIFO slot is free (level). It is enabled after every send: it
++ * fires at once if the FIFO still has room, or when the receiver reads a
++ * message, and the handler disables it again.
++ *
++ * The status bit is latched: it stays set after the FIFO fills up again until
++ * it is cleared, and the clear only takes while no slot is free. Clear it
++ * before enabling, so a stale bit does not fire at once; if a slot has been
++ * freed meanwhile the clear is ignored and the IRQ fires, as it should.
++ */
++static void __sun55i_msgbox_tx_irq_enable(struct sun55i_msgbox *mbox,
++					  int remote_id, int remote_n, int p,
++					  bool enable)
++{
++	void __iomem *base = mbox->regs[remote_id];
++	void __iomem *reg = base + SUN55I_MSGBOX_WRITE_IRQ_ENABLE(remote_n);
++	u32 val;
++
++	lockdep_assert_held(&mbox->lock);
++
++	val = sun55i_msgbox_readl(reg);
++	if (enable) {
++		sun55i_msgbox_writel(SUN55I_MSGBOX_WR_IRQ_PEND_BIT(p),
++				     base + SUN55I_MSGBOX_WRITE_IRQ_STATUS(remote_n));
++		val |= SUN55I_MSGBOX_WR_IRQ_EN_BIT(p);
++	} else {
++		val &= ~SUN55I_MSGBOX_WR_IRQ_EN_BIT(p);
++	}
++	sun55i_msgbox_writel(val, reg);
++}
++
++VISIBLE_IF_KUNIT
++irqreturn_t sun55i_msgbox_tx_irq(int irq, void *dev_id)
++{
++	struct sun55i_tx_irq *tx = dev_id;
++	struct sun55i_msgbox *mbox = tx->mbox;
++	const struct sun55i_route *route = &sun55i_msgbox_routes[tx->local_n];
++	void __iomem *base = mbox->regs[route->remote_id];
++	struct mbox_chan *chans =
++		&mbox->controller.chans[tx->local_n * SUN55I_CHANS_PER_PROC];
++	unsigned long flags, done = 0;
++	u32 en, pend;
++	int p;
++
++	spin_lock_irqsave(&mbox->lock, flags);
++
++	en = sun55i_msgbox_readl(base + SUN55I_MSGBOX_WRITE_IRQ_ENABLE(route->remote_n));
++	pend = sun55i_msgbox_readl(base + SUN55I_MSGBOX_WRITE_IRQ_STATUS(route->remote_n));
++
++	for (p = 0; p < SUN55I_CHANS_PER_PROC; p++) {
++		int n = tx->local_n * SUN55I_CHANS_PER_PROC + p;
++
++		if (!(en & pend & SUN55I_MSGBOX_WR_IRQ_PEND_BIT(p)))
++			continue;
++
++		/*
++		 * A message held because the FIFO was full goes in now, which
++		 * completes it. The FIFO may be full again; send_data() holds
++		 * the next message if so.
++		 */
++		if (test_and_clear_bit(n, &mbox->tx_held))
++			sun55i_msgbox_writel(mbox->tx_held_msg[n],
++					     base + SUN55I_MSGBOX_MSG_FIFO(route->remote_n, p));
++
++		/* Level: mask it before acking */
++		en &= ~SUN55I_MSGBOX_WR_IRQ_EN_BIT(p);
++		sun55i_msgbox_writel(en, base + SUN55I_MSGBOX_WRITE_IRQ_ENABLE(route->remote_n));
++		sun55i_msgbox_writel(SUN55I_MSGBOX_WR_IRQ_PEND_BIT(p),
++				     base + SUN55I_MSGBOX_WRITE_IRQ_STATUS(route->remote_n));
++		__set_bit(p, &done);
++	}
++
++	spin_unlock_irqrestore(&mbox->lock, flags);
++
++	/*
++	 * Outside the lock: txdone submits the next message (send_data).
++	 *
++	 * The core does not tell the driver when a blocking send times out,
++	 * so a message held for a full FIFO may still be written after its
++	 * sender got -ETIME, and this txdone may then complete whichever
++	 * request is active. Clients that do not block (tx_block = false),
++	 * such as a remoteproc kick, are not affected: a kick is a doorbell
++	 * and the data is in shared memory.
++	 */
++	for_each_set_bit(p, &done, SUN55I_CHANS_PER_PROC)
++		mbox_chan_txdone(&chans[p], 0);
++
++	return done ? IRQ_HANDLED : IRQ_NONE;
++}
++EXPORT_SYMBOL_IF_KUNIT(sun55i_msgbox_tx_irq);
++
++/*
++ * A route's TX-done line is requested while at least one channel on it is
++ * started, so lines of banks nobody talks to stay free.
++ */
++static int sun55i_msgbox_tx_irq_get(struct sun55i_msgbox *mbox, int local_n)
++{
++	struct sun55i_tx_irq *tx = &mbox->tx_irqs[local_n];
++	int ret = 0;
++
++	mutex_lock(&mbox->tx_irq_lock);
++	if (!tx->users) {
++		ret = request_irq(tx->irq, sun55i_msgbox_tx_irq, 0,
++				  tx->name, tx);
++		if (ret)
++			dev_err(mbox->controller.dev,
++				"failed to request %s: %d\n", tx->name, ret);
++	}
++	if (!ret)
++		tx->users++;
++	mutex_unlock(&mbox->tx_irq_lock);
++
++	return ret;
++}
++
++static void sun55i_msgbox_tx_irq_put(struct sun55i_msgbox *mbox, int local_n)
++{
++	struct sun55i_tx_irq *tx = &mbox->tx_irqs[local_n];
++
++	mutex_lock(&mbox->tx_irq_lock);
++	if (!--tx->users) {
++		free_irq(tx->irq, tx);
++	} else {
++		/* The line stays in use: let a running handler finish */
++		synchronize_irq(tx->irq);
++	}
++	mutex_unlock(&mbox->tx_irq_lock);
++}
++
++static int sun55i_msgbox_send_data(struct mbox_chan *chan, void *data)
++{
++	struct sun55i_msgbox *mbox = to_sun55i_msgbox(chan);
++	int n = chan - mbox->controller.chans;
++	int local_n, p, remote_id, remote_n;
++	unsigned long flags;
++	u32 msg = 0;
++	bool full;
++
++	if (data)
++		memcpy(&msg, data, sizeof(msg));
++
++	sun55i_msgbox_chan_to_route(n, &local_n, &p, &remote_id, &remote_n);
++
++	spin_lock_irqsave(&mbox->lock, flags);
++
++	if (test_bit(n, &mbox->shutting_down)) {
++		spin_unlock_irqrestore(&mbox->lock, flags);
++		return -ESHUTDOWN;
++	}
++
++	/*
++	 * The core calls send_data() only with no request active, so a message
++	 * still held here is one it gave up on (a blocking send timed out):
++	 * drop it rather than send it after this newer one.
++	 */
++	__clear_bit(n, &mbox->tx_held);
++
++	/*
++	 * Writing a full FIFO corrupts its count, so never do it. If full,
++	 * hold the message and arm the write IRQ to send it once a slot frees.
++	 * Returning 0 ensures the mailbox core tracks active_req and does not
++	 * leave dangling pointers in msg_data.
++	 */
++	full = sun55i_msgbox_tx_count(mbox, remote_id, remote_n, p) >= SUN55I_FIFO_MAX;
++	if (!full) {
++		sun55i_msgbox_writel(msg, mbox->regs[remote_id] +
++				     SUN55I_MSGBOX_MSG_FIFO(remote_n, p));
++	} else {
++		mbox->tx_held_msg[n] = msg;
++		__set_bit(n, &mbox->tx_held);
++	}
++
++	/*
++	 * Clear latched status and arm the write IRQ in the same lock section
++	 * as the FIFO write, preventing a race with tx_irq on another CPU.
++	 */
++	__sun55i_msgbox_tx_irq_enable(mbox, remote_id, remote_n, p, true);
++
++	spin_unlock_irqrestore(&mbox->lock, flags);
++
++	return 0;
++}
++
++static int sun55i_msgbox_startup(struct mbox_chan *chan)
++{
++	struct sun55i_msgbox *mbox = to_sun55i_msgbox(chan);
++	void __iomem *base = mbox->regs[SUN55I_PROC_ARM];
++	int n = chan - mbox->controller.chans;
++	int local_n, p, remote_id, remote_n;
++	u32 stale[SUN55I_FIFO_MAX];
++	unsigned long flags;
++	u32 val;
++	int ret;
++
++	sun55i_msgbox_chan_to_route(n, &local_n, &p, &remote_id, &remote_n);
++
++	/*
++	 * Get the TX-done line before the receive IRQ is enabled: on failure
++	 * the core clears chan->cl, which a receive handler must not be using.
++	 */
++	sun55i_msgbox_writel(SUN55I_MSGBOX_WR_IRQ_THR_ONE_FREE, mbox->regs[remote_id] +
++			     SUN55I_MSGBOX_WRITE_IRQ_THRESHOLD(remote_n, p));
++
++	ret = sun55i_msgbox_tx_irq_get(mbox, local_n);
++	if (ret)
++		return ret;
++	set_bit(n, &mbox->tx_irq_held);
++
++	/* Drop stale receive data, then enable the receive IRQ */
++	spin_lock_irqsave(&mbox->lock, flags);
++	clear_bit(n, &mbox->shutting_down);
++	sun55i_msgbox_rx_drain(mbox, local_n, p, stale);
++	val = sun55i_msgbox_readl(base +
++				  SUN55I_MSGBOX_READ_IRQ_ENABLE(local_n));
++	val |= SUN55I_MSGBOX_RD_IRQ_EN_BIT(p);
++	sun55i_msgbox_writel(val,
++			     base + SUN55I_MSGBOX_READ_IRQ_ENABLE(local_n));
++	spin_unlock_irqrestore(&mbox->lock, flags);
++
++	return 0;
++}
++
++static void sun55i_msgbox_shutdown(struct mbox_chan *chan)
++{
++	struct sun55i_msgbox *mbox = to_sun55i_msgbox(chan);
++	void __iomem *base = mbox->regs[SUN55I_PROC_ARM];
++	int n = chan - mbox->controller.chans;
++	int local_n, p, remote_id, remote_n;
++	u32 stale[SUN55I_FIFO_MAX];
++	unsigned long flags;
++	u32 val;
++
++	sun55i_msgbox_chan_to_route(n, &local_n, &p, &remote_id, &remote_n);
++
++	/*
++	 * Mark channel shutting down under lock so concurrent send_data()
++	 * cannot re-arm the write IRQ. Drop held messages and disable both
++	 * read and write IRQs.
++	 */
++	spin_lock_irqsave(&mbox->lock, flags);
++	set_bit(n, &mbox->shutting_down);
++	val = sun55i_msgbox_readl(base +
++				  SUN55I_MSGBOX_READ_IRQ_ENABLE(local_n));
++	val &= ~SUN55I_MSGBOX_RD_IRQ_EN_BIT(p);
++	sun55i_msgbox_writel(val,
++			     base + SUN55I_MSGBOX_READ_IRQ_ENABLE(local_n));
++	__clear_bit(n, &mbox->tx_held);
++	__sun55i_msgbox_tx_irq_enable(mbox, remote_id, remote_n, p, false);
++	spin_unlock_irqrestore(&mbox->lock, flags);
++
++	/* The handler delivers outside the lock: let it finish */
++	synchronize_irq(mbox->irq);
++
++	/* Release the line only if this channel's startup() got it */
++	if (test_and_clear_bit(n, &mbox->tx_irq_held))
++		sun55i_msgbox_tx_irq_put(mbox, local_n);
++
++	/* Drop what arrived meanwhile */
++	spin_lock_irqsave(&mbox->lock, flags);
++	sun55i_msgbox_rx_drain(mbox, local_n, p, stale);
++	spin_unlock_irqrestore(&mbox->lock, flags);
++}
++
++static bool sun55i_msgbox_peek_data(struct mbox_chan *chan)
++{
++	struct sun55i_msgbox *mbox = to_sun55i_msgbox(chan);
++	int n = chan - mbox->controller.chans;
++	int local_n, p, remote_id, remote_n;
++
++	sun55i_msgbox_chan_to_route(n, &local_n, &p, &remote_id, &remote_n);
++
++	return sun55i_msgbox_readl(mbox->regs[SUN55I_PROC_ARM] +
++				   SUN55I_MSGBOX_MSG_STATUS(local_n, p)) &
++	       SUN55I_MSGBOX_MSG_NUM_MASK;
++}
++
++VISIBLE_IF_KUNIT
++const struct mbox_chan_ops sun55i_msgbox_chan_ops = {
++	.send_data    = sun55i_msgbox_send_data,
++	.startup      = sun55i_msgbox_startup,
++	.shutdown     = sun55i_msgbox_shutdown,
++	.peek_data    = sun55i_msgbox_peek_data,
++};
++EXPORT_SYMBOL_IF_KUNIT(sun55i_msgbox_chan_ops);
++
++static int sun55i_msgbox_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct clk_bulk_data *clks;
++	struct reset_control *rst;
++	struct mbox_chan *chans;
++	struct sun55i_msgbox *mbox;
++	int i, ret, irq, local_n;
++
++	mbox = devm_kzalloc(dev, sizeof(*mbox), GFP_KERNEL);
++	if (!mbox)
++		return -ENOMEM;
++
++	spin_lock_init(&mbox->lock);
++	ret = devm_mutex_init(dev, &mbox->tx_irq_lock);
++	if (ret)
++		return ret;
++
++	chans = devm_kcalloc(dev, SUN55I_NUM_CHANS, sizeof(*chans), GFP_KERNEL);
++	if (!chans)
++		return -ENOMEM;
++
++	for (i = 0; i < SUN55I_NUM_CHANS; i++)
++		chans[i].con_priv = mbox;
++
++	/* The interrupt handler walks the channels: set them up before it */
++	mbox->controller.dev = dev;
++	mbox->controller.ops = &sun55i_msgbox_chan_ops;
++	mbox->controller.chans = chans;
++	mbox->controller.num_chans = SUN55I_NUM_CHANS;
++
++	for (i = 0; i < SUN55I_MAX_PROCESSORS; i++) {
++		mbox->regs[i] = devm_platform_ioremap_resource(pdev, i);
++		if (IS_ERR(mbox->regs[i]))
++			return dev_err_probe(dev, PTR_ERR(mbox->regs[i]),
++					     "failed to map resource %d\n", i);
++	}
++
++	/*
++	 * Every bank has its own bus clock and reset. The host writes messages
++	 * into the remote banks and reads their FIFO status, so all of them
++	 * must be clocked and out of reset; an unclocked bank drops writes and
++	 * reads back as zero. A DT missing one would fail silently, so check.
++	 */
++	ret = devm_clk_bulk_get_all_enabled(dev, &clks);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "failed to enable clocks\n");
++	if (ret != SUN55I_MAX_PROCESSORS)
++		return dev_err_probe(dev, -EINVAL, "need %d clocks, found %d\n",
++				     SUN55I_MAX_PROCESSORS, ret);
++
++	ret = reset_control_get_count(dev);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "failed to count resets\n");
++	if (ret != SUN55I_MAX_PROCESSORS)
++		return dev_err_probe(dev, -EINVAL, "need %d resets, found %d\n",
++				     SUN55I_MAX_PROCESSORS, ret);
++
++	/*
++	 * The DSP, CPUS and RISC-V banks also carry traffic between the other
++	 * processors, which may already be running. Asserting the reset would
++	 * wipe their FIFOs, so deassert each one individually (avoiding
++	 * reset_control_array_deassert()'s rollback asserts on failure) and
++	 * never assert them, on unbind or on a probe failure, as in
++	 * sun6i-msgbox.
++	 */
++	for (i = 0; i < SUN55I_MAX_PROCESSORS; i++) {
++		rst = devm_reset_control_get_shared_by_index(dev, i);
++		if (IS_ERR(rst))
++			return dev_err_probe(dev, PTR_ERR(rst),
++					     "failed to get reset %d\n", i);
++
++		ret = reset_control_deassert(rst);
++		if (ret)
++			return dev_err_probe(dev, ret,
++					     "failed to deassert reset %d\n", i);
++	}
++
++	/*
++	 * Disable all read IRQs and clear status, and disarm the host's write
++	 * IRQs in the remote banks, which an earlier kernel or bind may have
++	 * left on.
++	 */
++	for (local_n = 0; local_n < SUN55I_NUM_ROUTES; local_n++) {
++		const struct sun55i_route *route =
++			&sun55i_msgbox_routes[local_n];
++		void __iomem *base = mbox->regs[SUN55I_PROC_ARM];
++		void __iomem *wr_en =
++			mbox->regs[route->remote_id] +
++			SUN55I_MSGBOX_WRITE_IRQ_ENABLE(route->remote_n);
++		u32 val = sun55i_msgbox_readl(wr_en);
++		int p;
++
++		sun55i_msgbox_writel(0, base + SUN55I_MSGBOX_READ_IRQ_ENABLE(local_n));
++		sun55i_msgbox_writel(U32_MAX, base + SUN55I_MSGBOX_READ_IRQ_STATUS(local_n));
++
++		for (p = 0; p < SUN55I_CHANS_PER_PROC; p++)
++			val &= ~SUN55I_MSGBOX_WR_IRQ_EN_BIT(p);
++		sun55i_msgbox_writel(val, wr_en);
++	}
++
++	/* The ARM bank interrupt signals messages received by this processor */
++	irq = platform_get_irq_byname(pdev, "arm");
++	if (irq < 0)
++		return irq;
++
++	ret = devm_request_irq(dev, irq, sun55i_msgbox_irq, 0,
++			       dev_name(dev), mbox);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to request irq\n");
++	mbox->irq = irq;
++
++	/*
++	 * The write IRQ of a channel is raised in the receiver's bank, on that
++	 * bank's own line to this processor. Look the lines up now so a bad DT
++	 * fails the probe; each is requested only while a channel on its route
++	 * is started.
++	 */
++	for (local_n = 0; local_n < SUN55I_NUM_ROUTES; local_n++) {
++		const struct sun55i_route *route =
++			&sun55i_msgbox_routes[local_n];
++		struct sun55i_tx_irq *tx = &mbox->tx_irqs[local_n];
++
++		tx->mbox = mbox;
++		tx->local_n = local_n;
++		tx->irq = platform_get_irq_byname(pdev, route->name);
++		if (tx->irq < 0)
++			return tx->irq;
++
++		tx->name = devm_kasprintf(dev, GFP_KERNEL, "%s-%s",
++					  dev_name(dev), route->name);
++		if (!tx->name)
++			return -ENOMEM;
++	}
++
++	mbox->controller.txdone_irq = true;
++
++	ret = devm_mbox_controller_register(dev, &mbox->controller);
++	if (ret)
++		return dev_err_probe(dev, ret,
++				     "failed to register controller\n");
++
++	return 0;
++}
++
++static const struct of_device_id sun55i_msgbox_of_match[] = {
++	{ .compatible = "allwinner,sun55i-a523-msgbox" },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, sun55i_msgbox_of_match);
++
++static struct platform_driver sun55i_msgbox_driver = {
++	.driver = {
++		.name = "sun55i-msgbox",
++		.of_match_table = sun55i_msgbox_of_match,
++	},
++	.probe = sun55i_msgbox_probe,
++};
++module_platform_driver(sun55i_msgbox_driver);
++
++MODULE_AUTHOR("Tim Michals <tcmichals@gmail.com>");
++MODULE_DESCRIPTION("Allwinner sun55i Message Box driver");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/mailbox/sun55i-msgbox.h b/drivers/mailbox/sun55i-msgbox.h
+new file mode 100644
+index 000000000000..6645d8d9722a
+--- /dev/null
++++ b/drivers/mailbox/sun55i-msgbox.h
+@@ -0,0 +1,95 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef _SUN55I_MSGBOX_H_
++#define _SUN55I_MSGBOX_H_
++
++#include <linux/bits.h>
++#include <linux/interrupt.h>
++#include <linux/mailbox_controller.h>
++#include <linux/mutex.h>
++#include <linux/spinlock.h>
++#include <linux/types.h>
++
++/* Banks, in "reg" order */
++#define SUN55I_PROC_ARM			0
++#define SUN55I_PROC_DSP			1
++#define SUN55I_PROC_CPUS		2
++#define SUN55I_PROC_RV			3
++
++#define SUN55I_MAX_PROCESSORS		4
++#define SUN55I_CHANS_PER_PROC		4
++#define SUN55I_NUM_ROUTES		(SUN55I_MAX_PROCESSORS - 1)
++#define SUN55I_NUM_CHANS		(SUN55I_NUM_ROUTES * SUN55I_CHANS_PER_PROC)
++#define SUN55I_FIFO_MAX			8
++
++#define SUN55I_MSGBOX_OFFSET(n)			(0x100 * (n))
++#define SUN55I_MSGBOX_READ_IRQ_ENABLE(n)	(0x020 + SUN55I_MSGBOX_OFFSET(n))
++#define SUN55I_MSGBOX_READ_IRQ_STATUS(n)	(0x024 + SUN55I_MSGBOX_OFFSET(n))
++#define SUN55I_MSGBOX_WRITE_IRQ_ENABLE(n)	(0x030 + SUN55I_MSGBOX_OFFSET(n))
++#define SUN55I_MSGBOX_WRITE_IRQ_STATUS(n)	(0x034 + SUN55I_MSGBOX_OFFSET(n))
++#define SUN55I_MSGBOX_MSG_STATUS(n, p)		(0x060 + SUN55I_MSGBOX_OFFSET(n) + 0x4 * (p))
++#define SUN55I_MSGBOX_MSG_FIFO(n, p)		(0x070 + SUN55I_MSGBOX_OFFSET(n) + 0x4 * (p))
++#define SUN55I_MSGBOX_WRITE_IRQ_THRESHOLD(n, p)	(0x080 + SUN55I_MSGBOX_OFFSET(n) + 0x4 * (p))
++
++#define SUN55I_MSGBOX_RD_IRQ_EN_BIT(p)		BIT_U32((p) * 2)
++#define SUN55I_MSGBOX_RD_IRQ_PEND_BIT(p)	BIT_U32((p) * 2)
++#define SUN55I_MSGBOX_WR_IRQ_EN_BIT(p)		BIT_U32((p) * 2 + 1)
++#define SUN55I_MSGBOX_WR_IRQ_PEND_BIT(p)	BIT_U32((p) * 2 + 1)
++/* Write IRQ threshold field value 0: raised while at least one slot is free */
++#define SUN55I_MSGBOX_WR_IRQ_THR_ONE_FREE	0
++#define SUN55I_MSGBOX_MSG_NUM_MASK		GENMASK(3, 0)
++
++/* Where host port local_n sends to: the remote bank and the port in it */
++struct sun55i_route {
++	u8 remote_id;
++	u8 remote_n;
++	const char *name;
++};
++
++struct sun55i_msgbox;
++
++/* The interrupt line carrying the host's TX-done (write) IRQ for one route */
++struct sun55i_tx_irq {
++	struct sun55i_msgbox *mbox;
++	int local_n;
++	int irq;
++	const char *name;
++	/* Started channels on this route; the IRQ is requested while > 0 */
++	unsigned int users;
++};
++
++struct sun55i_msgbox {
++	struct mbox_controller controller;
++	void __iomem *regs[SUN55I_MAX_PROCESSORS];
++	/*
++	 * Protects the read-modify-writes of the IRQ enable registers, the
++	 * receive drain with its pending clear, and the FIFO check and write
++	 * together with the held message.
++	 */
++	spinlock_t lock;
++	/* Host bank interrupt: messages received by this processor */
++	int irq;
++	/* Indexed by route (host port local_n) */
++	struct sun55i_tx_irq tx_irqs[SUN55I_NUM_ROUTES];
++	/* Channels whose startup() holds their route's TX-done line */
++	unsigned long tx_irq_held;
++	/* Serialises tx_irqs[].users and its request_irq()/free_irq() */
++	struct mutex tx_irq_lock;
++	/* Channels shutting down: send_data() refuses and never arms */
++	unsigned long shutting_down;
++	/* Under @lock: channels whose message waits for FIFO room */
++	unsigned long tx_held;
++	u32 tx_held_msg[SUN55I_NUM_CHANS];
++};
++
++#if IS_ENABLED(CONFIG_KUNIT)
++extern const struct mbox_chan_ops sun55i_msgbox_chan_ops;
++
++u32 sun55i_msgbox_readl(void __iomem *addr);
++void sun55i_msgbox_writel(u32 val, void __iomem *addr);
++void sun55i_msgbox_chan_to_route(int chan_idx, int *local_n, int *p,
++				 int *remote_id, int *remote_n);
++irqreturn_t sun55i_msgbox_irq(int irq, void *dev_id);
++irqreturn_t sun55i_msgbox_tx_irq(int irq, void *dev_id);
++#endif
++
++#endif /* _SUN55I_MSGBOX_H_ */
 -- 
 2.53.0
 
