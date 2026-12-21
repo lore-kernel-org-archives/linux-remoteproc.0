@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873766;
-	b=AAqftRJzX3h+an/u2NPLoc6XKMoW+eCn2mGi+OnOujZY7QXvgkUwOn6bDbC3CQ9Ajdqw
-	 H3IAjoy9W3JNvFkFLmnGHdftJca2JZxiL+uDNgLnFhUTVruCqA7caeB6E5BwE5vwJtykh
-	 0mZ7nIUGfuTqEbbrKaVFfFdbP/wLwui48xfbKCALl32/uiVnzwmcxPOP6wTyAEk8sAMXc
-	 4KIjqeR5oKizAp0V6eQkV9oc74lLSnBx3V1jPqI8NmCV6xme9Eubpm5p15z70gyMD/nYf
-	 kDVTmbPr1pr3tmk0vXIrBkvhw32bCzMttkCa0xceB6pFJmR+mSsh90V1w2JFATZkxog==
+	t=1797873803;
+	b=HLGKMZYFzwZ1Je3APbGTFq/jtqYC/RSvI66DiQ5hsEMp14qZs1xfly44wHinCQ4Bil2k
+	 zpMLQuYLfctsdPKmTeY9vuV6DQUD45QO6llnD9KF+YCZbaWmGu9sAzoEWgiphDM2I2JXK
+	 uPnNc3+z7VFmhwIaC4sqPAzZ3Ges27gtrrWML81hXcgFeHRnh/ayAyQZju0cpt4TryAZW
+	 CtPwG3RKo3qZTKtroJ97EPUbyZm4rOxJMNoYBDYblaQRqRvq/iMg7jsbk4tz6tYbTrhnj
+	 Z2hJ8er8junmla6h1rEq0W8Du/ApTA4b25guyZ0K8PMYyTrpjwoM58ZfDwjAKprIF0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873766;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873803;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=/YP4GyYomsyUUU4F8ZDl5RUbk/BkpnkVaUgLJfd4FKY=;
-	b=E3u/LIrowuC5SI+wAA+juGD79Q07eJrLdpDeCel1B4eJRlOKkroljbGQ+kyTXUmCrHEW
-	 /YwGcO8YJjSFE8GbJ8Y4qKn0zAFKgKiMJgA7YQgTNAn09+FhZrGgpVlrtKnTxcbUEaU57
-	 8xTgALR2ujr47G+G7eP3nD8wzb+Emoo4qbug4f0n4E/nZl6nLkYaJ56IwdsoWOML6i8NN
-	 bBgyTt/SOctXLgWF0XwynbwKLpJuT41eEKyIkp0krPNIG2LhyP5l6up+GtGiK9wV08NYM
-	 VpDVLtOqI9wf4GeWR2Hw1w7QTuBY681rFE+ld9ZNCSXqi4BIHAu6vj1JbfGY/N4Q8sw==
+	bh=8RN+5sNvV01PxD4ksr2t/yfY3YzrZxOeQqdNPTCE0Tc=;
+	b=N59WeMO+NradwwIjw+p7e2znhbZKaPAJgqiqEIhCGdA6guQtNosr54c1pNrtUOgnVad0
+	 +JiViFf85uEpDldb9LkGfgG/A23CRSFtTg7s+UqosMAwjkFHpqTyZhqNeEM0RAOzgRt5y
+	 gD3nFtHkiR/taYe+rC7zcrLF67659dinpLRoLibGaHkhkDmQ0yItWIvIc33LsmHaoSz5p
+	 brawJJcBzNOHJ0RJD8f8MI9+h2YqjhZ31jRHnLkhWt22ESBha2LweUI3XOQ+ksRqipVeX
+	 +mZV4vbKiM3c90Zt95g/Z2TSI/S8ql0fdNLeKYj/rXkTe/QFTuAxy55sViBYr6dyOFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U3GhiSE/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j9JadpkM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C2CD606F9FC;
-	Mon, 21 Dec 2026 17:22:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 950586072067;
+	Mon, 21 Dec 2026 17:23:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3GhiSE/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 108DD1F000DD;
-	Mon, 21 Dec 2026 17:22:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j9JadpkM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A5B51F000DC;
+	Mon, 21 Dec 2026 17:23:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873766;
-	bh=/YP4GyYomsyUUU4F8ZDl5RUbk/BkpnkVaUgLJfd4FKY=;
+	s=k20260515; t=1797873803;
+	bh=8RN+5sNvV01PxD4ksr2t/yfY3YzrZxOeQqdNPTCE0Tc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U3GhiSE/q/ylev1M8IReiAsYW/QEKKtkiYLefuqMzpPEfdvfr4ZPNes2NQggcSZjT
-	 ghL6J9pDBmiOudE/eiIA8ZShufZQGQMAVU4Ld+GEdptApAKBZfG4WqqE8s2QS44C25
-	 WQV+uDYonhKvgHeXo0mkVrLYcb17ksepFZU3cywcJ/Ku/g3499dLFrpHG/CS3O6bxI
-	 D3RdTZEF+uoZdA0nIIKggrduzEK4wqdhjbMM09Z8o7KlkG/DlMlVuiAlNMwzMlF+ak
-	 Fwxy9x0MxuBoP8vU36dy8Issbykq86tTg2f9Srqjfvic4qsXVi9otrTT0Uqw9tc6gG
-	 kgq7uWx58em4w==
+	b=j9JadpkMIvYgKAseqoojQC3rD7qLcnPgJ5BFR3mrfdDFpROZRWBBab4Tn5jslt5f4
+	 +ege+qRqL+E0R+G59O0uM+r3S+54dt18lZuG00+BmPrWCHAH8q4ki/9kLTHqwAZAk1
+	 iwWZiO+ViAEgGF1OKNi9C/E4EKR1XlOMcysYul+POVFuEUs8Z8FLZCtGbxVzf3me3G
+	 CZv6pDmnBEONHVbKPDGTazsCYyMXALF+VP8CJ1Y5aEGCmxt5CsAhJNuYxCl/N0hi1P
+	 4ORAGyiGUkajBtpi3EIzvWa8GKeSkt/8zd3TKNkdWpPWD3QSg89Nmohqsio9vkNtR2
+	 ioH0x8qfq0IwA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Yijie Yang <yijie.yang@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	agross@kernel.org,
+	andersson@kernel.org,
 	mathieu.poirier@linaro.org,
-	linux-arm-msm@vger.kernel.org,
 	linux-remoteproc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] remoteproc: qcom_q6v5_pas: add per-PD proxy performance states for Hawi CDSP
-Date: Mon, 21 Dec 2026 11:53:46 -0500
-Message-ID: <20261221171316.1184659-311-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] remoteproc: implement synchronize_cbs() for virtio devices
+Date: Mon, 21 Dec 2026 11:54:05 -0500
+Message-ID: <20261221171316.1184659-330-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,416 +71,485 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+From: Karl Mehltretter <kmehltretter@gmail.com>
 
-[ Upstream commit 2eb7702db31d4b468bbb9380dddf1dd3443cac6b ]
+[ Upstream commit ffe14d610cb0169f607e95f994c49d089c507952 ]
 
-The proxy power domain enable path requests INT_MAX performance
-state for every proxy PD. On Hawi, the NSP proxy power domain's
-RPMH power domain has no OPP at INT_MAX, while CX and MXC accept
-INT_MAX, mapping to their maximum supported level.
+Platform drivers invoke rproc_vq_interrupt() from hard-IRQ handlers,
+threaded handlers, and work items. Because rpmsg callbacks may sleep,
+the virtio core's synchronize_rcu() fallback does not synchronize with
+callbacks across all these contexts. A device reset can therefore
+complete while a callback is still running.
 
-Introduce a proxy_pd_performance_states array in qcom_pas_data
-to allow per-PD RPMH levels to be declared explicitly. Platforms
-that omit this field retain the existing INT_MAX behaviour.
+Add an SRCU domain per rproc. Protect both the queue lookup and
+vring_interrupt() with it, and synchronize the domain in the new hook.
 
-Add Hawi CDSP remoteproc support with the following proxy PD
-performance states:
+__rproc_virtio_del_vqs() can race with rproc_vq_interrupt() too. Clear
+all queue pointers and synchronize the SRCU domain before freeing the
+queues, so callers that already found a queue can finish using it.
+Read rvring->vq once to avoid a second load after deletion starts.
 
-  CX:  RPMH_REGULATOR_LEVEL_TURBO
-  MXC: RPMH_REGULATOR_LEVEL_TURBO
-  NSP: RPMH_REGULATOR_LEVEL_NOM
+The SRCU domain has the same lifetime as struct rproc. Its cleanup can
+sleep, so document that rproc_free() and rproc_put() must not drop the
+last reference from atomic context.
 
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Tested-by: Yijie Yang <yijie.yang@oss.qualcomm.com>
-Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Link: https://lore.kernel.org/r/20260914084312.3812408-3-mukesh.ojha@oss.qualcomm.com
-Signed-off-by: Bjorn Andersson <andersson@kernel.org>
+Assisted-by: LLM
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Message-ID: <20260908053817.26065-4-kmehltretter@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `2eb7702db31d` to the checked-out **Linux v7.3.6** tree. This
-tree already advertises Hawi CDSP support through an SM8550 device-tree
-fallback. That fallback votes for the maximum performance state on the
-NSP power domain. During bring-up, the author found that updated Hawi
-firmware no longer supported the turbo NSP level. The patch corrects the
-vote for device trees that `v7.3.6` already accepts, and the driver
-patch applies cleanly. [Local binding](/home/sasha/linux-cve/Documentati
-on/devicetree/bindings/remoteproc/qcom,sm8550-pas.yaml:43) · [Author’s
-firmware
-report](https://lore.kernel.org/r/20260907110432.tgsesr4b5ylki7gq@hu-
-mojha-hyd.qualcomm.com)
+The checked-out tree is v7.3.6. This commit fixes a real virtqueue use-
+after-free on remoteproc stop and recovery, and it applies cleanly here.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `remoteproc: qcom_q6v5_pas`, action `add`.
-  The stated intent is to give Hawi CDSP individual proxy power-domain
-  votes during firmware startup.
-- **1.2 Record:** The complete trailers are `Reviewed-by: Abel Vesa
-  <abel.vesa@oss.qualcomm.com>`, `Tested-by: Yijie Yang
-  <yijie.yang@oss.qualcomm.com>`, `Signed-off-by: Mukesh Ojha
-  <mukesh.ojha@oss.qualcomm.com>`, `Link:` to the submission below, and
-  `Signed-off-by: Bjorn Andersson <andersson@kernel.org>`. There are no
-  `Fixes`, `Reported-by`, `Acked-by`, or `Cc` trailers. [Original submis
-  sion](https://lore.kernel.org/r/20260914084312.3812408-3-
-  mukesh.ojha@oss.qualcomm.com)
-- **1.3 Record:** The message says CX and MXC accept the maximum vote,
-  while Hawi NSP requires a lower level. It specifies `TURBO`, `TURBO`,
-  and `NOM`, respectively. It supplies no kernel version, crash trace,
-  or exact error code.
-- **1.4 Record:** The `add` subject understates the fix. The existing
-  binding explicitly promises SM8550 compatibility, and the maintainer
-  identified that promise as broken during review. [Maintainer’s
-  review](https://lore.kernel.org/r/apWhseqV8vdufajf@baldur)
+**Record:** [remoteproc] [implement] synchronize_cbs() for virtio
+devices so a reset cannot finish while a virtqueue callback is still
+running.
 
-### Phase 2 — Diff
+**1.2 Tags.** No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-
+by:, Cc: stable, or Link:. Present: Assisted-by: LLM; Signed-off-by:
+Karl Mehltretter; Signed-off-by: Michael S. Tsirkin; Message-ID:
+`<20260908053817.26065-4-kmehltretter@gmail.com>`. That id is patch 3/6
+of a series (cover letter is -1). Sasha Levin’s trailer is absent. No
+syzbot report.
 
-- **2.1 Record:** One file, `drivers/remoteproc/qcom_q6v5_pas.c`,
-  changes by **+48/−1**. The two modified functions are
-  `qcom_pas_pds_enable()` and `qcom_pas_probe()`.
-- **2.2 Record:** The eight hunks add the RPMh level header, add a state
-  pointer and count to the platform descriptor, add the pointer to
-  runtime data, select the vote in the enable loop, copy the pointer at
-  probe, reject a count mismatch through the existing detach path,
-  define the Hawi descriptor, and register its OF match.
-- **2.3 Record:** This is a hardware-specific power-vote correction. A
-  field-by-field comparison with the local SM8550 CDSP descriptor found
-  that the Hawi descriptor differs only in its state array and count.
-  Firmware names, PAS IDs, domain names and order, and boot settings all
-  match. [Local SM8550 descriptor](/home/sasha/linux-
-  cve/drivers/remoteproc/qcom_q6v5_pas.c:1586)
-- **2.4 Record:** The three entries match the three attached domains in
-  order. Probe checks the count before registering the remote processor.
-  Other descriptors take the existing `INT_MAX` path. The patch retains
-  the existing handling of the performance setter’s return value and the
-  runtime-PM unwind. Regression risk is low. [Upstream diff](https://git
-  .kernel.org/linus/2eb7702db31d4b468bbb9380dddf1dd3443cac6b)
+**1.3 Body.** Platform drivers call `rproc_vq_interrupt()` from hard
+IRQ, threaded IRQ, and work items. rpmsg callbacks may sleep, so
+virtio’s `synchronize_rcu()` fallback does not wait for them. Reset can
+return, and queue teardown can free the virtqueue, while
+`vring_interrupt()` is still using it. The fix adds a per-`rproc` SRCU
+domain, holds it across the queue lookup and `vring_interrupt()`, and
+waits on it from the new `synchronize_cbs` hook and from
+`__rproc_virtio_del_vqs()` before `vring_del_virtqueue()`.
+`cleanup_srcu_struct()` can sleep, so the last `rproc_free()` /
+`rproc_put()` must not run in atomic context. No stack trace and no
+version range in the message.
 
-### Phase 3 — Git history
+**1.4 Hidden fix?** No. The subject is an implementation, but the body
+describes a concrete lifetime race, not a feature.
 
-- **3.1 Record:** Blame attributes the `INT_MAX` vote to `17ee2fb4e856`,
-  first present in v5.6. The Hawi-specific exposure began with
-  `a9697e35887e`, first present in v7.2, which documented the SM8550
-  fallback. Both are ancestors of local `HEAD`. The date of the firmware
-  change is unverified.
-- **3.2 Record:** There is no `Fixes:` target. Inspection of
-  `a9697e35887e` independently confirmed the original compatibility
-  assumption. [Original Hawi binding
-  commit](https://git.kernel.org/linus/a9697e35887e)
-- **3.3 Record:** Recent local driver history includes Nord and Eliza
-  support, a handover IRQ correction, and `qcom_pas_stop()` error
-  handling. The candidate is patch 2 of a two-patch series. Its
-  companion, `bdcb3b5116c3`, corrects the binding.
-- **3.4 Record:** Mukesh Ojha is a recurring PAS contributor. Local
-  history includes his PAS context placement, memory mapping, and DTB
-  metadata fixes. `MAINTAINERS` lists Bjorn Andersson and Mathieu
-  Poirier for remoteproc. [Maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:23081)
-- **3.5 Record:** The local tree provides both RPMh level constants, the
-  attachment helper, and the probe unwind label. The driver change works
-  independently for an existing Hawi-first, SM8550-second device tree.
-  The companion schema change also describes how Maili should select
-  Hawi data.
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list evidence
+**Record:** `remoteproc_core.c` (+12), `remoteproc_virtio.c` (+37/−7),
+`include/linux/remoteproc.h` (+3). Functions: `rproc_type_release`,
+`rproc_alloc`, `rproc_free`, `rproc_put`, `rproc_vq_interrupt`,
+`rp_find_vq`, `__rproc_virtio_del_vqs`, new
+`rproc_virtio_synchronize_cbs`, and `rproc_virtio_config_ops`. Single-
+subsystem, about 45 lines. Not a refactor.
 
-- **4.1 Record:** `b4 dig` matched v5 patch 2/2 by exact patch ID. `b4
-  dig -a` surfaced v2, v4, and v5. The cover letter links v1 and v3 as
-  well. Review added count validation, dropped a separate error-
-  propagation change, and replaced a warning with `dev_err`. Bjorn
-  acknowledged applying v5 upstream. I found no outstanding objection or
-  stable nomination in that thread. [Series
-  history](https://lists.openwall.net/linux-kernel/2026/09/14/935)
-- **4.2 Record:** `b4 dig -w` confirmed both remoteproc maintainers, DT
-  reviewers, and the remoteproc, ARM MSM, devicetree, and kernel lists
-  received the patch. Abel Vesa reviewed the driver change. Yijie Yang
-  supplied the test tag.
-- **4.3 Record:** Ojha reported the firmware change and warned that
-  running an older OS with newer firmware or DT could result in a crash.
-  Yang independently confirmed the same issue and fix on Maili. The
-  reports establish a hardware compatibility problem. The precise crash
-  outcome and affected-device count remain unverified. [Author’s crash d
-  iscussion](https://lore.kernel.org/r/20260831191621.ogqnsmvzv3o5mlbq@h
-  u-mojha-hyd.qualcomm.com) · [Tester’s report](https://lore.kernel.org/
-  r/ff7a5250-d026-45ba-866b-f92302e3c87d@oss.qualcomm.com)
-- **4.4 Record:** Patch 1/2 makes Hawi standalone in the schema and
-  changes Maili’s fallback to Hawi. An old **Hawi → SM8550** device tree
-  benefits from the driver patch alone because its first compatible now
-  matches. An old **Maili → SM8550** device tree still selects SM8550.
-  Maili needs a device tree that names Hawi as its fallback. [Companion
-  binding patch](https://lore.kernel.org/r/20260914084312.3812408-2-
-  mukesh.ojha@oss.qualcomm.com)
-- **4.5 Record:** Direct lore stable-list searches returned HTTP 403.
-  The stable-list mirror returned no matches for `"Hawi CDSP"`. No
-  stable-specific endorsement or objection was verified.
+**Before → after**
 
-### Phase 5 — Code semantics
+- `rproc_vq_interrupt()` looked up `rvring->vq` and called
+  `vring_interrupt()` with no wait point. It now takes `srcu_read_lock`,
+  loads the pointer once with `READ_ONCE`, runs the callback, then
+  unlocks.
+- `__rproc_virtio_del_vqs()` cleared `rvring->vq` and freed the queue in
+  the same loop. It now publishes NULL with `WRITE_ONCE` for every
+  queue, `synchronize_srcu()`, then frees.
+- `rp_find_vq()` publishes the new queue with `WRITE_ONCE`.
+- `virtio_config_ops.synchronize_cbs` was NULL, so
+  `virtio_synchronize_cbs()` used `synchronize_rcu()`. It now waits on
+  the same SRCU domain.
+- `rproc_alloc()` / `rproc_type_release()` init and clean up that
+  domain. `init_srcu_struct()` failure frees the allocation before
+  `device_initialize()`.
 
-- **5.1 Record:** `qcom_pas_probe()` selects the descriptor and
-  validates the counts. `qcom_pas_pds_enable()` consumes the per-domain
-  values.
-- **5.2 Record:** The platform driver registers `qcom_pas_probe()` as
-  its probe callback. The sole caller of `qcom_pas_pds_enable()` is
-  `qcom_pas_start()`, registered as `.start` in both PAS operations
-  tables. [Driver registration](/home/sasha/linux-
-  cve/drivers/remoteproc/qcom_q6v5_pas.c:1915) · [Start
-  path](/home/sasha/linux-cve/drivers/remoteproc/qcom_q6v5_pas.c:280)
-- **5.3 Record:** Probe obtains OF match data, attaches domains by name
-  in descriptor order, and calls `rproc_add()`. The enable helper sets
-  each performance state before `pm_runtime_get_sync()`. The local RPMh
-  provider caps above-range requests at its highest corner. Static code
-  therefore does **not** establish a particular `-EINVAL` or other errno
-  for Hawi. [Domain attachment](/home/sasha/linux-
-  cve/drivers/remoteproc/qcom_q6v5_pas.c:657) · [RPMh
-  provider](/home/sasha/linux-cve/drivers/pmdomain/qcom/rpmhpd.c:1042)
-- **5.4 Record:** Automatic boot and the writable remoteproc `state`
-  attribute reach `rproc_boot()` → `rproc_fw_boot()` → `rproc_start()` →
-  `qcom_pas_start()` → domain voting. The fallback descriptor enables
-  automatic boot. The sysfs attribute defaults to `0644`; triggering the
-  boot-time path requires no userspace write. [Remoteproc
-  core](/home/sasha/linux-cve/drivers/remoteproc/remoteproc_core.c:1672)
-  · [Sysfs start path](/home/sasha/linux-
-  cve/drivers/remoteproc/remoteproc_sysfs.c:196)
-- **5.5 Record:** The Q6V5 ADSP, Q6V5 MSS, and WCNSS drivers also use
-  `INT_MAX` votes. The reports concern Hawi/Maili CDSP and provide no
-  basis for changing those sibling drivers.
+**Bug class:** use-after-free / missing callback synchronization.
+`rpmsg_recv_done()` takes `vrp->endpoints_lock` and `ept->cb_lock` and
+allocates with `GFP_KERNEL`, so the callback sleeps.
+`virtio_synchronize_cbs()` documents the RCU fallback as only covering
+interrupt, preemption-disabled, and softirq regions. A work item or
+threaded handler is not one of those.
 
-### Phase 6 — Local applicability
+**Quality.** The publish/wait pattern is the usual one: NULL the
+pointer, wait until readers that already loaded it have finished, then
+free. `srcu_read_lock()` and `srcu_read_unlock()` are paired in the same
+function, and SRCU readers may sleep. `synchronize_srcu()` runs from
+reset and `del_vqs`, which are process context (`rpmsg_remove()` →
+`virtio_reset_device()`).
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
-  `1a0388846138`. The local binding names Hawi first and SM8550 second.
-  The driver matches SM8550 and votes `INT_MAX` for CX, MXC, and NSP.
-  The local RPMh provider defines all three Hawi domains. No checked-in
-  Qualcomm arm64 DTS names Hawi CDSP, so reachability depends on the
-  device tree supplied to the kernel. [Existing vote](/home/sasha/linux-
-  cve/drivers/remoteproc/qcom_q6v5_pas.c:170) · [Hawi power
-  domains](/home/sasha/linux-cve/drivers/pmdomain/qcom/rpmhpd.c:685)
-- **6.2 Record:** `git apply --check --verbose` passed for the exact
-  driver patch, with only two-line offsets. The companion YAML patch
-  failed its first context hunk because the local enum contains an
-  additional `qcom,sdx75-mpss-pas` entry. A companion backport needs a
-  context adjustment.
-- **6.3 Record:** Inspection of the local match table, enable loop, and
-  path-limited history found no equivalent correction. OF matching gives
-  an earlier compatible string a higher score, confirming that an
-  existing Hawi-first DT selects the new descriptor after backport. [OF
-  match scoring](/home/sasha/linux-cve/drivers/of/base.c:355)
+Two limits, both visible in the patch and the cover letter: remoteproc
+reset only stores status 0, so a new notification can still arrive after
+`synchronize_cbs()` returns; and `cleanup_srcu_struct()` sleeps
+(`flush_work` / `timer_delete_sync` in `kernel/rcu/srcutree.c`), which
+is a new constraint on the last `put_device()`. `idr_find()`’s header
+says the caller should hold `rcu_read_lock()`; this patch does not add
+that. The existing call site has never held it either, and
+`idr_remove()` happens later in `rproc_virtio_remove()`, not in
+`del_vqs`.
 
-### Phase 7 — Subsystem
+## Phase 3: Git history
 
-- **7.1 Record:** **PERIPHERAL**, Qualcomm CDSP startup in the
-  remoteproc PAS driver. `CONFIG_QCOM_Q6V5_PAS` depends on OF and
-  `ARCH_QCOM`; the local arm64 defconfig builds it as a module.
-  [Kconfig](/home/sasha/linux-cve/drivers/remoteproc/Kconfig:228) ·
-  [arm64 defconfig](/home/sasha/linux-
-  cve/arch/arm64/configs/defconfig:1629)
-- **7.2 Record:** The local subsystem is active. Its last 20 commits
-  include core recovery work and fixes across the Qualcomm, i.MX, and
-  Xilinx drivers.
+**Record:** The racy body of `rproc_vq_interrupt()` and
+`__rproc_virtio_del_vqs()` comes from Ohad Ben-Cohen, 2011–2012
+(`7a186941626d19`, `ac8954a413930d`). The hook it fills in has been in
+this tree since `48b69959a8559` (“virtio: introduce config op to
+synchronize vring callbacks”, 2022-05-31), which is an ancestor of HEAD.
+There is no Fixes: tag. Recent history of these files is unrelated
+(trace-buffer naming, shutdown-vs-crash races, async attach). This
+commit is not part of a remoteproc prerequisite series; the other five
+patches are other virtio transports.
 
-### Phase 8 — Impact and risk
+`git log --oneline --author='Karl Mehltretter' -- drivers/remoteproc`
+was not needed beyond the one commit: the author is not the subsystem
+maintainer. Michael S. Tsirkin applied it.
 
-- **8.1 Record:** The direct beneficiaries are Hawi CDSP systems
-  supplying the Hawi compatible and running affected firmware. Maili
-  coverage depends on its DT fallback as described in step 4.4.
-- **8.2 Record:** The trigger is CDSP startup with the affected firmware
-  and the old maximum NSP vote. The path runs during normal automatic
-  boot. Device prevalence and failure frequency were not reported.
-- **8.3 Record:** **HIGH for the affected device.** An incompatible vote
-  is issued during firmware startup, and the author identified a
-  possible crash. A host kernel panic, data loss, and a security impact
-  are unverified and carry no weight in this verdict.
-- **8.4 Record:** Benefit is high for the affected systems and
-  regression risk is low. The strongest evidence is the descriptor
-  comparison: every pre-existing SM8550 field is reproduced, and only
-  the newly matched Hawi descriptor supplies different votes.
+The object `ffe14d610cb0` exists in the database and is not an ancestor
+of HEAD. `git merge-base --is-ancestor` exits 1. `vq_srcu` is absent
+from the tree.
 
-### Phase 9 — Stable rules and synthesis
+## Phase 4: Mailing list
 
-- **9.1 Record:** In favor are the existing compatibility promise, the
-  firmware bring-up finding, independent tester confirmation, and a
-  clean driver-patch application. The limitations are platform-specific
-  reach, absence of an in-tree board DTS, and the need for a corrected
-  fallback to cover Maili. No local hardware run or local build was
-  performed.
-- **9.2 Record:**
+lore.kernel.org returned an Anubis challenge, so `b4 dig` could not
+match a hash that is not on HEAD. The thread is on openwall and in the
+git object.
 
-  | Stable criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Domain order and array length
-  agree. Independent `Tested-by` and Maili confirmation. |
-  | Fixes a real user-affecting bug | PASS | The advertised fallback
-  requests a level the affected firmware cannot use. |
-  | Important issue | PASS | The incompatibility affects CDSP startup,
-  with a possible crash reported by the author. |
-  | Small and contained | PASS | One driver, +48/−1, 97 hunk-body lines
-  including context. |
-  | No new feature or public API | PASS | Corrects an existing supported
-  hardware combination through private driver data. |
-  | Applies to this checkout | PASS | Exact driver diff passed `git
-  apply --check` on `v7.3.6`. |
+**Record:** [PATCH v3 0/6] and [PATCH v3 3/6], Message-ID
+`20260908053817.26065-4-kmehltretter@gmail.com`. v1 was 2026-08-18, v2
+2026-09-05, v3 2026-09-08. v3 split transports into separate patches
+and, after review, added the single `READ_ONCE` of the queue pointer and
+the `synchronize_srcu()` inside `__rproc_virtio_del_vqs()`.
 
-- **9.3 Record:** The applicable stable exception is a **hardware-
-  specific workaround**. The local stable rules explicitly include
-  hardware quirks. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
-- **9.4 Record:** The driver commit is independently worthwhile on this
-  checkout because it corrects existing Hawi DTs without requiring a DT
-  update.
+Recipients included Michael Tsirkin, Jason Wang, Bjorn Andersson, and
+Mathieu Poirier, plus `linux-remoteproc` and `virtualization`. Tsirkin
+replied on 2026-09-08: “Thanks I applied since this looks like a net
+improvement,” and asked the author to keep working on remaining
+reset/shutdown issues. No NAK on this patch.
 
-### Verification
+The cover letter says this hook was only build-tested (`W=1`, clang and
+gcc); no remoteproc hardware was available. It also says remoteproc
+reset does not stop the remote side, so a callback can still start after
+reset returns. That limitation is real and is not fixed here. The
+`del_vqs` wait still covers the free of the queue.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Verified repository root, Makefile version, `git describe`, commit
-message, author, and trailers. The initial sandbox launch failed because
-`/tmp` had exhausted its inodes. The read-only checks succeeded on
-retry. |
-| 2 | Inspected `git show`, `--numstat`, all eight hunks, and a field-
-by-field comparison of the local SM8550 and proposed Hawi descriptors.
-Confirmed +48/−1 and the six added initializer lines as the only
-descriptor difference. |
-| 3 | Ran narrow `git blame`, path-limited file and author histories,
-commit inspection, and release/`HEAD` ancestry checks. These identified
-the original vote, the Hawi fallback, the author’s prior work, and the
-two-patch series. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Read the v5 thread and earlier
-revision threads through lore mboxes and archive mirrors. Direct web
-fetches and some lore query URLs failed; the mboxes supplied the review
-evidence. The stable mirror search returned no match. |
-| 5 | Traced platform registration, OF scoring, probe, domain
-attachment, both PAS operations tables, remoteproc core, sysfs
-permissions, and RPMh vote handling. Searched sibling drivers for the
-same vote. |
-| 6 | Checked the local binding, driver, power-domain provider, and
-Qualcomm DTS directory. Ran separate dry-run applications for the driver
-and companion schema. The driver passed; the schema needs the context
-adjustment recorded above. |
-| 7 | Read `MAINTAINERS`, Kconfig, Kbuild, arm64 defconfig, and the
-latest 20 path-limited remoteproc commits. |
-| 8 | Cross-checked the trigger against automatic boot, the firmware
-report, and the tester’s reply. Exact hardware failure rate, crash
-outcome, and installed population remain unverified. |
-| 9 | Compared the verified findings with the checkout’s stable rules.
-Local compilation and hardware testing remain unverified; the testing
-evidence comes from the upstream review. |
+A later patch for the same race was dropped because Mathieu Poirier’s
+tree already had `ffe14d610cb0` in v7.4-rc1 (Yuho Choi, 2026-11-02,
+linux-remoteproc). No stable-list discussion found; lore stable search
+was blocked.
+
+## Phase 5: Call paths
+
+**Record:** Modified functions are `rproc_vq_interrupt`,
+`__rproc_virtio_del_vqs`, `rp_find_vq`, `rproc_virtio_synchronize_cbs`,
+`rproc_alloc`, `rproc_type_release`.
+
+`rproc_vq_interrupt()` is exported and called from platform drivers,
+including:
+
+- work items: stm32 (`stm32_rproc_mb_vq_work`), i.MX
+  (`imx_rproc_vq_work`), i.MX DSP (`imx_dsp_rproc_vq_work`), Keystone
+  (`handle_event`), Xilinx R5 (`handle_event_notified`)
+- threaded IRQ: DA8xx `handle_event`
+- hard IRQ: Ingenic `vpu_interrupt`
+- mailbox RX: ST, TI K3, OMAP
+
+`vring_interrupt()` calls `vq->callback` directly. For virtio rpmsg that
+is `rpmsg_recv_done()`, which sleeps. `virtio_reset_device()` in
+`drivers/virtio/virtio.c` calls `virtio_synchronize_cbs()` and then the
+driver calls `del_vqs()`. `rpmsg_remove()` does exactly that: reset,
+drop child devices, `del_vqs()`.
+
+`rproc_stop()` runs `rproc_stop_subdevices()` (which unregisters the
+virtio device and frees the queues) before `rproc->ops->stop()`.
+Keystone’s `flush_work()` is inside `keystone_rproc_stop()`, so it runs
+after the queue has already been freed. The race is reachable on a
+normal stop or crash recovery, not only on an error path.
+
+`__rproc_shutdown()` and `rproc_trigger_recovery()` hold `rproc->lock`
+across that stop. stm32 and i.MX DSP take that mutex before calling
+`rproc_vq_interrupt()`, so they enter SRCU while already holding the
+same lock the synchronizer takes first. That order does not deadlock
+with `synchronize_srcu()`. rpmsg itself does not take `rproc->lock`.
+`rproc_report_crash()` is explicitly atomic-safe and only queues work
+under `crash_handler_lock`.
+
+## Phase 6: This tree
+
+**Record:** `git describe HEAD` is `v7.3.6` (`VERSION=7`,
+`PATCHLEVEL=3`, `SUBLEVEL=6`). The buggy code is present:
+`rproc_vq_interrupt()` still returns `vring_interrupt(0, rvring->vq)`
+with no SRCU, and `__rproc_virtio_del_vqs()` still nulls and frees in
+one loop. `virtio_config_ops.synchronize_cbs` exists and the remoteproc
+ops table leaves it NULL. `git apply --check` of `ffe14d610cb0`
+succeeds; the core hunks land at a 3-line offset, and the virtio and
+header hunks match. Blob `drivers/remoteproc/remoteproc_virtio.c` is
+`d5e9ff045a28`, the same preimage as the patch. No earlier fix for this
+race is in the file history.
+
+## Phase 7: Subsystem
+
+**Record:** `drivers/remoteproc/` plus virtio rpmsg. Criticality is
+IMPORTANT: coprocessors, DSPs, and MCUs on SoCs, not every desktop, but
+a normal path on those systems. The subsystem is active (shutdown,
+crash, and attach fixes are recent) and this particular race has been in
+the virtio callback path since 2012, and has been wrong relative to
+`synchronize_cbs` since 2022.
+
+## Phase 8: Impact and risk
+
+**Record:** Users of remoteproc virtio/rpmsg. Trigger is stop, unbind,
+shutdown, or crash recovery while a threaded or workqueue callback is
+inside `vring_interrupt()`. That is a normal operation, not a crafted
+race. Unprivileged users can reach it where remoteproc sysfs or the
+character device is exposed (`rproc_cdev_write` / sysfs call
+`rproc_shutdown()`); otherwise it is a privileged or driver-unbind path.
+Failure mode is a use-after-free of the virtqueue and anything the
+callback still touches. Severity is HIGH.
+
+Benefit is high for those platforms. Risk is low: about 45 lines, no
+userspace API, no signature change, SRCU read-side on the interrupt path
+and a grace period only on reset/teardown. Residual risk is the one the
+author stated: a callback that starts after `synchronize_cbs()` returns
+can still race with rpmsg child removal until `del_vqs()` waits. That
+window is pre-existing. The new sleep-in-release rule is documented; in-
+tree `rproc_free()` / `rproc_put()` callers are probe, remove, and devm
+paths.
+
+## Phase 9: Synthesis
+
+For: virtqueue UAF on stop/recovery; `synchronize_rcu()` cannot wait for
+a sleeping rpmsg callback; work is flushed only after the queue is
+freed; fix matches the virtio hook contract; small; applies to v7.3.6;
+virtio maintainer applied it; remoteproc maintainer treated
+`ffe14d610cb0` as the fix for this race.
+
+Against: build-tested only; author states that reset still does not stop
+new callbacks; `idr_find()` is still not under `rcu_read_lock()`; last
+reference must not be dropped in atomic context.
+
+Unresolved: no hardware run was reported upstream. No in-tree callback
+was found that takes `rproc->lock` inside the SRCU section.
+
+Stable checklist:
+
+1. Obviously correct and tested: PASS for the queue-free race (standard
+   SRCU publish/wait). Runtime testing upstream was build-only.
+2. Real user bug: PASS.
+3. Important: PASS (use-after-free, crash).
+4. Small and contained: PASS (3 files, +45/−7).
+5. No new feature or API: PASS. It fills an existing optional
+   `virtio_config_ops` hook.
+6. Applies here: PASS (`git apply --check`).
+
+Not a device-id, quirk, DT, build, or documentation exception. It is a
+straight bugfix.
+
+## Verification
+
+- [Phase 1] Subject, body, and tags taken from the given message and
+  confirmed with `git show -s ffe14d610cb0`. No Fixes/Reported-by/Cc:
+  stable.
+- [Phase 2] Diff is +45/−7 across three remoteproc files.
+  `rpmsg_recv_done()` takes mutexes and uses `GFP_KERNEL`
+  (`drivers/rpmsg/virtio_rpmsg_bus.c`). `virtio_synchronize_cbs()` falls
+  back to `synchronize_rcu()` (`include/linux/virtio_config.h`).
+  `cleanup_srcu_struct()` flushes work (`kernel/rcu/srcutree.c`).
+- [Phase 3] `git blame` on `rproc_vq_interrupt` and
+  `__rproc_virtio_del_vqs`: introduced 2011–2012. `48b69959a8559` is an
+  ancestor. `ffe14d610cb0` is a commit object and is not an ancestor of
+  HEAD.
+- [Phase 4] Openwall thread for `20260908053817.26065-4` and Tsirkin’s
+  “net improvement” reply. Cover letter: v1→v3, build-tested only, reset
+  does not stop new callbacks. Yuho Choi: same race already fixed by
+  `ffe14d610cb0` in v7.4-rc1. lore.kernel.org fetch blocked by Anubis.
+  `b4 dig` had no commit on HEAD to match.
+- [Phase 5] Callers from `git grep rproc_vq_interrupt`. Stop order from
+  `rproc_stop()`: subdevice stop (virtio unregister) then `ops->stop()`.
+  Keystone `flush_work()` is in `ops->stop`. `rpmsg_remove()` calls
+  `virtio_reset_device()` then `del_vqs()`.
+- [Phase 6] `git describe HEAD` → `v7.3.6`. Buggy functions present.
+  `git apply --check` of `ffe14d610cb0` succeeded.
+- [Phase 7] Files are `drivers/remoteproc/` and
+  `include/linux/remoteproc.h`. `CONFIG_REMOTEPROC` selects `VIRTIO`.
+  SRCU is `default y` (`TINY_SRCU` or `TREE_SRCU`).
+- [Phase 8] Failure mode is virtqueue use-after-free during
+  stop/recovery. No in-tree `rproc->lock` acquisition inside the rpmsg
+  callback. `rproc_report_crash()` does not take `rproc->lock`.
+- UNVERIFIED: no upstream hardware reproduction. Whether an out-of-tree
+  rpmsg callback takes `rproc->lock` was not exhaustively proven.
+
+This should be backported to v7.3.6. It closes a virtqueue use-after-
+free on a path those systems already exercise, and the patch applies as-
+is.
 
 **YES**
 
- drivers/remoteproc/qcom_q6v5_pas.c | 49 +++++++++++++++++++++++++++++-
- 1 file changed, 48 insertions(+), 1 deletion(-)
+ drivers/remoteproc/remoteproc_core.c   | 12 +++++++++
+ drivers/remoteproc/remoteproc_virtio.c | 37 +++++++++++++++++++++-----
+ include/linux/remoteproc.h             |  3 +++
+ 3 files changed, 45 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom_q6v5_pas.c
-index a005546c265d0..879c465c4a7a5 100644
---- a/drivers/remoteproc/qcom_q6v5_pas.c
-+++ b/drivers/remoteproc/qcom_q6v5_pas.c
-@@ -28,6 +28,7 @@
- #include <linux/soc/qcom/mdt_loader.h>
- #include <linux/soc/qcom/smem.h>
- #include <linux/soc/qcom/smem_state.h>
-+#include <dt-bindings/power/qcom,rpmhpd.h>
+diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/remoteproc_core.c
+index 263e12f022ea8..4bf69003b7da2 100644
+--- a/drivers/remoteproc/remoteproc_core.c
++++ b/drivers/remoteproc/remoteproc_core.c
+@@ -2413,6 +2413,7 @@ static void rproc_type_release(struct device *dev)
  
- #include "qcom_common.h"
- #include "qcom_pil_info.h"
-@@ -51,6 +52,8 @@ struct qcom_pas_data {
- 	bool decrypt_shutdown;
+ 	dev_info(&rproc->dev, "releasing %s\n", rproc->name);
  
- 	char **proxy_pd_names;
-+	const unsigned int *proxy_pd_performance_states;
-+	unsigned int num_proxy_pd_performance_states;
++	cleanup_srcu_struct(&rproc->vq_srcu);
+ 	idr_destroy(&rproc->notifyids);
  
- 	const char *load_state;
- 	const char *ssr_name;
-@@ -79,6 +82,7 @@ struct qcom_pas {
- 	struct regulator *px_supply;
+ 	if (rproc->index >= 0)
+@@ -2510,6 +2511,11 @@ struct rproc *rproc_alloc(struct device *dev, const char *name,
+ 	if (!rproc)
+ 		return NULL;
  
- 	struct device *proxy_pds[3];
-+	const unsigned int *proxy_pd_performance_states;
- 
- 	int proxy_pd_count;
- 
-@@ -167,7 +171,12 @@ static int qcom_pas_pds_enable(struct qcom_pas *pas, struct device **pds,
- 	int i;
- 
- 	for (i = 0; i < pd_count; i++) {
--		dev_pm_genpd_set_performance_state(pds[i], INT_MAX);
-+		unsigned int state = INT_MAX;
-+
-+		if (pas->proxy_pd_performance_states)
-+			state = pas->proxy_pd_performance_states[i];
-+
-+		dev_pm_genpd_set_performance_state(pds[i], state);
- 		ret = pm_runtime_get_sync(pds[i]);
- 		if (ret < 0) {
- 			pm_runtime_put_noidle(pds[i]);
-@@ -873,6 +882,7 @@ static int qcom_pas_probe(struct platform_device *pdev)
- 	pas->info_name = desc->sysmon_name;
- 	pas->smem_host_id = desc->smem_host_id;
- 	pas->decrypt_shutdown = desc->decrypt_shutdown;
-+	pas->proxy_pd_performance_states = desc->proxy_pd_performance_states;
- 	pas->region_assign_idx = desc->region_assign_idx;
- 	pas->region_assign_count = min_t(int, MAX_ASSIGN_COUNT, desc->region_assign_count);
- 	pas->region_assign_vmid = desc->region_assign_vmid;
-@@ -908,6 +918,15 @@ static int qcom_pas_probe(struct platform_device *pdev)
- 		goto unassign_mem;
- 	pas->proxy_pd_count = ret;
- 
-+	if (desc->proxy_pd_performance_states &&
-+	    desc->num_proxy_pd_performance_states != pas->proxy_pd_count) {
-+		dev_err(&pdev->dev,
-+			"proxy_pd_performance_states count %u != pd count %d\n",
-+			desc->num_proxy_pd_performance_states, pas->proxy_pd_count);
-+		ret = -EINVAL;
-+		goto detach_proxy_pds;
++	if (init_srcu_struct(&rproc->vq_srcu)) {
++		kfree(rproc);
++		return NULL;
 +	}
 +
- 	ret = qcom_q6v5_init(&pas->q6v5, pdev, rproc, desc->crash_reason_smem,
- 			     desc->load_state, qcom_pas_handover);
- 	if (ret)
-@@ -1798,6 +1817,33 @@ static const struct qcom_pas_data glymur_soccp_resource = {
- 	.needs_tzmem = true,
- };
+ 	rproc->priv = &rproc[1];
+ 	rproc->auto_boot = true;
+ 	rproc->elf_class = ELFCLASSNONE;
+@@ -2574,6 +2580,9 @@ EXPORT_SYMBOL(rproc_alloc);
+  *
+  * If no one holds any reference to rproc anymore, then its refcount would
+  * now drop to zero, and it would be freed.
++ *
++ * Context: Any context, but the last reference must not be dropped from
++ * atomic context.
+  */
+ void rproc_free(struct rproc *rproc)
+ {
+@@ -2589,6 +2598,9 @@ EXPORT_SYMBOL(rproc_free);
+  *
+  * If no one holds any reference to rproc anymore, then its refcount would
+  * now drop to zero, and it would be freed.
++ *
++ * Context: Any context, but the last reference must not be dropped from
++ * atomic context.
+  */
+ void rproc_put(struct rproc *rproc)
+ {
+diff --git a/drivers/remoteproc/remoteproc_virtio.c b/drivers/remoteproc/remoteproc_virtio.c
+index d5e9ff045a28a..7fefb4bd7adcb 100644
+--- a/drivers/remoteproc/remoteproc_virtio.c
++++ b/drivers/remoteproc/remoteproc_virtio.c
+@@ -23,6 +23,7 @@
+ #include <linux/err.h>
+ #include <linux/kref.h>
+ #include <linux/slab.h>
++#include <linux/srcu.h>
  
-+static const struct qcom_pas_data hawi_cdsp_resource = {
-+	.crash_reason_smem = 601,
-+	.firmware_name = "cdsp.mdt",
-+	.dtb_firmware_name = "cdsp_dtb.mdt",
-+	.pas_id = 18,
-+	.dtb_pas_id = 0x25,
-+	.minidump_id = 7,
-+	.auto_boot = true,
-+	.proxy_pd_names = (char*[]){
-+		"cx",
-+		"mxc",
-+		"nsp",
-+		NULL
-+	},
-+	.proxy_pd_performance_states = (const unsigned int[]){
-+		RPMH_REGULATOR_LEVEL_TURBO,
-+		RPMH_REGULATOR_LEVEL_TURBO,
-+		RPMH_REGULATOR_LEVEL_NOM,
-+	},
-+	.num_proxy_pd_performance_states = 3,
-+	.load_state = "cdsp",
-+	.ssr_name = "cdsp",
-+	.sysmon_name = "cdsp",
-+	.ssctl_id = 0x17,
-+	.smem_host_id = 5,
-+};
+ #include "remoteproc_internal.h"
+ 
+@@ -88,15 +89,23 @@ static bool rproc_virtio_notify(struct virtqueue *vq)
+  */
+ irqreturn_t rproc_vq_interrupt(struct rproc *rproc, int notifyid)
+ {
++	irqreturn_t ret = IRQ_NONE;
+ 	struct rproc_vring *rvring;
++	struct virtqueue *vq;
++	int idx;
+ 
+ 	dev_dbg(&rproc->dev, "vq index %d is interrupted\n", notifyid);
+ 
++	idx = srcu_read_lock(&rproc->vq_srcu);
 +
- static const struct qcom_pas_data eliza_cdsp_resource = {
- 	.crash_reason_smem = 601,
- 	.firmware_name = "cdsp.mbn",
-@@ -1827,6 +1873,7 @@ static const struct of_device_id qcom_pas_of_match[] = {
- 	{ .compatible = "qcom,eliza-adsp-pas", .data = &sm8550_adsp_resource },
- 	{ .compatible = "qcom,eliza-cdsp-pas", .data = &eliza_cdsp_resource },
- 	{ .compatible = "qcom,glymur-soccp-pas", .data = &glymur_soccp_resource },
-+	{ .compatible = "qcom,hawi-cdsp-pas", .data = &hawi_cdsp_resource },
- 	{ .compatible = "qcom,kaanapali-soccp-pas", .data = &kaanapali_soccp_resource },
- 	{ .compatible = "qcom,milos-adsp-pas", .data = &sm8550_adsp_resource },
- 	{ .compatible = "qcom,milos-cdsp-pas", .data = &milos_cdsp_resource },
+ 	rvring = idr_find(&rproc->notifyids, notifyid);
+-	if (!rvring || !rvring->vq)
+-		return IRQ_NONE;
++	vq = rvring ? READ_ONCE(rvring->vq) : NULL;
++	if (vq)
++		ret = vring_interrupt(0, vq);
+ 
+-	return vring_interrupt(0, rvring->vq);
++	srcu_read_unlock(&rproc->vq_srcu, idx);
++
++	return ret;
+ }
+ EXPORT_SYMBOL(rproc_vq_interrupt);
+ 
+@@ -153,7 +162,7 @@ static struct virtqueue *rp_find_vq(struct virtio_device *vdev,
+ 
+ 	vq->num_max = num;
+ 
+-	rvring->vq = vq;
++	WRITE_ONCE(rvring->vq, vq);
+ 	vq->priv = rvring;
+ 
+ 	/* Update vring in resource table */
+@@ -165,14 +174,20 @@ static struct virtqueue *rp_find_vq(struct virtio_device *vdev,
+ 
+ static void __rproc_virtio_del_vqs(struct virtio_device *vdev)
+ {
++	struct rproc *rproc = vdev_to_rproc(vdev);
+ 	struct virtqueue *vq, *n;
+ 	struct rproc_vring *rvring;
+ 
+-	list_for_each_entry_safe(vq, n, &vdev->vqs, list) {
++	list_for_each_entry(vq, &vdev->vqs, list) {
+ 		rvring = vq->priv;
+-		rvring->vq = NULL;
+-		vring_del_virtqueue(vq);
++		WRITE_ONCE(rvring->vq, NULL);
+ 	}
++
++	/* Synchronize with rproc_vq_interrupt() callers that found a queue. */
++	synchronize_srcu(&rproc->vq_srcu);
++
++	list_for_each_entry_safe(vq, n, &vdev->vqs, list)
++		vring_del_virtqueue(vq);
+ }
+ 
+ static void rproc_virtio_del_vqs(struct virtio_device *vdev)
+@@ -242,6 +257,13 @@ static void rproc_virtio_reset(struct virtio_device *vdev)
+ 	dev_dbg(&vdev->dev, "reset !\n");
+ }
+ 
++static void rproc_virtio_synchronize_cbs(struct virtio_device *vdev)
++{
++	struct rproc *rproc = vdev_to_rproc(vdev);
++
++	synchronize_srcu(&rproc->vq_srcu);
++}
++
+ /* provide the vdev features as retrieved from the firmware */
+ static u64 rproc_virtio_get_features(struct virtio_device *vdev)
+ {
+@@ -330,6 +352,7 @@ static const struct virtio_config_ops rproc_virtio_config_ops = {
+ 	.find_vqs	= rproc_virtio_find_vqs,
+ 	.del_vqs	= rproc_virtio_del_vqs,
+ 	.reset		= rproc_virtio_reset,
++	.synchronize_cbs = rproc_virtio_synchronize_cbs,
+ 	.set_status	= rproc_virtio_set_status,
+ 	.get_status	= rproc_virtio_get_status,
+ 	.get		= rproc_virtio_get,
+diff --git a/include/linux/remoteproc.h b/include/linux/remoteproc.h
+index a44368737b39a..ff0ad1e12c015 100644
+--- a/include/linux/remoteproc.h
++++ b/include/linux/remoteproc.h
+@@ -15,6 +15,7 @@
+ #include <linux/cdev.h>
+ #include <linux/completion.h>
+ #include <linux/idr.h>
++#include <linux/srcu.h>
+ #include <linux/of.h>
+ #include <linux/rsc_table.h>
+ 
+@@ -228,6 +229,7 @@ enum rproc_features {
+  * @mappings: list of iommu mappings we initiated, needed on shutdown
+  * @bootaddr: address of first instruction to boot rproc with (optional)
+  * @rvdevs: list of remote virtio devices
++ * @vq_srcu: SRCU domain for the virtqueue callbacks of @rvdevs
+  * @subdevs: list of subdevices, to following the running state
+  * @notifyids: idr for dynamically assigning rproc-wide unique notify ids
+  * @index: index of this rproc device
+@@ -274,6 +276,7 @@ struct rproc {
+ 	struct list_head mappings;
+ 	u64 bootaddr;
+ 	struct list_head rvdevs;
++	struct srcu_struct vq_srcu;
+ 	struct list_head subdevs;
+ 	struct idr notifyids;
+ 	int index;
 -- 
 2.53.0
 
