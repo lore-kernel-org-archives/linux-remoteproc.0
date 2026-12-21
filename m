@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873510;
-	b=mT92RjdSmoxrjf8Ynlkn5hNHCsbEvQtfBeJBiwx+mMZ2GX5bYxTydsp+okN95ukefR8s
-	 3VOxgzTUjv9dW6k5LNEU6feZ0rwIea4mPNjH6UyNhM9JHP8pX6kTgIOzv1PC5SkE6cMhM
-	 SDnEhH0aV2hmeEbwJNn7D9b/tSJiBfuUyouxYDxRw+ndC485eENCQoQWpkM5FgxU4roEj
-	 y6wCO77HIqyQO+UDDsWSF/m+jsvcSvAWGm3lRDYvIknLk/K6E0PCLAabNY1L4O4HVAOdC
-	 tv496iZKUQVtsBBzithO+e7PptmRSptJVFZCVYnlUHaOmMAwjOI5WFzBAJ3RkHNXfpg==
+	t=1797873766;
+	b=AAqftRJzX3h+an/u2NPLoc6XKMoW+eCn2mGi+OnOujZY7QXvgkUwOn6bDbC3CQ9Ajdqw
+	 H3IAjoy9W3JNvFkFLmnGHdftJca2JZxiL+uDNgLnFhUTVruCqA7caeB6E5BwE5vwJtykh
+	 0mZ7nIUGfuTqEbbrKaVFfFdbP/wLwui48xfbKCALl32/uiVnzwmcxPOP6wTyAEk8sAMXc
+	 4KIjqeR5oKizAp0V6eQkV9oc74lLSnBx3V1jPqI8NmCV6xme9Eubpm5p15z70gyMD/nYf
+	 kDVTmbPr1pr3tmk0vXIrBkvhw32bCzMttkCa0xceB6pFJmR+mSsh90V1w2JFATZkxog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873510;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873766;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=cCWWoTW5k1FoH956KyPwFQtSxkVFk5NOPy6L99cRlYk=;
-	b=h1ncHD1gVHmwFSJl3D0qd3GXmCl060g4/fmBP/q7s+jPbiROqZOzIL+7J8m3/rRKZ+RU
-	 FXaQ95Ga5oZoQUKLkgmomZVUqSt6MGAH6jNShfoypqsOC2W+RCbbUvmVK6lvi4cgmdcIR
-	 yBYXLFMTRVaUG01uvf66Np7WzlK97Q4gf2PCP7RHJSowgdoIFb7x1kJwOklboY57sFhyV
-	 DIsVIRsIkaT/Sr0/X4JpjJvWwluM9WN524x3SPO9MNJVqB10Uza4kaw1sxgOHhd5/YXrC
-	 zUrYStB7hoCI50o2VrZUYbMSS96955PJCExMwNwQKCOGtJk0BWVr4yUWDZz8EoorcCw==
+	bh=/YP4GyYomsyUUU4F8ZDl5RUbk/BkpnkVaUgLJfd4FKY=;
+	b=E3u/LIrowuC5SI+wAA+juGD79Q07eJrLdpDeCel1B4eJRlOKkroljbGQ+kyTXUmCrHEW
+	 /YwGcO8YJjSFE8GbJ8Y4qKn0zAFKgKiMJgA7YQgTNAn09+FhZrGgpVlrtKnTxcbUEaU57
+	 8xTgALR2ujr47G+G7eP3nD8wzb+Emoo4qbug4f0n4E/nZl6nLkYaJ56IwdsoWOML6i8NN
+	 bBgyTt/SOctXLgWF0XwynbwKLpJuT41eEKyIkp0krPNIG2LhyP5l6up+GtGiK9wV08NYM
+	 VpDVLtOqI9wf4GeWR2Hw1w7QTuBY681rFE+ld9ZNCSXqi4BIHAu6vj1JbfGY/N4Q8sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hSzi3fxJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U3GhiSE/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DA76606AB19;
-	Mon, 21 Dec 2026 17:18:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C2CD606F9FC;
+	Mon, 21 Dec 2026 17:22:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hSzi3fxJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4718C1F008B4;
-	Mon, 21 Dec 2026 17:18:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3GhiSE/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 108DD1F000DD;
+	Mon, 21 Dec 2026 17:22:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873510;
-	bh=cCWWoTW5k1FoH956KyPwFQtSxkVFk5NOPy6L99cRlYk=;
+	s=k20260515; t=1797873766;
+	bh=/YP4GyYomsyUUU4F8ZDl5RUbk/BkpnkVaUgLJfd4FKY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hSzi3fxJHaajc3NDiS/+XuAPC/Q0CzfHz2EWioQbI3Kfv95qyjgK84QaI5jf0MEX8
-	 bJdxaRNF0E7XgdMMZx0PiAYQgHgLOOOMHJRzG7h2KGUcsGHH99IFRUxwj4FrXyS4u9
-	 Hp8VWqpliENWXRS4+B/wf9h8rQSEhf5me25jhKI9pFugykckR2xNBgh9HfZzSxa7u3
-	 Kib57St4iFS56Zd/+UbBIR3k5PhjlOD557szyV+gcIg1R2eJdiMl6QEmTfadRzLKQr
-	 Boe4V6VEMa0tyPzKMZ2c9r1heRnVo+90HokzI1GD2RJCdG22ERQztWlc4MEsi7e/07
-	 KHMmlooxwph+A==
+	b=U3GhiSE/q/ylev1M8IReiAsYW/QEKKtkiYLefuqMzpPEfdvfr4ZPNes2NQggcSZjT
+	 ghL6J9pDBmiOudE/eiIA8ZShufZQGQMAVU4Ld+GEdptApAKBZfG4WqqE8s2QS44C25
+	 WQV+uDYonhKvgHeXo0mkVrLYcb17ksepFZU3cywcJ/Ku/g3499dLFrpHG/CS3O6bxI
+	 D3RdTZEF+uoZdA0nIIKggrduzEK4wqdhjbMM09Z8o7KlkG/DlMlVuiAlNMwzMlF+ak
+	 Fwxy9x0MxuBoP8vU36dy8Issbykq86tTg2f9Srqjfvic4qsXVi9otrTT0Uqw9tc6gG
+	 kgq7uWx58em4w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Yonghao Zhang <hyz3367@gmail.com>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
+Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Yijie Yang <yijie.yang@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	andersson@kernel.org,
+	agross@kernel.org,
+	mathieu.poirier@linaro.org,
+	linux-arm-msm@vger.kernel.org,
 	linux-remoteproc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] remoteproc: core: Fetch the auto-boot firmware only once
-Date: Mon, 21 Dec 2026 11:51:24 -0500
-Message-ID: <20261221171316.1184659-169-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] remoteproc: qcom_q6v5_pas: add per-PD proxy performance states for Hawi CDSP
+Date: Mon, 21 Dec 2026 11:53:46 -0500
+Message-ID: <20261221171316.1184659-311-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,511 +74,416 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yonghao Zhang <hyz3367@gmail.com>
+From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
 
-[ Upstream commit 5490279e827490d4cc8e1bcd048ba129051d59d4 ]
+[ Upstream commit 2eb7702db31d4b468bbb9380dddf1dd3443cac6b ]
 
-Auto-boot for an always-on remote processor registers an asynchronous
-request_firmware_nowait() whose callback, rproc_auto_boot_callback(),
-calls rproc_boot() first and only releases the fetched image at the
-very end of the callback.  rproc_boot() does not take this image as an
-argument: it fetches the very same image again with a synchronous
-request_firmware(), so every auto-boot reads the firmware image twice
-and allocates the buffer twice; on kernels with the sysfs fallback
-enabled, the uevent round-trip is repeated as well.
+The proxy power domain enable path requests INT_MAX performance
+state for every proxy PD. On Hawi, the NSP proxy power domain's
+RPMH power domain has no OPP at INT_MAX, while CX and MXC accept
+INT_MAX, mapping to their maximum supported level.
 
-The asynchronous request exists only so that rproc_add() does not
-block on the filesystem read; the image it fetches is never used.
-The core already defers rproc_boot() to a worker for detached
-processors (attach_work).  Reuse that worker for offline processors
-too and drop the asynchronous firmware request: rproc_boot() fetches
-the image exactly once and dispatches between a firmware boot and
-an attach based on the processor state.  The work is renamed to
-boot_work to match its widened role.
+Introduce a proxy_pd_performance_states array in qcom_pas_data
+to allow per-PD RPMH levels to be declared explicitly. Platforms
+that omit this field retain the existing INT_MAX behaviour.
 
-commit 400e64df6b23 ("remoteproc: add framework for controlling remote
-processors") noted back in 2011 that "we must wait until it completes
-before we try to unregister the device".  rproc_del() now does exactly
-that: it waits for the boot work with cancel_work_sync(), which also
-closes the theoretical window in which a pending attach work could
-outlive the rproc instance.
+Add Hawi CDSP remoteproc support with the following proxy PD
+performance states:
 
-The changed fallback behaviour only matters for legacy
-configurations.  udev dropped its userspace firmware loader back in
-2014, as recorded in
-Documentation/driver-api/firmware/fallback-mechanisms.rst, and the
-kernel has documented since commit 02c399306826 ("firmware_loader:
-enhance Kconfig documentation over FW_LOADER") that "Linux no longer
-relies on or uses a fallback mechanism in userspace".  Auto-boot now
-uses the same synchronous fallback semantics as every other explicit
-boot source (sysfs, cdev).
+  CX:  RPMH_REGULATOR_LEVEL_TURBO
+  MXC: RPMH_REGULATOR_LEVEL_TURBO
+  NSP: RPMH_REGULATOR_LEVEL_NOM
 
-Signed-off-by: Yonghao Zhang <hyz3367@gmail.com>
-Link: https://lore.kernel.org/r/20261001081056.38293-1-hyz3367@gmail.com
-Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Tested-by: Yijie Yang <yijie.yang@oss.qualcomm.com>
+Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Link: https://lore.kernel.org/r/20260914084312.3812408-3-mukesh.ojha@oss.qualcomm.com
+Signed-off-by: Bjorn Andersson <andersson@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `5490279e8274` to the checked-out **Linux v7.3.6** tree. The
-decisive issue is a use-after-free window during remoteproc removal.
-This tree queues detached-processor attach work without taking a device
-reference, and `rproc_del()` can return while that work is still
-pending. The candidate makes removal cancel or wait for the worker
-before the containing `struct rproc` can be freed. The patch applies
-cleanly.
+Backport `2eb7702db31d` to the checked-out **Linux v7.3.6** tree. This
+tree already advertises Hawi CDSP support through an SM8550 device-tree
+fallback. That fallback votes for the maximum performance state on the
+NSP power domain. During bring-up, the author found that updated Hawi
+firmware no longer supported the turbo NSP level. The patch corrects the
+vote for device trees that `v7.3.6` already accepts, and the driver
+patch applies cleanly. [Local binding](/home/sasha/linux-cve/Documentati
+on/devicetree/bindings/remoteproc/qcom,sm8550-pas.yaml:43) · [Author’s
+firmware
+report](https://lore.kernel.org/r/20260907110432.tgsesr4b5ylki7gq@hu-
+mojha-hyd.qualcomm.com)
 
 ### Phase 1 — Commit message
 
-**1.1 Record:** `remoteproc: core` · action verb `Fetch` · use one
-firmware request for automatic boot.
-
-**1.2 Record:** The complete trailers are `Signed-off-by: Yonghao Zhang
-<hyz3367@gmail.com>`, `Link:
-https://lore.kernel.org/r/20261001081056.38293-1-hyz3367@gmail.com`, and
-`Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>`. There is
-no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
-`Cc` trailer. [Original submission](https://lore.kernel.org/r/2026100108
-1056.38293-1-hyz3367@gmail.com)
-
-**1.3 Record:** The author describes two firmware requests, a pending
-worker that can outlive its remoteproc, and a change to legacy firmware
-fallback. The message gives no crash trace, affected release, or
-measured performance result. It cites `400e64df6b23` for the original
-lifetime requirement and `02c399306826` for fallback history.
-
-**1.4 Record:** The subject understates the lifetime fix and the body
-overstates the I/O savings. On a successful same-name file load, the
-callback still holds the first firmware reference. The loader gives the
-second request the same `fw_priv` and data pointer, bypassing another
-filesystem read or fallback uevent. There are two API requests and
-separate firmware wrappers, but the ordinary successful path already
-shares the image buffer. [Firmware lookup](/home/sasha/linux-
-cve/drivers/base/firmware_loader/main.c:168) · [Shared-data
-assignment](/home/sasha/linux-
-cve/drivers/base/firmware_loader/main.c:742)
+- **1.1 Record:** Subsystem `remoteproc: qcom_q6v5_pas`, action `add`.
+  The stated intent is to give Hawi CDSP individual proxy power-domain
+  votes during firmware startup.
+- **1.2 Record:** The complete trailers are `Reviewed-by: Abel Vesa
+  <abel.vesa@oss.qualcomm.com>`, `Tested-by: Yijie Yang
+  <yijie.yang@oss.qualcomm.com>`, `Signed-off-by: Mukesh Ojha
+  <mukesh.ojha@oss.qualcomm.com>`, `Link:` to the submission below, and
+  `Signed-off-by: Bjorn Andersson <andersson@kernel.org>`. There are no
+  `Fixes`, `Reported-by`, `Acked-by`, or `Cc` trailers. [Original submis
+  sion](https://lore.kernel.org/r/20260914084312.3812408-3-
+  mukesh.ojha@oss.qualcomm.com)
+- **1.3 Record:** The message says CX and MXC accept the maximum vote,
+  while Hawi NSP requires a lower level. It specifies `TURBO`, `TURBO`,
+  and `NOM`, respectively. It supplies no kernel version, crash trace,
+  or exact error code.
+- **1.4 Record:** The `add` subject understates the fix. The existing
+  binding explicitly promises SM8550 compatibility, and the maintainer
+  identified that promise as broken during review. [Maintainer’s
+  review](https://lore.kernel.org/r/apWhseqV8vdufajf@baldur)
 
 ### Phase 2 — Diff
 
-**2.1 Record:** `drivers/remoteproc/remoteproc_core.c` changes by
-+17/−49 and `include/linux/remoteproc.h` by +2/−2. Total scope is
-**+19/−51**, confined to remoteproc core and its kernel header.
-
-**2.2 Record:** The callback, worker, and trigger-helper hunk replaces
-two registration paths with one worker calling `rproc_boot()`. The
-`rproc_add()` hunk schedules that worker when `auto_boot` is set and
-removes the unwind path used for failure to submit the asynchronous
-request. `rproc_alloc()` initializes the renamed work item.
-`rproc_del()` cancels it after crash-work cancellation and before
-shutdown. The two header hunks rename the member and its documentation.
-
-**2.3 Record:** The bug is missing synchronization between queued work
-and object destruction. `rproc_attach_work()` gets the enclosing `rproc`
-through `container_of()`. The existing `deleting` check is inside
-`rproc_boot()`, after it accesses the object's mutex. That check cannot
-protect the lifetime of the mutex or the work item.
-[Worker](/home/sasha/linux-
-cve/drivers/remoteproc/remoteproc_core.c:1681) · [Boot
-entry](/home/sasha/linux-cve/drivers/remoteproc/remoteproc_core.c:1935)
-
-**2.4 Record:** Registration is the only queueing site, and the worker
-does not requeue itself. `cancel_work_sync()` therefore supplies the
-required guarantee before shutdown, without holding `rproc->lock`. The
-broader change has two compatibility costs. A failed initial
-asynchronous fetch formerly allowed the callback to make another
-attempt. Also, when sysfs fallback is active, the synchronous loader
-uses `usermodehelper_read_trylock()` where the asynchronous path used a
-timed wait. [Workqueue guarantee](/home/sasha/linux-
-cve/kernel/workqueue.c:4586) · [Firmware fallback](/home/sasha/linux-
-cve/drivers/base/firmware_loader/fallback.c:140)
+- **2.1 Record:** One file, `drivers/remoteproc/qcom_q6v5_pas.c`,
+  changes by **+48/−1**. The two modified functions are
+  `qcom_pas_pds_enable()` and `qcom_pas_probe()`.
+- **2.2 Record:** The eight hunks add the RPMh level header, add a state
+  pointer and count to the platform descriptor, add the pointer to
+  runtime data, select the vote in the enable loop, copy the pointer at
+  probe, reject a count mismatch through the existing detach path,
+  define the Hawi descriptor, and register its OF match.
+- **2.3 Record:** This is a hardware-specific power-vote correction. A
+  field-by-field comparison with the local SM8550 CDSP descriptor found
+  that the Hawi descriptor differs only in its state array and count.
+  Firmware names, PAS IDs, domain names and order, and boot settings all
+  match. [Local SM8550 descriptor](/home/sasha/linux-
+  cve/drivers/remoteproc/qcom_q6v5_pas.c:1586)
+- **2.4 Record:** The three entries match the three attached domains in
+  order. Probe checks the count before registering the remote processor.
+  Other descriptors take the existing `INT_MAX` path. The patch retains
+  the existing handling of the performance setter’s return value and the
+  runtime-PM unwind. Regression risk is low. [Upstream diff](https://git
+  .kernel.org/linus/2eb7702db31d4b468bbb9380dddf1dd3443cac6b)
 
 ### Phase 3 — Git history
 
-**3.1 Record:** Blame identifies `026a3fada4326` as introducing the
-detached worker, its queueing site, and its initialization. Release
-ancestry places it first in **v7.3**. The two-request auto-boot pattern
-is older. It is visible in `ddf711872c9d2` in v4.9, when the callback
-also processed firmware resources. `7a20c64ddb3d` later moved the auto-
-boot gate to registration.
-
-**3.2 Record:** There is no `Fixes` target. Both historical commits
-cited in the body exist in local ancestry. Their contents support the
-historical comments. The commit that introduced the relevant queued-work
-lifetime issue is `026a3fada4326`.
-
-**3.3 Record:** Recent local changes include `74ee3b2f57674`, which
-synchronizes **crash** work with deletion, and `4059c64d78b5d`, which
-forces shutdown during removal. Both are present. Neither drains
-`attach_work`.
-
-**3.4 Record:** Yonghao Zhang also authored remoteproc trace-buffer
-diagnostics and a coredump documentation correction. `MAINTAINERS` lists
-Bjorn Andersson and Mathieu Poirier for remoteproc. Poirier reviewed the
-submission in discussion and signed the commit. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:23081)
-
-**3.5 Record:** The existing worker, deletion flag, forced shutdown, and
-workqueue interfaces are present. The candidate is standalone. Both
-touched files at local `HEAD` are byte-identical to the candidate’s
-parent versions.
+- **3.1 Record:** Blame attributes the `INT_MAX` vote to `17ee2fb4e856`,
+  first present in v5.6. The Hawi-specific exposure began with
+  `a9697e35887e`, first present in v7.2, which documented the SM8550
+  fallback. Both are ancestors of local `HEAD`. The date of the firmware
+  change is unverified.
+- **3.2 Record:** There is no `Fixes:` target. Inspection of
+  `a9697e35887e` independently confirmed the original compatibility
+  assumption. [Original Hawi binding
+  commit](https://git.kernel.org/linus/a9697e35887e)
+- **3.3 Record:** Recent local driver history includes Nord and Eliza
+  support, a handover IRQ correction, and `qcom_pas_stop()` error
+  handling. The candidate is patch 2 of a two-patch series. Its
+  companion, `bdcb3b5116c3`, corrects the binding.
+- **3.4 Record:** Mukesh Ojha is a recurring PAS contributor. Local
+  history includes his PAS context placement, memory mapping, and DTB
+  metadata fixes. `MAINTAINERS` lists Bjorn Andersson and Mathieu
+  Poirier for remoteproc. [Maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:23081)
+- **3.5 Record:** The local tree provides both RPMh level constants, the
+  attachment helper, and the probe unwind label. The driver change works
+  independently for an existing Hawi-first, SM8550-second device tree.
+  The companion schema change also describes how Maili should select
+  Hawi data.
 
 ### Phase 4 — Mailing-list evidence
 
-**4.1 Record:** `b4 dig` matched v3 by patch ID. Its revision search
-returned v2 and v3, and a separate archive search found v1. Poirier
-requested an accurate description of when the callback releases the
-firmware, then requested direct scheduling from `rproc_add()`. V3
-includes both changes. It is the latest revision found. The retrieved
-discussion contains no technical NAK or stable nomination. [V1 discussio
-n](https://lore.kernel.org/r/20260923025855.2523147-1-hyz3367@gmail.com)
-· [V2 review](https://lore.kernel.org/r/ar0lvsu80miGJdGS@p14s) ·
-[V3](https://lore.kernel.org/r/20261001081056.38293-1-hyz3367@gmail.com)
+- **4.1 Record:** `b4 dig` matched v5 patch 2/2 by exact patch ID. `b4
+  dig -a` surfaced v2, v4, and v5. The cover letter links v1 and v3 as
+  well. Review added count validation, dropped a separate error-
+  propagation change, and replaced a warning with `dev_err`. Bjorn
+  acknowledged applying v5 upstream. I found no outstanding objection or
+  stable nomination in that thread. [Series
+  history](https://lists.openwall.net/linux-kernel/2026/09/14/935)
+- **4.2 Record:** `b4 dig -w` confirmed both remoteproc maintainers, DT
+  reviewers, and the remoteproc, ARM MSM, devicetree, and kernel lists
+  received the patch. Abel Vesa reviewed the driver change. Yijie Yang
+  supplied the test tag.
+- **4.3 Record:** Ojha reported the firmware change and warned that
+  running an older OS with newer firmware or DT could result in a crash.
+  Yang independently confirmed the same issue and fix on Maili. The
+  reports establish a hardware compatibility problem. The precise crash
+  outcome and affected-device count remain unverified. [Author’s crash d
+  iscussion](https://lore.kernel.org/r/20260831191621.ogqnsmvzv3o5mlbq@h
+  u-mojha-hyd.qualcomm.com) · [Tester’s report](https://lore.kernel.org/
+  r/ff7a5250-d026-45ba-866b-f92302e3c87d@oss.qualcomm.com)
+- **4.4 Record:** Patch 1/2 makes Hawi standalone in the schema and
+  changes Maili’s fallback to Hawi. An old **Hawi → SM8550** device tree
+  benefits from the driver patch alone because its first compatible now
+  matches. An old **Maili → SM8550** device tree still selects SM8550.
+  Maili needs a device tree that names Hawi as its fallback. [Companion
+  binding patch](https://lore.kernel.org/r/20260914084312.3812408-2-
+  mukesh.ojha@oss.qualcomm.com)
+- **4.5 Record:** Direct lore stable-list searches returned HTTP 403.
+  The stable-list mirror returned no matches for `"Hawi CDSP"`. No
+  stable-specific endorsement or objection was verified.
 
-**4.2 Record:** `b4 dig -w` confirmed that both maintainers, `linux-
-remoteproc`, and `linux-kernel` were included. Poirier supplied the
-substantive review identified above.
+### Phase 5 — Code semantics
 
-**4.3 Record:** The `Link` leads to the patch submission. The retrieved
-thread provides no independent crash report, sanitizer finding, hardware
-test result, or affected-user count.
-
-**4.4 Record:** V1 through v3 are revisions of one patch. No companion
-patch is required.
-
-**4.5 Record:** I found no stable-specific technical discussion that
-changes the assessment. Direct archive access returned HTTP 403, a
-broader mirror query timed out, and a web-index search returned no
-results. Stable-list coverage is incomplete.
-
-### Phase 5 — Code semantics and reachability
-
-**5.1 Record:** The affected functions are `rproc_auto_boot_callback()`
-and `rproc_trigger_auto_boot()` (removed), `rproc_attach_work()`
-(renamed `rproc_boot_work()`), `rproc_add()`, `rproc_alloc()`, and
-`rproc_del()`. `rproc_boot()` supplies the existing state dispatch.
-
-**5.2 Record:** `rproc_add()` alone calls the old trigger. The firmware
-loader invokes the old callback, and the system workqueue invokes the
-attach or boot worker. The exported lifecycle functions have these
-direct callers in the checkout:
-
-| Function | Direct callers |
-|---|---|
-| `rproc_alloc()` | `devm_rproc_alloc`, `st_slim_rproc_alloc`,
-`zynqmp_r5_alloc_rproc_core` |
-| `rproc_add()` | `devm_rproc_add`, `adsp_probe`,
-`meson_mx_ao_arc_rproc_probe`, `q6v5_probe`, `q6v5_wcss_probe`,
-`qcom_pas_probe`, `scp_add_multi_core`, `scp_add_single_core`,
-`st_rproc_probe`, `st_slim_rproc_alloc`, `stm32_rproc_probe`,
-`wcnss_probe`, `zynqmp_r5_cluster_init` |
-| `rproc_del()` | `devm_rproc_remove`, `adsp_remove`,
-`meson_mx_ao_arc_rproc_remove`, `q6v5_remove`, `q6v5_wcss_remove`,
-`qcom_pas_remove`, `scp_add_multi_core`, `scp_remove`,
-`st_rproc_remove`, `st_slim_rproc_put`, `stm32_rproc_remove`,
-`wcnss_remove`, `zynqmp_r5_cluster_exit`, `zynqmp_r5_cluster_init` |
-
-**5.3 Record:** For a first power reference, `rproc_boot()` locks the
-object and selects `rproc_attach()` for `RPROC_DETACHED`. An offline
-boot calls `request_firmware()`, `rproc_fw_boot()`, and
-`release_firmware()`. The old offline firmware-loader work takes a
-device reference through callback completion. The detached worker takes
-none. This distinction confines the demonstrated object-lifetime bug to
-the detached path. [Boot dispatch](/home/sasha/linux-
-cve/drivers/remoteproc/remoteproc_core.c:1958) · [Firmware-loader
-reference](/home/sasha/linux-
-cve/drivers/base/firmware_loader/main.c:1208)
-
-**5.4 Record:** The TI K3 DSP supplies a concrete path. Its probe leaves
-auto-boot enabled, marks an already-powered DSP `RPROC_DETACHED`, and
-calls `devm_rproc_add()`. On removal, managed cleanup runs `rproc_del()`
-and subsequently `rproc_free()`. The last device reference can then
-invoke `rproc_type_release()`, which calls `kfree(rproc)`. There is also
-a probe-unwind path: if registering the managed removal action fails,
-`devm_add_action_or_reset()` invokes removal immediately. Both paths can
-reach teardown after work was queued. [TI K3 probe](/home/sasha/linux-
-cve/drivers/remoteproc/ti_k3_dsp_remoteproc.c:145) · [Managed
-registration](/home/sasha/linux-
-cve/drivers/remoteproc/remoteproc_core.c:2389) · [Final
-release](/home/sasha/linux-
-cve/drivers/remoteproc/remoteproc_core.c:2410)
-
-**5.5 Record:** The adjacent crash handler already uses synchronous
-cancellation during removal. The local `attach_work` references cover
-initialization, queueing, and execution only. Sysfs and character-device
-start operations already call `rproc_boot()` directly. [Local removal
-path](/home/sasha/linux-cve/drivers/remoteproc/remoteproc_core.c:2619)
+- **5.1 Record:** `qcom_pas_probe()` selects the descriptor and
+  validates the counts. `qcom_pas_pds_enable()` consumes the per-domain
+  values.
+- **5.2 Record:** The platform driver registers `qcom_pas_probe()` as
+  its probe callback. The sole caller of `qcom_pas_pds_enable()` is
+  `qcom_pas_start()`, registered as `.start` in both PAS operations
+  tables. [Driver registration](/home/sasha/linux-
+  cve/drivers/remoteproc/qcom_q6v5_pas.c:1915) · [Start
+  path](/home/sasha/linux-cve/drivers/remoteproc/qcom_q6v5_pas.c:280)
+- **5.3 Record:** Probe obtains OF match data, attaches domains by name
+  in descriptor order, and calls `rproc_add()`. The enable helper sets
+  each performance state before `pm_runtime_get_sync()`. The local RPMh
+  provider caps above-range requests at its highest corner. Static code
+  therefore does **not** establish a particular `-EINVAL` or other errno
+  for Hawi. [Domain attachment](/home/sasha/linux-
+  cve/drivers/remoteproc/qcom_q6v5_pas.c:657) · [RPMh
+  provider](/home/sasha/linux-cve/drivers/pmdomain/qcom/rpmhpd.c:1042)
+- **5.4 Record:** Automatic boot and the writable remoteproc `state`
+  attribute reach `rproc_boot()` → `rproc_fw_boot()` → `rproc_start()` →
+  `qcom_pas_start()` → domain voting. The fallback descriptor enables
+  automatic boot. The sysfs attribute defaults to `0644`; triggering the
+  boot-time path requires no userspace write. [Remoteproc
+  core](/home/sasha/linux-cve/drivers/remoteproc/remoteproc_core.c:1672)
+  · [Sysfs start path](/home/sasha/linux-
+  cve/drivers/remoteproc/remoteproc_sysfs.c:196)
+- **5.5 Record:** The Q6V5 ADSP, Q6V5 MSS, and WCNSS drivers also use
+  `INT_MAX` votes. The reports concern Hawi/Maili CDSP and provide no
+  basis for changing those sibling drivers.
 
 ### Phase 6 — Local applicability
 
-**6.1 Record:** `git describe HEAD` returned `v7.3.6`, the Makefile
-reports `7.3.6`, and `HEAD` is `1a0388846138`. The affected code exists
-in this tree. The workspace’s current `.config` disables
-`CONFIG_REMOTEPROC`, so that particular configuration does not execute
-it.
-
-**6.2 Record:** `git apply --check --verbose` passed for both files. The
-patched core compiled against the checkout’s prepared x86-64 headers
-with the remoteproc character-device path enabled and disabled. No
-source adjustment was needed.
-
-**6.3 Record:** Path-limited history and inspection of `rproc_del()`
-found no equivalent attach-work fix. The local crash-handler fix leaves
-this worker pending.
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
+  `1a0388846138`. The local binding names Hawi first and SM8550 second.
+  The driver matches SM8550 and votes `INT_MAX` for CX, MXC, and NSP.
+  The local RPMh provider defines all three Hawi domains. No checked-in
+  Qualcomm arm64 DTS names Hawi CDSP, so reachability depends on the
+  device tree supplied to the kernel. [Existing vote](/home/sasha/linux-
+  cve/drivers/remoteproc/qcom_q6v5_pas.c:170) · [Hawi power
+  domains](/home/sasha/linux-cve/drivers/pmdomain/qcom/rpmhpd.c:685)
+- **6.2 Record:** `git apply --check --verbose` passed for the exact
+  driver patch, with only two-line offsets. The companion YAML patch
+  failed its first context hunk because the local enum contains an
+  additional `qcom,sdx75-mpss-pas` entry. A companion backport needs a
+  context adjustment.
+- **6.3 Record:** Inspection of the local match table, enable loop, and
+  path-limited history found no equivalent correction. OF matching gives
+  an earlier compatible string a higher score, confirming that an
+  existing Hawi-first DT selects the new descriptor after backport. [OF
+  match scoring](/home/sasha/linux-cve/drivers/of/base.c:355)
 
 ### Phase 7 — Subsystem
 
-**7.1 Record:** **IMPORTANT** within its user population. This is shared
-remoteproc infrastructure for platforms with auxiliary processors,
-including DSPs. [Remoteproc Kconfig](/home/sasha/linux-
-cve/drivers/remoteproc/Kconfig:4)
-
-**7.2 Record:** The last 20 local remoteproc commits include core
-removal, ELF loading, runtime PM, mailbox initialization, and several
-platform-driver fixes. The subsystem is actively maintained.
+- **7.1 Record:** **PERIPHERAL**, Qualcomm CDSP startup in the
+  remoteproc PAS driver. `CONFIG_QCOM_Q6V5_PAS` depends on OF and
+  `ARCH_QCOM`; the local arm64 defconfig builds it as a module.
+  [Kconfig](/home/sasha/linux-cve/drivers/remoteproc/Kconfig:228) ·
+  [arm64 defconfig](/home/sasha/linux-
+  cve/arch/arm64/configs/defconfig:1629)
+- **7.2 Record:** The local subsystem is active. Its last 20 commits
+  include core recovery work and fixes across the Qualcomm, i.MX, and
+  Xilinx drivers.
 
 ### Phase 8 — Impact and risk
 
-**8.1 Record:** The lifetime issue affects remoteproc-enabled platforms
-that automatically attach to a processor started elsewhere. TI K3 DSP
-IPC-only mode is a verified example. The firmware-request change also
-affects offline auto-boot users.
+- **8.1 Record:** The direct beneficiaries are Hawi CDSP systems
+  supplying the Hawi compatible and running affected firmware. Maili
+  coverage depends on its DT fallback as described in step 4.4.
+- **8.2 Record:** The trigger is CDSP startup with the affected firmware
+  and the old maximum NSP vote. The path runs during normal automatic
+  boot. Device prevalence and failure frequency were not reported.
+- **8.3 Record:** **HIGH for the affected device.** An incompatible vote
+  is issued during firmware startup, and the author identified a
+  possible crash. A host kernel panic, data loss, and a security impact
+  are unverified and carry no weight in this verdict.
+- **8.4 Record:** Benefit is high for the affected systems and
+  regression risk is low. The strongest evidence is the descriptor
+  comparison: every pre-existing SM8550 field is reproduced, and only
+  the newly matched Hawi descriptor supplies different votes.
 
-**8.2 Record:** Removal or probe unwind must overlap pending attach
-work, and object references must drain before the worker finishes. The
-driver-core sysfs unbind attribute is owner-write-only, mode `0200`. I
-found no ordinary unprivileged trigger. Field frequency is unknown.
-[Driver unbind](/home/sasha/linux-cve/drivers/base/bus.c:235)
+### Phase 9 — Stable rules and synthesis
 
-**8.3 Record:** **HIGH** for a possible kernel use-after-free. The
-source establishes the missing lifetime guarantee. An observed crash,
-privilege escalation, and data loss remain unverified. The redundant
-firmware request alone has low demonstrated impact.
+- **9.1 Record:** In favor are the existing compatibility promise, the
+  firmware bring-up finding, independent tester confirmation, and a
+  clean driver-patch application. The limitations are platform-specific
+  reach, absence of an in-tree board DTS, and the need for a corrected
+  fallback to cover Maili. No local hardware run or local build was
+  performed.
+- **9.2 Record:**
 
-**8.4 Record:** **High benefit for affected platforms, low-to-moderate
-regression risk.** Removal gains an explicit lifetime guarantee. The
-principal costs are waiting for in-flight boot work, losing the
-incidental retry after a failed first request, and changing legacy
-fallback wait behavior. I found no hardware regression report in the
-reviewed thread.
+  | Stable criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Domain order and array length
+  agree. Independent `Tested-by` and Maili confirmation. |
+  | Fixes a real user-affecting bug | PASS | The advertised fallback
+  requests a level the affected firmware cannot use. |
+  | Important issue | PASS | The incompatibility affects CDSP startup,
+  with a possible crash reported by the author. |
+  | Small and contained | PASS | One driver, +48/−1, 97 hunk-body lines
+  including context. |
+  | No new feature or public API | PASS | Corrects an existing supported
+  hardware combination through private driver data. |
+  | Applies to this checkout | PASS | Exact driver diff passed `git
+  apply --check` on `v7.3.6`. |
 
-### Phase 9 — Synthesis
-
-**9.1 Record:** The strongest evidence for backporting is the concrete
-registration-to-release path, the absence of a worker-held reference,
-and the clean placement of synchronous cancellation. Evidence against
-includes the fallback and retry changes and the overstated performance
-rationale. Hardware behavior, field incidence, and legacy fallback
-compatibility remain unverified.
-
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Workqueue semantics establish
-the lifetime guarantee. Both object builds passed. A mocked-services
-smoke test of the candidate’s actual function bodies passed for offline
-boot, detached attach, disabled auto-boot, and cancellation order.
-Hardware timing was not tested. |
-| Fixes a real bug | PASS | Managed teardown can free the object
-containing pending work. |
-| Important issue | PASS | Possible kernel use-after-free on a supported
-platform path. |
-| Small and contained | PASS | Two related files and 70 changed lines.
-The default three-line-context diff has 118 hunk lines, above the
-documented 100-line limit. The identical edit has 88 with one line of
-context and also passes `git apply --check`. |
-| No new features or APIs | PASS | Reuses the existing worker and boot
-entry point. No userspace interface or exported function signature
-changes. |
-| Applies to this tree | PASS | Exact parent blobs match, application
-checks passed, and the patched object compiled. |
-
-**9.3 Record:** No device-ID, quirk, device-tree, build, or
-documentation exception is needed. This qualifies on lifetime
-correctness.
-
-**9.4 Record:** Backport the candidate to v7.3.6. The detached-worker
-lifetime fix independently justifies it.
+- **9.3 Record:** The applicable stable exception is a **hardware-
+  specific workaround**. The local stable rules explicitly include
+  hardware quirks. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
+- **9.4 Record:** The driver commit is independently worthwhile on this
+  checkout because it corrects existing Hawi DTs without requiring a DT
+  update.
 
 ### Verification
 
-- **Phase 1:** Matched the supplied subject and diff to `5490279e8274`,
-  read the full Git message and trailers, and checked both cited
-  historical commits and the local fallback documentation.
-- **Phase 2:** Inspected every diff hunk and counted additions and
-  deletions. Traced firmware lookup, shared-data assignment, callback
-  release, failed-request cleanup, and fallback locking.
-- **Phase 3:** Blamed the worker, callback, queueing site,
-  initialization, header member, and removal code. Checked introducing-
-  commit ancestry against release tags and `HEAD`. Reviewed path-limited
-  file and author histories and `MAINTAINERS`.
-- **Phase 4:** Ran `b4 dig` by commit, revision, recipient list, and
-  saved thread. Read the review replies and located v1 through a
-  separate archive search. Direct browser and Atom access failed.
-  Stable-specific searches were inconclusive, and the timed-out queries
-  terminated.
-- **Phase 5:** Used Git and source searches for callers because semcode
-  was unavailable. Traced TI K3 probe and removal, reverse-order managed
-  cleanup, final device release, workqueue cancellation, and sysfs/cdev
-  boot entry points.
-- **Phase 6:** Verified release, SHA, configuration, parent blob
-  identity, application with default and reduced context, and clean
-  tracked source status. Built the patched core in temporary workspace
-  directories and confirmed the object used the patched header. The
-  initial sandbox startup failed because `/tmp` had exhausted its
-  inodes. The subsequent checks completed outside that sandbox.
-- **Phase 7:** Read remoteproc Kconfig, its maintainer entry, and the 20
-  most recent subsystem commits in local history.
-- **Phase 8:** Checked unbind permissions, the managed-action failure
-  path, worker ownership, and `kfree(rproc)`. Severity is a source-based
-  assessment. No field crash or unprivileged trigger was verified.
-- **Phase 9:** Checked the local stable rules, counted patch size with
-  context, and ran the isolated control-flow smoke test. It used mocked
-  kernel services. Real hardware, concurrent teardown timing, and
-  userspace firmware fallback remain untested. [Local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9)
+| Phase | Actions and results |
+|---|---|
+| 1 | Verified repository root, Makefile version, `git describe`, commit
+message, author, and trailers. The initial sandbox launch failed because
+`/tmp` had exhausted its inodes. The read-only checks succeeded on
+retry. |
+| 2 | Inspected `git show`, `--numstat`, all eight hunks, and a field-
+by-field comparison of the local SM8550 and proposed Hawi descriptors.
+Confirmed +48/−1 and the six added initializer lines as the only
+descriptor difference. |
+| 3 | Ran narrow `git blame`, path-limited file and author histories,
+commit inspection, and release/`HEAD` ancestry checks. These identified
+the original vote, the Hawi fallback, the author’s prior work, and the
+two-patch series. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Read the v5 thread and earlier
+revision threads through lore mboxes and archive mirrors. Direct web
+fetches and some lore query URLs failed; the mboxes supplied the review
+evidence. The stable mirror search returned no match. |
+| 5 | Traced platform registration, OF scoring, probe, domain
+attachment, both PAS operations tables, remoteproc core, sysfs
+permissions, and RPMh vote handling. Searched sibling drivers for the
+same vote. |
+| 6 | Checked the local binding, driver, power-domain provider, and
+Qualcomm DTS directory. Ran separate dry-run applications for the driver
+and companion schema. The driver passed; the schema needs the context
+adjustment recorded above. |
+| 7 | Read `MAINTAINERS`, Kconfig, Kbuild, arm64 defconfig, and the
+latest 20 path-limited remoteproc commits. |
+| 8 | Cross-checked the trigger against automatic boot, the firmware
+report, and the tester’s reply. Exact hardware failure rate, crash
+outcome, and installed population remain unverified. |
+| 9 | Compared the verified findings with the checkout’s stable rules.
+Local compilation and hardware testing remain unverified; the testing
+evidence comes from the upstream review. |
 
 **YES**
 
- drivers/remoteproc/remoteproc_core.c | 66 +++++++---------------------
- include/linux/remoteproc.h           |  4 +-
- 2 files changed, 19 insertions(+), 51 deletions(-)
+ drivers/remoteproc/qcom_q6v5_pas.c | 49 +++++++++++++++++++++++++++++-
+ 1 file changed, 48 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/remoteproc_core.c
-index 4bf69003b7da2..23f8539a99bd7 100644
---- a/drivers/remoteproc/remoteproc_core.c
-+++ b/drivers/remoteproc/remoteproc_core.c
-@@ -1662,51 +1662,23 @@ static int rproc_attach(struct rproc *rproc)
- }
+diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom_q6v5_pas.c
+index a005546c265d0..879c465c4a7a5 100644
+--- a/drivers/remoteproc/qcom_q6v5_pas.c
++++ b/drivers/remoteproc/qcom_q6v5_pas.c
+@@ -28,6 +28,7 @@
+ #include <linux/soc/qcom/mdt_loader.h>
+ #include <linux/soc/qcom/smem.h>
+ #include <linux/soc/qcom/smem_state.h>
++#include <dt-bindings/power/qcom,rpmhpd.h>
  
- /*
-- * take a firmware and boot it up.
-- *
-- * Note: this function is called asynchronously upon registration of the
-- * remote processor (so we must wait until it completes before we try
-- * to unregister the device. one other option is just to use kref here,
-- * that might be cleaner).
-+ * Boot or attach the remote processor in the background: rproc_add()
-+ * runs in probe context and must not block while the firmware image is
-+ * read from storage.  rproc_boot() dispatches on the processor state,
-+ * so this covers both a firmware boot and an attach to a processor
-+ * started by another entity.
-+ *
-+ * Note: rproc_del() waits for this work to complete with
-+ * cancel_work_sync(), so the rproc instance remains valid for the
-+ * entire lifetime of this function.
-  */
--static void rproc_auto_boot_callback(const struct firmware *fw, void *context)
--{
--	struct rproc *rproc = context;
--
--	rproc_boot(rproc);
--
--	release_firmware(fw);
--}
--
--static void rproc_attach_work(struct work_struct *work)
-+static void rproc_boot_work(struct work_struct *work)
- {
--	struct rproc *rproc = container_of(work, struct rproc, attach_work);
-+	struct rproc *rproc = container_of(work, struct rproc, boot_work);
+ #include "qcom_common.h"
+ #include "qcom_pil_info.h"
+@@ -51,6 +52,8 @@ struct qcom_pas_data {
+ 	bool decrypt_shutdown;
  
- 	rproc_boot(rproc);
- }
+ 	char **proxy_pd_names;
++	const unsigned int *proxy_pd_performance_states;
++	unsigned int num_proxy_pd_performance_states;
  
--static int rproc_trigger_auto_boot(struct rproc *rproc)
--{
--	int ret;
--
--	if (rproc->state == RPROC_DETACHED) {
--		schedule_work(&rproc->attach_work);
--		return 0;
--	}
--
--	/*
--	 * We're initiating an asynchronous firmware loading, so we can
--	 * be built-in kernel code, without hanging the boot process.
--	 */
--	ret = request_firmware_nowait(THIS_MODULE, FW_ACTION_UEVENT,
--				      rproc->firmware, &rproc->dev, GFP_KERNEL,
--				      rproc, rproc_auto_boot_callback);
--	if (ret < 0)
--		dev_err(&rproc->dev, "request_firmware_nowait err: %d\n", ret);
--
--	return ret;
--}
--
- static int rproc_stop(struct rproc *rproc, bool crashed)
- {
- 	struct device *dev = &rproc->dev;
-@@ -2348,11 +2320,8 @@ int rproc_add(struct rproc *rproc)
- 	rproc_create_debug_dir(rproc);
+ 	const char *load_state;
+ 	const char *ssr_name;
+@@ -79,6 +82,7 @@ struct qcom_pas {
+ 	struct regulator *px_supply;
  
- 	/* if rproc is marked always-on, request it to boot */
--	if (rproc->auto_boot) {
--		ret = rproc_trigger_auto_boot(rproc);
--		if (ret < 0)
--			goto rproc_remove_dev;
--	}
-+	if (rproc->auto_boot)
-+		schedule_work(&rproc->boot_work);
+ 	struct device *proxy_pds[3];
++	const unsigned int *proxy_pd_performance_states;
  
- 	/* expose to rproc_get_by_phandle users */
- 	mutex_lock(&rproc_list_mutex);
-@@ -2361,10 +2330,6 @@ int rproc_add(struct rproc *rproc)
+ 	int proxy_pd_count;
  
- 	return 0;
+@@ -167,7 +171,12 @@ static int qcom_pas_pds_enable(struct qcom_pas *pas, struct device **pds,
+ 	int i;
  
--rproc_remove_dev:
--	cancel_work_sync(&rproc->crash_handler);
--	rproc_delete_debug_dir(rproc);
--	device_del(dev);
- rproc_remove_cdev:
- 	rproc_char_device_remove(rproc);
- 	return ret;
-@@ -2558,7 +2523,7 @@ struct rproc *rproc_alloc(struct device *dev, const char *name,
- 	INIT_LIST_HEAD(&rproc->subdevs);
- 	INIT_LIST_HEAD(&rproc->dump_segments);
- 
--	INIT_WORK(&rproc->attach_work, rproc_attach_work);
-+	INIT_WORK(&rproc->boot_work, rproc_boot_work);
- 	INIT_WORK(&rproc->crash_handler, rproc_crash_handler_work);
- 	spin_lock_init(&rproc->crash_handler_lock);
- 
-@@ -2642,6 +2607,9 @@ int rproc_del(struct rproc *rproc)
- 	if (cancel_work_sync(&rproc->crash_handler))
- 		pm_relax(rproc->dev.parent);
- 
-+	/* auto-boot may still be fetching firmware: wait for it here */
-+	cancel_work_sync(&rproc->boot_work);
+ 	for (i = 0; i < pd_count; i++) {
+-		dev_pm_genpd_set_performance_state(pds[i], INT_MAX);
++		unsigned int state = INT_MAX;
 +
- 	__rproc_shutdown(rproc, true);
++		if (pas->proxy_pd_performance_states)
++			state = pas->proxy_pd_performance_states[i];
++
++		dev_pm_genpd_set_performance_state(pds[i], state);
+ 		ret = pm_runtime_get_sync(pds[i]);
+ 		if (ret < 0) {
+ 			pm_runtime_put_noidle(pds[i]);
+@@ -873,6 +882,7 @@ static int qcom_pas_probe(struct platform_device *pdev)
+ 	pas->info_name = desc->sysmon_name;
+ 	pas->smem_host_id = desc->smem_host_id;
+ 	pas->decrypt_shutdown = desc->decrypt_shutdown;
++	pas->proxy_pd_performance_states = desc->proxy_pd_performance_states;
+ 	pas->region_assign_idx = desc->region_assign_idx;
+ 	pas->region_assign_count = min_t(int, MAX_ASSIGN_COUNT, desc->region_assign_count);
+ 	pas->region_assign_vmid = desc->region_assign_vmid;
+@@ -908,6 +918,15 @@ static int qcom_pas_probe(struct platform_device *pdev)
+ 		goto unassign_mem;
+ 	pas->proxy_pd_count = ret;
  
- 	rproc_delete_debug_dir(rproc);
-diff --git a/include/linux/remoteproc.h b/include/linux/remoteproc.h
-index ff0ad1e12c015..00019b1895e6e 100644
---- a/include/linux/remoteproc.h
-+++ b/include/linux/remoteproc.h
-@@ -233,7 +233,7 @@ enum rproc_features {
-  * @subdevs: list of subdevices, to following the running state
-  * @notifyids: idr for dynamically assigning rproc-wide unique notify ids
-  * @index: index of this rproc device
-- * @attach_work: workqueue for attaching rproc
-+ * @boot_work: workqueue for booting rproc
-  * @crash_handler: workqueue for handling a crash
-  * @crash_handler_lock: serializes crash handler queueing and deletion
-  * @deleting: remoteproc deletion has begun
-@@ -280,7 +280,7 @@ struct rproc {
- 	struct list_head subdevs;
- 	struct idr notifyids;
- 	int index;
--	struct work_struct attach_work;
-+	struct work_struct boot_work;
- 	struct work_struct crash_handler;
- 	spinlock_t crash_handler_lock;
- 	bool deleting;
++	if (desc->proxy_pd_performance_states &&
++	    desc->num_proxy_pd_performance_states != pas->proxy_pd_count) {
++		dev_err(&pdev->dev,
++			"proxy_pd_performance_states count %u != pd count %d\n",
++			desc->num_proxy_pd_performance_states, pas->proxy_pd_count);
++		ret = -EINVAL;
++		goto detach_proxy_pds;
++	}
++
+ 	ret = qcom_q6v5_init(&pas->q6v5, pdev, rproc, desc->crash_reason_smem,
+ 			     desc->load_state, qcom_pas_handover);
+ 	if (ret)
+@@ -1798,6 +1817,33 @@ static const struct qcom_pas_data glymur_soccp_resource = {
+ 	.needs_tzmem = true,
+ };
+ 
++static const struct qcom_pas_data hawi_cdsp_resource = {
++	.crash_reason_smem = 601,
++	.firmware_name = "cdsp.mdt",
++	.dtb_firmware_name = "cdsp_dtb.mdt",
++	.pas_id = 18,
++	.dtb_pas_id = 0x25,
++	.minidump_id = 7,
++	.auto_boot = true,
++	.proxy_pd_names = (char*[]){
++		"cx",
++		"mxc",
++		"nsp",
++		NULL
++	},
++	.proxy_pd_performance_states = (const unsigned int[]){
++		RPMH_REGULATOR_LEVEL_TURBO,
++		RPMH_REGULATOR_LEVEL_TURBO,
++		RPMH_REGULATOR_LEVEL_NOM,
++	},
++	.num_proxy_pd_performance_states = 3,
++	.load_state = "cdsp",
++	.ssr_name = "cdsp",
++	.sysmon_name = "cdsp",
++	.ssctl_id = 0x17,
++	.smem_host_id = 5,
++};
++
+ static const struct qcom_pas_data eliza_cdsp_resource = {
+ 	.crash_reason_smem = 601,
+ 	.firmware_name = "cdsp.mbn",
+@@ -1827,6 +1873,7 @@ static const struct of_device_id qcom_pas_of_match[] = {
+ 	{ .compatible = "qcom,eliza-adsp-pas", .data = &sm8550_adsp_resource },
+ 	{ .compatible = "qcom,eliza-cdsp-pas", .data = &eliza_cdsp_resource },
+ 	{ .compatible = "qcom,glymur-soccp-pas", .data = &glymur_soccp_resource },
++	{ .compatible = "qcom,hawi-cdsp-pas", .data = &hawi_cdsp_resource },
+ 	{ .compatible = "qcom,kaanapali-soccp-pas", .data = &kaanapali_soccp_resource },
+ 	{ .compatible = "qcom,milos-adsp-pas", .data = &sm8550_adsp_resource },
+ 	{ .compatible = "qcom,milos-cdsp-pas", .data = &milos_cdsp_resource },
 -- 
 2.53.0
 
