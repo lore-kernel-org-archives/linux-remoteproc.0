@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797872272;
-	b=fIyNgumfFgCnlFCm/ijaDQ0dD6R//Q6nbHm6ERkOCTDuHvmDhq/1SNvdngdupCVQNVuC
-	 12tnooZr78fB8aELxuWIqN096LkoEXvW5kxNeDqZy+CrINdqwo+5yTauDQ1L6INQQQCgs
-	 iEpaikqOBHtKNE+yJY1s3e/ccdJfkLbCVzkY1YJxgEgwz7OLSxODjr/U8rRVDmI7wubra
-	 Z2NlcOVudl2EnV1sEffJkJ8qLpKoFjo6nVV6O9PSoJHB2zKP5z3FHN/1X7ubALIMy/7sL
-	 jbc+htYEyAZNMttdME9q7Viptp4DfsF1qmDj5z9Wb91toBpb/Fpfnjko/es9DdxlbiA==
+	t=1797872274;
+	b=zyGnaaiCvybHgJmDIGzV0OJd8lK0cOHrUqBVYg/EMcqu8dcG/6l6cQbBx4YqAreWDIpA
+	 T/fIWDjQlkNjNwCsGdsBMGCB8XLs62tjIYQtMLawe313dqjx9Xu7tsZV4mrwx57mNPHE9
+	 xoj/DrD6uToj0MHCoSDBhE8IOlk3jGNpu8x1MCwQYljkLiQJ6NTsapqD/ieEJwzfJjgQ4
+	 UFtT4KsrrodUpThwRnSYL4zgsTKV1OeNPBi9JUiErEtGWyJm04+WJdBMdHnDZRGsBA/Rd
+	 J9Cjdur/67dI33GgKnXT2SeEK7JXNEfg5RtGBdH0r6SSDkF3CoCpE8K4Hoc6QFtJKbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797872272;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797872274;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1TXuZmWl95MvpqNu4AUX3f0ihizJTf60KfRFn+atHQo=;
-	b=cL7MHN04rnHk27d0OOSraPhOms8XA0q0TkSe8Ka4KwusrUnE4wiAD6qsWp6q/c2NDQm7
-	 IYoZTIuRN2l5ylx0ZgAwcHGp6Yu2sZDP44ipw42GkunUcl2kwCFd9ALnjD00TKmx0cgeC
-	 nuRSSd8KyyrHJijx+3E27JfHwrDDkzZ+UhSsRzioVAReLcXRJftSQozjjZ83csYVnBCMr
-	 aid4oJQfTR6msYCDmfVmRYFg5zSPnpkiUY/rHC+0/LaurHtYXyudFUmSBk+mWqugvjLcC
-	 4IcOnNMVbYujvEOSpPfap367J8ES5ru9HV3c984F/yfZYgiWeZm+24aehIX6McvheHg==
+	bh=FUPYClBLdYj/gGCe2e+RyTU3jr1r7BrftCWI2lnfDk4=;
+	b=LEodsdcrjK4wHbhti1iC2PLML5tY8fj63ssaAEFJj24UXLZ9vCHBdcX+tmMqa0HWr5pe
+	 FcHax5v7Lbk7HvA7PizVEIceb9IKauqHp22+fYWmHXp0m/6lRXWKNGdcsvJ2Y0LLB19gF
+	 jJph53Ubvzwai5Cg/f5ZDeHQ46VpR6nlZeg53QKLOlmg+nCdQ9HLoIkpxeb2DkP62mog5
+	 co2GiMQAO0/PARBZ7QEy7VZJTaZHnFBkIgwebiqf93arsyjuh2+7pEa3OUjjmZGFln8PK
+	 n6w0suo3BwYMlYD2Obk5d6GAp7g8SfP4zxhSqGRCx/AknXGGSYZm311yUohk0zOTK9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nM735rUn;
-	arc=none smtp.remote-ip=209.85.210.51
-Received: from mail-ot1-f51.google.com (mail-ot1-f51.google.com [209.85.210.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UHwYrHWq;
+	arc=none smtp.remote-ip=209.85.161.50
+Received: from mail-oo1-f50.google.com (mail-oo1-f50.google.com [209.85.161.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E4D360A2603
-	for <linux-remoteproc@vger.kernel.org>; Mon, 21 Dec 2026 16:57:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E4D360A2603
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F422660A2603
+	for <linux-remoteproc@vger.kernel.org>; Mon, 21 Dec 2026 16:57:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F422660A2603
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nM735rUn
-Received: by mail-ot1-f51.google.com with SMTP id 46e09a7af769-8665b03d4b5so229403a34.0
-        for <linux-remoteproc@vger.kernel.org>; Mon, 21 Dec 2026 08:57:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UHwYrHWq
+Received: by mail-oo1-f50.google.com with SMTP id 006d021491bc7-720bbdbdbfbso2479238eaf.3
+        for <linux-remoteproc@vger.kernel.org>; Mon, 21 Dec 2026 08:57:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797872269; x=1798477069; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797872272; x=1798477072; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1TXuZmWl95MvpqNu4AUX3f0ihizJTf60KfRFn+atHQo=;
-        b=nM735rUnpwoZaXhq9EBvZWlNSAl70nJspqFFKLyJYjnHXaOhMhPEKzaOx2k7rz8y6E
-         DSwAOFABgaWAlT0ACGGS21+J4IGYjrRSlDN09QF3/Y/Ml0o7YRML9P2RRUPW4NXnhjMq
-         U1KcOmJO5xPlSh9F//6NserC38fjMd3SmVdT0a39zON1FIQOg/h9LQxXrlRilJ5CmdIy
-         dEXP9WBKi5bbBXOnZZ0iw2K0o/cE/CCngt5/jL4RfWT1oR2q73azcLY/xsPo963/zYrn
-         3586ieFCzhL/znWjP8Pn25KcgrWuNQPWRBBd1QETqkh1CNEJGuXPRR3tR74F55rf/RnJ
-         b54A==
+        bh=FUPYClBLdYj/gGCe2e+RyTU3jr1r7BrftCWI2lnfDk4=;
+        b=UHwYrHWqErMlyhork8OrKBmmud6FM/NWE1bZc7/mu/uSsvOxUDOpK+SFPTcuANGHu+
+         AXpxzaWiIp2sLh1mcAlJdwPmDicUHsUcwGwvKLSpq2MuTqZ5I9gMc33imR+KUyvADZjM
+         uW5nfe9A9J3DPUJHSos6sfuIYI+Vr/1mcPLgTqI4+ttAXGfwnXtN1N5KYgvTIhcwsIhS
+         QwxhFt0OmxHacejUkNleceVu6Lrsu+MBSbmfr2rFH4MTwSOQQbs0/GyBPC7Kl/4XGdA5
+         3ooPImL+v0tDJ1iCVDg3WPcHNX4tXAMdte1gNwnXH5xkMf0wPLVR+g5JrX6AaBebKD2w
+         MX+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797872269; x=1798477069;
+        d=1e100.net; s=20260707; t=1797872272; x=1798477072;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1TXuZmWl95MvpqNu4AUX3f0ihizJTf60KfRFn+atHQo=;
-        b=LIpSwTwzcPMGktatGNGBxP3w5LJ96JQmyzEvL8kPqfxqOF8QQcLRxs2id/idnQadzI
-         uNZYV8KE50INbOmQT7+2dirmggmkRQobp0JlH4vSWFIT6xcaZ7OhuDAFf+MCE68EtRRV
-         pDwKrF+c2bCGkPwsORJJ5xs9eUP/3W+6g9cXU2CdZMaoRTyTOId8ccv/wUWQ1tV0e0/E
-         S83efg9XHMm3XLQegQPpLFgkmif05XsIa2bc4/ydcCVvB8uP8fjqrmOatd0GJp2FS92o
-         oBu+1cJKOEw79jljo0wx/3qgJxTdC4/7+1t0qKwj+A2nNTzcBumJ72OpW7ka+Vy3tdhz
-         8zVQ==
-X-Forwarded-Encrypted: i=1; AL+hErEwR949mn5DFZjYsNWVoTaxux5bUuzaF0jFIJDmM3xjEnP83hn1t1YlazJWRr79awFAnS7zmYT2398325nDl3HP@vger.kernel.org
-X-Gm-Message-State: AB4q+uF6SfuUICD9Ha6rMpVhNbregGNQMoHLAWDjUL0dMn28U8vuFEyY
-	JbevzgOS4+c+0mjGxOOWxRwIsPLb2BDmDlo/u3mJeWiP89xqU5SEa7kB
-X-Gm-Gg: AZFdTZcJRY0mttnhTKihdhTW57JR+N6x+pmtzPCAUkwkRKw70CnDe+0IEXSI2LOoYCs
-	PUwP7w676+7zIaGNssnBqFLiHiMpDtHAx52goPKKJakQXj8CP7iIQe1JO255rxj4s2uw0jQCPPZ
-	NjDZ1IROKP5zGTCGTiSSgh3dT45kKCKDwU9fb0+udnOWUGNq3XLvKf3WnZ+0cU/l28NPk84N2nG
-	L9Swx9+edo/gP10La7WdV76xQeYsDR8uzqSqHZyZbUHQ/FVJ5q2+oB3pVpFqvFFXoK9A9ir6OhS
-	1hC/It/XuVjX5/QKDgFItNzMtosIsEnFFZyE7L4aURnZm8uimubmAHyahSm5zCaHl7mGmwhK25X
-	B/qqZ7hH/KviiV3apeWOHJV1ztHOYMu25rKdryWnK9mx1sKcziqnLzyYA9aAmGi/k+7joC+Omo6
-	kvp6lpg8wjO+Qq/NOGgqcgJLHHhHurpfW4RITGO1JdTFZ9FPSDbwHSyfJ6m5qfOqhg9pUJ3zs70
-	YYTuDyFMxBXZLIV/sSWZC3jglXZKJ/eM/OmoNmdsf8GdokSRfoxcB9IL5UvJT55nyzUlHRDEqU4
-	o1uo0Pv0uriU1MFHA4FajPEUWdx9gK2hHmsdYajAOrrxR2jCE63Sa0xTzmx0TrmREc4gwsoW1YK
-	0LfMdidBfRwEshw==
-X-Received: by 2002:a05:6820:a64e:20b0:71b:7983:c1db with SMTP id 006d021491bc7-73968e2efdbmr260182eaf.44.1797872269322;
-        Mon, 21 Dec 2026 08:57:49 -0800 (PST)
+        bh=FUPYClBLdYj/gGCe2e+RyTU3jr1r7BrftCWI2lnfDk4=;
+        b=YPY6GkS0hknqd2fuUZ3QPewc7lCHTGMaNAQSrXVUBUk9su18KcOsJj82jfedX7Nf4S
+         jBwLRnrMhwVIul7KSVT4f7dBi2t5GEVruXdeT718YxE4TazUhIlkDJjDBeG+nZBHI3GE
+         QjrVWq/I9qfCyxZ4vIwawWkw0bMJUMvzlEdOHyR1YQxtSDtlgkmlSmFjQPiQU4Je+biF
+         F1rA/3mJi+v1G7EaZZ0D2hHxvadATBbCVvRi1k2dAZFDBLIcLBvCxAx5Io0YkKBdenZc
+         L/6kR9Z27YGfjb6yHtONMcf41ZN8Pv/uL4CZROE/Pv/TTn3Z+tRnBnF8aFcpjtxfKih1
+         c31g==
+X-Forwarded-Encrypted: i=1; AL+hErGwRKx7p5tzHnvONPhaVsBRmO4OyNSre63pIy6B8clsEpp41E8y9sTH95NlYevCW2VnWOKCAq9QcQ3FHaPQ2IhO@vger.kernel.org
+X-Gm-Message-State: AB4q+uF2XSKe8pPa0Y20gh/37DyCD+qBApuyIAuAj5pLcFRTeLj5wOTo
+	i8HR2+yy6BJ5nN/84vxRdoW7DbKtkhIfFo+N2UcztLSeLJsvTQFpN4NS
+X-Gm-Gg: AZFdTZcl/ve0jUS425Syow51VwOP3b4XRzKeoF4tn/T+1kzBNmv8Uyq+DUXgauysc0f
+	YhXp1qNEN1ar3th1R/BdN0W/NwIiQAKA3bYP1xl8XmS2St8tP6+n0CYKOe6UhrKzIXop9An38Mg
+	w/yT+T0MRkiJbiovnjnLUiJ9cHPYHa/jm7rEKKa+lKjB9bFPUGz+sFEg6w9d0jfsYm9Fm3GJ5pO
+	O49gUN+l2icOipgzQNjhAXIVvIMp/hWV2VnuMPuaCRwEpSVY/j1PFGFvyA0MGuuEeAYwU8Lsf6A
+	kny7sLsaDMXxw6J7akBFfB8/uZz8fb8W/QyB6uoJ35Ql8+1I0i8/f089hSNVdtoFTmAaHErpT7p
+	grFREp61Z0knlr57gddf6Tp+tkq+yZspTqGQOp0+XkLLP5mQvJ7tKTrOi37LH9jLPqSuvyUiYFv
+	/9VthPx7nvtje61joz7ycyRIaeP22sK4+XbLMW1L5e5fBL+ve7FtJHDzX/3O7WuTlEoUz4QFupR
+	nfYTj8619FOBBojKQ8byNMzqoZylR7TMbjuFcmVmOMSdPSt2s3thlWjnyQWnkcdEhGP2kNiXVOc
+	QrJ5gJlWmFRq9py6CXRYDX01hf/pTU3XEM80V/zk32SAoh/01coIZPxnkHrjfA88slFSOrVv47D
+	wtLZKPLr9bk7ywg==
+X-Received: by 2002:a05:6820:e1b3:b0:71a:ce08:baeb with SMTP id 006d021491bc7-72ecb9b680cmr3916975eaf.49.1797872271537;
+        Mon, 21 Dec 2026 08:57:51 -0800 (PST)
 Received: from hp ([71.12.40.102])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e683e5a62sm5685590eaf.7.2026.12.21.08.57.47
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e683e5a62sm5685590eaf.7.2026.12.21.08.57.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:57:48 -0800 (PST)
+        Mon, 21 Dec 2026 08:57:50 -0800 (PST)
 From: Tim Michals <tcmichals@gmail.com>
 To: Jassi Brar <jassisinghbrar@gmail.com>,
 	Bjorn Andersson <andersson@kernel.org>,
@@ -96,9 +96,9 @@ Cc: Rob Herring <robh@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Tim Michals <tcmichals@gmail.com>
-Subject: [PATCH v4 6/7] mailbox: sun55i: Add KUnit tests
-Date: Mon, 21 Dec 2026 10:57:00 -0600
-Message-ID: <20261221165702.2096171-7-tcmichals@gmail.com>
+Subject: [PATCH v4 7/7] remoteproc: sunxi: Add KUnit tests
+Date: Mon, 21 Dec 2026 10:57:01 -0600
+Message-ID: <20261221165702.2096171-8-tcmichals@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221165702.2096171-1-tcmichals@gmail.com>
 References: <20261221165702.2096171-1-tcmichals@gmail.com>
@@ -113,1532 +113,1459 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add 35 KUnit tests for the sun55i message box driver: the routing of
-all 12 channels, sending on every channel, message order on receive and
-send, a message for a full FIFO held until there is room (behind the
-earlier ones, dropped by shutdown, and dropped when its blocking send
-timed out), peek_data() against the FIFO count, startup and shutdown
-dropping stale messages (bounded by the FIFO depth), and the interrupt
-handler (spurious and disabled-channel interrupts, empty FIFOs, several
-channels and routes in one pass, the drain bound, the pending bit
-cleared after the drain, delivery outside the lock to a client that
-replies from its callback, no crosstalk between channels). The TX-done
-line runs on a real descriptor of the dummy irq chip: requested before
-the receive interrupt is enabled, shared by the channels of a bank,
-freed by the last shutdown, armed after every send, TX done reported to
-the core, a held message written by the handler, and no send once
-shutdown has started.
+Add 25 KUnit tests for the sunxi remoteproc driver: translation of both
+SRAM windows by core and host address, their edges (the windows are
+adjacent, and an access may not straddle them), rejection of zero
+length, overflowing da + len and addresses near SRAM that are not E906
+SRAM, DRAM and trace left to the core's carveout lookup, boot address
+programming and the rejection of addresses above 32 bits, the remap bit
+(leaving the DSP's bit alone) and SRAM clearing, the reset and clock
+order of .prepare(), .start(), .stop() and .unprepare(), every
+.prepare() failure unwound (one parameterised test per step, and a power
+domain that does not power up), a core reset that fails in .start() or
+.stop(), the firmware machine check, .parse_fw() with no, a rejected and
+a valid resource table and the memory it registers across two boots, a
+kick queued behind another keeping its payload, the mailbox receive
+callback deferring to the workqueue, the work servicing every vring only
+while the core is running, system sleep refused unless the core is
+stopped, and no boot between suspend and resume.
 
-The driver's register helpers are redirected with KUnit static stubs to
-mock banks that model the hardware: each channel has an 8-deep FIFO,
-reading it pops and writing it pushes (a write to a full FIFO fails the
-test), a read pending bit clears only once its FIFO is empty, and a
-write pending bit is raised while the FIFO has room and cleared only
-while it is full, as measured on the board. The TX-done handler is
-called from the test thread, where the stubs apply.
+Register and SRAM access is redirected with KUnit static stubs to fake
+buffers; fake clocks and a fake reset controller on a software node
+stand in for the hardware, so the tests run on any architecture.
 
 Signed-off-by: Tim Michals <tcmichals@gmail.com>
 
 ---
 Changes in v4:
-- Tests follow the driver: TX done by write interrupt only. The
-  last_tx_done() test is dropped; the held message is written by the
-  write interrupt handler; new test that send_data() is refused once
-  shutdown() has started, which fails with that fix reverted
-- The abandoned held message test fails if the message is not dropped;
-  the write interrupt ack and the threshold write are checked
-- The test of a write interrupt re-armed after shutdown() is dropped:
-  send_data() can no longer arm it once shutdown() has started. A test
-  that two others cover is dropped too
-- peek_data() is checked up to the FIFO depth; the TX-done handler is
-  called directly instead of through irq_desc internals
-- depends on SPARSE_IRQ for irq_alloc_desc()
-- Moved to drivers/mailbox/tests/, listed in the MAINTAINERS entry; the
-  Kconfig help says what the tests cover
+- __force on the casts to __iomem (Sashiko)
+- The crash interrupt tests are dropped with the interrupt
+- The vring work test also checks that nothing is notified unless the
+  core is running
+- New tests: system sleep refused unless the core is stopped, no boot
+  between suspend and resume, and a core reset error returned by
+  .stop(); the kick test covers every vring number
+- The test of a notification for an unknown vring is dropped: it could
+  not fail
+- The reset and clock order test checks start() and stop() with EXPECT,
+  so a failure there still reaches unprepare() (Sashiko)
+- The reset and clock order is checked for .stop(), .unprepare() and
+  every failed .prepare() too
+- Moved to drivers/remoteproc/tests/, listed in the MAINTAINERS entry;
+  the Kconfig symbol is renamed SUNXI_RPROC_KUNIT_TEST after the suite,
+  and its help says what the tests cover
 
 Changes in v3:
 - Moved after the drivers
-- depends on SUN55I_MSGBOX (Sashiko)
-- Register access is redirected with KUnit static stubs to mock banks
-  that model the hardware (8-deep FIFOs, the read and write status as
-  measured). No readl() on plain memory, so no architecture restriction
-  and no endianness issue (Sashiko)
-- File named sun55i_msgbox_kunit.c (kunit/style.rst)
-- The startup flush test now checks that the FIFO is drained; it
-  passed through the failsafe before (Sashiko)
-- New tests: drain before clearing the pending bit, full FIFO never
-  written (message held in timer mode), TX done by write interrupt,
-  delivery outside the lock, message order, the abandoned held message,
-  the TX-done line through a real interrupt descriptor, a refused
-  message resent through the core
-- Duplicate tests merged (routing is one table)
+- depends on SUNXI_REMOTEPROC (Sashiko)
+- Register and SRAM access goes through KUnit static stubs, no readl()
+  on plain memory, so no architecture restriction and no endianness
+  issue (Sashiko); depends on COMMON_CLK and RESET_CONTROLLER for the
+  fake clocks and reset controller
+- File named sunxi_rproc_kunit.c (kunit/style.rst)
+- The kick_msg test is replaced by one that queues a kick behind
+  another and checks the payload when it is sent (Sashiko)
+- New tests: DRAM left to the core carveouts, addresses near SRAM that
+  are not E906 SRAM, both window edges, remap bit 0 (DSP) preserved,
+  boot address rejected before STA_ADD is written, receive callback
+  deferring to the workqueue, every prepare() failure unwound, reset
+  and clock order, crash interrupt arming and handler, machine check,
+  parse_fw(), the vring work
+- Duplicate tests merged
 ---
- MAINTAINERS                                 |    1 +
- drivers/mailbox/Kconfig                     |   16 +
- drivers/mailbox/Makefile                    |    1 +
- drivers/mailbox/tests/sun55i_msgbox_kunit.c | 1403 +++++++++++++++++++
- 4 files changed, 1421 insertions(+)
- create mode 100644 drivers/mailbox/tests/sun55i_msgbox_kunit.c
+ MAINTAINERS                                  |    1 +
+ drivers/remoteproc/Kconfig                   |   18 +
+ drivers/remoteproc/Makefile                  |    1 +
+ drivers/remoteproc/tests/sunxi_rproc_kunit.c | 1328 ++++++++++++++++++
+ 4 files changed, 1348 insertions(+)
+ create mode 100644 drivers/remoteproc/tests/sunxi_rproc_kunit.c
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 575ca486b652..6d69ddfaed7a 100644
+index 6d69ddfaed7a..f360a20a4bb1 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -996,6 +996,7 @@ L:	linux-sunxi@lists.linux.dev
+@@ -1005,6 +1005,7 @@ L:	linux-sunxi@lists.linux.dev
  S:	Maintained
- F:	Documentation/devicetree/bindings/mailbox/allwinner,sun55i-a523-msgbox.yaml
- F:	drivers/mailbox/sun55i*
-+F:	drivers/mailbox/tests/sun55i_msgbox_kunit.c
+ F:	Documentation/devicetree/bindings/remoteproc/allwinner,sun55i-a523-rproc.yaml
+ F:	drivers/remoteproc/sunxi_rproc*
++F:	drivers/remoteproc/tests/sunxi_rproc_kunit.c
  
- ALLWINNER SUN55I REMOTEPROC DRIVER
- M:	Tim Michals <tcmichals@gmail.com>
-diff --git a/drivers/mailbox/Kconfig b/drivers/mailbox/Kconfig
-index 552c4e3e1dd5..4597e8021279 100644
---- a/drivers/mailbox/Kconfig
-+++ b/drivers/mailbox/Kconfig
-@@ -368,6 +368,22 @@ config SUN55I_MSGBOX
+ ALLWINNER THERMAL DRIVER
+ M:	Vasily Khoruzhick <anarsoul@gmail.com>
+diff --git a/drivers/remoteproc/Kconfig b/drivers/remoteproc/Kconfig
+index f2a93119950d..154ea1a334c5 100644
+--- a/drivers/remoteproc/Kconfig
++++ b/drivers/remoteproc/Kconfig
+@@ -348,6 +348,24 @@ config SUNXI_REMOTEPROC
  	  To compile this driver as a module, choose M here: the module will
- 	  be called sun55i-msgbox.
+ 	  be called sunxi_rproc.
  
-+config SUN55I_MSGBOX_KUNIT_TEST
-+	tristate "KUnit tests for Allwinner sun55i msgbox" if !KUNIT_ALL_TESTS
-+	depends on SUN55I_MSGBOX && KUNIT && SPARSE_IRQ
++config SUNXI_RPROC_KUNIT_TEST
++	tristate "KUnit tests for Allwinner sunxi remoteproc" if !KUNIT_ALL_TESTS
++	depends on SUNXI_REMOTEPROC && KUNIT && COMMON_CLK && RESET_CONTROLLER
 +	default KUNIT_ALL_TESTS
 +	help
-+	  KUnit tests for the Allwinner sun55i-msgbox driver. They run the
-+	  channel operations (send, peek, startup, shutdown) and the interrupt
-+	  handlers against mock register banks that model the 8-deep FIFOs and
-+	  the read and write status registers, and request, share and free the
-+	  TX-done line on a dummy interrupt.
++	  KUnit tests for the Allwinner sunxi_rproc driver: da_to_va()
++	  address translation for both SRAM spaces and DRAM carveouts,
++	  prepare()/unprepare() (reset and clock order, every failure
++	  unwound, remap bit, SRAM clear), start()/stop() (boot address,
++	  core reset), parse_fw() (resource table, carveouts, crash dump
++	  segments), kicks, and the vring notifications. Fake clocks and a
++	  fake reset controller stand in for the hardware.
 +
 +	  For more information on KUnit and unit tests in general, please refer
 +	  to the KUnit documentation in Documentation/dev-tools/kunit/.
 +
 +	  If unsure, say N.
 +
- config SPRD_MBOX
- 	tristate "Spreadtrum Mailbox"
- 	depends on ARCH_SPRD || COMPILE_TEST
-diff --git a/drivers/mailbox/Makefile b/drivers/mailbox/Makefile
-index abef0f5e65c4..ead8f7a4f71f 100644
---- a/drivers/mailbox/Makefile
-+++ b/drivers/mailbox/Makefile
-@@ -75,6 +75,7 @@ obj-$(CONFIG_ZYNQMP_IPI_MBOX)	+= zynqmp-ipi-mailbox.o
- obj-$(CONFIG_SUN6I_MSGBOX)	+= sun6i-msgbox.o
- 
- obj-$(CONFIG_SUN55I_MSGBOX)	+= sun55i-msgbox.o
-+obj-$(CONFIG_SUN55I_MSGBOX_KUNIT_TEST)	+= tests/sun55i_msgbox_kunit.o
- 
- obj-$(CONFIG_SPRD_MBOX)		+= sprd-mailbox.o
- 
-diff --git a/drivers/mailbox/tests/sun55i_msgbox_kunit.c b/drivers/mailbox/tests/sun55i_msgbox_kunit.c
+ config TI_K3_DSP_REMOTEPROC
+ 	tristate "TI K3 DSP remoteproc support"
+ 	depends on ARCH_K3 || COMPILE_TEST
+diff --git a/drivers/remoteproc/Makefile b/drivers/remoteproc/Makefile
+index bf8c96f69a05..712bc1deb6b9 100644
+--- a/drivers/remoteproc/Makefile
++++ b/drivers/remoteproc/Makefile
+@@ -38,6 +38,7 @@ obj-$(CONFIG_ST_REMOTEPROC)		+= st_remoteproc.o
+ obj-$(CONFIG_ST_SLIM_REMOTEPROC)	+= st_slim_rproc.o
+ obj-$(CONFIG_STM32_RPROC)		+= stm32_rproc.o
+ obj-$(CONFIG_SUNXI_REMOTEPROC)		+= sunxi_rproc.o
++obj-$(CONFIG_SUNXI_RPROC_KUNIT_TEST)	+= tests/sunxi_rproc_kunit.o
+ obj-$(CONFIG_TI_K3_DSP_REMOTEPROC)	+= ti_k3_dsp_remoteproc.o ti_k3_common.o
+ obj-$(CONFIG_TI_K3_M4_REMOTEPROC)	+= ti_k3_m4_remoteproc.o ti_k3_common.o
+ obj-$(CONFIG_TI_K3_R5_REMOTEPROC)	+= ti_k3_r5_remoteproc.o ti_k3_common.o
+diff --git a/drivers/remoteproc/tests/sunxi_rproc_kunit.c b/drivers/remoteproc/tests/sunxi_rproc_kunit.c
 new file mode 100644
-index 000000000000..e546f4efd3e2
+index 000000000000..c75b648b83b4
 --- /dev/null
-+++ b/drivers/mailbox/tests/sun55i_msgbox_kunit.c
-@@ -0,0 +1,1403 @@
-+// SPDX-License-Identifier: GPL-2.0
++++ b/drivers/remoteproc/tests/sunxi_rproc_kunit.c
+@@ -0,0 +1,1328 @@
++// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * KUnit tests for the Allwinner sun55i Message Box driver (sun55i-msgbox.c)
++ * KUnit tests for the Allwinner XuanTie E906 remoteproc driver (sunxi_rproc.c)
 + *
 + * Covers:
-+ *  - the 12-channel routing table
-+ *  - send_data, peek_data, startup and shutdown; a message for a full
-+ *    FIFO is held, kept in order, and dropped after a send timeout or on
-+ *    shutdown
-+ *  - TX done by write IRQ: armed after every send (and for a full FIFO),
-+ *    the handler disarms, acks and ignores channels it did not arm; a
-+ *    held message is written by the handler once a slot is free; a
-+ *    startup() that cannot get the line never enables the receive IRQ,
-+ *    and shutdown() leaves the line alone
-+ *  - the interrupt handler: delivery after the drain, outside the lock (a
-+ *    client may reply from its callback), per-channel isolation, several
-+ *    channels and ports in one pass, and the FIFO_MAX drain bound
++ *  - da_to_va() translation of both SRAM windows, their bounds, overflow
++ *    and zero-length handling, and that DRAM is left to the core carveouts
++ *  - start()/stop(): STA_ADD programming, bootaddr validation, and the
++ *    core reset released by start() and asserted by stop()
++ *  - prepare()/unprepare(): reset and clock order, every failure unwound,
++ *    remap bit, SRAM clearing
++ *  - sanity_check(): only 32-bit RISC-V firmware
++ *  - parse_fw(): firmware with and without a resource table; carveouts and
++ *    crash dump segments registered for every boot and released by the core
++ *  - kick(): one immutable payload per vring, valid while queued, and a
++ *    full mailbox queue
++ *  - mailbox rx callback deferring to the workqueue, and the work notifying
++ *    every vring in rproc->notifyids
++ *  - suspend(): refused unless the core is stopped
 + *
-+ * Directly invokes driver operations. All register access is redirected
-+ * (KUnit static stubs) to mock banks that model the hardware: each message
-+ * FIFO is an 8-deep queue (a read pops, a write pushes), a read pending bit
-+ * only clears once its FIFO is empty, and a write pending bit is raised
-+ * while its FIFO has room and only clears while it is full. The TX-done
-+ * line tests use a real interrupt descriptor on the dummy irq chip.
-+ * The stubs follow the test task, so a real interrupt taken while a test runs
-+ * is redirected too: accesses outside the mock banks from interrupt context
-+ * go to the hardware.
++ * Register and SRAM access is redirected (KUnit static stubs) to buffers in
++ * the test context, so the tests run on any architecture, UML included.
 + *
 + * Copyright (C) 2026 Tim Michals <tcmichals@gmail.com>
 + */
 +
++#include <kunit/clk.h>
 +#include <kunit/device.h>
 +#include <kunit/static_stub.h>
 +#include <kunit/test.h>
++#include <linux/clk-provider.h>
++#include <linux/elf.h>
++#include <linux/firmware.h>
 +#include <linux/io.h>
-+#include <linux/irq.h>
-+#include <linux/interrupt.h>
-+#include <linux/mailbox_client.h>
-+#include "../sun55i-msgbox.h"
++#include <linux/irqflags.h>
++#include <linux/mailbox_controller.h>
++#include <linux/pm_domain.h>
++#include <linux/pm_runtime.h>
++#include <linux/property.h>
++#include <linux/remoteproc.h>
++#include <linux/reset.h>
++#include <linux/reset-controller.h>
++#include <linux/sched.h>
++#include <linux/sched/task_stack.h>
++#include <linux/slab.h>
++#include <linux/workqueue.h>
++#include "../remoteproc_internal.h"
++#include "../sunxi_rproc.h"
 +
-+/* =============== Channel Routing Table Tests =============== */
++/*
++ * Fake VA addresses: sentinel pointers used to verify base + offset
++ * arithmetic without requiring real ioremap MMIO allocations.
++ */
++#define FAKE_SRAM_PTR	((void *)0xA0000000UL)
++#define FAKE_SRAM1_PTR	((void *)0xB0000000UL)
++#define FAKE_SRAM_VA	((void __force __iomem *)FAKE_SRAM_PTR)
++#define FAKE_SRAM1_VA	((void __force __iomem *)FAKE_SRAM1_PTR)
++#define FAKE_DRAM_VA	((void *)0xC0000000UL)
++#define FAKE_TRACE_VA	((void *)0xD0000000UL)
 +
-+static void test_chan_to_route_all(struct kunit *test)
++/* Remap register bit 0 belongs to the HiFi4 DSP: the driver leaves it alone */
++#define REMAP_DSP_BIT		BIT(0)
++
++/* Standard A527 hardware parameters */
++#define A527_SRAM_PHYS		SUN55I_SRAM_SPACE0_SYS
++#define A527_SRAM_SIZE		SUN55I_SRAM_SPACE0_SIZE
++#define A527_SRAM1_PHYS		SUN55I_SRAM_SPACE1_SYS
++#define A527_SRAM1_SIZE		SUN55I_SRAM_SPACE1_SIZE
++#define A527_DRAM_PHYS		0x48000000ULL
++#define A527_DRAM_SIZE		0x100000	/* 1 MB */
++#define A527_TRACE_PHYS		0x50000000ULL
++#define A527_TRACE_SIZE		0x1000		/* 4 KB */
++
++struct test_context {
++	struct rproc rproc;
++	struct sunxi_rproc priv;
++	u32 mock_cfg_regs[0x400 / 4];
++	u32 mock_remap_reg;
++	u8 mock_sram_buf[1024];
++	u8 mock_sram1_buf[1024];
++	struct rproc *vq_rproc;
++	int notified[4];
++	int nr_notified;
++	bool notify_in_kworker;
++	void *kick_data[4];
++	int kick_count;
++};
++
++/* The test context owns every buffer the driver may access as MMIO */
++static void *mock_mmio(void __iomem *addr, size_t len)
 +{
-+	/* local_n, p, remote_id, remote_n for host channels 0..11 */
-+	static const int expect[SUN55I_NUM_CHANS][4] = {
-+		{ 0, 0, SUN55I_PROC_CPUS, 0 }, { 0, 1, SUN55I_PROC_CPUS, 0 },
-+		{ 0, 2, SUN55I_PROC_CPUS, 0 }, { 0, 3, SUN55I_PROC_CPUS, 0 },
-+		{ 1, 0, SUN55I_PROC_DSP, 0 },  { 1, 1, SUN55I_PROC_DSP, 0 },
-+		{ 1, 2, SUN55I_PROC_DSP, 0 },  { 1, 3, SUN55I_PROC_DSP, 0 },
-+		{ 2, 0, SUN55I_PROC_RV, 2 },   { 2, 1, SUN55I_PROC_RV, 2 },
-+		{ 2, 2, SUN55I_PROC_RV, 2 },   { 2, 3, SUN55I_PROC_RV, 2 },
++	struct test_context *ctx = kunit_get_current_test()->priv;
++	void *p = (__force void *)addr;
++	void *bufs[][2] = {
++		{ ctx->mock_cfg_regs,
++		  ctx->mock_cfg_regs + ARRAY_SIZE(ctx->mock_cfg_regs) },
++		{ &ctx->mock_remap_reg, &ctx->mock_remap_reg + 1 },
++		{ ctx->mock_sram_buf,
++		  ctx->mock_sram_buf + sizeof(ctx->mock_sram_buf) },
++		{ ctx->mock_sram1_buf,
++		  ctx->mock_sram1_buf + sizeof(ctx->mock_sram1_buf) },
 +	};
-+	int ch, local_n, p, remote_id, remote_n;
++	int i;
 +
-+	for (ch = 0; ch < SUN55I_NUM_CHANS; ch++) {
-+		sun55i_msgbox_chan_to_route(ch, &local_n, &p, &remote_id,
-+					    &remote_n);
-+		KUNIT_EXPECT_EQ_MSG(test, local_n, expect[ch][0],
-+				    "channel %d", ch);
-+		KUNIT_EXPECT_EQ_MSG(test, p, expect[ch][1], "channel %d", ch);
-+		KUNIT_EXPECT_EQ_MSG(test, remote_id, expect[ch][2],
-+				    "channel %d", ch);
-+		KUNIT_EXPECT_EQ_MSG(test, remote_n, expect[ch][3],
-+				    "channel %d", ch);
-+	}
-+}
-+
-+/* =============== Functional Driver Ops Tests (Mock MMIO) =============== */
-+
-+struct mock_rx_sink {
-+	struct mbox_client client;
-+	int count;
-+	u32 last_msg;
-+	u32 msgs[SUN55I_FIFO_MAX * 2];
-+};
-+
-+/* One channel's message FIFO */
-+struct mock_fifo {
-+	u32 msg[SUN55I_FIFO_MAX];
-+	int head, len;
-+};
-+
-+struct mock_msgbox_fixture {
-+	struct sun55i_msgbox mbox;
-+	struct mbox_chan chans[SUN55I_NUM_CHANS];
-+	struct mock_rx_sink sinks[SUN55I_NUM_CHANS];
-+	u32 regs[SUN55I_MAX_PROCESSORS][0x400 / 4];
-+	/* Hardware defect: reading a FIFO does not lower its message count */
-+	bool fifo_stuck;
-+	int fifo_reads;
-+	/*
-+	 * Broken rules, checked by the suite's exit(): a failed expectation
-+	 * allocates, and the driver calls the mocks with its lock held.
-+	 */
-+	int full_fifo_writes;
-+	int stray_accesses;
-+	/* Every bit written to the host bank's READ_IRQ_ENABLE, per port */
-+	u32 rd_en_written[SUN55I_NUM_ROUTES];
-+	/* Message FIFOs: bank, port n, channel p */
-+	struct mock_fifo fifo[SUN55I_MAX_PROCESSORS][SUN55I_MAX_PROCESSORS][SUN55I_CHANS_PER_PROC];
-+};
-+
-+/* Test-side access: the registers as stored, no hardware behaviour */
-+static inline void mock_write_reg(struct mock_msgbox_fixture *fix, int proc,
-+				  u32 reg_idx, u32 val)
-+{
-+	fix->regs[proc][reg_idx] = val;
-+}
-+
-+static inline u32 mock_read_reg(struct mock_msgbox_fixture *fix, int proc,
-+				u32 reg_idx)
-+{
-+	return fix->regs[proc][reg_idx];
-+}
-+
-+/* The mock register behind a driver address: bank, port n, offset */
-+static u32 *mock_decode(void __iomem *addr, int *bank, u32 *n, u32 *reg)
-+{
-+	struct mock_msgbox_fixture *fix = kunit_get_current_test()->priv;
-+	uintptr_t a = (uintptr_t)addr;
-+	int proc;
-+
-+	for (proc = 0; proc < SUN55I_MAX_PROCESSORS; proc++) {
-+		uintptr_t base = (uintptr_t)fix->regs[proc];
-+
-+		if (a >= base && a < base + sizeof(fix->regs[proc])) {
-+			*bank = proc;
-+			*n = (a - base) / SUN55I_MSGBOX_OFFSET(1);
-+			*reg = (a - base) % SUN55I_MSGBOX_OFFSET(1);
-+			return &fix->regs[proc][(a - base) / 4];
-+		}
-+	}
-+	/* A real interrupt taken while this test runs: not ours to fail */
-+	if (in_task())
-+		fix->stray_accesses++;
++	for (i = 0; i < ARRAY_SIZE(bufs); i++)
++		if (p >= bufs[i][0] && p + len <= bufs[i][1])
++			return p;
++	KUNIT_FAIL(kunit_get_current_test(),
++		   "MMIO access outside the mock buffers");
 +	return NULL;
-+}
-+
-+/*
-+ * Messages signalled on host port @n for the channels in @bits: enabled and
-+ * pending (the read enable and pending bits of a channel are the same bit)
-+ */
-+static void mock_rx_pending(struct mock_msgbox_fixture *fix, int n, u32 bits)
-+{
-+	mock_write_reg(fix, 0, SUN55I_MSGBOX_READ_IRQ_ENABLE(n) / 4, bits);
-+	mock_write_reg(fix, 0, SUN55I_MSGBOX_READ_IRQ_STATUS(n) / 4, bits);
-+}
-+
-+/* MSG_STATUS of the channel whose FIFO register is @fifo (same port, same p) */
-+static u32 *mock_fifo_count(u32 *fifo)
-+{
-+	return fifo - (SUN55I_MSGBOX_MSG_FIFO(0, 0) - SUN55I_MSGBOX_MSG_STATUS(0, 0)) / 4;
-+}
-+
-+static bool mock_is_fifo(u32 reg)
-+{
-+	return reg >= SUN55I_MSGBOX_MSG_FIFO(0, 0) &&
-+	       reg <= SUN55I_MSGBOX_MSG_FIFO(0, SUN55I_CHANS_PER_PROC - 1);
-+}
-+
-+static u32 *mock_msg_count(struct mock_msgbox_fixture *fix, int bank, int n,
-+			   int p)
-+{
-+	return &fix->regs[bank][SUN55I_MSGBOX_MSG_STATUS(n, p) / 4];
-+}
-+
-+/*
-+ * Queue a message in a FIFO, as its sender would. Tests that only set the
-+ * count and FIFO registers get the register value back on every read.
-+ */
-+static void mock_fifo_push(struct mock_msgbox_fixture *fix, int bank, int n,
-+			   int p, u32 val)
-+{
-+	struct mock_fifo *f = &fix->fifo[bank][n][p];
-+
-+	KUNIT_ASSERT_LT(kunit_get_current_test(), f->len, SUN55I_FIFO_MAX);
-+	f->msg[(f->head + f->len++) % SUN55I_FIFO_MAX] = val;
-+	(*mock_msg_count(fix, bank, n, p))++;
-+}
-+
-+/* Take the oldest queued message from a FIFO, as its receiver would */
-+static u32 mock_fifo_pop(struct mock_msgbox_fixture *fix, int bank, int n,
-+			 int p)
-+{
-+	struct mock_fifo *f = &fix->fifo[bank][n][p];
-+	u32 val;
-+
-+	KUNIT_ASSERT_GT(kunit_get_current_test(), f->len, 0);
-+	val = f->msg[f->head];
-+	f->head = (f->head + 1) % SUN55I_FIFO_MAX;
-+	f->len--;
-+	(*mock_msg_count(fix, bank, n, p))--;
-+	return val;
-+}
-+
-+/*
-+ * The write pending bit of a channel is raised while its FIFO has room and
-+ * stays latched; a clear only takes while the FIFO is full.
-+ */
-+static void mock_raise_write_pending(struct mock_msgbox_fixture *fix, int bank,
-+				     int n, u32 *sta)
-+{
-+	int p;
-+
-+	for (p = 0; p < SUN55I_CHANS_PER_PROC; p++)
-+		if ((*mock_msg_count(fix, bank, n, p) &
-+		     SUN55I_MSGBOX_MSG_NUM_MASK) < SUN55I_FIFO_MAX)
-+			*sta |= SUN55I_MSGBOX_WR_IRQ_PEND_BIT(p);
 +}
 +
 +static u32 mock_readl(void __iomem *addr)
 +{
-+	struct mock_msgbox_fixture *fix = kunit_get_current_test()->priv;
-+	int bank;
-+	u32 n, reg, *r = mock_decode(addr, &bank, &n, &reg);
++	u32 *r = mock_mmio(addr, sizeof(*r));
 +
-+	if (!r)
-+		return in_task() ? 0 : readl(addr);
-+
-+	/*
-+	 * Reading the message FIFO pops one message. A FIFO that a test filled
-+	 * through its registers, not mock_fifo_push(), reads back its register.
-+	 */
-+	if (mock_is_fifo(reg)) {
-+		int p = (reg - SUN55I_MSGBOX_MSG_FIFO(0, 0)) / 4;
-+		u32 *count = mock_fifo_count(r);
-+		u32 val = *r;
-+
-+		fix->fifo_reads++;
-+		if (fix->fifo_stuck || !(*count & SUN55I_MSGBOX_MSG_NUM_MASK))
-+			return val;
-+		if (fix->fifo[bank][n][p].len)
-+			return mock_fifo_pop(fix, bank, n, p);
-+		(*count)--;
-+		return val;
-+	}
-+
-+	if (reg == SUN55I_MSGBOX_WRITE_IRQ_STATUS(0))
-+		mock_raise_write_pending(fix, bank, n, r);
-+
-+	return *r;
++	return r ? *r : 0;
 +}
 +
 +static void mock_writel(u32 val, void __iomem *addr)
 +{
-+	struct mock_msgbox_fixture *fix = kunit_get_current_test()->priv;
-+	int bank;
-+	u32 n, reg, *r = mock_decode(addr, &bank, &n, &reg);
-+	int p;
++	u32 *r = mock_mmio(addr, sizeof(*r));
 +
-+	if (!r) {
-+		if (!in_task())
-+			writel(val, addr);
-+		return;
-+	}
-+
-+	switch (reg) {
-+	case SUN55I_MSGBOX_WRITE_IRQ_ENABLE(0):
-+		break;
-+	case SUN55I_MSGBOX_READ_IRQ_ENABLE(0):
-+		if (r >= fix->regs[0] &&
-+		    r < fix->regs[0] + ARRAY_SIZE(fix->regs[0]) &&
-+		    n < SUN55I_NUM_ROUTES)
-+			fix->rd_en_written[n] |= val;
-+		break;
-+	case SUN55I_MSGBOX_READ_IRQ_STATUS(0):
-+		/* W1C; a read pending bit stays set while its FIFO has data */
-+		for (p = 0; p < SUN55I_CHANS_PER_PROC; p++) {
-+			u32 *count = r + (SUN55I_MSGBOX_MSG_STATUS(0, p) -
-+					  SUN55I_MSGBOX_READ_IRQ_STATUS(0)) / 4;
-+
-+			if ((val & SUN55I_MSGBOX_RD_IRQ_PEND_BIT(p)) &&
-+			    !(*count & SUN55I_MSGBOX_MSG_NUM_MASK))
-+				*r &= ~SUN55I_MSGBOX_RD_IRQ_PEND_BIT(p);
-+		}
-+		return;
-+	case SUN55I_MSGBOX_WRITE_IRQ_STATUS(0):
-+		/* Latched; the clear only takes while the FIFO is full */
-+		mock_raise_write_pending(fix, bank, n, r);
-+		for (p = 0; p < SUN55I_CHANS_PER_PROC; p++)
-+			if ((val & SUN55I_MSGBOX_WR_IRQ_PEND_BIT(p)) &&
-+			    (*mock_msg_count(fix, bank, n, p) &
-+			     SUN55I_MSGBOX_MSG_NUM_MASK) >= SUN55I_FIFO_MAX)
-+				*r &= ~SUN55I_MSGBOX_WR_IRQ_PEND_BIT(p);
-+		return;
-+	}
-+
-+	/* A FIFO write pushes one message; a full FIFO is corrupted */
-+	if (mock_is_fifo(reg)) {
-+		u32 *count = mock_fifo_count(r);
-+
-+		p = (reg - SUN55I_MSGBOX_MSG_FIFO(0, 0)) / 4;
-+		if ((*count & SUN55I_MSGBOX_MSG_NUM_MASK) < SUN55I_FIFO_MAX)
-+			mock_fifo_push(fix, bank, n, p, val);
-+		else
-+			fix->full_fifo_writes++;
-+	}
-+	*r = val;
++	if (r)
++		*r = val;
 +}
 +
-+static void mock_rx_cb(struct mbox_client *cl, void *data)
++static void mock_memset_io(void __iomem *addr, int val, size_t len)
 +{
-+	struct mock_rx_sink *sink =
-+		container_of(cl, struct mock_rx_sink, client);
++	void *p = mock_mmio(addr, len);
 +
-+	if (sink->count < ARRAY_SIZE(sink->msgs))
-+		sink->msgs[sink->count] = *(u32 *)data;
-+	sink->count++;
-+	sink->last_msg = *(u32 *)data;
++	if (p)
++		memset(p, val, len);
 +}
 +
-+static void mock_free_irq_desc(void *irq)
++/* What rproc_resource_cleanup() frees after a run, for the fake rproc */
++static void free_carveouts(struct rproc *rproc)
 +{
-+	irq_free_desc((unsigned long)irq);
++	struct rproc_mem_entry *entry, *tmp;
++
++	list_for_each_entry_safe(entry, tmp, &rproc->carveouts, node) {
++		list_del(&entry->node);
++		kfree(entry);
++	}
 +}
 +
-+/* A fresh interrupt on the dummy chip, so request_irq() and free_irq() run */
-+static int mock_alloc_irq(struct kunit *test)
++static void mock_rproc_cleanup(void *data)
 +{
-+	int irq = irq_alloc_desc(NUMA_NO_NODE);
++	struct rproc *rproc = data;
 +
-+	KUNIT_ASSERT_GE(test, irq, 0);
-+	irq_set_chip_and_handler(irq, &dummy_irq_chip, handle_simple_irq);
-+	/* arm and powerpc mark new interrupt descriptors unrequestable */
-+	irq_clear_status_flags(irq, IRQ_NOREQUEST | IRQ_NOPROBE);
++	free_carveouts(rproc);
++	rproc_coredump_cleanup(rproc);
++	kfree(rproc->cached_table);
++}
++
++static void mock_rproc_free(void *rproc)
++{
++	rproc_free(rproc);
++}
++
++/* A real rproc, for code that needs the core's state: freed after the test */
++static struct rproc *mock_real_rproc(struct kunit *test,
++				     struct test_context *ctx)
++{
++	struct rproc *rproc;
++
++	rproc = rproc_alloc(ctx->priv.dev, "sunxi-rproc-test", &sunxi_rproc_ops,
++			    NULL, sizeof(struct sunxi_rproc));
++	KUNIT_ASSERT_NOT_NULL(test, rproc);
 +	KUNIT_ASSERT_EQ(test,
-+			kunit_add_action_or_reset(test, mock_free_irq_desc,
-+						  (void *)(unsigned long)irq),
++			kunit_add_action_or_reset(test, mock_rproc_free, rproc),
 +			0);
-+	return irq;
++	/* Runs first: what parse_fw() registered, if a test aborts */
++	KUNIT_ASSERT_EQ(test, kunit_add_action_or_reset(test, mock_rproc_cleanup, rproc), 0);
++	return rproc;
 +}
 +
-+static struct mock_msgbox_fixture *create_mock_fixture(struct kunit *test)
++static struct test_context *create_test_ctx(struct kunit *test)
 +{
-+	struct mock_msgbox_fixture *fix;
-+	int i;
++	struct test_context *ctx;
 +
-+	fix = kunit_kzalloc(test, sizeof(*fix), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, fix);
-+	test->priv = fix;
-+	kunit_activate_static_stub(test, sun55i_msgbox_readl, mock_readl);
-+	kunit_activate_static_stub(test, sun55i_msgbox_writel, mock_writel);
++	ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, ctx);
 +
-+	spin_lock_init(&fix->mbox.lock);
-+	/* The host bank line: shutdown() waits for its handler */
-+	fix->mbox.irq = mock_alloc_irq(test);
-+	fix->mbox.controller.dev =
-+		kunit_device_register(test, "sun55i-msgbox-test");
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, fix->mbox.controller.dev);
-+	fix->mbox.controller.chans = fix->chans;
-+	fix->mbox.controller.num_chans = SUN55I_NUM_CHANS;
++	test->priv = ctx;
++	kunit_activate_static_stub(test, sunxi_rproc_readl, mock_readl);
++	kunit_activate_static_stub(test, sunxi_rproc_writel, mock_writel);
++	kunit_activate_static_stub(test, sunxi_rproc_memset_io, mock_memset_io);
 +
-+	for (i = 0; i < SUN55I_MAX_PROCESSORS; i++)
-+		fix->mbox.regs[i] = (void __iomem *)fix->regs[i];
++	ctx->rproc.priv = &ctx->priv;
++	ctx->priv.rproc = &ctx->rproc;
++	mutex_init(&ctx->rproc.lock);
++	INIT_LIST_HEAD(&ctx->rproc.carveouts);
++	INIT_LIST_HEAD(&ctx->rproc.dump_segments);
++	KUNIT_ASSERT_EQ(test, kunit_add_action_or_reset(test, mock_rproc_cleanup, &ctx->rproc), 0);
 +
-+	for (i = 0; i < SUN55I_NUM_CHANS; i++) {
-+		fix->chans[i].con_priv = &fix->mbox;
-+		fix->sinks[i].client.rx_callback = mock_rx_cb;
-+		fix->chans[i].cl = &fix->sinks[i].client;
-+	}
++	/* prepare()/unprepare() take a runtime PM reference on the device */
++	ctx->priv.dev = kunit_device_register(test, "sunxi-rproc-test");
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, ctx->priv.dev);
++	pm_runtime_no_callbacks(ctx->priv.dev);
++	KUNIT_ASSERT_EQ(test, devm_pm_runtime_enable(ctx->priv.dev), 0);
 +
-+	return fix;
++	ctx->priv.sram0_va = FAKE_SRAM_VA;
++	ctx->priv.sram0_phys = A527_SRAM_PHYS;
++	ctx->priv.sram0_size = A527_SRAM_SIZE;
++
++	ctx->priv.sram1_va = FAKE_SRAM1_VA;
++	ctx->priv.sram1_phys = A527_SRAM1_PHYS;
++	ctx->priv.sram1_size = A527_SRAM1_SIZE;
++
++	ctx->priv.cfg = &sun55i_riscv_cfg;
++
++	return ctx;
 +}
 +
-+static void test_functional_send_data_all_twelve_channels(struct kunit *test)
++/* ==================== da_to_va: SRAM windows ==================== */
++
++static void test_da_to_va_zero_length_returns_null(struct kunit *test)
 +{
-+	struct mock_msgbox_fixture *fix = create_mock_fixture(test);
-+	int ch;
++	struct test_context *ctx = create_test_ctx(test);
 +
-+	/* Send unique test pattern over every channel from 0 to 11 */
-+	for (ch = 0; ch < SUN55I_NUM_CHANS; ch++) {
-+		int local_n, p, remote_id, remote_n;
-+		u32 val = 0x55000000U | (u32)ch;
-+		u32 reg_idx;
-+
-+		sun55i_msgbox_chan_to_route(ch, &local_n, &p, &remote_id,
-+					    &remote_n);
-+		sun55i_msgbox_chan_ops.send_data(&fix->chans[ch], &val);
-+
-+		reg_idx = SUN55I_MSGBOX_MSG_FIFO(remote_n, p) / 4;
-+		KUNIT_EXPECT_EQ(test,
-+				mock_read_reg(fix, remote_id, reg_idx),
-+				val);
-+	}
++	KUNIT_EXPECT_NULL(test, sunxi_rproc_da_to_va(&ctx->rproc,
++						     SUN55I_E906_SRAM_SPACE0_DA,
++						     0, NULL));
 +}
 +
-+static void test_functional_send_data_null(struct kunit *test)
++/* A crafted ELF segment must not wrap da + len past U64_MAX */
++static void test_da_to_va_rejects_overflow(struct kunit *test)
 +{
-+	struct mock_msgbox_fixture *fix = create_mock_fixture(test);
++	struct test_context *ctx = create_test_ctx(test);
 +
-+	/* NULL data pointer writes 0 to FIFO without dereferencing */
-+	KUNIT_EXPECT_EQ(test,
-+			sun55i_msgbox_chan_ops.send_data(&fix->chans[8], NULL),
-+			0);
-+	KUNIT_ASSERT_EQ(test, fix->fifo[SUN55I_PROC_RV][2][0].len, 1);
-+	KUNIT_EXPECT_EQ(test, mock_fifo_pop(fix, SUN55I_PROC_RV, 2, 0), 0U);
++	KUNIT_EXPECT_NULL(test,
++			  sunxi_rproc_da_to_va(&ctx->rproc, U64_MAX - 0x10,
++					       0x20, NULL));
++	KUNIT_EXPECT_NULL(test,
++			  sunxi_rproc_da_to_va(&ctx->rproc, U64_MAX, 1, NULL));
++	KUNIT_EXPECT_NULL(test, sunxi_rproc_da_to_va(&ctx->rproc,
++						     SUN55I_E906_SRAM_SPACE0_DA,
++						     (size_t)-1, NULL));
++	KUNIT_EXPECT_NULL(test, sunxi_rproc_da_to_va(&ctx->rproc,
++						     SUN55I_E906_SRAM_SPACE1_DA,
++						     (size_t)-16, NULL));
 +}
 +
-+/* Write IRQ mode: fixture channels wired to the mailbox core's txdone path */
-+static struct mock_msgbox_fixture *create_tx_irq_fixture(struct kunit *test)
++/* Each window is reached by its core address and by its host address */
++static void expect_window(struct kunit *test, struct test_context *ctx, u64 da,
++			  void *base)
 +{
-+	struct mock_msgbox_fixture *fix = create_mock_fixture(test);
-+	int i;
++	bool is_iomem = false;
 +
-+	mutex_init(&fix->mbox.tx_irq_lock);
-+	fix->mbox.controller.ops = &sun55i_msgbox_chan_ops;
-+	fix->mbox.controller.txdone_irq = true;
-+	for (i = 0; i < SUN55I_NUM_ROUTES; i++) {
-+		fix->mbox.tx_irqs[i].mbox = &fix->mbox;
-+		fix->mbox.tx_irqs[i].local_n = i;
-+	}
-+	for (i = 0; i < SUN55I_NUM_CHANS; i++) {
-+		spin_lock_init(&fix->chans[i].lock);
-+		fix->chans[i].mbox = &fix->mbox.controller;
-+		fix->chans[i].active_req = MBOX_NO_MSG;
-+		fix->chans[i].txdone_method = MBOX_TXDONE_BY_IRQ;
-+	}
-+	return fix;
++	KUNIT_EXPECT_PTR_EQ(test, sunxi_rproc_da_to_va(&ctx->rproc, da, 0x100, &is_iomem), base);
++	KUNIT_EXPECT_TRUE(test, is_iomem);
++	KUNIT_EXPECT_PTR_EQ(test,
++			    sunxi_rproc_da_to_va(&ctx->rproc, da + 0x1000,
++						 0x100, NULL),
++			    base + 0x1000);
 +}
 +
-+/* Every route has a TX-done line, which startup() requests */
-+static struct mock_msgbox_fixture *create_tx_line_fixture(struct kunit *test)
++static void test_da_to_va_sram_space0(struct kunit *test)
 +{
-+	struct mock_msgbox_fixture *fix = create_tx_irq_fixture(test);
-+	int i;
++	struct test_context *ctx = create_test_ctx(test);
 +
-+	for (i = 0; i < SUN55I_NUM_ROUTES; i++) {
-+		fix->mbox.tx_irqs[i].irq = mock_alloc_irq(test);
-+		fix->mbox.tx_irqs[i].name = "sun55i-msgbox-test-tx";
-+	}
-+	return fix;
++	expect_window(test, ctx, SUN55I_E906_SRAM_SPACE0_DA, FAKE_SRAM_PTR);
++	expect_window(test, ctx, A527_SRAM_PHYS, FAKE_SRAM_PTR);
 +}
 +
-+static void mock_shutdown_action(void *chan)
++static void test_da_to_va_sram_space1(struct kunit *test)
 +{
-+	sun55i_msgbox_chan_ops.shutdown(chan);
++	struct test_context *ctx = create_test_ctx(test);
++
++	expect_window(test, ctx, SUN55I_E906_SRAM_SPACE1_DA, FAKE_SRAM1_PTR);
++	expect_window(test, ctx, A527_SRAM1_PHYS, FAKE_SRAM1_PTR);
 +}
 +
 +/*
-+ * startup(), with shutdown() as a cleanup action: the line is released before
-+ * its descriptor is freed even when an assertion ends the test early. A test
-+ * may shut the channel down itself; a second shutdown() is harmless.
++ * The two windows are adjacent in the core's address space: space 0 ends at
++ * 0x3fffffff and space 1 starts at 0x40000000. Each edge byte resolves to its
++ * own window, an access may not straddle the two, and nothing resolves below
++ * space 0 or above space 1.
 + */
-+static void mock_startup(struct kunit *test, struct mbox_chan *chan)
++static void test_da_to_va_sram_bounds(struct kunit *test)
 +{
-+	KUNIT_ASSERT_EQ(test, sun55i_msgbox_chan_ops.startup(chan), 0);
-+	KUNIT_ASSERT_EQ(test, kunit_add_action_or_reset(test, mock_shutdown_action, chan), 0);
++	struct test_context *ctx = create_test_ctx(test);
++	struct rproc *rproc = &ctx->rproc;
++	u64 s0_end = SUN55I_E906_SRAM_SPACE0_DA + A527_SRAM_SIZE;
++	u64 s1_end = SUN55I_E906_SRAM_SPACE1_DA + A527_SRAM1_SIZE;
++
++	KUNIT_ASSERT_EQ(test, s0_end, (u64)SUN55I_E906_SRAM_SPACE1_DA);
++
++	KUNIT_EXPECT_NULL(test,
++			  sunxi_rproc_da_to_va(rproc, SUN55I_E906_SRAM_SPACE0_DA - 1, 1, NULL));
++	KUNIT_EXPECT_PTR_EQ(test,
++			    sunxi_rproc_da_to_va(rproc, s0_end - 1, 1, NULL),
++			    FAKE_SRAM_PTR + A527_SRAM_SIZE - 1);
++	KUNIT_EXPECT_NULL(test,
++			  sunxi_rproc_da_to_va(rproc, s0_end - 1, 2, NULL));
++	KUNIT_EXPECT_PTR_EQ(test, sunxi_rproc_da_to_va(rproc, SUN55I_E906_SRAM_SPACE1_DA, 1, NULL),
++			    FAKE_SRAM1_PTR);
++	KUNIT_EXPECT_PTR_EQ(test,
++			    sunxi_rproc_da_to_va(rproc, s1_end - 1, 1, NULL),
++			    FAKE_SRAM1_PTR + A527_SRAM1_SIZE - 1);
++	KUNIT_EXPECT_NULL(test,
++			  sunxi_rproc_da_to_va(rproc, s1_end - 1, 2, NULL));
++	KUNIT_EXPECT_NULL(test, sunxi_rproc_da_to_va(rproc, s1_end, 1, NULL));
 +}
 +
-+static void test_tx_irq_send_during_shutdown_refused(struct kunit *test)
++/* Addresses that look close to SRAM but are not E906 SRAM */
++static void test_da_to_va_rejects_non_sram(struct kunit *test)
 +{
-+	struct mock_msgbox_fixture *fix = create_tx_irq_fixture(test);
-+	u32 wr_en = SUN55I_MSGBOX_WRITE_IRQ_ENABLE(2) / 4;
-+	u32 val = 0xA5A5A5A5;
-+
-+	mock_write_reg(fix, 3, wr_en, 0);
-+	sun55i_msgbox_chan_ops.shutdown(&fix->chans[9]);
-+	KUNIT_EXPECT_TRUE(test, test_bit(9, &fix->mbox.shutting_down));
-+
-+	/* send_data() refuses to send and never arms the write IRQ */
-+	KUNIT_EXPECT_EQ(test,
-+			sun55i_msgbox_chan_ops.send_data(&fix->chans[9], &val),
-+			-ESHUTDOWN);
-+	KUNIT_EXPECT_EQ(test, mock_read_reg(fix, 3, wr_en), 0U);
-+}
-+
-+static void test_functional_shutdown_drops_held_message(struct kunit *test)
-+{
-+	struct mock_msgbox_fixture *fix = create_tx_irq_fixture(test);
-+	u32 status = SUN55I_MSGBOX_MSG_STATUS(2, 1) / 4;
-+	u32 val = 0xA5A5A5A5;
-+
-+	mock_write_reg(fix, 3, status, SUN55I_FIFO_MAX);
-+	KUNIT_EXPECT_EQ(test,
-+			sun55i_msgbox_chan_ops.send_data(&fix->chans[9], &val),
-+			0);
-+	KUNIT_EXPECT_TRUE(test, test_bit(9, &fix->mbox.tx_held));
-+
-+	sun55i_msgbox_chan_ops.shutdown(&fix->chans[9]);
-+
-+	/* shutdown() drops a held message and marks the channel */
-+	KUNIT_EXPECT_FALSE(test, test_bit(9, &fix->mbox.tx_held));
-+	KUNIT_EXPECT_TRUE(test, test_bit(9, &fix->mbox.shutting_down));
-+}
-+
-+static void test_tx_irq_armed_after_every_send(struct kunit *test)
-+{
-+	struct mock_msgbox_fixture *fix = create_tx_irq_fixture(test);
-+	u32 status = SUN55I_MSGBOX_MSG_STATUS(2, 1) / 4;
-+	u32 fifo = SUN55I_MSGBOX_MSG_FIFO(2, 1) / 4;
-+	u32 wr_en = SUN55I_MSGBOX_WRITE_IRQ_ENABLE(2) / 4;
-+	u32 wr_sta = SUN55I_MSGBOX_WRITE_IRQ_STATUS(2) / 4;
-+	u32 val = 0x5A5A5A5A;
-+
-+	/*
-+	 * Room in the FIFO: the kick is written and the write IRQ of this
-+	 * channel (p = 1) is armed, after clearing its latched status bit only.
-+	 */
-+	mock_write_reg(fix, 3, status, SUN55I_FIFO_MAX - 1);
-+	mock_write_reg(fix, 3, wr_sta, 0xAA);
-+	KUNIT_EXPECT_EQ(test,
-+			sun55i_msgbox_chan_ops.send_data(&fix->chans[9], &val),
-+			0);
-+	KUNIT_EXPECT_EQ(test, mock_read_reg(fix, 3, fifo), val);
-+	KUNIT_EXPECT_EQ(test, mock_read_reg(fix, 3, wr_en),
-+			SUN55I_MSGBOX_WR_IRQ_EN_BIT(1));
-+	KUNIT_EXPECT_EQ(test, mock_read_reg(fix, 3, wr_sta),
-+			0xAAU & ~SUN55I_MSGBOX_WR_IRQ_PEND_BIT(1));
-+
-+	/* Full: buffered in tx_held_msg, returns 0, IRQ is armed to write it */
-+	mock_write_reg(fix, 3, status, SUN55I_FIFO_MAX);
-+	mock_write_reg(fix, 3, fifo, 0);
-+	mock_write_reg(fix, 3, wr_en, 0);
-+	KUNIT_EXPECT_EQ(test,
-+			sun55i_msgbox_chan_ops.send_data(&fix->chans[9], &val),
-+			0);
-+	KUNIT_EXPECT_EQ(test, mock_read_reg(fix, 3, fifo), 0U);
-+	KUNIT_EXPECT_TRUE(test, test_bit(9, &fix->mbox.tx_held));
-+	KUNIT_EXPECT_EQ(test, fix->mbox.tx_held_msg[9], val);
-+	KUNIT_EXPECT_EQ(test, mock_read_reg(fix, 3, wr_en),
-+			SUN55I_MSGBOX_WR_IRQ_EN_BIT(1));
-+}
-+
-+static void test_tx_irq_handler_disarms_and_acks(struct kunit *test)
-+{
-+	struct mock_msgbox_fixture *fix = create_tx_irq_fixture(test);
-+	struct sun55i_tx_irq *rv = &fix->mbox.tx_irqs[2];
-+	u32 wr_en = SUN55I_MSGBOX_WRITE_IRQ_ENABLE(2) / 4;
-+	u32 wr_sta = SUN55I_MSGBOX_WRITE_IRQ_STATUS(2) / 4;
-+
-+	/*
-+	 * Armed and raised (the receiver read one): handled and disarmed. The
-+	 * ack does not take while the FIFO has room, so masking the enable is
-+	 * what stops the level interrupt.
-+	 */
-+	mock_write_reg(fix, 3, wr_en, SUN55I_MSGBOX_WR_IRQ_EN_BIT(1));
-+	KUNIT_EXPECT_EQ(test, sun55i_msgbox_tx_irq(0, rv), IRQ_HANDLED);
-+	KUNIT_EXPECT_EQ(test, mock_read_reg(fix, 3, wr_en), 0U);
-+	KUNIT_EXPECT_EQ(test,
-+			mock_read_reg(fix, 3, wr_sta) &
-+				SUN55I_MSGBOX_WR_IRQ_PEND_BIT(1),
-+			SUN55I_MSGBOX_WR_IRQ_PEND_BIT(1));
-+
-+	/* Not armed any more: the next pass leaves the channel alone */
-+	KUNIT_EXPECT_EQ(test, sun55i_msgbox_tx_irq(0, rv), IRQ_NONE);
-+}
-+
-+static void test_tx_irq_handler_ignores_unarmed(struct kunit *test)
-+{
-+	struct mock_msgbox_fixture *fix = create_tx_irq_fixture(test);
-+	struct sun55i_tx_irq *rv = &fix->mbox.tx_irqs[2];
-+	u32 wr_en = SUN55I_MSGBOX_WRITE_IRQ_ENABLE(2) / 4;
-+	u32 wr_sta = SUN55I_MSGBOX_WRITE_IRQ_STATUS(2) / 4;
-+
-+	/* Status is level, set whenever there is room: not ours unless armed */
-+	mock_write_reg(fix, 3, wr_en, 0);
-+	mock_write_reg(fix, 3, wr_sta, 0xAA);
-+	KUNIT_EXPECT_EQ(test, sun55i_msgbox_tx_irq(0, rv), IRQ_NONE);
-+
-+	/* Armed on p = 0 only: p = 1 pending is ignored, p = 0 handled */
-+	mock_write_reg(fix, 3, wr_en, SUN55I_MSGBOX_WR_IRQ_EN_BIT(0));
-+	KUNIT_EXPECT_EQ(test, sun55i_msgbox_tx_irq(0, rv), IRQ_HANDLED);
-+	KUNIT_EXPECT_EQ(test, mock_read_reg(fix, 3, wr_en), 0U);
-+
-+	/* The CPUS bank line never handles the RV bank's channels */
-+	mock_write_reg(fix, 3, wr_en, SUN55I_MSGBOX_WR_IRQ_EN_BIT(1));
-+	KUNIT_EXPECT_EQ(test, sun55i_msgbox_tx_irq(0, &fix->mbox.tx_irqs[0]),
-+			IRQ_NONE);
-+	KUNIT_EXPECT_EQ(test, mock_read_reg(fix, 3, wr_en),
-+			SUN55I_MSGBOX_WR_IRQ_EN_BIT(1));
-+}
-+
-+static void test_functional_peek_data_sweep(struct kunit *test)
-+{
-+	struct mock_msgbox_fixture *fix = create_mock_fixture(test);
-+	u32 reg_idx = SUN55I_MSGBOX_MSG_STATUS(2, 0) / 4;
-+	u32 count;
-+
-+	/* Count 0: no messages -> returns false */
-+	mock_write_reg(fix, 0, reg_idx, 0);
-+	KUNIT_EXPECT_FALSE(test,
-+			   sun55i_msgbox_chan_ops.peek_data(&fix->chans[8]));
-+
-+	/* Counts 1..8 (the FIFO depth): has messages -> returns true */
-+	for (count = 1; count <= SUN55I_FIFO_MAX; count++) {
-+		mock_write_reg(fix, 0, reg_idx, count);
-+		KUNIT_EXPECT_TRUE(test, sun55i_msgbox_chan_ops.peek_data(&fix->chans[8]));
-+	}
-+}
-+
-+static void test_functional_startup_and_shutdown(struct kunit *test)
-+{
-+	struct mock_msgbox_fixture *fix = create_tx_line_fixture(test);
-+	u32 en_idx = SUN55I_MSGBOX_READ_IRQ_ENABLE(2) / 4;
-+	u32 stat_idx = SUN55I_MSGBOX_READ_IRQ_STATUS(2) / 4;
-+
-+	/* Startup on Channel 8: enables IRQ and clears a stale pending bit */
-+	mock_write_reg(fix, 0, stat_idx, SUN55I_MSGBOX_RD_IRQ_PEND_BIT(0));
-+	mock_startup(test, &fix->chans[8]);
-+	KUNIT_EXPECT_EQ(test,
-+			mock_read_reg(fix, 0, en_idx) &
-+				SUN55I_MSGBOX_RD_IRQ_EN_BIT(0),
-+			SUN55I_MSGBOX_RD_IRQ_EN_BIT(0));
-+	KUNIT_EXPECT_EQ(test,
-+			mock_read_reg(fix, 0, stat_idx) &
-+				SUN55I_MSGBOX_RD_IRQ_PEND_BIT(0),
-+			0U);
-+
-+	/* Shutdown on Channel 8: disables IRQ */
-+	sun55i_msgbox_chan_ops.shutdown(&fix->chans[8]);
-+	KUNIT_EXPECT_EQ(test, mock_read_reg(fix, 0, en_idx) & SUN55I_MSGBOX_RD_IRQ_EN_BIT(0), 0U);
-+}
-+
-+static void test_functional_shutdown_isolation(struct kunit *test)
-+{
-+	struct mock_msgbox_fixture *fix = create_tx_line_fixture(test);
-+	u32 en_idx = SUN55I_MSGBOX_READ_IRQ_ENABLE(0) / 4;
-+	u32 both;
-+
-+	/* Enable both Channel 0 and Channel 1 on Port 0 */
-+	mock_startup(test, &fix->chans[0]);
-+	mock_startup(test, &fix->chans[1]);
-+	both = SUN55I_MSGBOX_RD_IRQ_EN_BIT(0) | SUN55I_MSGBOX_RD_IRQ_EN_BIT(1);
-+	KUNIT_EXPECT_EQ(test, mock_read_reg(fix, 0, en_idx) & both, both);
-+
-+	/* Shutting down Channel 0 must leave Channel 1 enabled */
-+	sun55i_msgbox_chan_ops.shutdown(&fix->chans[0]);
-+	KUNIT_EXPECT_EQ(test, mock_read_reg(fix, 0, en_idx) & SUN55I_MSGBOX_RD_IRQ_EN_BIT(0), 0U);
-+	KUNIT_EXPECT_EQ(test,
-+			mock_read_reg(fix, 0, en_idx) &
-+				SUN55I_MSGBOX_RD_IRQ_EN_BIT(1),
-+			SUN55I_MSGBOX_RD_IRQ_EN_BIT(1));
-+}
-+
-+static void test_functional_startup_flushes_stale_fifo(struct kunit *test)
-+{
-+	struct mock_msgbox_fixture *fix = create_tx_line_fixture(test);
-+	u32 stat_idx = SUN55I_MSGBOX_READ_IRQ_STATUS(2) / 4;
-+	u32 msg_stat_idx = SUN55I_MSGBOX_MSG_STATUS(2, 0) / 4;
-+
-+	/* Messages left from before the channel opened (e.g. old firmware) */
-+	mock_write_reg(fix, 0, msg_stat_idx, 4);
-+	mock_write_reg(fix, 0, SUN55I_MSGBOX_MSG_FIFO(2, 0) / 4, 0xDEADBEEF);
-+	mock_write_reg(fix, 0, stat_idx, SUN55I_MSGBOX_RD_IRQ_PEND_BIT(0));
-+
-+	mock_startup(test, &fix->chans[8]);
-+
-+	/* Drained and dropped, then the pending bit cleared */
-+	KUNIT_EXPECT_EQ(test, mock_read_reg(fix, 0, msg_stat_idx), 0U);
-+	KUNIT_EXPECT_EQ(test,
-+			mock_read_reg(fix, 0, stat_idx) &
-+				SUN55I_MSGBOX_RD_IRQ_PEND_BIT(0),
-+			0U);
-+	KUNIT_EXPECT_EQ(test, fix->sinks[8].count, 0);
-+}
-+
-+static void test_functional_startup_capped_at_fifo_max(struct kunit *test)
-+{
-+	struct mock_msgbox_fixture *fix = create_tx_line_fixture(test);
-+	u32 msg_stat_idx = SUN55I_MSGBOX_MSG_STATUS(2, 0) / 4;
-+	u32 fifo_idx = SUN55I_MSGBOX_MSG_FIFO(2, 0) / 4;
-+
-+	/* Hardware defect: MSG_STATUS always returns non-zero */
-+	fix->fifo_stuck = true;
-+	mock_write_reg(fix, 0, msg_stat_idx, 15);
-+	mock_write_reg(fix, 0, fifo_idx, 0xCAFEBABE);
-+
-+	/* Must stop after SUN55I_FIFO_MAX reads and return 0 */
-+	mock_startup(test, &fix->chans[8]);
-+	KUNIT_EXPECT_EQ(test, fix->fifo_reads, SUN55I_FIFO_MAX);
-+}
-+
-+static void test_functional_shutdown_flushes(struct kunit *test)
-+{
-+	struct mock_msgbox_fixture *fix = create_tx_line_fixture(test);
-+	u32 en_idx = SUN55I_MSGBOX_READ_IRQ_ENABLE(2) / 4;
-+	u32 stat_idx = SUN55I_MSGBOX_READ_IRQ_STATUS(2) / 4;
-+	u32 msg_stat_idx = SUN55I_MSGBOX_MSG_STATUS(2, 0) / 4;
-+	u32 fifo_idx = SUN55I_MSGBOX_MSG_FIFO(2, 0) / 4;
-+
-+	mock_startup(test, &fix->chans[8]);
-+	KUNIT_ASSERT_NE(test, mock_read_reg(fix, 0, en_idx) & SUN55I_MSGBOX_RD_IRQ_EN_BIT(0), 0U);
-+
-+	/* Residual messages arriving before shutdown */
-+	mock_write_reg(fix, 0, msg_stat_idx, 3);
-+	mock_write_reg(fix, 0, fifo_idx, 0x11223344);
-+	mock_write_reg(fix, 0, stat_idx, SUN55I_MSGBOX_RD_IRQ_PEND_BIT(0));
-+
-+	/* IRQ disabled, FIFO drained, then the pending bit cleared */
-+	sun55i_msgbox_chan_ops.shutdown(&fix->chans[8]);
-+	KUNIT_EXPECT_EQ(test, mock_read_reg(fix, 0, en_idx) & SUN55I_MSGBOX_RD_IRQ_EN_BIT(0), 0U);
-+	KUNIT_EXPECT_EQ(test, mock_read_reg(fix, 0, msg_stat_idx), 0U);
-+	KUNIT_EXPECT_EQ(test,
-+			mock_read_reg(fix, 0, stat_idx) &
-+				SUN55I_MSGBOX_RD_IRQ_PEND_BIT(0),
-+			0U);
-+	KUNIT_EXPECT_EQ(test, fix->sinks[8].count, 0);
-+}
-+
-+/* =============== Interrupt Handler (Hardirq) Simulation =============== */
-+
-+static void test_irq_spurious_returns_none(struct kunit *test)
-+{
-+	struct mock_msgbox_fixture *fix = create_mock_fixture(test);
-+	irqreturn_t ret;
-+
-+	/* All IRQ enable and status registers are 0 -> IRQ_NONE */
-+	ret = sun55i_msgbox_irq(0, &fix->mbox);
-+	KUNIT_EXPECT_EQ(test, ret, IRQ_NONE);
-+}
-+
-+static void test_irq_single_message_received(struct kunit *test)
-+{
-+	struct mock_msgbox_fixture *fix = create_mock_fixture(test);
-+	u32 en_idx = SUN55I_MSGBOX_READ_IRQ_ENABLE(2) / 4;
-+	u32 stat_idx = SUN55I_MSGBOX_READ_IRQ_STATUS(2) / 4;
-+	u32 msg_stat_idx = SUN55I_MSGBOX_MSG_STATUS(2, 0) / 4;
-+	u32 fifo_idx = SUN55I_MSGBOX_MSG_FIFO(2, 0) / 4;
-+	irqreturn_t ret;
-+
-+	/* Configure pending IRQ on Channel 8 (local_n = 2, p = 0) */
-+	mock_write_reg(fix, 0, en_idx, SUN55I_MSGBOX_RD_IRQ_EN_BIT(0));
-+	mock_write_reg(fix, 0, stat_idx, SUN55I_MSGBOX_RD_IRQ_PEND_BIT(0));
-+	mock_write_reg(fix, 0, msg_stat_idx, 1); /* 1 message in FIFO */
-+	mock_write_reg(fix, 0, fifo_idx, 0xCAFEF00D);
-+
-+	ret = sun55i_msgbox_irq(0, &fix->mbox);
-+	KUNIT_EXPECT_EQ(test, ret, IRQ_HANDLED);
-+
-+	/* Verify data delivered to mailbox client */
-+	KUNIT_EXPECT_EQ(test, fix->sinks[8].count, 1);
-+	KUNIT_EXPECT_EQ(test, fix->sinks[8].last_msg, 0xCAFEF00DU);
-+}
-+
-+static void test_irq_clears_pending_after_drain(struct kunit *test)
-+{
-+	struct mock_msgbox_fixture *fix = create_mock_fixture(test);
-+	u32 en_idx = SUN55I_MSGBOX_READ_IRQ_ENABLE(2) / 4;
-+	u32 stat_idx = SUN55I_MSGBOX_READ_IRQ_STATUS(2) / 4;
-+	irqreturn_t ret;
-+
-+	mock_write_reg(fix, 0, en_idx, SUN55I_MSGBOX_RD_IRQ_EN_BIT(0));
-+	mock_write_reg(fix, 0, stat_idx, SUN55I_MSGBOX_RD_IRQ_PEND_BIT(0));
-+	mock_write_reg(fix, 0, SUN55I_MSGBOX_MSG_STATUS(2, 0) / 4, 2);
-+	mock_write_reg(fix, 0, SUN55I_MSGBOX_MSG_FIFO(2, 0) / 4, 0xCAFEF00D);
-+
-+	/*
-+	 * The hardware ignores the pending clear while the FIFO is not empty:
-+	 * a clear written before the drain leaves the bit set and the IRQ
-+	 * fires a second time for the same messages.
-+	 */
-+	ret = sun55i_msgbox_irq(0, &fix->mbox);
-+	KUNIT_EXPECT_EQ(test, ret, IRQ_HANDLED);
-+	KUNIT_EXPECT_EQ(test, fix->sinks[8].count, 2);
-+	KUNIT_EXPECT_EQ(test, mock_read_reg(fix, 0, SUN55I_MSGBOX_MSG_STATUS(2, 0) / 4), 0U);
-+	KUNIT_EXPECT_EQ(test,
-+			mock_read_reg(fix, 0, stat_idx) &
-+				SUN55I_MSGBOX_RD_IRQ_PEND_BIT(0),
-+			0U);
-+}
-+
-+/* rx callback that records the state the driver delivers in */
-+struct mock_rx_state {
-+	struct mock_rx_sink sink;
-+	struct mock_msgbox_fixture *fix;
-+	int calls;
-+	u32 fifo_count[SUN55I_FIFO_MAX];
-+};
-+
-+static void mock_rx_state_cb(struct mbox_client *cl, void *data)
-+{
-+	struct mock_rx_state *st =
-+		container_of(cl, struct mock_rx_state, sink.client);
-+	struct mock_msgbox_fixture *fix = st->fix;
-+	u32 val = 0x11;
-+
-+	if (st->calls < SUN55I_FIFO_MAX)
-+		st->fifo_count[st->calls] =
-+			mock_read_reg(fix, 0, SUN55I_MSGBOX_MSG_STATUS(2, 1) / 4);
-+	st->calls++;
-+
-+	/* A client may reply from its callback; send_data() takes the lock */
-+	sun55i_msgbox_chan_ops.send_data(&fix->chans[9], &val);
-+}
-+
-+static void test_irq_callback_may_reply(struct kunit *test)
-+{
-+	struct mock_msgbox_fixture *fix = create_tx_irq_fixture(test);
-+	struct mock_rx_state *st = kunit_kzalloc(test, sizeof(*st), GFP_KERNEL);
++	static const u64 not_sram[] = {
++		0x3ff80000,	/* not an E906 SRAM alias */
++		0x00020000,	/* HiFi4 DSP RAM */
++		0x40040000,	/* start of the E906's 1:1 DRAM view */
++		0x10000000,
++		0x60000000,
++	};
++	struct test_context *ctx = create_test_ctx(test);
 +	int i;
 +
-+	KUNIT_ASSERT_NOT_NULL(test, st);
-+	st->fix = fix;
-+	st->sink.client.rx_callback = mock_rx_state_cb;
-+	fix->chans[9].cl = &st->sink.client;
++	for (i = 0; i < ARRAY_SIZE(not_sram); i++)
++		KUNIT_EXPECT_NULL_MSG(test,
++				      sunxi_rproc_da_to_va(&ctx->rproc,
++							   not_sram[i], 0x100,
++							   NULL),
++				      "da 0x%llx", not_sram[i]);
++}
 +
-+	/* Channel 9 (local_n = 2, p = 1): three messages waiting */
-+	mock_rx_pending(fix, 2, SUN55I_MSGBOX_RD_IRQ_PEND_BIT(1));
-+	mock_write_reg(fix, 0, SUN55I_MSGBOX_MSG_STATUS(2, 1) / 4, 3);
++static void test_da_to_va_unmapped_regions_return_null(struct kunit *test)
++{
++	struct test_context *ctx = create_test_ctx(test);
++	struct rproc *rproc = &ctx->rproc;
++	u64 da0 = SUN55I_E906_SRAM_SPACE0_DA;
++	bool is_iomem = false;
 +
-+	KUNIT_EXPECT_EQ(test, sun55i_msgbox_irq(0, &fix->mbox), IRQ_HANDLED);
-+	KUNIT_EXPECT_EQ(test, st->calls, 3);
++	ctx->priv.sram0_va = NULL;
++	ctx->priv.sram1_va = NULL;
++	KUNIT_EXPECT_NULL(test,
++			  sunxi_rproc_da_to_va(rproc, da0, 0x100, &is_iomem));
++	/* Nothing returned, so nothing reported about it either */
++	KUNIT_EXPECT_FALSE(test, is_iomem);
++	KUNIT_EXPECT_NULL(test, sunxi_rproc_da_to_va(rproc, A527_SRAM_PHYS,
++						     0x100, NULL));
++	KUNIT_EXPECT_NULL(test, sunxi_rproc_da_to_va(rproc,
++						     SUN55I_E906_SRAM_SPACE1_DA,
++						     0x100, NULL));
++	KUNIT_EXPECT_NULL(test, sunxi_rproc_da_to_va(rproc, A527_SRAM1_PHYS,
++						     0x100, NULL));
++}
 +
-+	/* The drain and the pending clear finished before the first callback */
++/* ==================== da_to_va: DRAM & Trace ==================== */
++
++/*
++ * DRAM (firmware code/data, trace, vrings) is not in the ATT: the driver op
++ * returns NULL and the remoteproc core resolves it from the carveout list.
++ * This is the path the ELF loader takes for segments linked into DRAM.
++ */
++static void add_dram_carveout(struct kunit *test, struct test_context *ctx,
++			      void *va, u64 phys, size_t size, const char *name)
++{
++	struct rproc_mem_entry *mem;
++
++	mem = rproc_mem_entry_init(ctx->priv.dev, va, (dma_addr_t)phys, size,
++				   (u32)phys, NULL, NULL, "%s", name);
++	KUNIT_ASSERT_NOT_NULL(test, mem);
++	rproc_add_carveout(&ctx->rproc, mem);
++}
++
++static void test_rproc_da_to_va_dram_carveout(struct kunit *test)
++{
++	struct test_context *ctx = create_test_ctx(test);
++	bool is_iomem = true;
++	void *va;
++
++	/* rproc->ops is not const: give the core a writable copy */
++	ctx->rproc.ops =
++		kunit_kzalloc(test, sizeof(*ctx->rproc.ops), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, ctx->rproc.ops);
++	*ctx->rproc.ops = sunxi_rproc_ops;
++	add_dram_carveout(test, ctx, FAKE_DRAM_VA, A527_DRAM_PHYS,
++			  A527_DRAM_SIZE, "dram");
++	add_dram_carveout(test, ctx, FAKE_TRACE_VA, A527_TRACE_PHYS,
++			  A527_TRACE_SIZE, "trace");
++
++	/* The driver op leaves DRAM to the core */
++	KUNIT_EXPECT_NULL(test,
++			  sunxi_rproc_da_to_va(&ctx->rproc, A527_DRAM_PHYS,
++					       0x100, NULL));
++
++	/* A firmware segment linked into DRAM */
++	va = rproc_da_to_va(&ctx->rproc, A527_DRAM_PHYS + 0x1000, 0x100,
++			    &is_iomem);
++	KUNIT_EXPECT_PTR_EQ(test, va, FAKE_DRAM_VA + 0x1000);
++	KUNIT_EXPECT_FALSE(test, is_iomem);
++
++	/* Last byte of DRAM resolves; one byte beyond does not */
++	va = rproc_da_to_va(&ctx->rproc,
++			    A527_DRAM_PHYS + A527_DRAM_SIZE - 1, 1, NULL);
++	KUNIT_EXPECT_PTR_EQ(test, va, FAKE_DRAM_VA + A527_DRAM_SIZE - 1);
++	KUNIT_EXPECT_NULL(test, rproc_da_to_va(&ctx->rproc,
++					       A527_DRAM_PHYS + A527_DRAM_SIZE - 1, 2, NULL));
++
++	/* Trace buffer */
++	va = rproc_da_to_va(&ctx->rproc, A527_TRACE_PHYS, 0x100, NULL);
++	KUNIT_EXPECT_PTR_EQ(test, va, FAKE_TRACE_VA);
++
++	/* SRAM still goes through the driver's ATT */
++	va = rproc_da_to_va(&ctx->rproc, SUN55I_E906_SRAM_SPACE0_DA, 0x100,
++			    &is_iomem);
++	KUNIT_EXPECT_PTR_EQ(test, va, FAKE_SRAM_PTR);
++	KUNIT_EXPECT_TRUE(test, is_iomem);
++}
++
++/* ==================== Lifecycle: start ==================== */
++
++/*
++ * start(), prepare() and unprepare() access CFG, REMAP and both SRAMs
++ * unconditionally (all four are required resources), so point them at real
++ * buffers instead of the fake translation-test pointers.
++ */
++static void use_mmio_mocks(struct test_context *ctx)
++{
++	ctx->priv.cfg_va = (void __iomem __force *)ctx->mock_cfg_regs;
++	ctx->priv.remap_va = (void __iomem __force *)&ctx->mock_remap_reg;
++	ctx->priv.sram0_va = (void __iomem __force *)ctx->mock_sram_buf;
++	ctx->priv.sram0_size = sizeof(ctx->mock_sram_buf);
++	ctx->priv.sram1_va = (void __iomem __force *)ctx->mock_sram1_buf;
++	ctx->priv.sram1_size = sizeof(ctx->mock_sram1_buf);
++}
++
++static void test_start_bootaddr_programming(struct kunit *test)
++{
++	struct test_context *ctx = create_test_ctx(test);
++	int ret;
++
++	use_mmio_mocks(ctx);
++	ctx->rproc.bootaddr = 0x40014000;
++
++	ret = sunxi_rproc_start(&ctx->rproc);
++	KUNIT_EXPECT_EQ(test, ret, 0);
++
++	/* Check that bootaddr was written to STA_ADD_REG (offset 0x204) */
++	KUNIT_EXPECT_EQ(test, ctx->mock_cfg_regs[SUN55I_E906_STA_ADD_REG / 4],
++			0x40014000U);
++}
++
++static void test_start_rejects_bootaddr_overflow(struct kunit *test)
++{
++	struct test_context *ctx = create_test_ctx(test);
++	int ret;
++
++	use_mmio_mocks(ctx);
++	ctx->mock_cfg_regs[SUN55I_E906_STA_ADD_REG / 4] = SUN55I_E906_SRAM_SPACE0_DA;
++
++	/* Addresses beyond 32-bit range are invalid for 32-bit XuanTie E906 */
++	ctx->rproc.bootaddr = 0x100000000ULL;
++
++	ret = sunxi_rproc_start(&ctx->rproc);
++	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
++
++	/* Rejected before STA_ADD is touched */
++	KUNIT_EXPECT_EQ(test, ctx->mock_cfg_regs[SUN55I_E906_STA_ADD_REG / 4],
++			(u32)SUN55I_E906_SRAM_SPACE0_DA);
++}
++
++/* ==================== Lifecycle: prepare & unprepare ==================== */
++
++static void test_prepare_and_unprepare_remap(struct kunit *test)
++{
++	struct test_context *ctx = create_test_ctx(test);
++	int ret;
++
++	use_mmio_mocks(ctx);
++
++	/* Bit 0 belongs to the DSP (reset value 1): only bit 1 may change */
++	ctx->mock_remap_reg = REMAP_DSP_BIT;
++
++	/* prepare() should set SUNXI_REMAP_SRAMA3_2_BIT (bit 1) */
++	ret = sunxi_rproc_prepare(&ctx->rproc);
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, ctx->mock_remap_reg,
++			REMAP_DSP_BIT | SUNXI_REMAP_SRAMA3_2_BIT);
++
++	/* unprepare() should clear SUNXI_REMAP_SRAMA3_2_BIT */
++	ret = sunxi_rproc_unprepare(&ctx->rproc);
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, ctx->mock_remap_reg, REMAP_DSP_BIT);
++}
++
++static void test_prepare_clears_sram(struct kunit *test)
++{
++	struct test_context *ctx = create_test_ctx(test);
++	int i, ret;
++
++	use_mmio_mocks(ctx);
++	memset(ctx->mock_sram_buf, 0xAA, sizeof(ctx->mock_sram_buf));
++	memset(ctx->mock_sram1_buf, 0x55, sizeof(ctx->mock_sram1_buf));
++
++	ret = sunxi_rproc_prepare(&ctx->rproc);
++	KUNIT_EXPECT_EQ(test, ret, 0);
++
++	/* Both SRAMs must be zeroed: no stale data or ECC faults */
++	for (i = 0; i < sizeof(ctx->mock_sram_buf); i++)
++		KUNIT_EXPECT_EQ(test, ctx->mock_sram_buf[i], 0);
++
++	for (i = 0; i < sizeof(ctx->mock_sram1_buf); i++)
++		KUNIT_EXPECT_EQ(test, ctx->mock_sram1_buf[i], 0);
++
++	KUNIT_EXPECT_EQ(test, sunxi_rproc_unprepare(&ctx->rproc), 0);
++}
++
++/* ==================== kick ==================== */
++
++static int kick_send_data(struct mbox_chan *chan, void *data)
++{
++	struct test_context *ctx = chan->con_priv;
++
++	if (ctx->kick_count < ARRAY_SIZE(ctx->kick_data))
++		ctx->kick_data[ctx->kick_count] = data;
++	ctx->kick_count++;
++	return 0;
++}
++
++static const struct mbox_chan_ops kick_chan_ops = {
++	.send_data = kick_send_data,
++};
++
++/*
++ * The mailbox core keeps the message pointer while a previous request is
++ * active and passes it to the controller later. A kick queued behind another
++ * one must still carry its own vring index when it is finally sent.
++ */
++static void test_kick_payload_outlives_call(struct kunit *test)
++{
++	struct test_context *ctx = create_test_ctx(test);
++	struct mbox_controller *ctrl;
++	struct mbox_chan *chan;
++	int i;
++
++	ctrl = kunit_kzalloc(test, sizeof(*ctrl), GFP_KERNEL);
++	chan = kunit_kzalloc(test, sizeof(*chan), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, ctrl);
++	KUNIT_ASSERT_NOT_NULL(test, chan);
++
++	ctrl->dev = ctx->priv.dev;
++	ctrl->ops = &kick_chan_ops;
++	spin_lock_init(&chan->lock);
++	chan->mbox = ctrl;
++	chan->cl = &ctx->priv.cl;
++	chan->con_priv = ctx;
++	chan->active_req = MBOX_NO_MSG;
++	/* The test completes each request itself */
++	chan->txdone_method = MBOX_TXDONE_BY_ACK;
++	ctx->priv.mbox_chan = chan;
++
++	/* vring 0 goes out at once; vring 1 is queued behind it */
++	sunxi_rproc_kick(&ctx->rproc, 0);
++	sunxi_rproc_kick(&ctx->rproc, 1);
++	KUNIT_ASSERT_EQ(test, ctx->kick_count, 1);
++
++	/* Completing vring 0 sends the queued kick */
++	mbox_client_txdone(chan, 0);
++	KUNIT_ASSERT_EQ(test, ctx->kick_count, 2);
++	mbox_client_txdone(chan, 0);
++
++	KUNIT_EXPECT_EQ(test, *(u32 *)ctx->kick_data[0], 0U);
++	KUNIT_EXPECT_EQ(test, *(u32 *)ctx->kick_data[1], 1U);
++	KUNIT_EXPECT_FALSE(test, object_is_on_stack(ctx->kick_data[0]));
++	KUNIT_EXPECT_FALSE(test, object_is_on_stack(ctx->kick_data[1]));
++
++	/* Vrings of further virtio devices are kicked with their own number */
++	for (i = 2; i < SUNXI_RPROC_MAX_VRINGS; i++) {
++		ctx->kick_count = 0;
++		sunxi_rproc_kick(&ctx->rproc, i);
++		KUNIT_ASSERT_EQ(test, ctx->kick_count, 1);
++		KUNIT_EXPECT_EQ(test, *(u32 *)ctx->kick_data[0], (u32)i);
++		mbox_client_txdone(chan, 0);
++	}
++	ctx->kick_count = 2;
++
++	/* A vring without a payload is refused, not sent as another vring */
++	sunxi_rproc_kick(&ctx->rproc, SUNXI_RPROC_MAX_VRINGS);
++	sunxi_rproc_kick(&ctx->rproc, -1);
++	KUNIT_EXPECT_EQ(test, ctx->kick_count, 2);
++
++	/* Full mailbox queue: the kick is dropped with an error, not blocked */
++	chan->active_req = (void *)&ctx->kick_count;
++	for (i = 0; i < MBOX_TX_QUEUE_LEN; i++)
++		sunxi_rproc_kick(&ctx->rproc, i & 1);
++	KUNIT_EXPECT_EQ(test, chan->msg_count, (unsigned int)MBOX_TX_QUEUE_LEN);
++	sunxi_rproc_kick(&ctx->rproc, 0);
++	KUNIT_EXPECT_EQ(test, chan->msg_count, (unsigned int)MBOX_TX_QUEUE_LEN);
++	KUNIT_EXPECT_EQ(test, ctx->kick_count, 2);
++
++	/* No mailbox channel: kick is a no-op */
++	ctx->priv.mbox_chan = NULL;
++	sunxi_rproc_kick(&ctx->rproc, 0);
++	KUNIT_EXPECT_EQ(test, ctx->kick_count, 2);
++}
++
++/* ==================== Mailbox rx callback ==================== */
++
++/*
++ * The mailbox rx callback runs in hardirq context, and the rpmsg receive
++ * path takes mutexes. The callback must only queue the vring work, and the
++ * work must run in a kworker (regression test for calling
++ * rproc_vq_interrupt() from the callback).
++ */
++static void rx_work_probe_fn(struct work_struct *work)
++{
++	struct test_context *ctx =
++		container_of(work, struct test_context, priv.vq_work);
++
++	ctx->nr_notified++;
++	ctx->notify_in_kworker = !!(current->flags & PF_WQ_WORKER);
++}
++
++static void test_rx_callback_defers_to_workqueue(struct kunit *test)
++{
++	struct test_context *ctx = create_test_ctx(test);
++
++	ctx->priv.workqueue =
++		alloc_ordered_workqueue("sunxi-rproc-test", WQ_HIGHPRI);
++	KUNIT_ASSERT_NOT_NULL(test, ctx->priv.workqueue);
++	INIT_WORK(&ctx->priv.vq_work, rx_work_probe_fn);
++
++	local_irq_disable();
++	sunxi_rproc_mb_rx_callback(&ctx->priv.cl, NULL);
++	local_irq_enable();
++
++	flush_workqueue(ctx->priv.workqueue);
++	destroy_workqueue(ctx->priv.workqueue);
++
++	KUNIT_EXPECT_EQ(test, ctx->nr_notified, 1);
++	KUNIT_EXPECT_TRUE(test, ctx->notify_in_kworker);
++}
++
++/*
++ * One channel carries every notification, so the driver's work checks every
++ * vring in rproc->notifyids (regression test for servicing only vrings 0 and
++ * 1). Only the per-vring notification is stubbed; the stub follows the test
++ * task, so the work function is called here rather than from a kworker.
++ */
++static int mock_vq_notify(int id, void *ptr, void *data)
++{
++	struct test_context *ctx = kunit_get_current_test()->priv;
++
++	if (ctx->nr_notified < ARRAY_SIZE(ctx->notified))
++		ctx->notified[ctx->nr_notified] = id;
++	ctx->nr_notified++;
++	KUNIT_EXPECT_PTR_EQ(kunit_get_current_test(), data,
++			    (void *)ctx->vq_rproc);
++	/* The work holds rproc->lock while it walks notifyids */
++	KUNIT_EXPECT_TRUE(kunit_get_current_test(),
++			  mutex_is_locked(&ctx->vq_rproc->lock));
++	return 0;
++}
++
++static void test_vq_work_notifies_every_vring(struct kunit *test)
++{
++	struct test_context *ctx = create_test_ctx(test);
++	static int vring[3];
++	struct rproc *rproc;
++	int i;
++
++	/* A real rproc, so its notify ID table is set up as the core does */
++	rproc = mock_real_rproc(test, ctx);
++	ctx->priv.rproc = rproc;
++	ctx->vq_rproc = rproc;
++
++	kunit_activate_static_stub(test, sunxi_rproc_vq_notify, mock_vq_notify);
++	for (i = 0; i < ARRAY_SIZE(vring); i++)
++		KUNIT_ASSERT_EQ(test,
++				idr_alloc(&rproc->notifyids, &vring[i], 0, 0,
++					  GFP_KERNEL),
++				i);
++
++	/* When offline, vq_work drops notifications */
++	rproc->state = RPROC_OFFLINE;
++	sunxi_rproc_vq_work(&ctx->priv.vq_work);
++	KUNIT_EXPECT_EQ(test, ctx->nr_notified, 0);
++
++	/* When running, every vring is notified */
++	rproc->state = RPROC_RUNNING;
++	sunxi_rproc_vq_work(&ctx->priv.vq_work);
++
++	KUNIT_ASSERT_EQ(test, ctx->nr_notified, 3);
 +	for (i = 0; i < 3; i++)
-+		KUNIT_EXPECT_EQ(test, st->fifo_count[i], 0U);
-+	KUNIT_EXPECT_EQ(test, mock_read_reg(fix, 0, SUN55I_MSGBOX_READ_IRQ_STATUS(2) / 4), 0U);
-+
-+	/* The replies went out */
-+	KUNIT_EXPECT_EQ(test, mock_read_reg(fix, 3, SUN55I_MSGBOX_MSG_STATUS(2, 1) / 4), 3U);
++		KUNIT_EXPECT_EQ(test, ctx->notified[i], i);
 +}
 +
-+static void test_irq_pending_with_empty_fifo(struct kunit *test)
-+{
-+	struct mock_msgbox_fixture *fix = create_mock_fixture(test);
-+	u32 en_idx = SUN55I_MSGBOX_READ_IRQ_ENABLE(2) / 4;
-+	u32 stat_idx = SUN55I_MSGBOX_READ_IRQ_STATUS(2) / 4;
-+	u32 msg_stat_idx = SUN55I_MSGBOX_MSG_STATUS(2, 0) / 4;
-+	irqreturn_t ret;
++/* ==================== Real clocks and resets ==================== */
 +
-+	/* Pending IRQ bit set, but MSG_STATUS has 0 messages */
-+	mock_write_reg(fix, 0, en_idx, SUN55I_MSGBOX_RD_IRQ_EN_BIT(0));
-+	mock_write_reg(fix, 0, stat_idx, SUN55I_MSGBOX_RD_IRQ_PEND_BIT(0));
-+	mock_write_reg(fix, 0, msg_stat_idx, 0);
++/*
++ * Fake providers behind the real clock and reset frameworks: a reset
++ * controller on a software node, and clocks registered through the KUnit
++ * clock helpers. Any reset line or clock can be made to fail, so every step
++ * of prepare() and its unwinding is exercised.
++ */
++enum { RST_CFG, RST_CORE, RST_SRAM, RST_DEBUG, NR_RST };
++enum { CLK_BUS, CLK_SRAM, CLK_CORE, NR_CLK };
 +
-+	ret = sun55i_msgbox_irq(0, &fix->mbox);
-+	KUNIT_EXPECT_EQ(test, ret, IRQ_HANDLED);
-+
-+	/* No messages should be dispatched to client */
-+	KUNIT_EXPECT_EQ(test, fix->sinks[8].count, 0);
-+
-+	/* The FIFO is empty, so the handler's clear takes effect */
-+	KUNIT_EXPECT_EQ(test, mock_read_reg(fix, 0, stat_idx) &
-+			SUN55I_MSGBOX_RD_IRQ_PEND_BIT(0), 0U);
-+}
-+
-+static void test_irq_multi_channel_concurrency(struct kunit *test)
-+{
-+	struct mock_msgbox_fixture *fix = create_mock_fixture(test);
-+	irqreturn_t ret;
-+
-+	/* Both Channel 0 (p=0) and Channel 1 (p=1) pending on Port 0 */
-+	mock_rx_pending(fix, 0,
-+			SUN55I_MSGBOX_RD_IRQ_PEND_BIT(0) |
-+				SUN55I_MSGBOX_RD_IRQ_PEND_BIT(1));
-+
-+	/* Ch 0 has message 0x11111111 */
-+	mock_write_reg(fix, 0, SUN55I_MSGBOX_MSG_STATUS(0, 0) / 4, 1);
-+	mock_write_reg(fix, 0, SUN55I_MSGBOX_MSG_FIFO(0, 0) / 4, 0x11111111);
-+
-+	/* Ch 1 has message 0x22222222 */
-+	mock_write_reg(fix, 0, SUN55I_MSGBOX_MSG_STATUS(0, 1) / 4, 1);
-+	mock_write_reg(fix, 0, SUN55I_MSGBOX_MSG_FIFO(0, 1) / 4, 0x22222222);
-+
-+	ret = sun55i_msgbox_irq(0, &fix->mbox);
-+	KUNIT_EXPECT_EQ(test, ret, IRQ_HANDLED);
-+
-+	/* Both channels must be serviced in the same interrupt invocation */
-+	KUNIT_EXPECT_EQ(test, fix->sinks[0].count, 1);
-+	KUNIT_EXPECT_EQ(test, fix->sinks[0].last_msg, 0x11111111U);
-+
-+	KUNIT_EXPECT_EQ(test, fix->sinks[1].count, 1);
-+	KUNIT_EXPECT_EQ(test, fix->sinks[1].last_msg, 0x22222222U);
-+}
-+
-+static void test_irq_fifo_drain_capped_at_max(struct kunit *test)
-+{
-+	struct mock_msgbox_fixture *fix = create_mock_fixture(test);
-+	u32 en_idx = SUN55I_MSGBOX_READ_IRQ_ENABLE(2) / 4;
-+	u32 stat_idx = SUN55I_MSGBOX_READ_IRQ_STATUS(2) / 4;
-+	u32 msg_stat_idx = SUN55I_MSGBOX_MSG_STATUS(2, 0) / 4;
-+	u32 fifo_idx = SUN55I_MSGBOX_MSG_FIFO(2, 0) / 4;
-+	irqreturn_t ret;
-+
++struct mock_providers {
++	struct reset_controller_dev rcdev;
++	bool asserted[NR_RST];
++	unsigned long fail_rst;		/* BIT(id): assert and deassert fail */
 +	/*
-+	 * Simulate hardware defect or runaway remote: MSG_STATUS is permanently
-+	 * non-zero. The ISR MUST NOT hang in an infinite loop; it must drain
-+	 * at most SUN55I_FIFO_MAX (8) messages and return.
++	 * Calls in order: Assert, Deassert, Clock on, Unprepare (clock off),
++	 * each with the line's or the clock's number
 +	 */
-+	mock_write_reg(fix, 0, en_idx, SUN55I_MSGBOX_RD_IRQ_EN_BIT(0));
-+	mock_write_reg(fix, 0, stat_idx, SUN55I_MSGBOX_RD_IRQ_PEND_BIT(0));
-+	fix->fifo_stuck = true;
-+	mock_write_reg(fix, 0, msg_stat_idx, 15); /* Always reports data */
-+	mock_write_reg(fix, 0, fifo_idx, 0x12345678);
-+
-+	ret = sun55i_msgbox_irq(0, &fix->mbox);
-+	KUNIT_EXPECT_EQ(test, ret, IRQ_HANDLED);
-+
-+	/* Drain must be strictly bounded at SUN55I_FIFO_MAX */
-+	KUNIT_EXPECT_EQ(test, fix->sinks[8].count, SUN55I_FIFO_MAX);
-+}
-+
-+static void test_irq_channel_crosstalk_isolation(struct kunit *test)
-+{
-+	struct mock_msgbox_fixture *fix = create_mock_fixture(test);
-+	u32 en_idx = SUN55I_MSGBOX_READ_IRQ_ENABLE(0) / 4;
-+	u32 stat_idx = SUN55I_MSGBOX_READ_IRQ_STATUS(0) / 4;
-+	irqreturn_t ret;
-+	int ch;
-+
-+	/* Only Channel 2 (Port 0, p=2) has an interrupt enabled and pending */
-+	mock_write_reg(fix, 0, en_idx, SUN55I_MSGBOX_RD_IRQ_EN_BIT(2));
-+	mock_write_reg(fix, 0, stat_idx, SUN55I_MSGBOX_RD_IRQ_PEND_BIT(2));
-+	mock_write_reg(fix, 0, SUN55I_MSGBOX_MSG_STATUS(0, 2) / 4, 1);
-+	mock_write_reg(fix, 0, SUN55I_MSGBOX_MSG_FIFO(0, 2) / 4, 0x33333333);
-+
-+	ret = sun55i_msgbox_irq(0, &fix->mbox);
-+	KUNIT_EXPECT_EQ(test, ret, IRQ_HANDLED);
-+
-+	/* Exactly Channel 2 received the message */
-+	KUNIT_EXPECT_EQ(test, fix->sinks[2].count, 1);
-+	KUNIT_EXPECT_EQ(test, fix->sinks[2].last_msg, 0x33333333U);
-+
-+	/* All other 11 channels must have received 0 messages */
-+	for (ch = 0; ch < SUN55I_NUM_CHANS; ch++) {
-+		if (ch == 2)
-+			continue;
-+		KUNIT_EXPECT_EQ(test, fix->sinks[ch].count, 0);
-+	}
-+}
-+
-+static void test_irq_disabled_channel_ignored(struct kunit *test)
-+{
-+	struct mock_msgbox_fixture *fix = create_mock_fixture(test);
-+	u32 en_idx = SUN55I_MSGBOX_READ_IRQ_ENABLE(0) / 4;
-+	u32 stat_idx = SUN55I_MSGBOX_READ_IRQ_STATUS(0) / 4;
-+	irqreturn_t ret;
-+
-+	/* Channel 1 has its pending bit set, but its IRQ_ENABLE bit is 0 */
-+	mock_write_reg(fix, 0, en_idx, 0);
-+	mock_write_reg(fix, 0, stat_idx, SUN55I_MSGBOX_RD_IRQ_PEND_BIT(1));
-+	mock_write_reg(fix, 0, SUN55I_MSGBOX_MSG_STATUS(0, 1) / 4, 1);
-+	mock_write_reg(fix, 0, SUN55I_MSGBOX_MSG_FIFO(0, 1) / 4, 0x12345678);
-+
-+	ret = sun55i_msgbox_irq(0, &fix->mbox);
-+	/* Must return IRQ_NONE and must NOT deliver message */
-+	KUNIT_EXPECT_EQ(test, ret, IRQ_NONE);
-+	KUNIT_EXPECT_EQ(test, fix->sinks[1].count, 0);
-+}
-+
-+static void test_irq_multi_port_burst_interleaved(struct kunit *test)
-+{
-+	struct mock_msgbox_fixture *fix = create_mock_fixture(test);
-+	irqreturn_t ret;
-+
-+	/* Port 0 (Ch 0: CPUS) has 2 messages */
-+	mock_rx_pending(fix, 0, SUN55I_MSGBOX_RD_IRQ_PEND_BIT(0));
-+	mock_write_reg(fix, 0, SUN55I_MSGBOX_MSG_STATUS(0, 0) / 4, 2);
-+	mock_write_reg(fix, 0, SUN55I_MSGBOX_MSG_FIFO(0, 0) / 4, 0xAA01);
-+
-+	/* Port 1 (Ch 4: DSP) has 2 messages */
-+	mock_rx_pending(fix, 1, SUN55I_MSGBOX_RD_IRQ_PEND_BIT(0));
-+	mock_write_reg(fix, 0, SUN55I_MSGBOX_MSG_STATUS(1, 0) / 4, 2);
-+	mock_write_reg(fix, 0, SUN55I_MSGBOX_MSG_FIFO(1, 0) / 4, 0xBB01);
-+
-+	/* Port 2 (Ch 8: RV) has 2 messages */
-+	mock_rx_pending(fix, 2, SUN55I_MSGBOX_RD_IRQ_PEND_BIT(0));
-+	mock_write_reg(fix, 0, SUN55I_MSGBOX_MSG_STATUS(2, 0) / 4, 2);
-+	mock_write_reg(fix, 0, SUN55I_MSGBOX_MSG_FIFO(2, 0) / 4, 0xCC01);
-+
-+	ret = sun55i_msgbox_irq(0, &fix->mbox);
-+	KUNIT_EXPECT_EQ(test, ret, IRQ_HANDLED);
-+
-+	/* Each route's messages reach its own channel, all in one pass */
-+	KUNIT_EXPECT_EQ(test, fix->sinks[0].count, 2);
-+	KUNIT_EXPECT_EQ(test, fix->sinks[0].last_msg, 0xAA01U);
-+	KUNIT_EXPECT_EQ(test, fix->sinks[4].count, 2);
-+	KUNIT_EXPECT_EQ(test, fix->sinks[4].last_msg, 0xBB01U);
-+	KUNIT_EXPECT_EQ(test, fix->sinks[8].count, 2);
-+	KUNIT_EXPECT_EQ(test, fix->sinks[8].last_msg, 0xCC01U);
-+}
-+
-+/* =============== Message order =============== */
-+
-+static void test_irq_delivers_in_fifo_order(struct kunit *test)
-+{
-+	struct mock_msgbox_fixture *fix = create_mock_fixture(test);
-+	int i;
-+
-+	/* A full FIFO of distinct messages on channel 10 (local_n 2, p 2) */
-+	for (i = 0; i < SUN55I_FIFO_MAX; i++)
-+		mock_fifo_push(fix, 0, 2, 2, 0xC0DE0000 | i);
-+	mock_rx_pending(fix, 2, SUN55I_MSGBOX_RD_IRQ_PEND_BIT(2));
-+
-+	KUNIT_EXPECT_EQ(test, sun55i_msgbox_irq(0, &fix->mbox), IRQ_HANDLED);
-+	KUNIT_ASSERT_EQ(test, fix->sinks[10].count, SUN55I_FIFO_MAX);
-+	for (i = 0; i < SUN55I_FIFO_MAX; i++)
-+		KUNIT_EXPECT_EQ_MSG(test, fix->sinks[10].msgs[i],
-+				    0xC0DE0000U | i, "message %d", i);
-+}
-+
-+static void test_send_data_keeps_order(struct kunit *test)
-+{
-+	struct mock_msgbox_fixture *fix = create_mock_fixture(test);
-+	u32 val;
-+	int i;
-+
-+	/* Channel 5 goes to the DSP bank, port 0, p = 1 */
-+	for (i = 0; i < SUN55I_FIFO_MAX; i++) {
-+		val = 0x5E4D0000 | i;
-+		KUNIT_EXPECT_EQ(test, sun55i_msgbox_chan_ops.send_data(&fix->chans[5], &val), 0);
-+	}
-+
-+	for (i = 0; i < SUN55I_FIFO_MAX; i++)
-+		KUNIT_EXPECT_EQ_MSG(test,
-+				    mock_fifo_pop(fix, SUN55I_PROC_DSP, 0, 1),
-+				    0x5E4D0000U | i, "message %d", i);
-+}
-+
-+static void test_held_message_follows_earlier_ones(struct kunit *test)
-+{
-+	struct mock_msgbox_fixture *fix = create_tx_irq_fixture(test);
-+	struct sun55i_tx_irq *rv = &fix->mbox.tx_irqs[2];
-+	u32 val;
-+	int i;
-+
-+	/* Fill channel 9's FIFO, then one more: held, not written */
-+	for (i = 0; i <= SUN55I_FIFO_MAX; i++) {
-+		val = 0x4E1D0000 | i;
-+		KUNIT_EXPECT_EQ(test, sun55i_msgbox_chan_ops.send_data(&fix->chans[9], &val), 0);
-+	}
-+
-+	/* E906 reads one; the IRQ writes the held message behind the rest */
-+	KUNIT_EXPECT_EQ(test, mock_fifo_pop(fix, SUN55I_PROC_RV, 2, 1),
-+			0x4E1D0000U);
-+	KUNIT_EXPECT_TRUE(test, test_bit(9, &fix->mbox.tx_held));
-+	KUNIT_EXPECT_EQ(test, sun55i_msgbox_tx_irq(0, rv), IRQ_HANDLED);
-+	KUNIT_EXPECT_FALSE(test, test_bit(9, &fix->mbox.tx_held));
-+	/* The FIFO is full again, so the handler's ack took effect */
-+	KUNIT_EXPECT_EQ(test, mock_read_reg(fix, SUN55I_PROC_RV,
-+					    SUN55I_MSGBOX_WRITE_IRQ_STATUS(2) / 4) &
-+			SUN55I_MSGBOX_WR_IRQ_PEND_BIT(1), 0U);
-+
-+	for (i = 1; i <= SUN55I_FIFO_MAX; i++)
-+		KUNIT_EXPECT_EQ_MSG(test,
-+				    mock_fifo_pop(fix, SUN55I_PROC_RV, 2, 1),
-+				    0x4E1D0000U | i, "message %d", i);
-+}
-+
-+static void test_held_message_dropped_after_timeout(struct kunit *test)
-+{
-+	struct mock_msgbox_fixture *fix = create_tx_irq_fixture(test);
-+	u32 old = 0x01D, new = 0x2E3;
-+	int i;
-+
-+	/* Channel 9's FIFO is full: the message is held */
-+	for (i = 0; i < SUN55I_FIFO_MAX; i++)
-+		mock_fifo_push(fix, SUN55I_PROC_RV, 2, 1, i);
-+	KUNIT_EXPECT_EQ(test,
-+			sun55i_msgbox_chan_ops.send_data(&fix->chans[9], &old),
-+			0);
-+	KUNIT_EXPECT_TRUE(test, test_bit(9, &fix->mbox.tx_held));
-+
-+	/*
-+	 * A blocking client times out and the core drops the request; the
-+	 * remote then empties the FIFO and the client sends again.
-+	 */
-+	for (i = 0; i < SUN55I_FIFO_MAX; i++)
-+		mock_fifo_pop(fix, SUN55I_PROC_RV, 2, 1);
-+	KUNIT_EXPECT_EQ(test,
-+			sun55i_msgbox_chan_ops.send_data(&fix->chans[9], &new),
-+			0);
-+
-+	KUNIT_EXPECT_FALSE(test, test_bit(9, &fix->mbox.tx_held));
-+	KUNIT_EXPECT_EQ(test, sun55i_msgbox_tx_irq(0, &fix->mbox.tx_irqs[2]),
-+			IRQ_HANDLED);
-+
-+	/* Only the new message went out; the abandoned one never follows it */
-+	KUNIT_EXPECT_EQ(test, mock_fifo_pop(fix, SUN55I_PROC_RV, 2, 1), new);
-+	KUNIT_EXPECT_EQ(test, fix->fifo[SUN55I_PROC_RV][2][1].len, 0);
-+}
-+
-+/* =============== Bounds =============== */
-+
-+static void test_functional_shutdown_drain_capped_at_fifo_max(struct kunit *test)
-+{
-+	struct mock_msgbox_fixture *fix = create_tx_line_fixture(test);
-+
-+	mock_startup(test, &fix->chans[8]);
-+
-+	/* Faulty hardware: the count never drops; shutdown() must return */
-+	fix->fifo_stuck = true;
-+	fix->fifo_reads = 0;
-+	mock_write_reg(fix, 0, SUN55I_MSGBOX_MSG_STATUS(2, 0) / 4, 15);
-+	sun55i_msgbox_chan_ops.shutdown(&fix->chans[8]);
-+	KUNIT_EXPECT_EQ(test, fix->fifo_reads, SUN55I_FIFO_MAX);
-+	KUNIT_EXPECT_EQ(test, fix->sinks[8].count, 0);
-+}
-+
-+/* =============== Lock held across delivery =============== */
-+
-+struct mock_lock_probe {
-+	struct mbox_client client;
-+	/* The controller lock, which must be free during delivery */
-+	spinlock_t *lock;
-+	int calls;
-+	bool held;
++	char log[40];
++	int log_len;
++	struct mock_clk {
++		struct clk_hw hw;
++		struct mock_providers *mp;
++		bool fail;
++	} clk[NR_CLK];
 +};
 +
-+static void mock_lock_probe_cb(struct mbox_client *cl, void *data)
++static void mock_log(struct mock_providers *mp, char op, unsigned long id)
 +{
-+	struct mock_lock_probe *lp =
-+		container_of(cl, struct mock_lock_probe, client);
-+
-+	lp->calls++;
-+	if (spin_trylock(lp->lock))
-+		spin_unlock(lp->lock);
-+	else
-+		lp->held = true;
++	if (mp->log_len < sizeof(mp->log) - 2) {
++		mp->log[mp->log_len++] = op;
++		mp->log[mp->log_len++] = '0' + id;
++	}
 +}
 +
-+static void test_irq_callback_runs_unlocked(struct kunit *test)
++static int mock_rst_assert(struct reset_controller_dev *rcdev, unsigned long id)
 +{
-+	struct mock_msgbox_fixture *fix = create_mock_fixture(test);
-+	struct mock_lock_probe *lp =
-+		kunit_kzalloc(test, sizeof(*lp), GFP_KERNEL);
++	struct mock_providers *mp =
++		container_of(rcdev, struct mock_providers, rcdev);
 +
-+	/* On UP without spinlock debugging a spinlock is never seen as taken */
-+	if (!IS_ENABLED(CONFIG_SMP) && !IS_ENABLED(CONFIG_DEBUG_SPINLOCK))
-+		kunit_skip(test, "needs CONFIG_SMP or CONFIG_DEBUG_SPINLOCK");
-+
-+	KUNIT_ASSERT_NOT_NULL(test, lp);
-+	lp->lock = &fix->mbox.lock;
-+	lp->client.rx_callback = mock_lock_probe_cb;
-+	fix->chans[8].cl = &lp->client;
-+
-+	mock_fifo_push(fix, 0, 2, 0, 0x10C4);
-+	mock_fifo_push(fix, 0, 2, 0, 0x10C5);
-+	mock_rx_pending(fix, 2, SUN55I_MSGBOX_RD_IRQ_PEND_BIT(0));
-+
-+	KUNIT_EXPECT_EQ(test, sun55i_msgbox_irq(0, &fix->mbox), IRQ_HANDLED);
-+	KUNIT_EXPECT_EQ(test, lp->calls, 2);
-+	KUNIT_EXPECT_FALSE(test, lp->held);
++	if (mp->fail_rst & BIT(id))
++		return -EIO;
++	mock_log(mp, 'A', id);
++	mp->asserted[id] = true;
++	return 0;
 +}
 +
-+/* =============== TX done through a real interrupt line =============== */
++static int mock_rst_deassert(struct reset_controller_dev *rcdev,
++			     unsigned long id)
++{
++	struct mock_providers *mp =
++		container_of(rcdev, struct mock_providers, rcdev);
 +
-+struct mock_tx_client {
-+	struct mbox_client client;
-+	int done;
-+	int last_r;
++	if (mp->fail_rst & BIT(id))
++		return -EIO;
++	mock_log(mp, 'D', id);
++	mp->asserted[id] = false;
++	return 0;
++}
++
++static const struct reset_control_ops mock_rst_ops = {
++	.assert = mock_rst_assert,
++	.deassert = mock_rst_deassert,
 +};
 +
-+static void mock_tx_done_cb(struct mbox_client *cl, void *msg, int r)
++static int mock_clk_prepare(struct clk_hw *hw)
 +{
-+	struct mock_tx_client *tc =
-+		container_of(cl, struct mock_tx_client, client);
++	struct mock_clk *c = container_of(hw, struct mock_clk, hw);
 +
-+	tc->done++;
-+	tc->last_r = r;
++	if (c->fail)
++		return -EIO;
++	mock_log(c->mp, 'C', c - c->mp->clk);
++	return 0;
 +}
 +
-+/*
-+ * Run the TX-done handler, after checking that startup() put an action on the
-+ * line. Calling it directly keeps it on the test thread, where the MMIO stubs
-+ * apply. Local interrupts are off as in hard IRQ context, except on
-+ * PREEMPT_RT, where the handler runs in a thread and its spinlocks sleep.
-+ */
-+static void fire_tx_irq(struct kunit *test, struct sun55i_tx_irq *tx)
++static void mock_clk_unprepare(struct clk_hw *hw)
 +{
-+	irqreturn_t ret;
++	struct mock_clk *c = container_of(hw, struct mock_clk, hw);
 +
-+	KUNIT_ASSERT_TRUE(test, irq_has_action(tx->irq));
-+	if (!IS_ENABLED(CONFIG_PREEMPT_RT))
-+		local_irq_disable();
-+	ret = sun55i_msgbox_tx_irq(tx->irq, tx);
-+	if (!IS_ENABLED(CONFIG_PREEMPT_RT))
-+		local_irq_enable();
-+	KUNIT_EXPECT_EQ(test, ret, IRQ_HANDLED);
++	mock_log(c->mp, 'U', c - c->mp->clk);
 +}
 +
-+static void test_tx_irq_handler_reports_tx_done(struct kunit *test)
++static const struct clk_ops mock_clk_ops = {
++	.prepare = mock_clk_prepare,
++	.unprepare = mock_clk_unprepare,
++};
++
++static const struct software_node mock_rst_node = {
++	.name = "sunxi-rproc-test-rst",
++	.properties = (const struct property_entry[]) {
++		PROPERTY_ENTRY_U32("#reset-cells", 1),
++		{ }
++	},
++};
++
++static const struct software_node_ref_args mock_rst_refs[] = {
++	SOFTWARE_NODE_REFERENCE(&mock_rst_node, RST_CFG),
++	SOFTWARE_NODE_REFERENCE(&mock_rst_node, RST_CORE),
++	SOFTWARE_NODE_REFERENCE(&mock_rst_node, RST_SRAM),
++	SOFTWARE_NODE_REFERENCE(&mock_rst_node, RST_DEBUG),
++};
++
++static const char * const mock_rst_names[] = { "cfg", "core", "sram", "debug" };
++
++static const struct software_node mock_rproc_node = {
++	.name = "sunxi-rproc-test-rproc",
++	.properties = (const struct property_entry[]) {
++		PROPERTY_ENTRY_REF_ARRAY("resets", mock_rst_refs),
++		PROPERTY_ENTRY_STRING_ARRAY("reset-names", mock_rst_names),
++		{ }
++	},
++};
++
++static void mock_remove_swnode(void *dev)
 +{
-+	struct mock_msgbox_fixture *fix = create_tx_line_fixture(test);
-+	struct mock_tx_client *tc =
-+		kunit_kzalloc(test, sizeof(*tc), GFP_KERNEL);
-+	struct sun55i_tx_irq *rv = &fix->mbox.tx_irqs[2];
-+	static u32 msg = 0xD0E;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, tc);
-+	tc->client.tx_done = mock_tx_done_cb;
-+	fix->chans[9].cl = &tc->client;
-+
-+	mock_startup(test, &fix->chans[9]);
-+
-+	/* A kick in flight on channel 9; the receiver has room again */
-+	fix->chans[9].active_req = &msg;
-+	mock_write_reg(fix, 3, SUN55I_MSGBOX_WRITE_IRQ_ENABLE(2) / 4,
-+		       SUN55I_MSGBOX_WR_IRQ_EN_BIT(1));
-+
-+	/* Through the line startup() requested: the core hears TX done */
-+	fire_tx_irq(test, rv);
-+	KUNIT_EXPECT_EQ(test, tc->done, 1);
-+	KUNIT_EXPECT_EQ(test, tc->last_r, 0);
-+	KUNIT_EXPECT_PTR_EQ(test, fix->chans[9].active_req, MBOX_NO_MSG);
++	device_remove_software_node(dev);
 +}
 +
-+/*
-+ * A message for a full FIFO is held by the driver. Once the receiver reads
-+ * one, the write IRQ writes the held message and reports TX done.
-+ */
-+static void test_tx_irq_writes_held_message(struct kunit *test)
++static struct device *mock_swnode_device(struct kunit *test, const char *name,
++					 const struct software_node *node)
 +{
-+	struct mock_msgbox_fixture *fix = create_tx_line_fixture(test);
-+	struct mock_tx_client *tc =
-+		kunit_kzalloc(test, sizeof(*tc), GFP_KERNEL);
-+	struct sun55i_tx_irq *rv = &fix->mbox.tx_irqs[2];
-+	static u32 msg = 0x8E5E;
++	struct device *dev = kunit_device_register(test, name);
++
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, dev);
++	KUNIT_ASSERT_EQ(test, device_add_software_node(dev, node), 0);
++	KUNIT_ASSERT_EQ(test, kunit_add_action_or_reset(test, mock_remove_swnode, dev), 0);
++	return dev;
++}
++
++static struct mock_providers *use_mock_providers(struct kunit *test,
++						 struct test_context *ctx)
++{
++	static const char * const clk_names[NR_CLK] = { "bus", "sram", "core" };
++	struct mock_providers *mp =
++		kunit_kzalloc(test, sizeof(*mp), GFP_KERNEL);
++	struct device *rst_dev, *dev;
++	struct clk *clks[NR_CLK];
 +	int i;
 +
-+	KUNIT_ASSERT_NOT_NULL(test, tc);
-+	tc->client.tx_done = mock_tx_done_cb;
-+	fix->chans[9].cl = &tc->client;
-+	mock_startup(test, &fix->chans[9]);
++	KUNIT_ASSERT_NOT_NULL(test, mp);
++	use_mmio_mocks(ctx);
 +
-+	for (i = 0; i < SUN55I_FIFO_MAX; i++)
-+		mock_fifo_push(fix, SUN55I_PROC_RV, 2, 1, i);
++	/* The reset controller; every line starts asserted */
++	rst_dev = mock_swnode_device(test, "sunxi-rproc-test-rcdev",
++				     &mock_rst_node);
++	mp->rcdev.ops = &mock_rst_ops;
++	mp->rcdev.owner = THIS_MODULE;
++	mp->rcdev.dev = rst_dev;
++	mp->rcdev.nr_resets = NR_RST;
++	for (i = 0; i < NR_RST; i++)
++		mp->asserted[i] = true;
++	KUNIT_ASSERT_EQ(test,
++			devm_reset_controller_register(rst_dev, &mp->rcdev), 0);
 +
-+	/* Full: accepted, held in driver, write IRQ armed */
-+	KUNIT_ASSERT_GE(test, mbox_send_message(&fix->chans[9], &msg), 0);
-+	KUNIT_EXPECT_PTR_EQ(test, fix->chans[9].active_req, &msg);
-+	KUNIT_EXPECT_TRUE(test, test_bit(9, &fix->mbox.tx_held));
-+	KUNIT_EXPECT_EQ(test,
-+			mock_read_reg(fix, 3,
-+				      SUN55I_MSGBOX_WRITE_IRQ_ENABLE(2) / 4),
-+			SUN55I_MSGBOX_WR_IRQ_EN_BIT(1));
++	/* The remote processor device, with runtime PM like probe() sets up */
++	dev = mock_swnode_device(test, "sunxi-rproc-test-dev",
++				 &mock_rproc_node);
++	pm_runtime_no_callbacks(dev);
++	KUNIT_ASSERT_EQ(test, devm_pm_runtime_enable(dev), 0);
++	ctx->priv.dev = dev;
 +
-+	/* E906 reads one: the IRQ writes the held message and completes TX */
-+	mock_fifo_pop(fix, SUN55I_PROC_RV, 2, 1);
-+	fire_tx_irq(test, rv);
-+	KUNIT_EXPECT_FALSE(test, test_bit(9, &fix->mbox.tx_held));
-+	KUNIT_EXPECT_EQ(test, tc->done, 1);
-+	KUNIT_EXPECT_PTR_EQ(test, fix->chans[9].active_req, MBOX_NO_MSG);
-+	for (i = 1; i < SUN55I_FIFO_MAX; i++)
-+		mock_fifo_pop(fix, SUN55I_PROC_RV, 2, 1);
-+	KUNIT_EXPECT_EQ(test, mock_fifo_pop(fix, SUN55I_PROC_RV, 2, 1), msg);
++	ctx->priv.rst_cfg = devm_reset_control_get_exclusive(dev, "cfg");
++	ctx->priv.rst_core = devm_reset_control_get_exclusive(dev, "core");
++	ctx->priv.rst_sram = devm_reset_control_get_exclusive(dev, "sram");
++	ctx->priv.rst_debug = devm_reset_control_get_exclusive(dev, "debug");
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, ctx->priv.rst_cfg);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, ctx->priv.rst_core);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, ctx->priv.rst_sram);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, ctx->priv.rst_debug);
++
++	/* Clock names are global: a test may set up several providers */
++	for (i = 0; i < NR_CLK; i++) {
++		static atomic_t seq = ATOMIC_INIT(0);
++		char *name = kunit_kzalloc(test, 48, GFP_KERNEL);
++		struct clk_init_data init = {
++			.name = name,
++			.ops = &mock_clk_ops,
++		};
++
++		KUNIT_ASSERT_NOT_NULL(test, name);
++		snprintf(name, 48, "sunxi-rproc-test-%s-%d", clk_names[i],
++			 atomic_inc_return(&seq));
++
++		mp->clk[i].mp = mp;
++		mp->clk[i].hw.init = &init;
++		KUNIT_ASSERT_EQ(test, clk_hw_register_kunit(test, NULL, &mp->clk[i].hw), 0);
++		clks[i] = clk_hw_get_clk_kunit(test, &mp->clk[i].hw,
++					       clk_names[i]);
++		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, clks[i]);
++	}
++	ctx->priv.clk_bus = clks[CLK_BUS];
++	ctx->priv.clk_sram = clks[CLK_SRAM];
++	ctx->priv.clk_core = clks[CLK_CORE];
++
++	return mp;
 +}
 +
-+static void test_tx_irq_line_shared_by_channels(struct kunit *test)
++/* As before prepare(): resets asserted, clocks off, no PM reference */
++static void expect_powered_off(struct kunit *test, struct test_context *ctx,
++			       struct mock_providers *mp, bool core_held)
 +{
-+	struct mock_msgbox_fixture *fix = create_tx_line_fixture(test);
-+	struct sun55i_tx_irq *rv = &fix->mbox.tx_irqs[2];
-+	u32 wr_en = SUN55I_MSGBOX_WRITE_IRQ_ENABLE(2) / 4;
-+	u32 val = 0x11;
++	int i;
 +
-+	/* Two channels to the same bank share its line */
-+	mock_startup(test, &fix->chans[8]);
-+	mock_startup(test, &fix->chans[9]);
-+	KUNIT_EXPECT_EQ(test, rv->users, 2U);
-+	KUNIT_EXPECT_TRUE(test, irq_has_action(rv->irq));
-+
-+	/* Both armed by a send */
-+	sun55i_msgbox_chan_ops.send_data(&fix->chans[8], &val);
-+	sun55i_msgbox_chan_ops.send_data(&fix->chans[9], &val);
-+	KUNIT_EXPECT_EQ(test, mock_read_reg(fix, 3, wr_en),
-+			SUN55I_MSGBOX_WR_IRQ_EN_BIT(0) |
-+				SUN55I_MSGBOX_WR_IRQ_EN_BIT(1));
-+
-+	/* The first shutdown disarms its own channel and keeps the line */
-+	sun55i_msgbox_chan_ops.shutdown(&fix->chans[8]);
-+	KUNIT_EXPECT_EQ(test, rv->users, 1U);
-+	KUNIT_EXPECT_TRUE(test, irq_has_action(rv->irq));
-+	KUNIT_EXPECT_EQ(test, mock_read_reg(fix, 3, wr_en),
-+			SUN55I_MSGBOX_WR_IRQ_EN_BIT(1));
-+	KUNIT_EXPECT_FALSE(test, test_bit(8, &fix->mbox.tx_irq_held));
-+
-+	/* The last one frees it */
-+	sun55i_msgbox_chan_ops.shutdown(&fix->chans[9]);
-+	KUNIT_EXPECT_EQ(test, rv->users, 0U);
-+	KUNIT_EXPECT_FALSE(test, irq_has_action(rv->irq));
-+	KUNIT_EXPECT_EQ(test, mock_read_reg(fix, 3, wr_en), 0U);
-+	KUNIT_EXPECT_EQ(test, fix->mbox.tx_irq_held, 0UL);
-+
-+	/* A second shutdown without a startup does not touch the line count */
-+	sun55i_msgbox_chan_ops.shutdown(&fix->chans[9]);
-+	KUNIT_EXPECT_EQ(test, rv->users, 0U);
++	KUNIT_EXPECT_TRUE(test, mp->asserted[RST_CFG]);
++	KUNIT_EXPECT_TRUE(test, mp->asserted[RST_SRAM]);
++	KUNIT_EXPECT_TRUE(test, mp->asserted[RST_DEBUG]);
++	KUNIT_EXPECT_EQ(test, mp->asserted[RST_CORE], core_held);
++	for (i = 0; i < NR_CLK; i++)
++		KUNIT_EXPECT_FALSE_MSG(test, clk_hw_is_prepared(&mp->clk[i].hw),
++				       "clock %d", i);
++	KUNIT_EXPECT_EQ(test,
++			atomic_read(&ctx->priv.dev->power.usage_count), 0);
 +}
 +
-+static void test_tx_irq_startup_enables_rx_after_line(struct kunit *test)
++static void test_prepare_unprepare_order(struct kunit *test)
 +{
-+	struct mock_msgbox_fixture *fix = create_tx_line_fixture(test);
++	struct test_context *ctx = create_test_ctx(test);
++	struct mock_providers *mp = use_mock_providers(test, ctx);
++	int i;
 +
-+	/* The wanted threshold is 0: start from another value */
-+	mock_write_reg(fix, 3,
-+		       SUN55I_MSGBOX_WRITE_IRQ_THRESHOLD(2, 0) / 4, ~0U);
-+
-+	/* With the line available, startup() enables the receive IRQ too */
-+	mock_startup(test, &fix->chans[8]);
++	/* Core held first, then cfg, SRAM and debug released, then clocks */
++	KUNIT_ASSERT_EQ(test, sunxi_rproc_prepare(&ctx->rproc), 0);
++	KUNIT_EXPECT_STREQ(test, mp->log, "A1D0D2D3C0C1C2");
++	KUNIT_EXPECT_TRUE(test, mp->asserted[RST_CORE]);
++	for (i = 0; i < NR_CLK; i++)
++		KUNIT_EXPECT_TRUE(test, clk_hw_is_prepared(&mp->clk[i].hw));
 +	KUNIT_EXPECT_EQ(test,
-+			mock_read_reg(fix, 0,
-+				      SUN55I_MSGBOX_READ_IRQ_ENABLE(2) / 4) &
-+				SUN55I_MSGBOX_RD_IRQ_EN_BIT(0),
-+			SUN55I_MSGBOX_RD_IRQ_EN_BIT(0));
-+	KUNIT_EXPECT_TRUE(test, test_bit(8, &fix->mbox.tx_irq_held));
-+	KUNIT_EXPECT_EQ(test, mock_read_reg(fix, 3, SUN55I_MSGBOX_WRITE_IRQ_THRESHOLD(2, 0) / 4),
-+			(u32)SUN55I_MSGBOX_WR_IRQ_THR_ONE_FREE);
++			atomic_read(&ctx->priv.dev->power.usage_count), 1);
++
++	/* start() releases the core; stop() holds it again */
++	ctx->rproc.bootaddr = SUN55I_E906_SRAM_SPACE0_DA;
++	KUNIT_EXPECT_EQ(test, sunxi_rproc_start(&ctx->rproc), 0);
++	KUNIT_EXPECT_FALSE(test, mp->asserted[RST_CORE]);
++	KUNIT_EXPECT_EQ(test, sunxi_rproc_ops.stop(&ctx->rproc), 0);
++	KUNIT_EXPECT_TRUE(test, mp->asserted[RST_CORE]);
++
++	KUNIT_ASSERT_EQ(test, sunxi_rproc_unprepare(&ctx->rproc), 0);
++	expect_powered_off(test, ctx, mp, true);
++
++	/*
++	 * After prepare(), start() and stop(), unprepare() undoes prepare() in
++	 * reverse: the clocks, then the resets.
++	 */
++	KUNIT_EXPECT_STREQ(test, mp->log, "A1D0D2D3C0C1C2D1A1U2U1U0A3A2A0");
++}
++
++struct prepare_fail_case {
++	const char *step;
++	int rst;	/* reset line that fails, or -1 */
++	int clk;	/* clock that fails, or -1 */
++	/* What prepare() did and undid, see mock_log() */
++	const char *log;
++};
++
++static const struct prepare_fail_case prepare_fail_cases[] = {
++	{ "assert core",	RST_CORE,	-1,	"" },
++	{ "deassert cfg",	RST_CFG,	-1,	"A1" },
++	{ "deassert sram",	RST_SRAM,	-1,	"A1D0A0" },
++	{ "deassert debug",	RST_DEBUG,	-1,	"A1D0D2A2A0" },
++	{ "bus clock",		-1,		CLK_BUS,	"A1D0D2D3A3A2A0" },
++	{ "sram clock",		-1,		CLK_SRAM,	"A1D0D2D3C0U0A3A2A0" },
++	{ "core clock",		-1,		CLK_CORE,	"A1D0D2D3C0C1U1U0A3A2A0" },
++};
++
++static void prepare_fail_desc(const struct prepare_fail_case *c, char *desc)
++{
++	strscpy(desc, c->step, KUNIT_PARAM_DESC_SIZE);
++}
++
++KUNIT_ARRAY_PARAM(prepare_fail, prepare_fail_cases, prepare_fail_desc);
++
++/* Each step of prepare() fails in turn; every earlier step is undone */
++static void test_prepare_unwinds_failure(struct kunit *test)
++{
++	const struct prepare_fail_case *c = test->param_value;
++	struct test_context *ctx = create_test_ctx(test);
++	struct mock_providers *mp = use_mock_providers(test, ctx);
++
++	ctx->mock_remap_reg = REMAP_DSP_BIT;
++
++	if (c->rst >= 0)
++		mp->fail_rst = BIT(c->rst);
++	if (c->clk >= 0)
++		mp->clk[c->clk].fail = true;
++
++	KUNIT_EXPECT_EQ(test, sunxi_rproc_prepare(&ctx->rproc), -EIO);
++	expect_powered_off(test, ctx, mp, true);
++	KUNIT_EXPECT_STREQ(test, mp->log, c->log);
++	KUNIT_EXPECT_EQ(test, ctx->mock_remap_reg, REMAP_DSP_BIT);
++}
++
++static void test_start_core_reset_failure(struct kunit *test)
++{
++	struct test_context *ctx = create_test_ctx(test);
++	struct mock_providers *mp = use_mock_providers(test, ctx);
++
++	mp->fail_rst = BIT(RST_CORE);
++	ctx->rproc.bootaddr = SUN55I_E906_SRAM_SPACE0_DA;
++
++	/* The core stays held */
++	KUNIT_EXPECT_EQ(test, sunxi_rproc_start(&ctx->rproc), -EIO);
++	KUNIT_EXPECT_TRUE(test, mp->asserted[RST_CORE]);
++}
++
++static void test_stop_core_reset_failure(struct kunit *test)
++{
++	struct test_context *ctx = create_test_ctx(test);
++	struct mock_providers *mp = use_mock_providers(test, ctx);
++
++	KUNIT_EXPECT_EQ(test, sunxi_rproc_ops.stop(&ctx->rproc), 0);
++	KUNIT_EXPECT_TRUE(test, mp->asserted[RST_CORE]);
++
++	/* The core may still run: the caller must not free its memory */
++	mp->fail_rst = BIT(RST_CORE);
++	KUNIT_EXPECT_EQ(test, sunxi_rproc_ops.stop(&ctx->rproc), -EIO);
++}
++
++/* ==================== prepare: power-up failure ==================== */
++
++static int mock_runtime_resume_fails(struct device *dev)
++{
++	return -EIO;
++}
++
++static struct dev_pm_domain mock_failing_pm_domain = {
++	.ops = { .runtime_resume = mock_runtime_resume_fails },
++};
++
++static void mock_release_dev(struct device *dev)
++{
++	kfree(dev);
++}
++
++static void mock_remove_pd_dev(void *data)
++{
++	struct device *dev = data;
++
++	pm_runtime_disable(dev);
++	device_lock(dev);
++	dev_pm_domain_set(dev, NULL);
++	device_unlock(dev);
++	device_unregister(dev);
 +}
 +
 +/*
-+ * startup() that cannot get the TX-done line fails, and the core then clears
-+ * chan->cl: the receive IRQ must never have been enabled, or a handler on
-+ * another CPU could deliver to the cleared client. Calling shutdown()
-+ * directly after a failed startup() must not release a line this
-+ * channel never got.
++ * A device whose power domain refuses to power up. A PM domain may only be
++ * set on a device no driver is bound to, so not a KUnit device.
 + */
-+static void test_tx_irq_startup_failure_leaves_rx_off(struct kunit *test)
++static struct device *mock_failing_pd_device(struct kunit *test)
 +{
-+	struct mock_msgbox_fixture *fix = create_tx_line_fixture(test);
-+	struct sun55i_tx_irq *cpus = &fix->mbox.tx_irqs[0];
-+	struct sun55i_tx_irq *rv = &fix->mbox.tx_irqs[2];
++	struct device *dev = kzalloc(sizeof(*dev), GFP_KERNEL);
 +
-+	/* Channel 9 holds the RV line; channel 0 cannot get the CPUS line */
-+	mock_startup(test, &fix->chans[9]);
-+	cpus->irq = IRQ_NOTCONNECTED;
-+	cpus->name = "sun55i-msgbox-test-cpus";
-+
-+	KUNIT_EXPECT_EQ(test, sun55i_msgbox_chan_ops.startup(&fix->chans[0]),
-+			-ENOTCONN);
-+	KUNIT_EXPECT_EQ(test,
-+			fix->rd_en_written[0] & SUN55I_MSGBOX_RD_IRQ_EN_BIT(0),
-+			0U);
-+	KUNIT_EXPECT_EQ(test, cpus->users, 0U);
-+	KUNIT_EXPECT_FALSE(test, test_bit(0, &fix->mbox.tx_irq_held));
-+
-+	/* The core's shutdown() of channel 0 leaves both lines alone */
-+	sun55i_msgbox_chan_ops.shutdown(&fix->chans[0]);
-+	KUNIT_EXPECT_EQ(test, cpus->users, 0U);
-+	KUNIT_EXPECT_EQ(test, rv->users, 1U);
-+	KUNIT_EXPECT_TRUE(test, irq_has_action(rv->irq));
++	KUNIT_ASSERT_NOT_NULL(test, dev);
++	device_initialize(dev);
++	dev->release = mock_release_dev;
++	if (dev_set_name(dev, "sunxi-rproc-test-pd") || device_add(dev)) {
++		put_device(dev);
++		KUNIT_FAIL_AND_ABORT(test, "cannot add the device");
++	}
++	device_lock(dev);
++	dev_pm_domain_set(dev, &mock_failing_pm_domain);
++	device_unlock(dev);
++	pm_runtime_enable(dev);
++	KUNIT_ASSERT_EQ(test, kunit_add_action_or_reset(test, mock_remove_pd_dev, dev), 0);
++	return dev;
 +}
 +
-+/* =============== Test Suite Registration =============== */
++static void test_prepare_power_up_failure(struct kunit *test)
++{
++	struct test_context *ctx = create_test_ctx(test);
++	struct device *dev;
 +
-+static struct kunit_case sun55i_msgbox_cases[] = {
-+	/* Routing Table Tests */
-+	KUNIT_CASE(test_chan_to_route_all),
-+	/* Functional Driver Ops Tests */
-+	KUNIT_CASE(test_functional_send_data_all_twelve_channels),
-+	KUNIT_CASE(test_functional_send_data_null),
-+	KUNIT_CASE(test_tx_irq_send_during_shutdown_refused),
-+	KUNIT_CASE(test_functional_shutdown_drops_held_message),
-+	KUNIT_CASE(test_functional_peek_data_sweep),
-+	KUNIT_CASE(test_functional_startup_and_shutdown),
-+	KUNIT_CASE(test_functional_shutdown_isolation),
-+	KUNIT_CASE(test_functional_startup_flushes_stale_fifo),
-+	KUNIT_CASE(test_functional_startup_capped_at_fifo_max),
-+	KUNIT_CASE(test_functional_shutdown_flushes),
-+	KUNIT_CASE(test_functional_shutdown_drain_capped_at_fifo_max),
-+	/* Message order */
-+	KUNIT_CASE(test_irq_delivers_in_fifo_order),
-+	KUNIT_CASE(test_send_data_keeps_order),
-+	KUNIT_CASE(test_held_message_follows_earlier_ones),
-+	KUNIT_CASE(test_held_message_dropped_after_timeout),
-+	/* Hardirq Simulation Tests */
-+	KUNIT_CASE(test_irq_spurious_returns_none),
-+	KUNIT_CASE(test_irq_disabled_channel_ignored),
-+	KUNIT_CASE(test_irq_single_message_received),
-+	KUNIT_CASE(test_irq_clears_pending_after_drain),
-+	KUNIT_CASE(test_irq_callback_may_reply),
-+	KUNIT_CASE(test_irq_callback_runs_unlocked),
-+	KUNIT_CASE(test_irq_pending_with_empty_fifo),
-+	KUNIT_CASE(test_irq_multi_channel_concurrency),
-+	KUNIT_CASE(test_irq_multi_port_burst_interleaved),
-+	KUNIT_CASE(test_irq_fifo_drain_capped_at_max),
-+	KUNIT_CASE(test_irq_channel_crosstalk_isolation),
-+	/* TX done by write IRQ */
-+	KUNIT_CASE(test_tx_irq_armed_after_every_send),
-+	KUNIT_CASE(test_tx_irq_handler_disarms_and_acks),
-+	KUNIT_CASE(test_tx_irq_handler_ignores_unarmed),
-+	KUNIT_CASE(test_tx_irq_startup_failure_leaves_rx_off),
-+	KUNIT_CASE(test_tx_irq_startup_enables_rx_after_line),
-+	KUNIT_CASE(test_tx_irq_handler_reports_tx_done),
-+	KUNIT_CASE(test_tx_irq_writes_held_message),
-+	KUNIT_CASE(test_tx_irq_line_shared_by_channels),
++	use_mmio_mocks(ctx);
++	ctx->mock_remap_reg = REMAP_DSP_BIT;
++
++	dev = mock_failing_pd_device(test);
++	ctx->priv.dev = dev;
++
++	/* Nothing is touched */
++	KUNIT_EXPECT_EQ(test, sunxi_rproc_prepare(&ctx->rproc), -EIO);
++	KUNIT_EXPECT_EQ(test, ctx->mock_remap_reg, REMAP_DSP_BIT);
++	KUNIT_EXPECT_EQ(test, atomic_read(&dev->power.usage_count), 0);
++}
++
++/* ==================== parse_fw ==================== */
++
++/* A minimal ELF32 file with a section header table and an optional table */
++struct mock_elf {
++	struct elf32_hdr ehdr;
++	struct elf32_shdr shdr[3];
++	char shstrtab[32];
++	struct resource_table table;
++} __packed;
++
++static void mock_elf_init(struct mock_elf *elf, bool with_table, u32 ver)
++{
++	static const char names[] = "\0.resource_table\0.shstrtab";
++
++	memset(elf, 0, sizeof(*elf));
++	memcpy(elf->ehdr.e_ident, ELFMAG, SELFMAG);
++	elf->ehdr.e_ident[EI_CLASS] = ELFCLASS32;
++	elf->ehdr.e_ident[EI_DATA] =
++		IS_ENABLED(CONFIG_CPU_BIG_ENDIAN) ? ELFDATA2MSB : ELFDATA2LSB;
++	elf->ehdr.e_machine = EM_RISCV;
++	/* One program header, so the core's sanity check accepts the file */
++	elf->ehdr.e_phoff = offsetof(struct mock_elf, shdr);
++	elf->ehdr.e_phnum = 1;
++	elf->ehdr.e_shoff = offsetof(struct mock_elf, shdr);
++	elf->ehdr.e_shentsize = sizeof(struct elf32_shdr);
++	elf->ehdr.e_shnum = 3;
++	elf->ehdr.e_shstrndx = 2;
++	memcpy(elf->shstrtab, names, sizeof(names));
++
++	/* Section 1: the resource table, or an unrelated name */
++	elf->shdr[1].sh_name = with_table ? 1 : 17;
++	elf->shdr[1].sh_offset = offsetof(struct mock_elf, table);
++	elf->shdr[1].sh_size = sizeof(elf->table);
++	elf->table.ver = ver;
++
++	/* Section 2: the section name table */
++	elf->shdr[2].sh_name = 17;
++	elf->shdr[2].sh_offset = offsetof(struct mock_elf, shstrtab);
++	elf->shdr[2].sh_size = sizeof(names);
++}
++
++/* Only 32-bit RISC-V firmware is loaded into the E906's memory */
++static void test_sanity_check_machine(struct kunit *test)
++{
++	struct test_context *ctx = create_test_ctx(test);
++	struct mock_elf *elf = kunit_kzalloc(test, sizeof(*elf), GFP_KERNEL);
++	struct firmware fw = { .size = sizeof(*elf) };
++
++	KUNIT_ASSERT_NOT_NULL(test, elf);
++	fw.data = (const u8 *)elf;
++
++	mock_elf_init(elf, false, 1);
++	KUNIT_EXPECT_EQ(test,
++			sunxi_rproc_ops.sanity_check(&ctx->rproc, &fw), 0);
++
++	elf->ehdr.e_machine = EM_ARM;
++	KUNIT_EXPECT_EQ(test, sunxi_rproc_ops.sanity_check(&ctx->rproc, &fw),
++			-EINVAL);
++
++	/* What the core itself rejects stays rejected */
++	mock_elf_init(elf, false, 1);
++	elf->ehdr.e_ident[EI_MAG0] = 0;
++	KUNIT_EXPECT_EQ(test, sunxi_rproc_ops.sanity_check(&ctx->rproc, &fw),
++			-EINVAL);
++}
++
++static void test_parse_fw_resource_table(struct kunit *test)
++{
++	struct test_context *ctx = create_test_ctx(test);
++	struct mock_elf *elf = kunit_kzalloc(test, sizeof(*elf), GFP_KERNEL);
++	struct firmware fw = { .size = sizeof(*elf) };
++
++	KUNIT_ASSERT_NOT_NULL(test, elf);
++	fw.data = (const u8 *)elf;
++
++	/* No resource table: the firmware runs without vrings */
++	mock_elf_init(elf, false, 1);
++	KUNIT_EXPECT_EQ(test, sunxi_rproc_ops.parse_fw(&ctx->rproc, &fw), 0);
++	KUNIT_EXPECT_NULL(test, ctx->rproc.table_ptr);
++
++	/* A table the core rejects is handled the same way (stm32 does too) */
++	mock_elf_init(elf, true, 2);
++	KUNIT_EXPECT_EQ(test, sunxi_rproc_ops.parse_fw(&ctx->rproc, &fw), 0);
++	KUNIT_EXPECT_NULL(test, ctx->rproc.table_ptr);
++
++	/* A valid table is cached for the core */
++	mock_elf_init(elf, true, 1);
++	KUNIT_EXPECT_EQ(test, sunxi_rproc_ops.parse_fw(&ctx->rproc, &fw), 0);
++	KUNIT_ASSERT_NOT_NULL(test, ctx->rproc.table_ptr);
++	KUNIT_EXPECT_EQ(test, ctx->rproc.table_ptr->ver, 1U);
++}
++
++/*
++ * parse_fw() registers the memory regions as carveouts and adds the crash
++ * dump segments: both SRAMs by the core's addresses, then each region that is
++ * not on an SRAM. The core frees both after every run, so they are added
++ * again on the next boot.
++ */
++static void test_parse_fw_registers_memory(struct kunit *test)
++{
++	static const struct {
++		dma_addr_t da;
++		size_t size;
++	} want[] = {
++		{ SUN55I_E906_SRAM_SPACE0_DA, A527_SRAM_SIZE },
++		{ SUN55I_E906_SRAM_SPACE1_DA, A527_SRAM1_SIZE },
++		{ A527_DRAM_PHYS, A527_DRAM_SIZE },
++	};
++	struct test_context *ctx = create_test_ctx(test);
++	struct mock_elf *elf = kunit_kzalloc(test, sizeof(*elf), GFP_KERNEL);
++	struct firmware fw = { .size = sizeof(*elf) };
++	struct rproc *rproc = mock_real_rproc(test, ctx);
++	struct rproc_dump_segment *seg;
++	struct rproc_mem_entry *mem;
++	int boot, n;
++
++	KUNIT_ASSERT_NOT_NULL(test, elf);
++	fw.data = (const u8 *)elf;
++	mock_elf_init(elf, false, 1);
++
++	rproc->priv = &ctx->priv;
++	ctx->priv.rproc = rproc;
++	ctx->priv.num_rmem = 2;
++	/* A pool on SRAM: already dumped */
++	ctx->priv.rmem[0].name = "vram";
++	ctx->priv.rmem[0].va = FAKE_SRAM1_PTR;
++	ctx->priv.rmem[0].phys = A527_SRAM1_PHYS;
++	ctx->priv.rmem[0].size = 0x1000;
++	ctx->priv.rmem[0].is_iomem = true;
++	ctx->priv.rmem[1].name = "dram";
++	ctx->priv.rmem[1].va = FAKE_DRAM_VA;
++	ctx->priv.rmem[1].phys = A527_DRAM_PHYS;
++	ctx->priv.rmem[1].size = A527_DRAM_SIZE;
++
++	for (boot = 0; boot < 2; boot++) {
++		KUNIT_ASSERT_EQ(test, sunxi_rproc_ops.parse_fw(rproc, &fw), 0);
++
++		n = 0;
++		list_for_each_entry(mem, &rproc->carveouts, node) {
++			KUNIT_ASSERT_LT(test, n, 2);
++			KUNIT_EXPECT_STREQ(test, mem->name,
++					   ctx->priv.rmem[n].name);
++			KUNIT_EXPECT_EQ(test, mem->da,
++					(u32)ctx->priv.rmem[n].phys);
++			KUNIT_EXPECT_EQ(test, mem->is_iomem,
++					ctx->priv.rmem[n].is_iomem);
++			n++;
++		}
++		KUNIT_EXPECT_EQ_MSG(test, n, 2, "boot %d", boot);
++
++		n = 0;
++		list_for_each_entry(seg, &rproc->dump_segments, node) {
++			KUNIT_ASSERT_LT(test, n, (int)ARRAY_SIZE(want));
++			KUNIT_EXPECT_EQ_MSG(test, seg->da, want[n].da,
++					    "segment %d", n);
++			KUNIT_EXPECT_EQ_MSG(test, seg->size, want[n].size,
++					    "segment %d", n);
++			n++;
++		}
++		KUNIT_EXPECT_EQ_MSG(test, n, (int)ARRAY_SIZE(want),
++				    "boot %d", boot);
++
++		/* The core's cleanup after a run */
++		rproc_resource_cleanup(rproc);
++		KUNIT_EXPECT_TRUE(test, list_empty(&rproc->carveouts));
++		KUNIT_EXPECT_TRUE(test, list_empty(&rproc->dump_segments));
++	}
++}
++
++static void test_suspend_refused_unless_offline(struct kunit *test)
++{
++	struct test_context *ctx = create_test_ctx(test);
++	struct device *dev = ctx->priv.dev;
++
++	dev_set_drvdata(dev, &ctx->priv);
++
++	ctx->rproc.state = RPROC_RUNNING;
++	KUNIT_EXPECT_EQ(test, sunxi_rproc_suspend(dev), -EBUSY);
++
++	/* Recovery from a crash is pending: the core is still powered */
++	ctx->rproc.state = RPROC_CRASHED;
++	KUNIT_EXPECT_EQ(test, sunxi_rproc_suspend(dev), -EBUSY);
++
++	ctx->rproc.state = RPROC_OFFLINE;
++	KUNIT_EXPECT_EQ(test, sunxi_rproc_suspend(dev), 0);
++}
++
++static void test_no_boot_between_suspend_and_resume(struct kunit *test)
++{
++	struct test_context *ctx = create_test_ctx(test);
++	struct device *dev = ctx->priv.dev;
++
++	use_mmio_mocks(ctx);
++	dev_set_drvdata(dev, &ctx->priv);
++	ctx->rproc.state = RPROC_OFFLINE;
++	ctx->mock_remap_reg = REMAP_DSP_BIT;
++
++	/* An auto boot whose firmware arrives after the check must not start */
++	KUNIT_ASSERT_EQ(test, sunxi_rproc_suspend(dev), 0);
++	KUNIT_EXPECT_EQ(test, sunxi_rproc_prepare(&ctx->rproc), -EBUSY);
++	KUNIT_EXPECT_EQ(test, ctx->mock_remap_reg, REMAP_DSP_BIT);
++
++	KUNIT_ASSERT_EQ(test, sunxi_rproc_resume(dev), 0);
++	KUNIT_EXPECT_EQ(test, sunxi_rproc_prepare(&ctx->rproc), 0);
++	KUNIT_EXPECT_EQ(test, sunxi_rproc_unprepare(&ctx->rproc), 0);
++}
++
++static struct kunit_case sunxi_rproc_test_cases[] = {
++	/* da_to_va: SRAM windows */
++	KUNIT_CASE(test_da_to_va_zero_length_returns_null),
++	KUNIT_CASE(test_da_to_va_rejects_overflow),
++	KUNIT_CASE(test_da_to_va_sram_space0),
++	KUNIT_CASE(test_da_to_va_sram_space1),
++	KUNIT_CASE(test_da_to_va_sram_bounds),
++	KUNIT_CASE(test_da_to_va_rejects_non_sram),
++	KUNIT_CASE(test_da_to_va_unmapped_regions_return_null),
++	/* da_to_va: DRAM and trace through the core */
++	KUNIT_CASE(test_rproc_da_to_va_dram_carveout),
++	/* Lifecycle: start */
++	KUNIT_CASE(test_start_bootaddr_programming),
++	KUNIT_CASE(test_start_rejects_bootaddr_overflow),
++	/* Lifecycle: prepare and unprepare */
++	KUNIT_CASE(test_prepare_and_unprepare_remap),
++	KUNIT_CASE(test_prepare_clears_sram),
++	KUNIT_CASE(test_prepare_power_up_failure),
++	KUNIT_CASE(test_prepare_unprepare_order),
++	KUNIT_CASE_PARAM(test_prepare_unwinds_failure, prepare_fail_gen_params),
++	KUNIT_CASE(test_start_core_reset_failure),
++	KUNIT_CASE(test_stop_core_reset_failure),
++	/* Firmware */
++	KUNIT_CASE(test_sanity_check_machine),
++	KUNIT_CASE(test_parse_fw_resource_table),
++	KUNIT_CASE(test_parse_fw_registers_memory),
++	/* kick and mailbox rx callback */
++	KUNIT_CASE(test_kick_payload_outlives_call),
++	KUNIT_CASE(test_rx_callback_defers_to_workqueue),
++	KUNIT_CASE(test_vq_work_notifies_every_vring),
++	KUNIT_CASE(test_suspend_refused_unless_offline),
++	KUNIT_CASE(test_no_boot_between_suspend_and_resume),
 +	{}
 +};
 +
-+static void sun55i_msgbox_test_exit(struct kunit *test)
-+{
-+	struct mock_msgbox_fixture *fix = test->priv;
-+
-+	if (!fix)
-+		return;
-+
-+	KUNIT_EXPECT_EQ_MSG(test, fix->full_fifo_writes, 0,
-+			    "write to a full FIFO");
-+	KUNIT_EXPECT_EQ_MSG(test, fix->stray_accesses, 0,
-+			    "register access outside the mock banks");
-+}
-+
-+static struct kunit_suite sun55i_msgbox_test_suite = {
-+	.name = "sun55i_msgbox",
-+	.exit = sun55i_msgbox_test_exit,
-+	.test_cases = sun55i_msgbox_cases,
++static struct kunit_suite sunxi_rproc_test_suite = {
++	.name = "sunxi_rproc",
++	.test_cases = sunxi_rproc_test_cases,
 +};
 +
-+kunit_test_suite(sun55i_msgbox_test_suite);
++kunit_test_suite(sunxi_rproc_test_suite);
 +
 +MODULE_IMPORT_NS("EXPORTED_FOR_KUNIT_TESTING");
 +MODULE_AUTHOR("Tim Michals <tcmichals@gmail.com>");
-+MODULE_DESCRIPTION("KUnit tests for Allwinner sun55i Message Box driver");
++MODULE_DESCRIPTION("KUnit tests for Allwinner sunxi remoteproc driver");
 +MODULE_LICENSE("GPL");
 -- 
 2.53.0
