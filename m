@@ -1,107 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797845597;
-	b=Bds+9pg4+IYsXsvtuzaaBet+RYFuvb5Ao9h22sPUk1oNp81p76tps5ec2vHS9c9cLXcX
-	 TuWiVaDiiHMwjlRG9NqdYKClh+QEbVDWtsK2SFZYyDaWWaKqCFi0+mOdQt0e3mr0YRtKJ
-	 Qinrz0lXa4WINLh2JxljraNc5xWGV1oetLt3+fp4uNwN05A8+S58zksC7lGz4fjcoCByC
-	 4b/Kyj3Oy7QDwm4oMx9BX3BjNYqDbhr4mzDgY7w/RUBrjzWFol7u+jVUky4rz/w2mAuJF
-	 EbqOIX34Vi2NGzKj2yWmnWbKg41G4p+d4CIQcSNtzMltkV5Aqh11l4cHC9ty8p8tL8g==
+	t=1797853208;
+	b=WW1AjHq79mC0ij5jMWkEIA6C9yTNLTve04GgzilwbYXbuvrLXhfLxRFTCs2y9ngk2zmn
+	 zavj0/bxSPt1LPucpxaYOJGBuiuG/M23wYy1Ld61i/wOfKe9/zByBWJmw+2k4Xchj/f8f
+	 96ow9RHwmXbkJcTs4MCLdRa0SuzKDTvxV5bZeEcW70o/wdceDn7HR0ONqsfea7PO20Ypq
+	 StodcxKWKaLyMKFqkA80z+wBKZdXoemEFLfbfQKl2fltBGspORrF8UqZTOkUQsBBcuBAB
+	 7MAIB3vSm9225x9tY+J+AUeh+iexk/TVgjwserpncshEFuu2NtvzQpHu3f3GlbZ1uag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797845597;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
-	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=XWks1SmYbkcF2OGNi2kO+C9j6MW9R3iCkXB/B6LX20U=;
-	b=gVMJmJL3xfPppGm5lrjiMASiZtFJJ1TNbN73hi9+4tUXjOwkDqM1DU7FdkhGduM6dc/F
-	 +VHpAkt/4o/6/Rzz9ENsEVlcXqCWFYiN7u/9UrFqFAcEq4aVn11rGeVtPsNoJ/dPm9iXB
-	 m4t2RieY4q/bBwni2Nm3N7DroWTFxEUJ4TfgUefUC17upcg4JQWw+PgTGlf5venXu9uFn
-	 7ykXsXqfF6stp93VE0HhbDtQ74503azrDvxTNGau99XvFWcgaTv7rPqZvTmHg5CPZox/y
-	 qjxrjGl3tsbtJhX8HNpObXSoFGNWIMeT88wjT/qlRr2xvVgN8/8s1Tq3IUfoiaw96tQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797853208;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7V2jGoQ1BFffRqOeBMH2dh0RgDslpUEHCLk/MNR2w88=;
+	b=ixkAvxP3VC9fhe/qgeE6DzgzQS0ntgNFBoaus0cGO+HpnoDTPKX5O5hRlDOjltjyGQG4
+	 e+O8jCjlSb6vH1kopi06NJr9sy4bs/MXO8CPIElRvICxgY9/uUwIpQVelo9CbAkv+3FUS
+	 4Q4PyZXV7l3qeX2nIyIm3vGY6BJ3yW3hEj5EfThpygOv0Hhds7kZq+l+tTXgIe174R2rm
+	 bhTdJXWQW/9AoKFOmkh1NcSZARUo29QWKGKC0Z+7JVOjnrdLEzfIohcmVGCtgi4LsI2KO
+	 DREC9RiCYEPoTp6/4xMoUYQ/0pjZyimbGe4LFBgViGCHAk0vfRQJAXygWYJPtgjIqIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FM7pWFSb;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nUwLCDQp;
+	arc=none smtp.remote-ip=209.85.167.47
+Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C17606A332;
-	Mon, 21 Dec 2026 09:33:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2C17606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CB36606A680
+	for <linux-remoteproc@vger.kernel.org>; Mon, 21 Dec 2026 11:40:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CB36606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FM7pWFSb
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nUwLCDQp
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c3b24a1eafso327440e87.2
+        for <linux-remoteproc@vger.kernel.org>; Mon, 21 Dec 2026 03:40:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797845597; x=1829381597;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=XWks1SmYbkcF2OGNi2kO+C9j6MW9R3iCkXB/B6LX20U=;
-  b=FM7pWFSbtYxTPLiM3NhEq/O2vHe4/fwgUv0kX4d9uR0VS/KbKOJXigkl
-   K7O6w8RymWZD8YBXyW2PUmNqXbJRniCW+e0rVJf3vSogKcjmJ6wbIIp9I
-   NKtXOX/a9CoPUtVRmJuD4032SyGUPvkuGgjC7suyndc/2h0IimK6HU5SD
-   8kuakPLFQb8+XJpJgwieejd5E8arGfVGSzIZIl0H3uletSbYAikPDEPd4
-   zcCQaqLa3/04e3zpZmNnyuguECh8/74II2YMCeTtd/yoK5844EjFbKk5X
-   hBmz8Kbb2LYHjMiaswpyAmoyMfG/2c+IsYa6H5soIpRQBiMPD9Ro29bfn
-   g==;
-X-CSE-ConnectionGUID: ifgXt3F5SiCvPEX5RHMBpg==
-X-CSE-MsgGUID: Yq3bHdM6SseMnAf2J26cyw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6788351"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6788351"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 01:33:16 -0800
-X-CSE-ConnectionGUID: IZcK0qauTdSkTUphcFaS8w==
-X-CSE-MsgGUID: zncLMDGFSYajoPBBCdBSow==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18936429"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.245.123])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 01:33:09 -0800
-Received: from kekkonen.localdomain (localhost [IPv6:::1])
-	by kekkonen.fi.intel.com (Postfix) with SMTP id E0EDF1205E3;
-	Mon, 21 Dec 2026 11:33:10 +0200 (EET)
-Date: Mon, 21 Dec 2026 11:33:10 +0200
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
-From: Sakari Ailus <sakari.ailus@linux.intel.com>
-To: Kyrie Wu <kyrie.wu@mediatek.com>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Tiffany Lin <tiffany.lin@mediatek.com>,
-	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
-	Yunfei Dong <yunfei.dong@mediatek.com>,
-	Minghsiu Tsai <minghsiu.tsai@mediatek.com>,
-	Houlong Wei <houlong.wei@mediatek.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Sebastian Fricke <sebastian.fricke@collabora.com>,
-	Guangshuo Li <lgs201920130244@gmail.com>,
-	Michael Bommarito <michael.bommarito@gmail.com>,
-	Haoxiang Li <lihaoxiang@isrc.iscas.ac.cn>,
-	Qianfeng Rong <rongqianfeng@vivo.com>,
-	Tzung-Bi Shih <tzungbi@kernel.org>,
-	Alexandre Courbot <acourbot@chromium.org>,
-	Xiaoyong Lu <xiaoyong.lu@mediatek.com>,
-	George Sun <george.sun@mediatek.com>,
+        d=gmail.com; s=20260707; t=1797853205; x=1798458005; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7V2jGoQ1BFffRqOeBMH2dh0RgDslpUEHCLk/MNR2w88=;
+        b=nUwLCDQp+leI09ZUfBPTSxp+R0s8xLKvPfKQxY3wsdXUAZgQ4KY7+Wo8c5Okv5KUd2
+         6/pTRbzH3DfjiafK5f4ap+w1zKhiBdyTI7xyHGNYMmV6CKF8nAyz3JTD1ctfnp6kuVir
+         VXulmax4fzuvj1EF9X26Mj13xbopY3fmVXHFR2kw2a3QOwyN8h/Nj+jHT9Ru5djyAdca
+         0DQCaykmmHZxXHX0ECGh9aAPqNICP6OLNhYGtqGrVJ+ZVOZah45zo3Xn6stTeS/0H7tU
+         fZk6sdAGsjUTqkcUzCtnTijAAAKfVSBcgiQsRUhxT3Rh6SZHPdFIZXLYA12quUfmL3n5
+         gM+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797853205; x=1798458005;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7V2jGoQ1BFffRqOeBMH2dh0RgDslpUEHCLk/MNR2w88=;
+        b=z4nfd2F9PlQbJHgI0/ZqXEYWBrCLMtpDy9gpKw1WGt+Tljv/3Hv5TUjF1+Xhj3HKMG
+         O6XLneVLRqV1Wq3V91Ro4EPdznOuRkxbSL78e+8qgvRpNjj0j8f0zno+j9p4kl4yj7h9
+         Ys7UjJFGTnnj6HehZuWwgOeNYI4lRhBOXt65LAFUAqjgif+XXR+lR2zAYz33SSOjEUVk
+         qZp38rK7XR8ibh4hNYKnBHpY2DB1g8Dc402f+iqeqgpSu7TaWgSRQZAv1XSqSFIUlIPO
+         2XCcYKhiaAPiaRZOL9rE0i0Ie9DAvwsn/r95Lz5biAYrOt4XneQ/OrfYRuPoFAUtzzeX
+         YIFQ==
+X-Forwarded-Encrypted: i=1; AL+hErFmHpCCjOww+9QG6Da7sxGyE3f5QkdTHrhCDL/i+gjphFdYlckgXXKQt1CvPcF15X4ADtutR+2SfgwY/Z/GPxgv@vger.kernel.org
+X-Gm-Message-State: AB4q+uEyB0iLq09CUTmhf7eOaui7q4EQ0C/q+CyP8BLRGJLPtkmX1m42
+	6B3lI3EIbeNo38c8l1OL9jdklHOQM5UoEOgGjpTCNWe77wWWSgWUPEv2
+X-Gm-Gg: AZFdTZcQSLVxaamwb/JIwopCys7Tv6Kwkudu2nMEX3oZUZL7wbVkjaudcUGv4Az4o5u
+	GoQeWQDU/MFsewxHCIshRaAVe+RLqx259GnnoCU5oDhZ7qgeWx0DJIfYhaqH+Nu4Lsc05NVit7W
+	vE3tLiM0QCq810TUGI/jU+aDu+7xxuJj7zT74OpAiTu2Ab2pdMlAxqKDF37yPCIARv8n8kswrDi
+	2aqIWN7vxKTRX/+RHvxnujC0W/2wOZTPzu2rNKpEIxXOG0QSoCPIEpDjiUU0cdObGvo0nRChxBU
+	KlhtOzbtfMhU129sx4+tGquiVwFEhgJpez0rYo+zFRL+Mnig5xNvvMgzvdjA76dF47dz0MCmdJs
+	Ot36nxMI+ldLg83r1ckhpoebuYGmDI7JmdKN/j9paDjTCMWPyf86joQetIaeqDW8kSDXJH4+vvS
+	AtTz5EPtF/8mVsTtga+Oh5Wm8Vhc9cSRGXECyD/8XUIZKOLXKjzHeEzmoFMBgtQRtObWpMaMOxX
+	ggCpiEv4OHEnersCfxrb0Ogn22vLvorLWXI8Ja1djadN+CK6YWSCQXT+KGi8zjsGX9lKElKExSj
+	oZ8RLmAPfJ8/xoWnyGcc8kkATf+l+0Luzu2iGV0dEF90fO7+DAIi/rdUP5/Nbk98MrP1hXuB5Fk
+	E+vW/M5bGUyNLPE5SsWXU4JwoWFTJgTdVbsVz6QlF4kmoRfrRHliGaIAwNbFjj59V/syf/jI1CF
+	kLJrzi+UnDSvOeWqZkU1ytJBpKt6Xz82pDaJzFCXWdEyNGPl4tXazX
+X-Received: by 2002:a05:6512:3e0e:b0:5c5:6d5d:39b4 with SMTP id 2adb3069b0e04-5c580a7f79amr1294544e87.49.1797853204288;
+        Mon, 21 Dec 2026 03:40:04 -0800 (PST)
+Received: from kompukter-Systems ([193.25.177.41])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c594b5c4b4sm412742e87.18.2026.12.21.03.40.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 03:40:04 -0800 (PST)
+From: Andrey Derkach <gabin278@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: Stephan Gerhold <stephan.gerhold@linaro.org>,
 	linux-remoteproc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
-	linux-media@vger.kernel.org, llvm@lists.linux.dev,
-	Mehdi Djait <mehdi.djait@linux.intel.com>
-Subject: Re: [PATCH 30/34] media: mc: pin the request callback owner until
- release returns
-Message-ID: <ayjyVov7NffAv6wG@kekkonen.localdomain>
-References: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
- <20261220100028.2627682-31-kyrie.wu@mediatek.com>
+	linux-arm-msm@vger.kernel.org
+Subject: [PATCH v3] rpmsg: glink: set up the endpoint before sending the open-ack
+Date: Mon, 21 Dec 2026 13:39:59 +0200
+Message-ID: <20261221113959.3366424-1-gabin278@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -111,170 +98,201 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220100028.2627682-31-kyrie.wu@mediatek.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Kyrie,
+qcom_glink_create_ept() opens the channel first and sets the endpoint
+callback only after that. The remote can send data as soon as it has
+our open-ack, but the callback is set only when qcom_glink_create_ept()
+runs again after its wait for the remote's open-ack.
+qcom_glink_rx_data() drops every packet that arrives before that,
+without any message.
 
-Thanks for the patch.
+This breaks qrtr-smd when it is loaded on demand. The modem sends its
+QRTR HELLO right after the channel is open. If the HELLO is dropped, the
+modem never learns about our services and crashes 40 seconds later. On
+a Redmi Note 5 Pro (sdm636) it happened on 1 of 20 boots:
 
-On Sun, Dec 20, 2026 at 06:00:24PM +0800, Kyrie Wu wrote:
-> Media requests can outlive their media file and devnode registration. Pin
-> the module owning the media devnode before entering a custom request
-> allocator and retain that reference until the final request free callback
-> returns.
-> 
-> Snapshot the owner under graph_mutex, reject an unregistered device or
-> unloading module, and balance the reference on allocation and file
-> descriptor failures. Save the owner locally before req_free can release the
-> request memory.
-> 
-> Detach the media devnode under graph_mutex before unregistering it.
-> Request allocation snapshots and pins the callback owner under the same
-> lock, so it cannot look up the node while teardown releases it.
+  16.874579  we send the open-ack and our open request
+  16.874846  the modem's open-ack arrives
+  16.875049  the HELLO arrives, ept.cb is still NULL, dropped
+  16.875062  qcom_glink_create_ept() returns
+  56.881829  qcom-q6v5-mss: fatal error without message
 
-Pinning the driver module isn't enough here: you also need to make sure the
-device's context struct stays around. Instead, I'd do this change as part
-of the media device refcounting patches (or after them). Mehdi has been
-working on this most recently (cc'd but don't expect a quick reply).
+Set the callback, its device and its private data before we send the
+open-ack, both when the remote opened the channel and when we did. The
+endpoint ops are still set only after the open has succeeded, as
+before. If opening fails, the three are cleared again. SMD already does
+things in this order.
 
-> 
-> Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
-> ---
->  drivers/media/mc/mc-device.c  |  9 ++++++---
->  drivers/media/mc/mc-request.c | 20 +++++++++++++++++++-
->  include/media/media-request.h |  2 ++
->  3 files changed, 27 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/media/mc/mc-device.c b/drivers/media/mc/mc-device.c
-> index f8ea7cfe10b2..b3234e4226d3 100644
-> --- a/drivers/media/mc/mc-device.c
-> +++ b/drivers/media/mc/mc-device.c
-> @@ -810,6 +810,7 @@ EXPORT_SYMBOL_GPL(media_device_unregister_entity_notify);
->  
->  void media_device_unregister(struct media_device *mdev)
->  {
-> +	struct media_devnode *devnode;
->  	struct media_entity *entity;
->  	struct media_entity *next;
->  	struct media_interface *intf, *tmp_intf;
-> @@ -849,15 +850,17 @@ void media_device_unregister(struct media_device *mdev)
->  		media_gobj_destroy(&intf->graph_obj);
->  	}
->  
-> +	/* Stop request allocators from finding the node before releasing it. */
-> +	devnode = mdev->devnode;
-> +	mdev->devnode = NULL;
->  	mutex_unlock(&mdev->graph_mutex);
->  
->  	dev_dbg(mdev->dev, "Media device unregistered\n");
->  
->  	debugfs_remove_recursive(mdev->media_dir);
-> -	device_remove_file(&mdev->devnode->dev, &dev_attr_model);
-> -	media_devnode_unregister(mdev->devnode);
-> +	device_remove_file(&devnode->dev, &dev_attr_model);
-> +	media_devnode_unregister(devnode);
->  	/* devnode free is handled in media_devnode_*() */
-> -	mdev->devnode = NULL;
->  }
->  EXPORT_SYMBOL_GPL(media_device_unregister);
->  
-> diff --git a/drivers/media/mc/mc-request.c b/drivers/media/mc/mc-request.c
-> index e1387f039780..6de613b8cfdd 100644
-> --- a/drivers/media/mc/mc-request.c
-> +++ b/drivers/media/mc/mc-request.c
-> @@ -13,8 +13,10 @@
->  #include <linux/anon_inodes.h>
->  #include <linux/file.h>
->  #include <linux/refcount.h>
-> +#include <linux/module.h>
->  
->  #include <media/media-device.h>
-> +#include <media/media-devnode.h>
->  #include <media/media-request.h>
->  
->  static const char * const request_state[] = {
-> @@ -63,6 +65,7 @@ static void media_request_release(struct kref *kref)
->  	struct media_request *req =
->  		container_of(kref, struct media_request, kref);
->  	struct media_device *mdev = req->mdev;
-> +	struct module *owner = req->owner;
->  
->  	dev_dbg(mdev->dev, "request: release %s\n", req->debug_str);
->  
-> @@ -76,6 +79,7 @@ static void media_request_release(struct kref *kref)
->  	else
->  		kfree(req);
->  	atomic_dec(&mdev->num_requests);
-> +	module_put(owner);
->  }
->  
->  void media_request_put(struct media_request *req)
-> @@ -289,19 +293,32 @@ EXPORT_SYMBOL_GPL(media_request_get_by_fd);
->  int media_request_alloc(struct media_device *mdev, int *alloc_fd)
->  {
->  	struct media_request *req;
-> +	struct module *owner;
->  	int ret;
->  
->  	/* Either both are NULL or both are non-NULL */
->  	if (WARN_ON(!mdev->ops->req_alloc ^ !mdev->ops->req_free))
->  		return -ENOMEM;
->  
-> +	/* Snapshot the callback owner before unregister clears the devnode. */
-> +	mutex_lock(&mdev->graph_mutex);
-> +	owner = mdev->devnode ? mdev->devnode->cdev.owner : NULL;
-> +	if (!mdev->devnode || !try_module_get(owner)) {
-> +		mutex_unlock(&mdev->graph_mutex);
-> +		return -ENODEV;
-> +	}
-> +	mutex_unlock(&mdev->graph_mutex);
-> +
->  	if (mdev->ops->req_alloc)
->  		req = mdev->ops->req_alloc(mdev);
->  	else
->  		req = kzalloc_obj(*req);
-> -	if (!req)
-> +	if (!req) {
-> +		module_put(owner);
->  		return -ENOMEM;
-> +	}
->  
-> +	req->owner = owner;
->  	req->mdev = mdev;
->  	req->state = MEDIA_REQUEST_STATE_IDLE;
->  	req->num_incomplete_objects = 0;
-> @@ -337,6 +354,7 @@ int media_request_alloc(struct media_device *mdev, int *alloc_fd)
->  		mdev->ops->req_free(req);
->  	else
->  		kfree(req);
-> +	module_put(owner);
->  
->  	return ret;
->  }
-> diff --git a/include/media/media-request.h b/include/media/media-request.h
-> index 43ed18c11b51..12fba39f2d06 100644
-> --- a/include/media/media-request.h
-> +++ b/include/media/media-request.h
-> @@ -49,6 +49,7 @@ struct media_request_object;
->  /**
->   * struct media_request - Media device request
->   * @mdev: Media device this request belongs to
-> + * @owner: Module owning the request callbacks, pinned until release returns
->   * @kref: Reference count
->   * @debug_str: Prefix for debug messages (process name:fd)
->   * @state: The state of the request
-> @@ -64,6 +65,7 @@ struct media_request_object;
->   */
->  struct media_request {
->  	struct media_device *mdev;
-> +	struct module *owner;
->  	struct kref kref;
->  	char debug_str[TASK_COMM_LEN + 11];
->  	enum media_request_state state;
+The callback can now run before the driver's probe. That could already
+happen in the short time between create_ept() and probe, and it is
+normal on SMD. Of the drivers that use GLINK channels, qrtr-smd,
+fastrpc, qcom_sysmon, rpmsg_char and rpmsg_wwan_ctrl handle it.
+pmic_glink, pmic_pdcharger_ulog, apr/gpr, smd-rpm and qcom_glink_ssr
+don't, but as far as I know their remotes only send something after
+we have asked for it, so nothing reaches them before probe. No GLINK
+remote is known to offer an rpmsg-tty channel.
 
+qrtr-smd can also drop a packet that arrives during its probe; that is
+fixed in a separate patch.
+
+Fixes: b4f8e52b89f6 ("rpmsg: Introduce Qualcomm RPM glink driver")
+Signed-off-by: Andrey Derkach <gabin278@gmail.com>
+---
+Changes in v3:
+- keep setting the endpoint ops only after the open has succeeded, as
+  before; only the callback, its device and its private data are set
+  early (suggested by Stephan Gerhold)
+
+Changes in v2:
+- clear the whole endpoint when opening fails, not only the callback
+  (found by the review at sashiko.dev)
+- rebased on rpmsg-next
+
+v1: https://lore.kernel.org/r/20261203170512.3597156-1-gabin278@gmail.com/
+v2: https://lore.kernel.org/r/20261217144223.1402454-1-gabin278@gmail.com/
+
+Packets that rpmsg_char gets during a failed open are dropped since
+e4a3ce840f78 ("rpmsg: char: Drop messages that arrive while the device
+is closed"). rpmsg_wwan_ctrl can keep such packets in the same way; that
+gets its own small fix in the wwan core.
+
+The same HELLO can also be lost in qrtr-smd while it probes. That fix,
+"net: qrtr: smd: hold packets that arrive before probe has finished",
+was applied to net-next:
+https://lore.kernel.org/r/20261210112606.345505-1-gabin278@gmail.com/
+The two patches don't depend on each other.
+
+Tested on a Redmi Note 5 Pro (sdm636), 7.3-based kernel, qrtr-smd
+loaded by udev when the modem opens IPCRTR. A kprobe counted packets
+that qcom_glink_rx_data() got for a channel without a callback: 0 in
+114 boots with v1. Without it, 1 of 20 normal boots lost the HELLO
+this way (the trace above). With v1 but without the qrtr-smd fix, the
+HELLO was still lost later, in qrtr-smd: 9 of 16 boots with udevd held
+off its CPU during probe (test only), 4 of 4 with a 50 ms delay in
+probe. With both patches: 0 of 52 boots bad. With Stephan Gerhold's
+qrtr-smd fix instead and without this patch, 1 of 5 boots with udevd
+held off its CPU still lost the HELLO in GLINK.
+With v2: 0 such packets in 12 boots. With the open made to fail after
+the open-ack (test only), v1 sent a second CLOSE on remove, v2 none.
+With v3: 0 such packets in 11 boots. With the open made to fail (test
+only), no second CLOSE on remove, and when a second endpoint on a
+channel in use fails to open, the first one keeps its ops.
+
+Not tested: a full mainline kernel. GLINK only on sdm636 (the modem
+and ADSP edges).
+
+Who is affected: this window needs the channel's driver to be probed
+from udev while the remote sends right away, as qrtr-smd and the modem
+do when qrtr-smd is a module and the modem opens the first IPCRTR
+channel. With the ADSP booting by itself, the ADSP opened IPCRTR 1.5 s
+before the modem on all 13 boots; qrtr-smd was loaded for the ADSP's
+channel and the modem's channel was probed later in the GLINK worker.
+The ADSP sent its HELLO about 42 ms after it opened IPCRTR, long after
+qcom_glink_create_ept() had returned (8-16 ms).
+
+ drivers/rpmsg/qcom_glink_native.c | 45 ++++++++++++++++++++++++++-----
+ 1 file changed, 38 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/rpmsg/qcom_glink_native.c b/drivers/rpmsg/qcom_glink_native.c
+index 55793fc18293..bc153a5eb8a8 100644
+--- a/drivers/rpmsg/qcom_glink_native.c
++++ b/drivers/rpmsg/qcom_glink_native.c
+@@ -1241,9 +1241,37 @@ void qcom_glink_native_rx(struct qcom_glink *glink)
+ }
+ EXPORT_SYMBOL(qcom_glink_native_rx);
+ 
++/*
++ * The remote may send data on the channel once it has received our
++ * open-ack, possibly before qcom_glink_create_ept() has returned. Set the
++ * callback, its device and its private data before the open-ack is sent,
++ * so that such a packet is not dropped for lack of a callback.
++ */
++static void qcom_glink_set_ept(struct glink_channel *channel,
++			       struct rpmsg_device *rpdev,
++			       rpmsg_rx_cb_t cb, void *priv)
++{
++	struct rpmsg_endpoint *ept = &channel->ept;
++	unsigned long flags;
++
++	spin_lock_irqsave(&channel->recv_lock, flags);
++	ept->rpdev = rpdev;
++	ept->cb = cb;
++	ept->priv = priv;
++	spin_unlock_irqrestore(&channel->recv_lock, flags);
++}
++
++/* Undo qcom_glink_set_ept() when opening the channel fails */
++static void qcom_glink_clear_ept(struct glink_channel *channel)
++{
++	qcom_glink_set_ept(channel, NULL, NULL, NULL);
++}
++
+ /* Locally initiated rpmsg_create_ept */
+ static struct glink_channel *qcom_glink_create_local(struct qcom_glink *glink,
+-						     const char *name)
++						     const char *name,
++						     struct rpmsg_device *rpdev,
++						     rpmsg_rx_cb_t cb, void *priv)
+ {
+ 	struct glink_channel *channel;
+ 	int ret;
+@@ -1265,6 +1293,7 @@ static struct glink_channel *qcom_glink_create_local(struct qcom_glink *glink,
+ 	if (!ret)
+ 		goto err_timeout;
+ 
++	qcom_glink_set_ept(channel, rpdev, cb, priv);
+ 	qcom_glink_send_open_ack(glink, channel);
+ 
+ 	return channel;
+@@ -1286,10 +1315,13 @@ static struct glink_channel *qcom_glink_create_local(struct qcom_glink *glink,
+ 
+ /* Remote initiated rpmsg_create_ept */
+ static int qcom_glink_create_remote(struct qcom_glink *glink,
+-				    struct glink_channel *channel)
++				    struct glink_channel *channel,
++				    struct rpmsg_device *rpdev,
++				    rpmsg_rx_cb_t cb, void *priv)
+ {
+ 	int ret;
+ 
++	qcom_glink_set_ept(channel, rpdev, cb, priv);
+ 	qcom_glink_send_open_ack(glink, channel);
+ 
+ 	ret = qcom_glink_send_open_req(glink, channel);
+@@ -1305,6 +1337,8 @@ static int qcom_glink_create_remote(struct qcom_glink *glink,
+ 	return 0;
+ 
+ close_link:
++	qcom_glink_clear_ept(channel);
++
+ 	/*
+ 	 * Send a close request to "undo" our open-ack. The close-ack will
+ 	 * release qcom_glink_send_open_req() reference and the last reference
+@@ -1339,19 +1373,16 @@ static struct rpmsg_endpoint *qcom_glink_create_ept(struct rpmsg_device *rpdev,
+ 	spin_unlock_irqrestore(&glink->idr_lock, flags);
+ 
+ 	if (!channel) {
+-		channel = qcom_glink_create_local(glink, name);
++		channel = qcom_glink_create_local(glink, name, rpdev, cb, priv);
+ 		if (IS_ERR(channel))
+ 			return NULL;
+ 	} else {
+-		ret = qcom_glink_create_remote(glink, channel);
++		ret = qcom_glink_create_remote(glink, channel, rpdev, cb, priv);
+ 		if (ret)
+ 			return NULL;
+ 	}
+ 
+ 	ept = &channel->ept;
+-	ept->rpdev = rpdev;
+-	ept->cb = cb;
+-	ept->priv = priv;
+ 	ept->ops = &glink_endpoint_ops;
+ 
+ 	return ept;
+
+base-commit: e4a3ce840f78363d281bf1ff4da1961b63b58bd1
 -- 
-Kind regards,
+2.53.0
 
-Sakari Ailus
