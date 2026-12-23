@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798013009;
-	b=pUgf5fvPwqjdAEwz2oaOONdVeCk3pxe/hUUVSme7M383VCVRy8zZhBdZh23IdTkY2VcW
-	 9QsF9w19NSGD7iZ0WN1OjYlwDyRYCo72P0VdHVNaS2BZpTQDXug4LYl8vAbhjUPPgABjI
-	 ggg8TqrKAjwiUyKwtUKFTF+U40KIXFClA/2upta7exE8WqobWigc31b39HjJxsae/O8rE
-	 NlHvsUe40gTPNTcASIJUUGdJAhIuSlrwpJEdRzr6FJ/ClIGyoTeATV5ijj1UYwSZA9XHL
-	 G4Lts8/ZZor/0GKjntbkokmYUKIWktWymrt+slp0iNsnh0TjAi6w0EDJ6tudG+IW7Qg==
+	t=1798013012;
+	b=IACNGb+O2I2530lTJPoeMS1hkdMJg+cn/4lvqCeZWJwStniN7u71HjtpGl+Lni3BBDWq
+	 afCX1xtrXWykblV53JaGt6vPq3dLGl/oILnXp0imz47FWSZWAw+ju5rbQzhvpGmmW/+Ay
+	 vqbzSWE1IiD7oKYBdpwopQDgx9PNElBQ85rIf3sqZAxuSb3PN80HG6zrCnkpGkoccZHaR
+	 Q4UWd1Vd/PGFq4yNyrYXeKajjg0d4QzvuusEh6/Mo+DviLBWnw3r1LmWz9/jEOj7lWHAs
+	 Qk3uJltGP8GlSaPnyHbiedUDmlZgJTtSiRxFTRGvGmaGBkhH8UoC5qww9daufmahLkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798013009;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798013012;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=moEnNSp2v9Fn0HmtjHrp+9KBNZ+EGvTuJXx72djrS4U=;
-	b=B235tw0fZXdF2ptNaag0nJHfbP3mwYVUB7PT/tWEXBsKGiOveM6N4LM8giCfkUn5iYk0
-	 w3tIKjK6cTb2eB/b3k4LNl55fNX4RGD0DHw09WIDurwTMqXlgt4Z/hkUYxEgLp+M72imm
-	 JTK6aLNCJsQhhCmedRluatkaRwQQMwtzOI2cpExZbiobD3OJI5q3DQZteAS5G+EwySyK6
-	 QGk68zvGNzibBlT62U+wOiEr0azCFQ+UPSbmJn8k2eyoKU6zBgS85k/3xhiK2u7gTtTIJ
-	 574FCMxAvmmYfRzx+kCpq6Q97leMo23Wgr9HOGEhsAuRaaH1M3GTniKHDEJiPD/3d9w==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=59lqXngxX3rknA6J7eyiyHtVmaUVYZ20q4nIijtUEto=;
+	b=Uxnnm67ASegPGlWhKohqE1tKqxQB0dLZ3gA0L38nH4GOqemdsv03k/qL/xE2KdltjmM2
+	 LDeQ0N62b4DvVco6yZ7Q3wd+wT1nYfEX1dyRt3QT1tzn9j26MDKgCj8xYkgmQs/TjZzAX
+	 bpyDXFSoopMtuVbidG8QY7sHjY/w1Df6HgXAd5C5zNev4AXJ+a9xFxVc8C0FlIXleK0Da
+	 r4Ia1VuKwat6cidPnYjYMvXeM9kpKx6HMfxE3GiY3q1hbwNW2UZkHNKRLSOED4ysnWP/n
+	 Kw3crkyprBKuJUQlJr6ZTLJqKw/RZzfEV9AGq+hHwYZdg5HLKVCYv/JNeEoSjTQIZSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VABiuSUS;
-	arc=none smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fIZOjCKJ;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 738DC606A31A
-	for <linux-remoteproc@vger.kernel.org>; Wed, 23 Dec 2026 08:03:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 738DC606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB3D7606A33A
+	for <linux-remoteproc@vger.kernel.org>; Wed, 23 Dec 2026 08:03:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB3D7606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VABiuSUS
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce3f051738eso1058487a12.2
-        for <linux-remoteproc@vger.kernel.org>; Wed, 23 Dec 2026 00:03:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fIZOjCKJ
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3bbada0ffb8so636128a91.2
+        for <linux-remoteproc@vger.kernel.org>; Wed, 23 Dec 2026 00:03:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798013009; x=1798617809; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=moEnNSp2v9Fn0HmtjHrp+9KBNZ+EGvTuJXx72djrS4U=;
-        b=VABiuSUSSAmqtB03xIUhN7Wsu7d5QU37S29zRSScY1Wyk4HQUhpAK+jXL/AO5wxIM6
-         2OECHTyZbaFGYcQyu7eExshqDy5n6yvCmJOBPoukjBHpTJ2RmG+w/TIESfJRmTbe2GJV
-         WHd5tEaVcLDvTuEla+NOXPIlyNEqBSYydt5VGAS2XIDsr/sNzTcHOBHOnKyWuEmevUIf
-         J/h1yWkbe/Cb1ARYV5afEW26WkptNuRwp5ZQ9EDf0ioPdqcbWqzCHpaIin4dNuF+XsPY
-         c035c9pAg5ZiL8STXGaA+3cbiuW+aIWAC2Oe2BRcvruzEKNF38sDEHWkAxEkZog/DwYM
-         MLeg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798013009; x=1798617809;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798013011; x=1798617811; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=moEnNSp2v9Fn0HmtjHrp+9KBNZ+EGvTuJXx72djrS4U=;
-        b=xs4SWU+781ssyteztHGBjkL/bcoVOwPk5Dr2rBZkAm9hMSUgjexY+Wdckv7pJFnTLY
-         H8mcJF18cBcWa+KSHTEKoklbrIJqfY62FhzVEUBhlF81Ex22eYdFVCBFwLiMLoJG4227
-         RD3EeSrmBsbl8/LMKRdGmUKEnnmTzu2ph8DzxtVRdEB1YBNn+JoqY81OqqsK/6ss3ogj
-         4bOXaKB2byq8WsFF5YGkaefzAFdkLgcUh/ChV7RPLS3TRAMw/njV9YxVD2Ir/iFA4vwv
-         TKeXAF2RU7WOBQqXiOI6VGaI/dmAZZlcP3nJQEwDnmKavZLwn/BW3aoYpDVbmLVzYexS
-         10hw==
-X-Forwarded-Encrypted: i=1; AL+hErGThyuYBzAuAuLjQ2MmUG+j0pd2lOhfgJEqKY7ZQuR70s8BdRmohFNU8PiHVcj551Vx0dsR6C/AB01UJKcZofTw@vger.kernel.org
-X-Gm-Message-State: AB4q+uEuCmYFjgxqKbX5psHXmtL/QseVAVm+5MvDW8CXF3Ce8tjAvLK+
-	WMcvuIyulTrLC1tU9BXNJllNN9v9rdTHDlg+taqSK63HfVSvDNYwi39k
-X-Gm-Gg: AZFdTZdMFdk7ckwSH9hdV17nuuVoty0rjRdvMDBnbZd4wW7DnELhodRyVrIebv9vMM7
-	7QvOiWspOvMfs+Yiq4TwKdhq6ODi1jlY/fu61ykKAcbMv7c6qECwqsdpefyTILdyxhj/E8wGY8l
-	tHehU+w2dMI3+vlS85HilWbxhRjyz/gqPfqWX7ay0mX3xd3Iwk7vL7rX2ae73S8K85czFQe/vVF
-	JP9bL6v4jHLBvBz/4Y2TkcBNdsWFC1JdD/D/vNOkq7AgV125nB7adhOZQViVnLIuMPpdDzoCVhA
-	06+HVYgzEOlGuyb+Vo/UFtuYoRt/6vlTvThtT9BqtAxnj84uJpnqEO+OgYBIfjdrKVWUGorjMfC
-	Q7p57HH5SY75+veiJyPIRjqBp1dVA5AuD9JvjceZuEV1irB3cOyNjIv9PM18AY5yKBtliUzQT9C
-	DI5CEwQgc26d2fHGEdjhPANjCRBNfDEzHMX+0J3bWor1DWX/GlQ7rfRB6QgWVXLkj+eu3kso3AM
-	WmTS6kG05ZKnagAhqpitX5BRt1cZLP5Q+COVvZxwwwpSc2iQx59MLawf5LZmROeDFGQlUVY9mP8
-	mgWGPFuQTDs5aU8hCzZ2ukgV5bjEMrXl+YwqdM4UZZXPX/iKCZ2jE8BCLCEpEzTrfxQHOBjKCkp
-	jKeM6ISW30tddEvc=
-X-Received: by 2002:a17:90b:588d:b0:3bb:9176:cfbd with SMTP id 98e67ed59e1d1-3bbbb5bf91emr4279868a91.30.1798013008501;
-        Wed, 23 Dec 2026 00:03:28 -0800 (PST)
+        bh=59lqXngxX3rknA6J7eyiyHtVmaUVYZ20q4nIijtUEto=;
+        b=fIZOjCKJIYX8yqhrISV8pMN1NOkNyBDICvQijGGyMkMHnskg1htszqwNAcx1FC38VT
+         esUBGj+xtMz7myFJ+KpEXZbxXPyzU3W4Ku5Ng5HS1J9ig6bkSYcPQdIjixlU31MNe3R9
+         yFG9tBHz12T3K5RzZBM8jDZksyKLL1e84L0Alq5aUuWkG8nAIbQMXDrNpjx/cENAh9JY
+         b8j3jzzUd1SVTHaKLk2zqdMIIzRghEzu4wZJPb1I43/tzzMMBET8U3hFpu6vhKAm/7vv
+         ema4BaF7F9u9leZPXDUu1aS/oMuUJ6DvzB2AJ1+HtEKNcvP/B31o1kgAUD3UWrOFIWkv
+         j+OA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798013011; x=1798617811;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=59lqXngxX3rknA6J7eyiyHtVmaUVYZ20q4nIijtUEto=;
+        b=oob42kb1T61qqIEJx4ppiWpof3THAUOi9cjTuoQKe2dIIfrsftmslDC/UU+DUTXK7v
+         Bg3t7KteqkI9hs7Jlaj7Ux4Mlxxc/5FF/sj9ePD/LucQUGQE/v25xH8IEa1RA81x+COy
+         qpvb04tyMYhqM2WctESEW12P6huXZE7Dkmhkp9Aa4u/YpcJAZDu1oiYHkpOnL+WjxfZa
+         vYRuuGv6LU2czOpOwOQnCsKvgoonH33ghIUmOEg10aOO3rkndtzuqc/yU6Pc6m243D0z
+         r4rBc6MgFIjknQosk7zCDcE771Fyx58dJmHLUCuYOkuvAy952rT5wPDb3FgJAKdzyywB
+         uVeA==
+X-Forwarded-Encrypted: i=1; AL+hErHKdAeqFXwXCKs8GkVW8N7Z6OPixsbcSF28mnJ5hmI93l7YhXbaJrp/zpNKrCujLpadbuJBU0YiSdnpknGktT1c@vger.kernel.org
+X-Gm-Message-State: AB4q+uG3AChrRwYnPuSxFdNFkRZu1V5lxXJgmqF12PlnTSA5CD5jCDkY
+	H+McQsIYhuiE1jfNa9ZV+rMsNOCaWpXXR1xFBq4Xyf2PC1OaMMAU2ZnC
+X-Gm-Gg: AZFdTZf/zXJ6w889kzU1QK8DsTi6/CtSM0EbJCQfawDGkEhqcEm5YpwHDiUbrc2U9Rd
+	ZBEQFpgr8+nrZYF6FUfkPrwHNZrLB7qgkP2OpGqb95j/O1PcRah5f+14CwdiQzoKZEwd+0I/Ant
+	WC97XxN4uN2Rhh+ZOel5T76UQjIeKFvjUjTsy9Xm9Ugpub+DCzM/HL8QNNT8ljJ5EqlwYo1QVD7
+	ChgK1vnDHkhsni5O8tI6S5fYSok8AcZf62F5BZIjKjXbkIn6TA6sURmdnmaoWZTuziOG8toddSG
+	ANvFYZKdXEJlgAzNiR3JiWsroZTG6LnZXf8C4aJn9ltgwNItZ2dpVst8ejRDulxdwqiKP+M76FS
+	TCpZAC5kx+tgwmpJ28x0WZPUbHDbvSZ/r1eBK1swAdf5mlsQSdrt4EXJbdGiEstZ8/LpAq663jF
+	i8ojllUsxB8V40jBwXEldFmo3qqTMBUFfmQ1PiEWrXV+GwG8yELg3Jl6bOoTx+qcImJ83aVrD2q
+	+tHRCCf3f2Ps6nE7xE9xB8So0p+9sEMGH04FePF9EsHZleAr3kfVREIDZwx00X8TpBkoRNNHZfz
+	nP3U5TuymzlI5vIW5hKEf7TfSnriFP/QcvPFYPo01TEtKg7nr8gkeS4/ZjEImtJT3WtJ0g==
+X-Received: by 2002:a17:90b:3bcb:b0:3b5:4f49:b828 with SMTP id 98e67ed59e1d1-3bbbb7d1171mr4240534a91.67.1798013010922;
+        Wed, 23 Dec 2026 00:03:30 -0800 (PST)
 Received: from embedsky001.tail6d6b2f.ts.net ([183.34.142.35])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb830e7970sm14711391a91.15.2026.12.23.00.03.24
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb830e7970sm14711391a91.15.2026.12.23.00.03.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 00:03:28 -0800 (PST)
+        Wed, 23 Dec 2026 00:03:30 -0800 (PST)
 From: Yonghao Zhang <hyz3367@gmail.com>
 To: mathieu.poirier@linaro.org,
 	andersson@kernel.org
@@ -85,10 +85,12 @@ Cc: arnaud.pouliquen@foss.st.com,
 	linux-remoteproc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Yonghao Zhang <hyz3367@gmail.com>
-Subject: [PATCH v3 0/3] remoteproc: core: Fix the error unwind paths
-Date: Wed, 23 Dec 2026 16:03:16 +0800
-Message-Id: <20261223080319.1633948-1-hyz3367@gmail.com>
+Subject: [PATCH v3 1/3] remoteproc: core: Guard against a missing stop() in __rproc_attach()
+Date: Wed, 23 Dec 2026 16:03:17 +0800
+Message-Id: <20261223080319.1633948-2-hyz3367@gmail.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261223080319.1633948-1-hyz3367@gmail.com>
+References: <20261223080319.1633948-1-hyz3367@gmail.com>
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -100,38 +102,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Patches v2 1/4 and 2/4 have been applied by Mathieu Poirier. v3 1/3 and
-2/3 correspond to v2 3/4 and 4/4, respectively. And v3 3/3 is a cleanup
-patch by Arnaud Pouliquen that factors out rproc_release_resources() on
-top of v3 2/3.
+When rproc_attach_device() succeeds but rproc_start_subdevices() fails,
+->stop() is called directly to shut down the remoteproc. But an
+attach-only implementation (such as k3-r5 IPC-only mode) has no
+->stop(), which causes a NULL pointer dereference.
 
+Check if ->stop() exists before calling it, and jump to
+unprepare_subdevices directly if it is NULL.
+
+Signed-off-by: Yonghao Zhang <hyz3367@gmail.com>
 ---
-Changes in v3:
-- 1/3 (was v2 3/4): Remove the dev_err() when stop() is missing
-  (Mathieu), and rewrite the changelog.
-- 2/3 (was v2 4/4): Move the dev_err() out of the checking of the
-  remote processor state, correct the comment (Mathieu), add Tested-by
-  from Arnaud, and rewrite the changelog.
-- 3/3: Add Arnaud's patch to factor out rproc_release_resources(). It
-  was tested on an Allwinner T153 (sun8iw22) with an E907 remote core,
-  covering normal shutdown/detach and the failure paths of the boot and
-  attach recovery.
+ drivers/remoteproc/remoteproc_core.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-v2: https://lore.kernel.org/all/20261124071409.972-1-hyz3367@gmail.com
-v1: https://lore.kernel.org/all/20260929075453.2324597-1-hyz3367@gmail.com
-
-Arnaud Pouliquen (1):
-  remoteproc: core: Factor out rproc_release_resources()
-
-Yonghao Zhang (2):
-  remoteproc: core: Guard against a missing stop() in __rproc_attach()
-  remoteproc: core: Clean up after a failed recovery
-
- drivers/remoteproc/remoteproc_core.c | 76 +++++++++++++++-------------
- 1 file changed, 42 insertions(+), 34 deletions(-)
-
-
-base-commit: 7ad834322f1d5d4dc923aa6399346b4bfaab19a9
+diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/remoteproc_core.c
+index 34214ad12c11..dc09a1ee79bc 100644
+--- a/drivers/remoteproc/remoteproc_core.c
++++ b/drivers/remoteproc/remoteproc_core.c
+@@ -1374,7 +1374,9 @@ static int __rproc_attach(struct rproc *rproc)
+ 	if (ret) {
+ 		dev_err(dev, "failed to probe subdevices for %s: %d\n",
+ 			rproc->name, ret);
+-		goto stop_rproc;
++		if (rproc->ops->stop)
++			goto stop_rproc;
++		goto unprepare_subdevices;
+ 	}
+ 
+ 	rproc->state = RPROC_ATTACHED;
 -- 
 2.34.1
 
