@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.97
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798000955;
-	b=rRJkpYEx1z1Z9aWtKop1x0INRq6FC7g2rMQnwq0goB+8VEeIUVqzGb1+hfDgs4uqG1TZ
-	 CKxEQ4+i51hOQ4/19q+vZe9WapEbBJUoLKKxqpqmtJFjaP+BxYXNZ3HUXZJH8O1FBlwcr
-	 E/BcnRM3sYuahiji3/d5N2ciU2SRcVOH4rvfPoD6RCb3SR2DYabOckpGhqOWoE6bT9wOd
-	 I99bVIGC9ZQjRpT35Sf4fCokwQHvLeaiaC7uVcOqNWr2kcNp/XBTI6u1fOSHsvozpW3Fs
-	 YMbzcgGhkqrgDB66lLvnv7+akgGU94pqycCkLDl467FtauGMdBT2dV6q0vtqv0aBEFA==
+	t=1798000954;
+	b=ZGQHotiBHh/gW+4QA0gCU/UoL2gwMWYg8aQGyIcPjbtZw8cjlb+MfpnRa0CoLWkr+Jf3
+	 s2A/Gnp+T9liwh4unhVQTJoLTMYSSkX3v4m/2XL+Pe+VpTMYUIHMqxIAjR0413laz0Rsj
+	 7e8WBFimfi9JhJsK5lUA5BcUvUqvg3mURK0AuoFk24bMy7WyZDRXyN8EXEX07RQfUemgB
+	 rgJVnft25EV3kOx8V4czKCxYGMPcGOVb0FJyR2eVj1xFyXhXGki+S8EkKmNYECFJzDBnV
+	 7t0tPBSpkcJg2dkbyQWYQ5vHJr1giO+8959E8zw+ooPtWuYdWEJWE75ka6lN4t741Zw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798000955;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798000954;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
@@ -24,54 +24,54 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=5kdOJapLum3/jghNXZRCytEuHKO+WCSPM6ELQkQb4v4=;
-	b=IGyl32VuMFDThG2NvmJnatenbVOt2FhnqiAj27JCS7Ya8iUZSL2klCodjlubhsAHE/42
-	 gg/B6Ul6tks6Mbkmnr1hTiJrWsu2PYEWS8q62Ltnvn0rx/pRMcP8a/xYZbHf/nvoEL5Sy
-	 kGEhDf+9W6BdGiOKhgSadRcnkTPPhDZ7gtnX3rXSksdx9POkI0OpcJlcTFOvbW+aI5upd
-	 LvjhWO8nbOPRVp1p7zqxKy9C0kgraRRDVWbgn/33/3z472S7/dzAhGN0U+vGS636/JMwh
-	 bYuOUi73E2/vr25E0CodUK8EMyx8MOlsvGrcO7YsQmllxxvQl2jFgID0biQ0W+2+B1Q==
+	bh=5f2iapPDYthm3ga2VprTHI3+XJ5WaAVHGy8q9cvHH1s=;
+	b=BcvYBSC1HudX1ldlaXmVMTiSitoT+dsZ1mvA+vtb1j0N5GQP5rKcWAkXIFsJFWnFuEUE
+	 muKEq/ldzPsyA6+U/QK5BXFCXgRdTqie2rvtp8Wq7boqj8Qy95yaDqnDVb8/E5fAKfs62
+	 ugUpuz5ZILlipKvMVZJfh5GDVa5q9FAznaXbQQNbqw420bVgAcbG3UCQzZ8Vhuf/SEw/S
+	 7wtZyMpm0zyadTFUe069JZ2jMHS31TItBd3l1rSi3v1+/Q+5hSeDsLb3yW1FHu6F/OgjP
+	 n0YcEd3GyKYcBXdAf5ZxZacaJd7fFSbZ4XZTXj1bx9nkEoZpFMGt9KfgX8hu8zNBNHA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=valinux.co.jp;
 	spf=pass smtp.mailfrom=valinux.co.jp;
-	dkim=pass header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=nldwYjZs;
+	dkim=pass header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=SGLG6SSn;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.97
 Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazon11021097.outbound.protection.outlook.com [52.101.125.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20C29606A6A0;
-	Wed, 23 Dec 2026 04:42:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20C29606A6A0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0C56606A68C;
+	Wed, 23 Dec 2026 04:42:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0C56606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valinux.co.jp
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valinux.co.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=nldwYjZs
+	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=SGLG6SSn
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=bgzea8VUbwegfsHHT/29dGHCCdYJIoLDJjwGH/TUCHfnb2qxvVyDMOMmH6nGP0f2gVLOQqH2T+3+Q6asw8B2+13mDmMS0v5kazngyiGy8aPZchhzJVPlKma9nqFl1NCO994M4uaU9ft3+GQUF2YnSe5YwIkBf7/9v9Ns+ntAzu2XuLKhOu0Ebj6b8DBGjz2V2cIh7lv0s07eWo/A9svj0NqX2tmpkUPzeNMUxN92RZFGxEvbdj9gryEiqiXKTwuffK9zJrP7Mc8dcBc+TmlTbCREsZyWXClRotmig5mtVxSfg7riQ19K/DcHosRS8N+Ygmz2JjPu/HDHyqyPXynBlg==
+ b=zEPjFhFRXxXxf76ygMP4Ddb+hNWaPfI3PUzBQnhno0dgSyX5kV9f8XjyVDKe1wj0N968V0L2wQiZHdgZJJwQoIHSx4YuJcpLFugy/41RIu4S3lXi9jjz6vYllfd/STiyBocLCjcY3qY8RaME3B3I3Mi585FNsoTIktLUEUj6tdzP5pt2kK9WeITz8TQ/Eh/C6PWTP7c137cL6Va0he9Idf6C6VxJ/g+yB9o8a0MKqJTK5tskQlpauqfDPhTG/Fax5bt0BNxK03FKp8qPsho8ymHpgZ0AWuCOJ9u4ATZk0qJldWdP8owrlDoZ/U5BzUhYbP6V3anBZMYd6+1L1QW/Gg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5kdOJapLum3/jghNXZRCytEuHKO+WCSPM6ELQkQb4v4=;
- b=x7XqoPo3AoZaO6QBkFNCjsBy271D6WoBVkr/BADEZ0fWy8cuG6Bmco1JL/Kjf9fpEwy3TdKqVWE1woB5H1hzTtD9daoUZB2vN7GGP14gUu9wnvZxEW2plEKS9nPTO/s+U+gVB5G1k/L4it07AwsQ6HZuYDFK3CXh45kyew0x5ocX480THYpZb1WjT23FeirS5GBZEGc4+Zfin2+8uqhCl6NXTOUx4XumWxZQF8CuttLS5bkIj7I9YtMXMlgQGOqC5uBb3y4T1k0Lj5lgiEvny5Q2G7X9mNuoMqbe72vKjj4Iz9Yycr5+r19EQZBqp9wnibONkTUprhPy61hf1/ituQ==
+ bh=5f2iapPDYthm3ga2VprTHI3+XJ5WaAVHGy8q9cvHH1s=;
+ b=OsPkuVSEUSqDDdjOJSbdYy80jFCB222S8832HBTvy2r+YfCFC3Gnr97Ia3q+uxvC88I4NmZppq2WO/Muhe2zyO+Ie7YgcRW1Xc6SC/pAkeSZcCkIBgEYY3GnwwpDb614fRkuhLue0MGXK7HyrzmxZrlMwAGEgiW3QgffIwLWxr+97vcuMM6U81PgA3nG8dGcdHCff3UGHDiuDQ5w1/ovRgzqKGcMiupcNkr9iXi7+r6nwuW+RiawKJi8+rbhCLctv03OgabcdvDTEq2L73FbKU3PSdlHPM6B8fwXU6OJpb5J7wzrhsMZ4EK/4kJEBOUGAeUfLljTK43BHVwokbKhLg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
  header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=5kdOJapLum3/jghNXZRCytEuHKO+WCSPM6ELQkQb4v4=;
- b=nldwYjZsvOdgU4VyqLYcBdZHztx/2IQX2J6mHMIjlDH8+zG7ccBjxGC/sgB2RWV26ZXP0k+PZBmUYyJiLGxrfX6L0XyrXE8okDICcnb+vlmt1pGntpXIM5QgArgMjGf58orf0XVGZoXgbYD8/BESZvBpy3Qf2PwbTZtytOciUDk=
+ bh=5f2iapPDYthm3ga2VprTHI3+XJ5WaAVHGy8q9cvHH1s=;
+ b=SGLG6SSnnm8Lhi+RD4vbliE07Z40/jNnL/GjyJAN5dQ8Imst+Dw6eZ53nUU2CuOyPrTbJ8W7L4nMmcYQBriOjkkSWlh3wNVTWxiHsilNI2/k7J/e9hzu5FngQZMTLnS+IjxC2nxsf6xpMBPPWYFEWNxsNMOTDOGxQJHhoyLT3X4=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=valinux.co.jp;
 Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM (2603:1096:405:325::11)
  by TYVP286MB3728.JPNP286.PROD.OUTLOOK.COM (2603:1096:400:36c::12) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Wed, 23 Dec
- 2026 04:42:30 +0000
+ 2026 04:42:29 +0000
 Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
  ([fe80::cce5:2aa8:53f9:dba9]) by TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
  ([fe80::cce5:2aa8:53f9:dba9%3]) with mapi id 15.21.0755.012; Wed, 23 Dec 2026
- 04:42:30 +0000
+ 04:42:29 +0000
 From: Koichiro Den <den@valinux.co.jp>
 To: Bjorn Andersson <andersson@kernel.org>,
 	Mathieu Poirier <mathieu.poirier@linaro.org>
@@ -81,16 +81,16 @@ Cc: Francesco Valla <francesco@valla.it>,
 	Loic Pallardy <loic.pallardy@st.com>,
 	linux-remoteproc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 5/5] remoteproc: core: Allow pre-registered vring carveouts smaller than a page
-Date: Wed, 23 Dec 2026 13:42:09 +0900
-Message-ID: <20261223044209.2741220-6-den@valinux.co.jp>
+Subject: [RFC PATCH 4/5] remoteproc: Fix vring placement within pre-registered carveouts
+Date: Wed, 23 Dec 2026 13:42:08 +0900
+Message-ID: <20261223044209.2741220-5-den@valinux.co.jp>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261223044209.2741220-1-den@valinux.co.jp>
 References: <20261223044209.2741220-1-den@valinux.co.jp>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: TYWP286CA0016.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:178::21) To TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+X-ClientProxiedBy: TYWP286CA0010.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:178::19) To TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
  (2603:1096:405:325::11)
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
@@ -103,97 +103,118 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: TY7P286MB6866:EE_|TYVP286MB3728:EE_
-X-MS-Office365-Filtering-Correlation-Id: 96d055fa-088e-4d3d-1ecb-08df60af2702
+X-MS-Office365-Filtering-Correlation-Id: d0c4a559-5b39-46a5-5953-08df60af2642
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|23010399003|1800799024|366016|376014|56012099006|22082099003|18002099003|6133799003|10067099003|261022105027099003|261021123027099003|261009223027099003|261028144727099003|261021121427099003|261026140227099003|261102123227099003;
+	BCL:0;ARA:13230040|10070799003|23010399003|1800799024|366016|376014|56012099006|22082099003|18002099003|10067099003|261021123027099003|261009223027099003|261021121427099003|261102123227099003;
 X-Microsoft-Antispam-Message-Info:
-	kABPetM7cfZ4qUuqXEBI2yekgsm8Gs8RZvOwKR2rby7KEYvaGL4hsgKM3te/46Phamsi0mpmb8zEvNNWh3U9iX/PRYDRuiZCmC2loNlavIbI2XUhPEE40ee+/79lbxU17ii06on4xjjd+YcqSJCHrtvNsSc3vQ49K4wFyNUlHbwug4DQ/PB7/fU/lG5dxKEcHIOvmQJXfe9v8ixJbkp6pHN6GpJP7cwfcZthOKzR7Q8PyxC1IO4W6flwNyQW1wHavKfU6genaWtWMGAuRDC7VBmUef25PI0hElEzsv0Y15FdS8A5d7EYzEYnWVktYJbGsA5hg4n2oxOb2kHGXdRsly4BAlcRhZIz8Guj/MG4TdXdyuAvaqB3DVvI4fB0kgOa69c2t8B5vrJnFHDaJ2dCn6FSP7JbIf8yYnSQbnxICrnXrxRZyCbdwAJfvllP+lvP7Lw42KzSma6A4V2Y0rzcKPLr2gTCeX3r/L0fuH35KbmfiWDZYuhryZXNsfywSTRqkY228536YgNGEpjIn7V2D2kVbOAd/2/qb4A2M9YhWFgVzpmUWg/Zz8jyWyHND2hq6ZlfqZLZvDudgMi3EE9BJIIDWirB2mfqy2m8KsrmAaiqjb0HXvPm+T1fX6+4oqfv+5VaPsn0F7nX3SetLlB++lec7lkpmFh8NzIbAU1Jx7Q=
+	I8IIRhXhQ+MUOL41IJwaoW3gQ6EHbFudFS1rjqamo+YtWeM7f9jNusO6w4iYKFJYevy2+Y3DJiFJrmYSckp/ZL2S3OCmsgz8b5PXWhzunyapIw4oxqZXPyMjXyEoqZzGGwiEs/l9HnI12mIG48WLIGgL+SrIvvuyhim5ssFVQsvP3BHrf5h/LdK8ozWqoz9qSvfwHdzcdLq3mrj9ZZfm/P6kTj8/sJ3KgBK21JKeLbaickq8GCLQIUTLywddDHbeCVS+HjIe0xs8Nd712uEXgWcSkxzJoD+fsbtkMbzMKthaaoBu/LDnm5Uf/1aWxBBDPQcVtnL3c33a2uhdDpFiaOjpbgIBbjETZGf1TU0ZYymlCP/4Tj+iI8pkV3UJt5VpcQHkZ7FPECtwUIm04s6Wdt9IWSRpS2UyyqGPkVlb7wkhVg+zXa43ZXIJOqr9eVRI+NypQ2F2KSfW3M9OkYjWFxnueKkmaxe5912ln//VAFWBPCZqBxH5ZDgnZr7yUA6ICeTGkqbz0yBWbl2iSYfAAsnTl1kN86e7tCur049QqE6O782Geby89fjqFDEZji9RHZ2+r4n2NV8ejodR/9vJQh2kAF/bN1ZfqIX8BsukqtIuia2SSAAi6afrOxPrE5mcJUgGT38mSfu1gCFbsVEcxRqt1BtfLrJBmUp+JITWTbA=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(23010399003)(1800799024)(366016)(376014)(56012099006)(22082099003)(18002099003)(6133799003)(10067099003)(261022105027099003)(261021123027099003)(261009223027099003)(261028144727099003)(261021121427099003)(261026140227099003)(261102123227099003);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(23010399003)(1800799024)(366016)(376014)(56012099006)(22082099003)(18002099003)(10067099003)(261021123027099003)(261009223027099003)(261021121427099003)(261102123227099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?QFLfj2pcc7JC6qrG0cLftUZL0qIaCgZrobMTjDCw7F5lIWMAEkkvxxrzUUjf?=
- =?us-ascii?Q?PnxyzvgA3pP+/bCO6YISKob+/9ZBCENreJnSgPSW5zw284LEyHg6TmkoSrRR?=
- =?us-ascii?Q?hILqa+8g6fdFW3XmaQdyGMKrQlCX5XkD3FlA+BHw+OIvM789u2x9IvFWENWv?=
- =?us-ascii?Q?agH3Cy8O1gOr1C/klJoA5gMlAhR/hwPkzdNik0tXpp96CsE5wmOHQJpw3C2u?=
- =?us-ascii?Q?XPqBDI+cTQqNXdyB7+XNl00dKLEmBkUEU1e/+d1ZZthlb577DmPt/0Gm/bgz?=
- =?us-ascii?Q?iwNNkKNvDE2oTr0Ua5yKSNdW8M3yfQ+9C303DGYqDwGaUOS1ZxKXcoeNC2sI?=
- =?us-ascii?Q?E5L7cix9Hn6Zd6Kq/OEoyMgnjQDtVQdtey793j0Q60CHuEOyWsFGPCJJYQd/?=
- =?us-ascii?Q?he80soHvzQcp9Dx+UFqrFoijWPFT1aQSs+kp4O23gEatb1QEtnIGo5QbWuTd?=
- =?us-ascii?Q?8M68Q61iJdDb1pV9cY52K/DbZPB+y7k5tplZfeGJVPhVcftl/EVeZW8kbUzG?=
- =?us-ascii?Q?cbqg+fa7CGIiw7clA2kVYdMT0SJ+JYZsSm2OCbEx8sX9bhJbPZRn9+VqquVo?=
- =?us-ascii?Q?kUq+1+qklP4GtZ7wdY6yQIKwJvbKCCYQqXu6GIZRo7NBrybrn+4hkb1mnBCp?=
- =?us-ascii?Q?qeZLnHQkY/RYC2p5cCaMoPSK3N/CjFHC1x6/syc3gGJHmBq8bWpRVhj/G1+S?=
- =?us-ascii?Q?WpOF9nha5YN/J+YLnKwllfN8n+Xitcvzktnw2mb++haLLURRQOp22aK1rCZK?=
- =?us-ascii?Q?SLPqMvInQ5fGWp9roG+IMcX2NwhZccM4YVhO9pYOsZ2uEowI5uEGKqL45J0U?=
- =?us-ascii?Q?9Oh/QhbfZBpY3HVCjUPs+duVkHcM/ZIi6OVbvPLhsMFasY/g1JQz3EeF+OqC?=
- =?us-ascii?Q?OV6XfXoQvnbZfsyeFihNWOyw0zaGa0j4rlukCmLoLQm/mKOaumOTeFgVU309?=
- =?us-ascii?Q?TFnYvml9/Ox0phSt9nq6J9FY/3TFyxoqgfuQ9BKu1vAH2dBzsHNEzPbTYfZc?=
- =?us-ascii?Q?2MUoeEqnNe9hWG8AEHrNWxUXBUMw10IiE0UY0lMovLgvqZsCPWJwhqPgxUX6?=
- =?us-ascii?Q?bGxsm4jm3ukWRZnS7hXzIS9gLB/hgvGM+FOBCffrs9QKaMEc4gqwFsiuQ1Og?=
- =?us-ascii?Q?aa9UWtJdPSLEvvRpf+pwU+ofRoUhXSaw3tAiXYM+avk4IPhkZpfb6ykZaOm7?=
- =?us-ascii?Q?LcpuGwQENiduLHAydKpFnThW6HMoSbhg+RXOIhKzyaHWTi3tjgdDmTcD+2u+?=
- =?us-ascii?Q?8arBHdfGqVfkOo7zyFY0osD0i85m+5QaqcqN1XSACfQ0kEUxvEP6nVEy1iI6?=
- =?us-ascii?Q?RFs01+FT7CNLZvvfXPk9DJm6trRjamgm2Jv7LjzxI7IupahnBs/nN//SDyju?=
- =?us-ascii?Q?Pf3bGZwOB//UAtX5lKc5RW66+fgWpOTE9yCO0afMmpuyvglq8UOu+C2xp7U0?=
- =?us-ascii?Q?EnNHOeTPzpnezi1/26EqkJS5VVtpDmA1+8hf5XlAa3R37BwaNuTGsEv6wUMH?=
- =?us-ascii?Q?QLFwwJfdEVMLIZEwcxqGKUmgLR2WbepxCteUKZL2JetjJFiF5GNUjdUdXYvJ?=
- =?us-ascii?Q?oRG4ZRz5q5/M1T2K9wvCiunyRLKCAbEMuM2uzBKhhR9sVP7MfT24sTLp70cE?=
- =?us-ascii?Q?msoXhzIi5S/UHbGqG20v37u2eCRzecEyPHVJnqxZKbMQ5W5h7DTzl27fpeQs?=
- =?us-ascii?Q?mbL/ywQTCwP8A5QVA/BTkVfdztpEDBsawpwMJ9fDX82qJkSiZkcc1eL/7bkE?=
- =?us-ascii?Q?9dk3IL4dgmUWm3TyKgeCvYbN35Q2/Y9PySOTxtHKEqYnc4qoMLzy?=
+	=?us-ascii?Q?4EzkED8DYyC8jJ7oUR4BB5P8i+oynj/fBa6/1B7ja4XyEmTbKkPT6D673XJ9?=
+ =?us-ascii?Q?X4Chvo7Td6n7VJEYYpOEVcCXJh1dTgyoYO9xVfFFlUe7z4RZZ2btkPcg+j7w?=
+ =?us-ascii?Q?VBhwcThwytx8AqufrJSqI1dX6fiFDZN3C7Rn6rKFOltwspqA24F39WAVcdUv?=
+ =?us-ascii?Q?y31uY5fjMmDLzCemeGo6d6qiKHO/OUEV5wFd/pDtYeJSgpw5nVQDCCmAg4La?=
+ =?us-ascii?Q?IOHsKWW9Y7T/oBUSTS2aGr8I9eQYjoC4zQdxaSmfQ3PwGRE2ie5alb73FZ6z?=
+ =?us-ascii?Q?VoLZDWNmUycUYuS61kpGOR2IWxeNSTz/hRHnSvFZzas3JPwRScuUug0jZaFk?=
+ =?us-ascii?Q?gP89aqHB2ZB7Ip8DQ2rOcl2VF38+FPgjPnFcs4TubOnumKKRDITGMYk1RY+M?=
+ =?us-ascii?Q?6D31bW5Bv+/79m2Ci2BH11fJnEwB3azQ50WTBBxV87vIwk/5OJ+EfH9Px7c6?=
+ =?us-ascii?Q?Qv4qpyTyvaHcGoj2OjGYW1PHu3+SBIc5/TAw7+dWVfmip0hDd2iy9pFvsIR8?=
+ =?us-ascii?Q?EJZwfymJfsVMSPPI0Wz6EQu05QIA6/Tv8h3B1v8Laz5tN1R4Dx2Lv1i8Inkx?=
+ =?us-ascii?Q?a/3PBeNCKOiYf+qMGZqdJHIY15BYNrGqVg/pMYzliqu5ccCm8WgyM0JUJSQI?=
+ =?us-ascii?Q?bL04PtHB5WCE4NdUs5rkLNJiBWnsKqZQs+Y2bKSM5VA04uBlpbAoBO4q95o/?=
+ =?us-ascii?Q?4G0nEC98Fwb7Cx2Z7EN4ulYucDbayA0hCQaxeP3TWxBCL1DXNi0XddcMM0WP?=
+ =?us-ascii?Q?yP4W5O05yahVadYF4nMKT9T7HFypCbpPJeSh+dUxJ/wBpwH5ebntUM8FWApm?=
+ =?us-ascii?Q?KLe7icDJ7kM0BB13c2vk9auIJ7ekGaasXaBt8MW6ccJCUc3ciZ0yTpbnXACp?=
+ =?us-ascii?Q?k0P+ngTR4hyx9tT35GeeaR2zY2FWsXk4stwC9fYnzb/Y/6jlSeNf9bTqU/QA?=
+ =?us-ascii?Q?uJHjuf/8w9qqTnkahUXApMDY8+f65VbOw/EbDOJT5dcUdrt7C4bJxTt1LK0i?=
+ =?us-ascii?Q?M/AyuMEwFQMaxCWvFaoyIVwvboEaMbpdql7bD5VSqQSXc3AKCDeF87QkjLha?=
+ =?us-ascii?Q?Lawbs/V4xq/zUUXoe7ebs3D+MRLPe1kz2KDxna06phfSmBPCderkbnPEmOQo?=
+ =?us-ascii?Q?50TGihTyihD54IK3km5ZsyE/KqdEJgZxmtZ6UMc5CAu3+28eb0X54KKx6rIM?=
+ =?us-ascii?Q?4W/c0O7TTtyPFrbqq74B6SeVC6ZgJ7kEiCjPZi2lHSotOcuIvjxJAORnVU6g?=
+ =?us-ascii?Q?2u6Y2R+QDTt9CuxED8384mvNYyz3pMErQIbMlSw2uSEmkOjhOK5nZURL70Q8?=
+ =?us-ascii?Q?AS8yFEZCqxhidF5ZT79LvSpqkwl14+usewjGJsuv17DJYvSdh76Y6wQkFxmu?=
+ =?us-ascii?Q?8sYSBx5GE9y6Doh9T67hXK1+Qqicta0ZU4ClZg4nKEGOZ/UP4AkB2FsiKd6f?=
+ =?us-ascii?Q?SMdHaqxXhnX7IS+HQ4i1tX7EWvG+TJsHHDwcHROmTUGtygFN/YnNZ5vHd/fZ?=
+ =?us-ascii?Q?CfvklEkD2e4kdaEuoilIKsMuJ4anLsBf9FzDEXZFGZ9A3iW3AoPMOXAQ4D32?=
+ =?us-ascii?Q?cGLic141xAEYebSba7yN+mBsrGO3qe2FEBvesks4zo8BHuyWe3yOGhUlz4tp?=
+ =?us-ascii?Q?3YIG/LJ01wv0ZEBxqpDcdE+Bla5E/P+ICBztxDcZzGY11Cr5uw7X1qkGnQrp?=
+ =?us-ascii?Q?DdBE+IuQlA0xSh7AUXJPoJlGsWHA2ON5rj90//kQEvc2jYvvz5JlyVlD24Zm?=
+ =?us-ascii?Q?9+2NQxiZboI9RpDXo0Jf7xHEh061Ro1v00JC6jZGGK//G3YNVk6u?=
 X-OriginatorOrg: valinux.co.jp
-X-MS-Exchange-CrossTenant-Network-Message-Id: 96d055fa-088e-4d3d-1ecb-08df60af2702
+X-MS-Exchange-CrossTenant-Network-Message-Id: d0c4a559-5b39-46a5-5953-08df60af2642
 X-MS-Exchange-CrossTenant-AuthSource: TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 04:42:30.1195
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 04:42:28.9462
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: SqAT70h6mMAvtqblQccaM+Fl6hFMtp8Jf9OK/P7nA3RdE40zPIOXiWwl+dFt1lPEZZyDygVdmHC2lALPcp0GYg==
+X-MS-Exchange-CrossTenant-UserPrincipalName: eKeH2LgIKUvblLnf5Q9uaLCqGsKeOZcGMQowGd/7cjVRrhsi0GZwPaJPrNkZO2oHb/TgNCPcJ4/4HY68UpoRzg==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYVP286MB3728
 
-rproc_alloc_vring() checks pre-registered carveouts against the
-page-rounded vring size. This can cause it to reject a carveout even
-when the vring fits.
+When the firmware requests a vring at an offset into a pre-registered
+carveout, rproc_check_carveout_da() checks that the vring fits there.
+However, rp_find_vq() ignores the offset, sets up the vring at the start
+of the carveout and writes that address back to the resource table.
 
-Rounding up to a page can mask an underestimate by vring_size() when the
-vring base is misaligned. Now that rp_find_vq() checks the base
-alignment, we can rely on vring_size() to account for the padding before
-the used ring.
+If the firmware uses the requested address directly, Linux and the
+firmware will access the vring at different offsets.
 
-Round up to a page boundary only when allocating a new carveout.
+Use the requested device address and apply the corresponding offset to
+the kernel mapping. Keep using the carveout base for FW_RSC_ADDR_ANY.
 
+Fixes: c6aed238b7a9 ("remoteproc: modify vring allocation to rely on centralized carveout allocator")
 Signed-off-by: Koichiro Den <den@valinux.co.jp>
 ---
- drivers/remoteproc/remoteproc_core.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/remoteproc/remoteproc_core.c   | 1 +
+ drivers/remoteproc/remoteproc_virtio.c | 4 ++--
+ include/linux/remoteproc.h             | 2 +-
+ 3 files changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/remoteproc_core.c
-index 75c6dc7ab22f..bdd22da0e96a 100644
+index 8ff4cb50bf2b..75c6dc7ab22f 100644
 --- a/drivers/remoteproc/remoteproc_core.c
 +++ b/drivers/remoteproc/remoteproc_core.c
-@@ -329,7 +329,7 @@ int rproc_alloc_vring(struct rproc_vdev *rvdev, int i)
- 	size_t size;
+@@ -397,6 +397,7 @@ rproc_parse_vring(struct rproc_vdev *rvdev, struct fw_rsc_vdev *rsc, int i)
+ 		return -EINVAL;
+ 	}
  
- 	/* actual size of vring (in bytes) */
--	size = PAGE_ALIGN(vring_size(rvring->num, rvring->align));
-+	size = vring_size(rvring->num, rvring->align);
++	rvring->da = vring->da;
+ 	rvring->num = vring->num;
+ 	rvring->align = vring->align;
+ 	rvring->rvdev = rvdev;
+diff --git a/drivers/remoteproc/remoteproc_virtio.c b/drivers/remoteproc/remoteproc_virtio.c
+index ebca12bdb1fb..46f3e038e463 100644
+--- a/drivers/remoteproc/remoteproc_virtio.c
++++ b/drivers/remoteproc/remoteproc_virtio.c
+@@ -153,8 +153,8 @@ static struct virtqueue *rp_find_vq(struct virtio_device *vdev,
+ 		return ERR_PTR(-ENOMEM);
  
- 	rsc = (void *)rproc->table_ptr + rvdev->rsc_offset;
+ 	rvring = &rvdev->vring[id];
+-	da = mem->da;
+-	addr = mem->va;
++	da = rvring->da == FW_RSC_ADDR_ANY ? mem->da : rvring->da;
++	addr = mem->va + (da - mem->da);
+ 	num = rvring->num;
  
-@@ -342,7 +342,7 @@ int rproc_alloc_vring(struct rproc_vdev *rvdev, int i)
- 	} else {
- 		/* Register carveout in list */
- 		mem = rproc_mem_entry_init(dev, NULL, 0,
--					   size, rsc->vring[i].da,
-+					   PAGE_ALIGN(size), rsc->vring[i].da,
- 					   rproc_alloc_carveout,
- 					   rproc_release_carveout,
- 					   "vdev%dvring%d",
+ 	/*
+diff --git a/include/linux/remoteproc.h b/include/linux/remoteproc.h
+index d8a2eb3eb4d8..94bb1ac97b6a 100644
+--- a/include/linux/remoteproc.h
++++ b/include/linux/remoteproc.h
+@@ -335,7 +335,7 @@ struct rproc_subdev {
+  * struct rproc_vring - remoteproc vring state
+  * @va:	virtual address
+  * @num: vring size
+- * @da: device address
++ * @da: device address requested by the firmware or FW_RSC_ADDR_ANY
+  * @align: vring alignment
+  * @notifyid: rproc-specific unique vring index
+  * @rvdev: remote vdev
 -- 
 2.54.0
 
