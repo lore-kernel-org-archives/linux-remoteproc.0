@@ -1,111 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798030895;
-	b=qiM2hfR4ZTgpGvyGTRij2dBTO9y1mPO7iCrxtvHRy6lR6M876EzHXGmUwRoNGcNSWQG8
-	 AsHeD96TYaQZMsq+ObrxyE7IYO8J2lzOPg4s4WURXkU0D9f5zblJfAMHxpTPFEBCvVM+o
-	 M1lTTZ2SAyb3Cv7qmfDb/ebisO7du8pOjxqcGyq/QXAVTSfQc6TneooSlng/Tx07pf4uH
-	 0Wz0pKVnsuGRD1QVeMSJBZ4+bTmbCaPNEYqFAlI/MZ+vfUYRTqTk++DGujs4eYIDRYzxr
-	 DQaWLtnLxOuzJCqhY8b3TVYcWaMsoNqvpt3vdJhYsIrnfoUJykOtxg6dg/Whcqh/WEg==
+	t=1798043326;
+	b=2QIQEktYIBjhPYR8KKiLhxG+F+q6PWz+3CD7MQqO2OA6UZq/bprJSI+lccB17EVqGD4n
+	 6Z1p7Ovb7OdNs/+oC7dcYtOB2mZNlYtEgDPeNd5OdRL86izGTP3RxcdtlGFaIv/mmSb8x
+	 fgssGyCufg6oqNl+7vhSvNUtJIscJxtSKrepB2dKoDH1pbC9RQ7jynSZYSkySiiwiK86q
+	 gnwALp/dxi6v6roZ5VzcEdlRmFqaiFizvE/QXE68EaRNjU2xHVGHh/lEGLjaq1ftaSM1a
+	 s6ElzmiuHLR5a77oATgZw++h0hiAHISkL9BOFBcBDeojmkl31EBrjrzRtV2IOnxsTkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798030895;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798043326;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=KsDhx65yxg2yDTqYlvQ0kEM9g8I6xEw16crboBxS4P0=;
-	b=HOgMyfsdCPtWS8c5cifCYwdoHjnaiRs6V/fZP6pikoohQuYXOjUh+sQLIFTIAyu6za4m
-	 BWrkyn2IAcWsEwVbOAsKWyUWxtR+i7I/g4uV6Ji05fUpqP5fpm+UCtY0G0xU1G43pjOP+
-	 hTn3FMZnhUdlECZm77coVZFfWKL68sYhL1+KBa6lqxr4vDTgcw/mXJGMIfKTuRCRWeh6w
-	 bCEIfnc7QSC0XUyeFLkHyUOjABTjidlm7ghD9E1zXgCqMIzlKnF11YPaAmGvnE+vgaozS
-	 KtBKuB7OtSVNaqBO9KGB2ugBbwiwIU06x2VzlKEoSGoqP5hukt9PtqJaeBUN8X1cUnw==
+	bh=OksErLxCpLWnd3Px4ADZOsxT1e1XOrpIvnBgfzZg5RU=;
+	b=oQig5JUK1mXhY27P9l4BCCUGDQbhdNHSOG3iwK0818v8ZTnaen+MxLMd7mWFEFZzZx3E
+	 4Sgoy8PxK7u3XeQ5GMRu+BATbsPwDAhDDQCd0xkrxhtY1yZrUF0G7ccQeHjsnGmrbkIcX
+	 jmE5l70XapwHMMVmMIQ+L9XZr9D5pam8cSWmQD7TRvAaxNyOw3ajsuosgO7b9dJORypE+
+	 oaoKcCHJhifqcXZO/DwZsBP6AaPBeoDRzqmMiASy4xuxFClEX5uQhIVGDnKP/P7WWHFoJ
+	 KyenZaAGa4lZGQgtyqwUsR2yLTj+OR/zYS6RXli0T62ZZ3V+ioT4ZT9FqY0QdUXHxog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=YV5T54pE;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlPnw6EA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E88F8606A31F
-	for <linux-remoteproc@vger.kernel.org>; Wed, 23 Dec 2026 13:01:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E88F8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 700D8606A31A;
+	Wed, 23 Dec 2026 16:28:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=YV5T54pE
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c599178442fso280680066b.2
-        for <linux-remoteproc@vger.kernel.org>; Wed, 23 Dec 2026 05:01:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798030893; x=1798635693; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KsDhx65yxg2yDTqYlvQ0kEM9g8I6xEw16crboBxS4P0=;
-        b=YV5T54pEPQCBDMOwYLNwbx8n5WQHCkRDiZY9/9XTEZFgXgZL0Ctlqe8QqFP1jJ4ciN
-         r23acGuYUjJ5qdusFrbN4pOVETgriivM7e3ETsPSmhItCRevGRBHknfvEk4AB7XX2EPf
-         yR+654BxBZTp1kFAvNCfmb+SQpiOAnylwYQqcfat5yvH00WR+w/99eHiY6qn+GbFeO7u
-         ovlD8rjfgV9WIA4K7+EmGuXE6rLyghkMPmgusNJ+DyHDYIUbu6UOjM3ZFmdRXnJHtCbG
-         is2WI6fuXUWIX8SNu7TmK4bPbQwGNi50rJrAGP/hOECeDXx/kWx4lYB6FT5Eo+1P8IzI
-         4K3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798030893; x=1798635693;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KsDhx65yxg2yDTqYlvQ0kEM9g8I6xEw16crboBxS4P0=;
-        b=foPSF6gR6EAstnu6102BzlrQtp2zrgIjS3KVpNgll/z0mVP0vUJPhQB/vwx7kyyZZK
-         Cq1DOrpBEB8nD9hX1+3RXEdFBELPxyKlyrYfqWK/ic369MDp+rJJpFJI3YESb5C0d42a
-         EW71DmPI1886DpElwF0PMtiU+3Gvb5Wa3RdeTpbvIwiZCauXWvKkRQnIC2piB1eMeydc
-         RL8gIeycBiQZoqw16wauKxnqJ8yub6LfWLdn/ez+ZGq/LyOAIJBZrC57iIyUiP3XeApU
-         Xm/IPloIDsRwGFg6G9/d/gw0czkAzKTP0FHxh9q596XQWIoRrRmMi/A4t/4VFF8QZsZQ
-         Litw==
-X-Forwarded-Encrypted: i=1; AL+hErHvG5iFTQrlHGVaRecWUHlMS0rHndOpQBwUTgv6L8cITkjvoIXo5wMcmkc0Bk1HPz7PwNjK+mZ/eSfVQzWKDV2F@vger.kernel.org
-X-Gm-Message-State: AB4q+uHlCbrGH18cOPS8t6K8H18E81NJXSo6IYxEG8zbP8ErOwriE964
-	C5dHjpyMygc5DICLt9K6d6eOJm4PgD7dG0UH+Papiv/v429tdelv/yBoLWaN6un3+A==
-X-Gm-Gg: AZFdTZcOpH8jmfeBSWWl6a4Wvz2HF4oAF0fZnyXaWamUXa280mVYswFkPM1aywNxNwJ
-	drQnIgsMXYOire6N3P8SrYJ7ofcxDVVb3WGfhEq6xd/5xW1CWgIv0DmcGKWgJdn6V4ol6LyiEYa
-	MUZRi7nPAiEc/rRBKz5X6U3Twc19qsI7KkznH8rx8IUMM8xZdqSqhn/YWr4ytAiKy/JaE4PyIDQ
-	mNzyF8GrOL4vd2KfVTG217v7pjYr9ksl36n94Qr32a62qGAd/UzMfrH+vpwlv2cR3Q6Jmq23Jjg
-	Ki5ImK+NZdKVPcneSnAwKKo1AnyDQjQr3L12Q/+ft9CPKz5MOu5HfukYy9KAU/qSiM6SA9UEfYU
-	o1Eg/keMgFIaS/wDg7C6FW1ZwnKmeOLM5hDXOvjd/Ns4DugJfWuNvGhUgVatugFG5Qwa8ULKyO0
-	LCdN8mW3lxaIEpudFG0p5qEtvXbvBhapBZxVEpNjC2APBgFgcQek12/bThM8ARFid8ClWeZD/Uv
-	TO6AMMAg/6746/2xWzzHodFJFe8k/AOVvwFZaz0bFortXLH4xbWHagN4JdUlk4fgparTmndc1Gp
-	2qWRSxAyP+lpHNccN45flgu0PEYK+5Wh6chMjdMIkdvVvOCds6wZs34nep3h1hm0TwNPJ1GSW9O
-	/yysY7NSmiVRphvUsBuioHBZZS4Tytm1YxYq9JywAKqPAUOyzQ588eXgWuuIKiBaq6/UzCLLn7d
-	/145AB9w00jZBuAdamlhjIZmSwr11h63zjjAuawiMUpLLn3a1yAnzkXI12knSh+S53BCMkZIn5d
-	u9Wf9AxGv0N/FVjZ7NbX52qkzWb42eS0kpqf+D+Phtd20NJm2IjFOuFkbiITrnrY6T/E91Xnf56
-	+Z93HtDHF7Oc4Kro5i2HMDgHuHHpu2IVTQ==
-X-Received: by 2002:a17:907:8690:b0:c3f:84aa:af0d with SMTP id a640c23a62f3a-c59ea818b89mr402068966b.18.1798030893253;
-        Wed, 23 Dec 2026 05:01:33 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5cc84csm325443666b.27.2026.12.23.05.01.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 05:01:32 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: varadarajan.narayanan@oss.qualcomm.com
-Cc: andersson@kernel.org,
-	konradybcio@kernel.org,
-	mathieu.poirier@linaro.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	manikanta.mylavarapu@oss.qualcomm.com,
-	linux-arm-msm@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlPnw6EA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 932041F000D9;
+	Wed, 23 Dec 2026 16:28:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798043326;
+	bh=OksErLxCpLWnd3Px4ADZOsxT1e1XOrpIvnBgfzZg5RU=;
+	h=From:To:Cc:Subject:Date;
+	b=OlPnw6EAhPxBb/YHeJvt1X8qzxWZg+LivI25fdYUpKKSM0N+5PTj+2c5o+6D8yFhz
+	 gaIG0FyDyXwwafb5q9T2OzPgwykS6zsxJfx1MmkWm/gYtTLsr8UmQs44XVOXm4X3GV
+	 xTPwX/1NdCCzlY//DakpoEPPZp0uvpMiL1nMVmCwDb86/mNa+jDA+aOBZcadpwjnud
+	 qGrOpl16CzJTqDijQgCLUgVzPe+7befnBI/L959wCMolmkBxGs5UogoQWGctl63co9
+	 VHhcLE2kaFP1cICT9Kh2jB+IYn0jxZdTkKUqQ1FTt/q8M8/HEwke0dE3XnU9MIPniA
+	 +HeeOQO7wonkw==
+From: Bjorn Andersson <andersson@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: linux-remoteproc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-remoteproc@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	vignesh.viswanathan@oss.qualcomm.com,
-	gokul.sriram.p@oss.qualcomm.com,
-	george.moussalem@outlook.com,
-	dmitry.baryshkov@oss.qualcomm.com
-Subject: Re: [PATCH v14 3/9] remoteproc: qcom: add hexagon based WCSS secure PIL driver
-Date: Wed, 23 Dec 2026 14:01:31 +0100
-Message-ID: <20261223130131.314891-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20260803-rproc-v14-3-a1f87b0b0ad2@oss.qualcomm.com>
-References: <20260803-rproc-v14-0-a1f87b0b0ad2@oss.qualcomm.com> <20260803-rproc-v14-3-a1f87b0b0ad2@oss.qualcomm.com>
+	Lee Jones <lee@kernel.org>,
+	Francesco Valla <francesco@valla.it>,
+	Atul Akella <atul.akella@gmail.com>,
+	Shengjiu Wang <shengjiu.wang@nxp.com>,
+	Anup Vishwakarma <anup.vishwakarma@oss.qualcomm.com>,
+	Chrispine Tinega <dev@chrispinetinega.com>,
+	Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>,
+	Richard Acayan <mailingradian@gmail.com>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+	Yonghao Zhang <hyz3367@gmail.com>,
+	Bhargav Joshi <j.bhargav.u@gmail.com>,
+	Hari Nagalla <hnagalla@ti.com>,
+	Ian Rogers <irogers@google.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Richard Leitner <richard.leitner@linux.dev>,
+	Rob Herring <robh@kernel.org>,
+	Sailesh Nandanavanam <saileshnandanavanam@gmail.com>,
+	Suyuan Wang <stevewong@hust.edu.cn>,
+	Weidong Wang <weidongw@illinois.edu>,
+	Yuho Choi <oss.patchbox@gmail.com>
+Subject: [GIT PULL] remoteproc updates for v7.5
+Date: Wed, 23 Dec 2026 10:28:42 -0600
+Message-ID: <20261223162842.42775-1-andersson@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -118,46 +79,154 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Mon, Aug 03, 2026 at 04:16:09PM +0530, Varadarajan Narayanan wrote:
-> +	if (!segment->io_ptr)
-> +		segment->io_ptr = ioremap_wc(segment->da, segment->size);
-[ ... ]
-> +	if (offset + size <= segment->size) {
-> +		memcpy_fromio(dest, segment->io_ptr + offset, size);
-> +	} else {
-> +		iounmap(segment->io_ptr);
-> +		segment->io_ptr = NULL;
-> +	}
 
-The remoteproc core never asks for more than the segment holds, so the
-else branch does not run and every dump leaks one mapping per segment.
-When ioremap_wc() fails, dest goes into the dump unwritten. Mapping
-each chunk on its own fixes both, and io_ptr can go away:
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-	void __iomem *ptr = ioremap_wc(segment->da + offset, size);
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-	if (!ptr) {
-		memset(dest, 0xff, size);
-		return;
-	}
-	memcpy_fromio(dest, ptr, size);
-	iounmap(ptr);
+are available in the Git repository at:
 
-> +	const struct wcss_data *desc = of_device_get_match_data(&pdev->dev);
+  https://git.kernel.org/pub/scm/linux/kernel/git/remoteproc/linux.git tags/rproc-v7.5
 
-This is NULL for a device bound through driver_override whose node has
-a firmware-name but none of the compatibles, and desc->ss_name then
-oopses. Returning -EINVAL for !desc avoids that.
+for you to fetch changes up to 7ad834322f1d5d4dc923aa6399346b4bfaab19a9:
 
-> +	ret = devm_rproc_add(&pdev->dev, rproc);
-[ ... ]
-> +	qcom_remove_ssr_subdev(rproc, &wcss->ssr_subdev);
-> +	qcom_remove_glink_subdev(rproc, &wcss->glink_subdev);
+  dt-bindings: remoteproc: ti,k3-r5f-rproc: Clarify AM64x Single-CPU mode requirements (2026-12-17 09:14:08 -0600)
 
-rproc_del() runs from devres, after wcss_sec_remove() took both
-subdevices off the list. Its shutdown then stops neither of them: the
-glink edge stays registered and the SSR notifiers are not called.
-rproc_add() here and rproc_del() as the first call in wcss_sec_remove()
-fix it, as in qcom_q6v5_pas.c.
+----------------------------------------------------------------
+remoteproc updates for v7.5
 
-Julius
+Report crashes on TI K3 remote cores booted by Linux and enable recovery
+by default for Linux-booted M4F cores. Convert the Keystone remoteproc
+and syscon reset bindings to DT schema and clarify AM64x R5F single-CPU
+mode requirements.
+
+Fix remoteproc virtio device and buffer lifetimes across teardown,
+failed starts, and crash recovery. Reset firmware resource-table vring
+addresses on release and guard startup cleanup when no stop callback
+is available.
+
+Harden firmware loading and address translation by bounding ELF program
+headers and segments, avoiding overflow in core and TI address checks,
+and tightening MediaTek SCP bounds checks. Bound firmware carveout name
+formatting.
+
+Use the shared ELF loader for i.MX DSPs and correct DSP memory fills.
+Use reset controls for the i.MX8ULP DSP, document and use named i.MX
+remoteproc memory regions, and fix i.MX SCU error cleanup and mailbox
+shutdown ordering.
+
+Add Qualcomm SDM670 ADSP support and its binding. Fix Qualcomm modem
+proxy regulator sizing and device tree reference handling, and keep
+metadata buffers out of the DMA allocator if reclaim from the modem
+fails. Fix OMAP timer cleanup on startup failure.
+
+----------------------------------------------------------------
+Anup Vishwakarma (2):
+      remoteproc: qcom_q6v5_mss: Release OF node references in init_mem
+      remoteproc: qcom_q6v5_mss: Fix proxy regulator array overflow
+
+Atul Akella (3):
+      remoteproc: mtk_scp: Fix bounds check in mt8183_scp_da_to_va()
+      remoteproc: mtk_scp: Fix bounds check in mt8192_scp_da_to_va()
+      remoteproc: core: Fix integer overflow in rproc_da_to_va() bounds check
+
+Bhargav Joshi (1):
+      dt-bindings: remoteproc: ti,keystone-rproc: Convert to DT schema
+
+Chrispine Tinega (2):
+      remoteproc: k3: Report a remote crash to the remoteproc core
+      remoteproc: k3-m4: Enable crash recovery for a core Linux booted
+
+Francesco Valla (6):
+      remoteproc: virtio: Cleanup rproc_add_virtio_dev error path
+      remoteproc: virtio: Replace commas with semicolons
+      remoteproc: virtio: Decouple vdev from the parent pdev
+      remoteproc: virtio: Rework memory release
+      remoteproc: virtio: Drop rvdevs list and associated functions
+      remoteproc: virtio: Stop de-referencing pdev from its children
+
+Hari Nagalla (1):
+      dt-bindings: remoteproc: ti,k3-r5f-rproc: Clarify AM64x Single-CPU mode requirements
+
+Ian Rogers (1):
+      remoteproc: core: Format firmware carveout rsc->name with %.*s
+
+Laurentiu Mihalcea (2):
+      dt-bindings: remoteproc: imx_rproc: Document memory-region-names to avoid implicit ABI
+      remoteproc: imx_rpoc: Use memory-region-names to avoid implicit ABI
+
+Lee Jones (7):
+      remoteproc: core: Fix integer overflow in rproc_check_carveout_da()
+      remoteproc: k3: Fix integer overflow in k3_rproc_da_to_va()
+      remoteproc: omap: Fix integer overflow in omap_rproc_da_to_va()
+      remoteproc: elf_loader: Fix overflow in rproc_elf_load_segments()
+      remoteproc: imx_rproc: Register SCU cleanup after resource acquisition
+      remoteproc: imx_dsp_rproc: Fix pointer stride in imx_dsp_rproc_memset()
+      remoteproc: imx_dsp_rproc: Fix off-by-one bitmask for trailing bytes
+
+Philipp Zabel (1):
+      remoteproc: stm32_rproc: Do not request reset by index
+
+Richard Acayan (2):
+      dt-bindings: remoteproc: qcom: adsp: Add SDM670 ADSP compatible
+      remoteproc: qcom: pas: Add SDM670 ADSP support
+
+Richard Leitner (1):
+      remoteproc: imx_rproc: Revert channel freeing order in imx_rproc_free_mbox
+
+Rob Herring (Arm) (1):
+      dt-bindings: reset: Convert the ti,syscon-reset binding to DT schema
+
+Sailesh Nandanavanam (1):
+      remoteproc: debugfs: Use sysfs_streq() for write parsing
+
+Shengjiu Wang (3):
+      dt-bindings: dsp: fsl,dsp: Document debug reset control
+      dt-bindings: dsp: fsl,dsp: Require resets for i.MX8ULP
+      remoteproc: imx_dsp_rproc: Use reset controller for i.MX8ULP
+
+Suyuan Wang (1):
+      remoteproc: omap: Fix cleanup after timer start failure
+
+Uwe Kleine-König (2):
+      remoteproc: elf_loader: Create new callback for copying segments to remote cpu
+      remoteproc: imx_dsp_rproc: Implement .memcpy_tova()
+
+Weidong Wang (1):
+      remoteproc: elf_loader: Bound the program header table
+
+Yonghao Zhang (2):
+      remoteproc: core: Reset freed vring entries to FW_RSC_ADDR_ANY
+      remoteproc: core: Guard against a missing stop() in rproc_start()
+
+Yuho Choi (1):
+      remoteproc: qcom_q6v5_mss: Leak metadata buffer if reclaim fails
+
+ Documentation/devicetree/bindings/dsp/fsl,dsp.yaml |   4 +
+ .../bindings/remoteproc/fsl,imx-rproc.yaml         |  11 ++
+ .../devicetree/bindings/remoteproc/qcom,adsp.yaml  |  15 ++
+ .../bindings/remoteproc/ti,k3-r5f-rproc.yaml       |   7 +-
+ .../bindings/remoteproc/ti,keystone-rproc.txt      | 182 -------------------
+ .../bindings/remoteproc/ti,keystone-rproc.yaml     | 126 +++++++++++++
+ .../devicetree/bindings/reset/ti,syscon-reset.yaml |  58 ++++++
+ .../devicetree/bindings/reset/ti-syscon-reset.txt  |  91 ----------
+ drivers/remoteproc/imx_dsp_rproc.c                 | 202 ++++++---------------
+ drivers/remoteproc/imx_rproc.c                     |  55 ++++--
+ drivers/remoteproc/mtk_scp.c                       |  32 ++--
+ drivers/remoteproc/omap_remoteproc.c               |  22 ++-
+ drivers/remoteproc/qcom_q6v5_mss.c                 |   9 +-
+ drivers/remoteproc/qcom_q6v5_pas.c                 |  16 ++
+ drivers/remoteproc/remoteproc_core.c               |  89 +++++----
+ drivers/remoteproc/remoteproc_debugfs.c            |  33 ++--
+ drivers/remoteproc/remoteproc_elf_loader.c         |  83 +++++----
+ drivers/remoteproc/remoteproc_internal.h           |   4 +-
+ drivers/remoteproc/remoteproc_virtio.c             |  58 +++---
+ drivers/remoteproc/stm32_rproc.c                   |   4 +-
+ drivers/remoteproc/ti_k3_common.c                  |  39 ++--
+ drivers/remoteproc/ti_k3_m4_remoteproc.c           |   6 +-
+ include/linux/remoteproc.h                         |  17 +-
+ 23 files changed, 556 insertions(+), 607 deletions(-)
+ delete mode 100644 Documentation/devicetree/bindings/remoteproc/ti,keystone-rproc.txt
+ create mode 100644 Documentation/devicetree/bindings/remoteproc/ti,keystone-rproc.yaml
+ create mode 100644 Documentation/devicetree/bindings/reset/ti,syscon-reset.yaml
+ delete mode 100644 Documentation/devicetree/bindings/reset/ti-syscon-reset.txt
