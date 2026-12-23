@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798001652;
-	b=N/XfKKVCcJxB2TJgtqryiDEqo7rZzbEp5eL/YWM0ld3B/cxbrm6mkOTeLi7+p1MTEqFO
-	 37sBkvEredaDji7MAAo3piwKxz+WjOJQWuIfLV/lVZnVWllIHZEhWneiq50FEGl8uMkQ+
-	 q5+C+O5mihpBqF2pCW5zyffH1Dzd14dP9u6ObCIKWj8VcLVGK/pafTb92XwyJuuWzf3vx
-	 nj6aHJ0TC7GV3KiUtiZoe5fej+k0vA+Ggnx3Pkxhhj2WnZVHvOdSyesi07Isy4Y0HqKgc
-	 YPzxwOQrJ946iokuQSGWZ5wizgsW/7Xvkpx+6RG5euc760lg9lSs1rxHkOtrBbETgRw==
+	t=1798001760;
+	b=cUvljHNwCjN0FGw+x9ivTtg3d6ILS2LOapfLH6qLLkYaCAheoVX85nkv1CjIhM+a0uUV
+	 tMVhw1nRR3DoIYbWXsFF/jYdz9jopFMGORyOX8kQ8qPlRh/HN0U9XjxmEvAyj+G/PJ7Jr
+	 esu5lZTzmTltkscJlO9iyOXy9uRwaKmbTL5ejvU5oCPB0rF8j+CM035RLOR3pg0ychFsN
+	 SzU4tkf65geI00z6jdpj+7oYSPzdpf/pbE4jgIL3h/8ET8SSbSkpCjSAd87LIVUPYaHnc
+	 Zc5ltzqoOoiznCLIIHtFRGc59gMg3d9ZZtxQ8K3N1/RRv3LkFFkozaAJu+6yrsWG6tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798001652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798001760;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=zLJC/Rfc4NWaSd9uug/sNhyjS14Kzex/6E1QCpNUqQQ=;
-	b=DFeDLPrHlCTQY/e848d8uuLN4HHCtWO4LCmNPrfLvQyY8GNxMFJcUeEJv48RDVZvp/5g
-	 lFHh9rLmT1oL8+/KpY07nI9FzyDY7GO3szHcDy0JbB9Xb8xJjM5HlSFBXivefHnssHJPu
-	 UD79UbKl8qjOCEqfLyT4KqqmpO9WNmaPm7JhEF5vRPt9Ahlbze6eQatTNEmBxuZIZeqpn
-	 lDRvrI+8eIwl1OnAWq2SO1mbLCCPwCg2BWlm94ZVe9n3bF1UzFoBBx9wt3bTavGC18Ea/
-	 JXPLaNkn+g87K7P9xZGopRXB4OvbptF0KF8zsH3TemYLT2tTOmrJzSLLssuWsrXS19w==
+	bh=MyObQasSkNoOoGRtX0gGmRqvXiAnbWaTDZmN9T/oCCc=;
+	b=iollEmmJvlnkR7DGsz8ew4lvraAz5zDi6MG+5ADgjq4WRVCtJAQbJAic6wiKhxgedCMS
+	 oh6LhWEnCZJ12dVv+frhLgXPTs+nP3f3MS2HPPnHyI4PJLZYrMXiLFGIriUVW95rTr5Qi
+	 yrcV39aZmFHmcQp68uaUrz36z46AfliuuxtcbasaQ8xctcBWy6CuWUXVrpOnGUfxwQTxj
+	 RAyPt+NG/7voifSk0nkDsBpe8f+0JoeCx4+t3ge9mYGm2Yx6nSbuhdpZkLfTxUzQz6tgH
+	 Y6VFS8HJqpp2v1yXc4gp1xbdHdcnK6EEaYIWPcWrl4wUeBfnDC0371lXsE0Jv46aB5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgRa0qII;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fR9X5yiX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBFAD606A338
-	for <linux-remoteproc@vger.kernel.org>; Wed, 23 Dec 2026 04:54:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6503606A31A
+	for <linux-remoteproc@vger.kernel.org>; Wed, 23 Dec 2026 04:56:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgRa0qII
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 877971F000D9;
-	Wed, 23 Dec 2026 04:54:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fR9X5yiX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 561311F000DA;
+	Wed, 23 Dec 2026 04:56:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798001652;
-	bh=zLJC/Rfc4NWaSd9uug/sNhyjS14Kzex/6E1QCpNUqQQ=;
+	s=k20260515; t=1798001760;
+	bh=MyObQasSkNoOoGRtX0gGmRqvXiAnbWaTDZmN9T/oCCc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DgRa0qIImH965OxIy31DA7ev4BZPwZtedejJhNKkTXAvmrEmgSGr/Og0J98O+Ygw2
-	 ZnlPv0L8H6F7bC2prMdSKR3giKMX/PlXGQR7OHMx0YHYf7GshTg+408PtB1bsOChda
-	 gTDZlTp+Lsx5MMlyO5ija4xghn5lPBTJhRSdjepA/gT3gRz/GNDM6N2kB6Ux7SV8Wg
-	 Nu4wtvZH5WbUAQ4UUHRyPJ0+hfLiGAEeEY+lGdAB6VbOocBeFfgQZW0AY7aXdvsR/p
-	 jQPCudtrjPE9ILy9UySwiT15nwJhSauqO8mNMjL7lQTSf6y+nlucKKp3GZDtxP/2nL
-	 T2nW/05kuu/AQ==
-Message-ID: <sashiko-outbox-285542@kernel.org>
+	b=fR9X5yiXT869kJpBD5lB3p8S7k99f+9LWMC5EXdUhDOHAkRpWPVLhMXMMELUI//t1
+	 vPmYDSteFtfj8xOYm5kl+eIlp+515t7XxV5EiBc9BGXEkZ1NIXXlkn+8BWFC276E0R
+	 Bn80AuHDf/GVMwufXpIRg5Uotkm1GsrOA675BaAr0GN0k7wxVXLl41CT6aCS6eLbNB
+	 nJijEU9XV5f/FMTUXcrJpaA5kuMbg2E7weMv07DZN0NJkd/xMAddpg8zRTfD12PnLC
+	 q7+u2uD7VNECvWrL22bjsJpYUmt5iYszXBSTNFONLc2CErAXXmNYAkIhN8dvUIyjTT
+	 gNkwCI+C3qg0Q==
+Message-ID: <sashiko-outbox-285544@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 5/5] remoteproc: core: Allow pre-registered vring
- carveouts smaller than a page
+Subject: Re: [RFC PATCH 4/5] remoteproc: Fix vring placement within
+ pre-registered carveouts
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Koichiro Den" <den@valinux.co.jp>
 Cc: linux-remoteproc@vger.kernel.org
-In-Reply-To: <20261223044209.2741220-6-den@valinux.co.jp>
+In-Reply-To: <20261223044209.2741220-5-den@valinux.co.jp>
 References: <20261223044209.2741220-1-den@valinux.co.jp>
- <20261223044209.2741220-6-den@valinux.co.jp>
+ <20261223044209.2741220-5-den@valinux.co.jp>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-remoteproc@vger.kernel.org
@@ -61,72 +61,87 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:54:12 +0000
+Date: Wed, 23 Dec 2026 04:55:59 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] remoteproc: TOCTOU re-read of rsc->vring[i].da in
+- [High] remoteproc: double-fetch of rsc->vring[i].da in
   rproc_alloc_vring()
 --
 
-commit 4c561128af0d357598df4f03e532f362db5d3e13
+commit 8a3bc41e38f1816470eb6cd8dd00125ce247bf15
 Author: Koichiro Den <den@valinux.co.jp>
 
-remoteproc: core: Allow pre-registered vring carveouts smaller than a page
+remoteproc: Fix vring placement within pre-registered carveouts
 
-This commit changes rproc_alloc_vring() to check pre-registered vring
-carveouts against the unrounded vring_size() and only page-align the size
-when allocating a new carveout.
+This commit caches the firmware-requested vring device address in
+rvring->da during rproc_parse_vring() and applies the offset from the
+carveout base when mapping the vring in rp_find_vq().
 
 > diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/re=
 moteproc_core.c
-> index 75c6dc7ab22fe..bdd22da0e96a7 100644
+> index 8ff4cb50bf2bd..75c6dc7ab22fe 100644
 > --- a/drivers/remoteproc/remoteproc_core.c
 > +++ b/drivers/remoteproc/remoteproc_core.c
+> @@ -397,6 +397,7 @@ rproc_parse_vring(struct rproc_vdev *rvdev, struct fw=
+_rsc_vdev *rsc, int i)
+>  		return -EINVAL;
+>  	}
+> =20
+> +	rvring->da =3D vring->da;
+>  	rvring->num =3D vring->num;
+>  	rvring->align =3D vring->align;
+>  	rvring->rvdev =3D rvdev;
+> diff --git a/drivers/remoteproc/remoteproc_virtio.c b/drivers/remoteproc/=
+remoteproc_virtio.c
+> index ebca12bdb1fbb..46f3e038e4634 100644
+> --- a/drivers/remoteproc/remoteproc_virtio.c
+> +++ b/drivers/remoteproc/remoteproc_virtio.c
+> @@ -153,8 +153,8 @@ static struct virtqueue *rp_find_vq(struct virtio_dev=
+ice *vdev,
+>  		return ERR_PTR(-ENOMEM);
+> =20
+>  	rvring =3D &rvdev->vring[id];
+> -	da =3D mem->da;
+> -	addr =3D mem->va;
+> +	da =3D rvring->da =3D=3D FW_RSC_ADDR_ANY ? mem->da : rvring->da;
+> +	addr =3D mem->va + (da - mem->da);
+>  	num =3D rvring->num;
+> =20
+>  	/*
 
-[ ... ]
-
-> @@ -342,7 +342,7 @@ int rproc_alloc_vring(struct rproc_vdev *rvdev, int i)
->  	} else {
->  		/* Register carveout in list */
->  		mem =3D rproc_mem_entry_init(dev, NULL, 0,
-> -					   size, rsc->vring[i].da,
-> +					   PAGE_ALIGN(size), rsc->vring[i].da,
->  					   rproc_alloc_carveout,
->  					   rproc_release_carveout,
->  					   "vdev%dvring%d",
-
-[Severity: Medium]
-Can re-reading rsc->vring[i].da here instead of using rvring->da cause an
-out-of-bounds write in rp_find_vq()?
-
-During rproc_attach(), rproc->table_ptr maps live shared memory writable by
-the remote processor (for example in stm32_rproc_get_loaded_rsc_table()).
+[Severity: High]
+Can a double-fetch of rsc->vring[i].da cause an out-of-bounds write in
+rp_find_vq() when attaching to a running remote processor?
 
 rproc_parse_vring() caches vring->da in rvring->da, but rproc_alloc_vring()
-re-reads rsc->vring[i].da for rproc_check_carveout_da() and
-rproc_mem_entry_init().
+still reads rsc->vring[i].da directly from rproc->table_ptr for
+rproc_check_carveout_da() and rproc_mem_entry_init().
 
-Host                              Remote processor
-rproc_virtio_probe()
-  rproc_parse_vring()
-    rvring->da =3D vring->da        (out-of-bounds aligned address)
-                                  rsc->vring[i].da =3D valid_da
-  rproc_alloc_vring()
-    rproc_check_carveout_da(...,
-      rsc->vring[i].da, size)     (passes validation)
+During rproc_attach(), rproc_set_rsc_table() points rproc->table_ptr at the
+live shared-memory resource table, so a running coprocessor can mutate
+rsc->vring[i].da between the two loops in rproc_virtio_probe():
+
+Host                                Remoteproc
+rproc_parse_vring()
+  rvring->da =3D vring->da
+                                    rsc->vring[i].da =3D mem->da
+rproc_alloc_vring()
+  rproc_check_carveout_da(...,
+      rsc->vring[i].da, size)
 rp_find_vq()
   addr =3D mem->va + (da - mem->da)
-  memset(addr, 0, size)           <-- out-of-bounds write
+  memset(addr, 0, size)  <-- out-of-bounds write
 
-Since commit "remoteproc: Fix vring placement within pre-registered
-carveouts", rp_find_vq() computes addr from rvring->da without re-checking
-carveout bounds.  If rsc->vring[i].da changes between the two reads,
-memset() writes at an unchecked 32-bit offset from mem->va.
+Because rp_find_vq() does not check that da falls within the carveout, an
+unvalidated rvring->da (including unsigned 32-bit underflow when
+da < mem->da) makes memset() and vring_new_virtqueue() write to arbitrary
+kernel memory up to nearly 4 GiB past mem->va.
 
-Using rvring->da instead of rsc->vring[i].da in rproc_alloc_vring() would
-keep carveout validation and registration consistent with rp_find_vq().
+Reading vring->da once with READ_ONCE() into rvring->da, passing rvring->da
+in rproc_alloc_vring(), and verifying da against mem->da and mem->len in
+rp_find_vq() would close this window.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223044209.2741=
-220-1-den@valinux.co.jp?part=3D5
+220-1-den@valinux.co.jp?part=3D4
