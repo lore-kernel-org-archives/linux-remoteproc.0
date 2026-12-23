@@ -1,56 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797988695;
-	b=eJL+4NFjrUTGEe0yxRtxhY8F23WO/Duy3V4adE2K3ft1bvcWPmiEHpwlB4cdtC1rQdYB
-	 br7nFxw3ZtSSMgVJ5ERqFPMkYvqJ+oq8nmbQlSPpGnr8drhBpTuIjncozyTvuMHvWiUcY
-	 o/ksD0P6hdnf/s5RL+WVyF1GRfe8EIp6kVuCk9YnMeDkuavbY0793S0ejvNbTIDA7PLrR
-	 M0jomgIkJRRIvlkNh3Uhdek6Xuo+E/VnnB1xh0uJFL2KlYqtlgSScw6IxXSv0l/LuhrDl
-	 q07Cmjdcmr6XF0WPuxGe+66Iuh8DVdzxsyV82e/YsqXh6JG1fIaiKpTfgsLOvu8TkCQ==
+	t=1797990916;
+	b=DEZprAYEdIgqOLddrIIkRUAciqoUbmYDBHHGUDtMc8vgc8RguMmk8I/bERo/PrYlt5mN
+	 q+yE+IJNartfeTH9XxpiUolnvzIda9tVTexXT5aASLk6knceCeJlfRF0u5yxWsQVOypDJ
+	 yXbuLhyMEHNATPpyPuqjdCFQg4aAJpIboUTaGlE1EwPx4F48uFqowG9r91n2C1ccLyv9/
+	 Tv6rhhnh5qT8LR63QKLTicLDV0C+GHe7xZP04Hka8g5atg/Ft/UNkHIhBcD6G5JJ+Dpr/
+	 p2MMNKSSXMY7NQ83UL1Ppj1wnlpYzTTbfRLWfQH4U3Bw8xeYU4bBUJkRulBX0pu9nwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797988695;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=69seXlxx47Pe4CmtXOuMKUgzB79be9uzLa4jIZuQUnk=;
-	b=LdLAOPngNPigE4LR4YBi2wDrOblWL6TCqH7XeCKF+YwA516GSZbv0zUO5oorKl7Z5BLs
-	 zj3vPuIvxSpzcwnn02cVv6WCez0YOL1AN1MDMdmUglrJwTWjJoAW1izpGwQoou9pdp+kq
-	 w4lmyzx1+9quZQ6la0+rMxST/70gA1OjVvYPAKp+z0dvNss9iUAtMvhMPpZrN0DE3WPaP
-	 x2j/7B4glcb9A4CY75MzITpVts4kxr+rPSWSwRzAppaFcMKnvCPQxo+2bAdpqNQUFY710
-	 WLAluzoQRzEY1Fj5UDAsrScLo7PA6w99J83xt3UV9++U8vOLl7elX7iCmLLPTqkkudw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797990916;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=1IPvFtSDq4XaeOcAh7YYmbFz+HObNQzu2X06XIVBIjQ=;
+	b=KJ3ASZ1T6Hbj1E4uG6bQmrpcGs4NPfi4Vh64p/6GUdHVf5W91peoVP1sC/7ojUZiVIAM
+	 SVs001GiyadiuTdm8O2noiMhreRSB46ZK8gIkbaN1DI8VF6QjJySopD7EwGDk/okieHSP
+	 tHUD2g1cya3pc0cW0h1dlmBVZjAbERP3rNeijDCAy5dfllIr3rRFtDtckde/1hDnfoWAC
+	 /kuZRoR4QyaMYkkBsfQXULVgjyfD8iXjdM0IHgmjepggN0ZIf+Xyg947+S7VnGEc1GxC9
+	 7gDme04JRXkQ5Z0VcAvkovBukFtZa0vYBYrAEfvXKo1TXFA8l9jrGrtCsUmXh7LN3aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUzohqD+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=E5Hav4iB;
+	arc=none smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1853A606A31A;
-	Wed, 23 Dec 2026 01:18:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EBAA606A333
+	for <linux-remoteproc@vger.kernel.org>; Wed, 23 Dec 2026 01:55:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EBAA606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUzohqD+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 540421F000D9;
-	Wed, 23 Dec 2026 01:18:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797988694;
-	bh=69seXlxx47Pe4CmtXOuMKUgzB79be9uzLa4jIZuQUnk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fUzohqD+PQq93CwnzfBD84MJbKYcouCHnxNVIZVILg7ntKHH5lZimqKicxfEQiNvZ
-	 KiIIoY4bkpvAMKhlraLL1Kl4DO/SAZGTsAZJZmybFl6TNtoaAXsa786I2xZkFKKPfP
-	 9MQeA4NHiwI4gCLgv+ECdvKMLhFgYsB+WRCPYbtKPbsZiuB/7ONwD6BD7WLIkf44CU
-	 5e1j5ou2NPbhdvStHXadQJnLEBczxlj+YkERbWEuazCYjrMkjurKgn0WlkLMmQw7uP
-	 fe330UZqcducNzGt577+DuDacFKwFzC2SW3B6q/CNW9NN0mkV1wewm42vF85XYiePS
-	 kPr64dxNQuuSg==
-Message-ID: <sashiko-outbox-285230@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] dt-bindings: remoteproc: qcom,ipq8074-wcss-pil:
- convert to DT schema
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Julius Bairaktaris" <julius@bairaktaris.de>
-Cc: linux-remoteproc@vger.kernel.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=E5Hav4iB
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b547d6c07bso1574879a12.1
+        for <linux-remoteproc@vger.kernel.org>; Tue, 22 Dec 2026 17:55:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1797990915; x=1798595715; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1IPvFtSDq4XaeOcAh7YYmbFz+HObNQzu2X06XIVBIjQ=;
+        b=E5Hav4iBHcjyiPL1W0DvkxwyaETsc2v5vUJPn3l/pzxHY/7/SWHk3q6Dvoe+u58uA6
+         OI737ELqVrrr5S+vMBI9f/u2TyWFIx4TG2QvVIZvcyijXACHoEqRxFTip3XseKRMGYUV
+         ELEM2BpGDb5g0+SNXgp2+gjvpqAlSNong9Ztp1GqYPhTgiSyaurOXh/BFx1/RELKC6Tu
+         mHLMhDsllqtlpXLQt0FskLDS0jO15q/9+LUu4mq6nUbEsmckd7ipLU5bp8qeD9eTsnq/
+         tPXFhY2Rg2djImkrVoDys8EAT0iyF1pJgmsgvmFLk2KJdxLUBSwGk0eJ1pWo00Zk7SdJ
+         lrOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797990915; x=1798595715;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1IPvFtSDq4XaeOcAh7YYmbFz+HObNQzu2X06XIVBIjQ=;
+        b=n+8ICHoXQZ19HzkNWn3jmU/JxRO9wQmPNCwA3iWpQEzxRo/McO6lvZci0EP66sqbR+
+         x04Tj65Ao1HrkwdnZ8IEfMNwL+Sg+KYuPaOyMkJBuvUcKwCQ5EhlbrOnrPD5Mkcrsfj+
+         ywPd1SxttFmcrBZj3irJX9fex2kdxpStoRGFTnPnogQ8JTmO0jTfOq1Afc2VoGoR4Z6J
+         bz03MK6YfwTvP7fiLWP/IKgrLrZzleb2WtYfyG1NEtk4NCxCZ1f+JRGM1TNHTnon2Sej
+         VIVhB9h162Ncpmy8j9qEEMpKGqpPL/DyHg79nXHLLcKE+rMRNOd/vmr9y3+LzydDtrW7
+         aVWg==
+X-Forwarded-Encrypted: i=1; AL+hErF38/8LHQsWyLu2udQjIBectKhn+1zq+e3aWsg1yGdWVg39n2vPudTe2EjpCD5DSzc9k9ZAWokl6ruJzZn13z+R@vger.kernel.org
+X-Gm-Message-State: AB4q+uFEvQWio0o00tpPTc+Wkp9U6ggiBLWFQrmTag6XI6Rf/JJC0JGp
+	naB7n/bwE2H7j2ABpOkIbA8iv7mLR+Ck0EvJNSXxFRPQ7NMpH1oKyJox2ZcOXnCHQg==
+X-Gm-Gg: AZFdTZcY8x4rE/7u/81kFb+kgtEnBCnSlKDYdK5ytK/mIa5tgIy3QmDccqz3GS0u09k
+	ibkncI0YqX+OYjzhpqePA2e/1g2bkbZPz87Tp5ehRH/Mk5Y6sKlcZkyf07XlyaVqhxqGu3spsxt
+	5X59hgEnTKRVPuiOxcaS9TeOtlbwKUGIM/aU1mKDGqNEtdZ/yCDHWFSxOFwm5y/gOTB/0CRXiR2
+	DIlsqbVLQh+M4RiDxsf07JeuZvClgSTt98fzZo+EDq6v61VMh4fxXg7KHiKKYhIFqXHFdpzROM5
+	U1PGJO3q559SCFrJ7EsLYTEX8Kv2TGY8EQu6wq09qdkL938fMc/KVKA8IyqNZ8NWgFK9zLdxtkH
+	rFBDnDOk/Cy9QuebWAiMVfGjjEARdZGKyz/Da6jcBDKGuDQ5CatBTseIiH9Cs7L608gvaWFE3hY
+	TDOH9fYV9E+ETRn9tlRaM+UFcNQYBa/JAcINIZx47h+LcPocPhL3mQjD0bSZVTStUHDV73u5pPN
+	oHxDibx7ydHLgFPiJFQ5FgcKsHOEhheCBttIklewEK/RtANd6DpcugHdrrXskNDzQdHJvpUXcC3
+	SSBE2MiwmY0vxcctwMcqSszwuMU/Khvn31edtdS5fwCxcacpxRjtpEDPawyHlC7zdpBQ28g2BQw
+	g0QNTRxdJLnkRyEDsHS25/RIJGb/G8GTyfEZT8fBOr4/4CNnrclmE+Pr53+15Jb+WRM+Jbma2a0
+	GEPl7L9tHB2SdMLLWuFYdWgFzW/G29KZvo+caOm8oi/gQxoltVOqRPSEmLZ23U0SxYHkdSJW2ce
+	e0iQTlVjvuLaU5ScZa81tZ5Xik6foBPyQwJOtSTa04y54Dyw/orOV8WNtjUDdi983D6pLwfQbDM
+	G4GTQ1Yv2BmXF4tUclD5EpG9hgeuwyLbW5Fh8fU3PWxpIPGhwPyXsB4=
+X-Received: by 2002:a05:6402:2422:b0:6c5:a534:9ed3 with SMTP id 4fb4d7f45d1cf-6d2ff301f01mr2544620a12.20.1797990914566;
+        Tue, 22 Dec 2026 17:55:14 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d1b2e7dc0asm1712849a12.27.2026.12.22.17.55.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 17:55:13 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: andersson@kernel.org,
+	mathieu.poirier@linaro.org
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	mr.nuke.me@gmail.com,
+	linux-remoteproc@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] dt-bindings: remoteproc: qcom,ipq8074-wcss-pil: convert to DT schema
+Date: Wed, 23 Dec 2026 02:55:11 +0100
+Message-ID: <20261223015511.2732928-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261223010715.2061076-1-julius@bairaktaris.de>
 References: <20261223010715.2061076-1-julius@bairaktaris.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -60,200 +109,17 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 01:18:13 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] dt-bindings: remoteproc: required uses interrupts-extended,
-  not interrupts
-- [Medium] dt-bindings: remoteproc: unconditionally requires
-  wcss_aon_reset on QCS404
-- [Medium] dt-bindings: remoteproc: unconditionally requires rmb reg
-  region on QCS404
-- [Low] dt-bindings: remoteproc: cx-supply not disallowed on
-  qcom,ipq8074-wcss-pil
-- [Low] dt-bindings: remoteproc: non-canonical order puts interrupts
-  before clocks
-- [Low] dt-bindings: remoteproc: qcom,halt-regs erroneously references
-  TCSR_MUTEX
-- [Low] dt-bindings: remoteproc: standalone device schema omits examples
-  section
---
-
-commit 55027aaef3c5cd7ec820344c89de7a5eea1f4afb
-Author: Alexandru Gagniuc <mr.nuke.me@gmail.com>
-
-dt-bindings: remoteproc: qcom,ipq8074-wcss-pil: convert to DT schema
-
-This commit converts the Qualcomm IPQ8074 and QCS404 WCSS Peripheral Image
-Loader bindings from free-form text (qcom,q6v5.txt) to DT schema YAML
-(qcom,ipq8074-wcss-pil.yaml).
-
-> diff --git a/Documentation/devicetree/bindings/remoteproc/qcom,ipq8074-wc=
-ss-pil.yaml b/Documentation/devicetree/bindings/remoteproc/qcom,ipq8074-wcs=
-s-pil.yaml
-> new file mode 100644
-> index 0000000000000..87073a599aa45
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/remoteproc/qcom,ipq8074-wcss-pil.=
-yaml
-> @@ -0,0 +1,161 @@
-
-[ ... ]
-
+On Wed, 23 Dec 2026 02:07:15 +0100, Julius Bairaktaris wrote:
 > +  reg:
 > +    maxItems: 2
-> +
-> +  reg-names:
-> +    items:
-> +      - const: qdsp6
-> +      - const: rmb
 
-[Severity: Medium]
-Should reg and reg-names allow a single qdsp6 region for
-qcom,qcs404-wcss-pil?
+Please skip this version. Sashiko is right that it rejects valid QCS404
+nodes: the driver uses "rmb" and wcss_aon_reset only on IPQ8074. v4
+describes registers and resets per SoC, requires interrupts instead of
+interrupts-extended, rejects cx-supply on IPQ8074, corrects the TCSR
+description, puts the clocks before the interrupts and adds an example.
 
-In drivers/remoteproc/qcom_q6v5_wcss.c, q6v5_wcss_init_mmio() only maps
-the rmb region for WCSS_IPQ8074, and arch/arm64/boot/dts/qcom/qcs404.dtsi
-only provides one register block.  Requiring both qdsp6 and rmb at the
-top level rejects valid QCS404 nodes under dtbs_check.  Top-level reg
-and reg-names could allow 1 to 2 items and narrow per compatible in
-allOf.
-
-> +
-> +  interrupts:
-> +    maxItems: 5
-> +
-> +  interrupt-names:
-> +    items:
-> +      - const: wdog
-> +      - const: fatal
-> +      - const: ready
-> +      - const: handover
-> +      - const: stop-ack
-> +
-> +  resets:
-> +    maxItems: 3
-> +
-> +  reset-names:
-> +    items:
-> +      - const: wcss_aon_reset
-> +      - const: wcss_reset
-> +      - const: wcss_q6_reset
-
-[Severity: Medium]
-Does requiring wcss_aon_reset unconditionally reject valid
-qcom,qcs404-wcss-pil nodes?
-
-In drivers/remoteproc/qcom_q6v5_wcss.c, wcss_qcs404_res_init sets
-aon_reset_required to false and q6v5_wcss_init_reset() only requests
-wcss_reset and wcss_q6_reset on QCS404.  Setting maxItems to 3 with
-three fixed reset-names at the top level fails dtbs_check on any QCS404
-node.  Allowing 2 to 3 items at the top level and narrowing in allOf
-would match both platforms.
-
-> +
-> +  clocks:
-> +    maxItems: 10
-> +
-> +  clock-names:
-> +    maxItems: 10
-
-[Severity: Low]
-Can clocks and clock-names be placed before interrupts and
-interrupt-names to match the canonical property order used across DT
-bindings?
-
-[ ... ]
-
-> +  qcom,halt-regs:
-> +    $ref: /schemas/types.yaml#/definitions/phandle-array
-> +    description:
-> +      A phandle reference to a syscon representing TCSR followed by the =
-three
-> +      offsets within syscon for q6, wcss and nc halt registers.
-> +    items:
-> +      - items:
-> +          - description: phandle to TCSR_MUTEX registers
-> +          - description: offset to the Q6 halt register
-> +          - description: offset to the wcss halt register
-> +          - description: offset to the nc halt register
-
-[Severity: Low]
-Should item 0 of qcom,halt-regs describe the TCSR syscon region instead
-of TCSR_MUTEX registers?
-
-In drivers/remoteproc/qcom_q6v5_wcss.c, q6v5_wcss_init_mmio() passes
-this phandle to syscon_node_to_regmap().  In ipq8074.dtsi and
-qcs404.dtsi, tcsr_mutex is a separate qcom,tcsr-mutex hwlock node
-without a syscon compatible, so pointing qcom,halt-regs at it fails
-probe.
-
-[ ... ]
-
-> +required:
-> +  - compatible
-> +  - reg
-> +  - reg-names
-> +  - interrupts-extended
-> +  - interrupt-names
-> +  - resets
-> +  - reset-names
-> +  - memory-region
-> +  - qcom,halt-regs
-> +  - qcom,smem-states
-> +  - qcom,smem-state-names
-
-[Severity: Medium]
-Should required list interrupts instead of interrupts-extended?
-
-The properties section defines interrupts rather than
-interrupts-extended, and writing-schema.rst expects required to match
-properties.  In dtschema, requiring interrupts permits either interrupts
-or interrupts-extended, whereas requiring interrupts-extended directly
-rejects valid DT nodes that use interrupts.
-
-> +
-> +allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            enum:
-> +              - qcom,ipq8074-wcss-pil
-> +    then:
-> +      properties:
-> +        qcom,smem-states:
-> +          items:
-> +            - description: Shutdown Q6
-> +            - description: Stop Q6
-> +        qcom,smem-state-names:
-> +          items:
-> +            - const: shutdown
-> +            - const: stop
-> +        clock-names: false
-> +        clocks: false
-
-[Severity: Low]
-Should cx-supply also be set to false for qcom,ipq8074-wcss-pil?
-
-In drivers/remoteproc/qcom_q6v5_wcss.c, q6v5_wcss_probe() only calls
-q6v5_wcss_init_regulator() for WCSS_QCS404 alongside
-q6v5_wcss_init_clock(), so cx-supply is unused on IPQ8074.
-
-[ ... ]
-
-> +additionalProperties: false
-
-[Severity: Low]
-Can an examples section be included here?
-
-Neither qcom,ipq8074-wcss-pil nor qcom,qcs404-wcss-pil is used in any
-in-tree DTS file, so without an example dt_binding_check and dtbs_check
-never validate any concrete node against this schema.  An IPQ8074
-example does not depend on unmerged clock headers because it disallows
-clocks.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223010715.2061=
-076-1-julius@bairaktaris.de?part=3D1
+Julius
