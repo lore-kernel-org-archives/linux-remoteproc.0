@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798043338;
-	b=oijZ7gK01vbJ2SN5RYkZ4nnN2L1azw2LqBhemZc8cYYndMnWv4sSw2awRpAO59oqkWs6
-	 gms7n2oHdPN8Guxe/5py+LmkolAh3kCaqe3HGJU9KQd7ghilDggAq7NSXrqHfcP8/gEYR
-	 Vum3fiWVqSB76S0uKS1PLM4IpM4a47eK3pv5Vkr8uilA4U/N0dHAovux0XT1JDiAfArxZ
-	 iweo1vIHcYChbGxJv4BwdGIBvi9o4Bn1he0tWnIBhgRFLCBQKiHOs4AkIyMD4zLkVt2Hr
-	 We623noLxZA4HmMldvSBYDttfniJLsvOUJNyu+wjyjQ4yX0TX/JfZ2s+v2ZzvsxnkaA==
+	t=1798050265;
+	b=Smii/ow/KW9hbPh8lko2vPUQMLjEJyNONGW2VrHpaCuCXFXLvBTaMvLmUnru6+lt6hxo
+	 fI9Xn3Jl8hyJBdS8EJurclhC67qIRAprKM8EvF0obnl/ok/HQN5IgD3OB5eBb7NMb0Uv1
+	 AIqUrzr4aj/lGQa+McZySJbaOuglm4eE8L709x5Qs6RTgQt3VpoxlhXqSxHqPgQ4G2QCf
+	 nQx9v4mTnWMvW+3iyhFaH3/8HIkqAetfpz5xsVv9/6ZmY9BYshP6YLHUKBqDcZJ49t9qh
+	 KMQQpBe2F+leuvgSWHnVHw7RPEGJzZPgNmirp787RGpydpi3J+Rs9sqxGm2q7N8nsrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798043338;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=LPlaNiyPu76pRHj4g4zdhSt7W1sCv6vjONMeKykLl7E=;
-	b=HWLPfBf5UWvCWxPETmRxqaWT8k6bN4m7amW62VvooX05v/kjZdtTdfZuTztbqbiQnR4s
-	 gwnoSMZqr+O4gnWubaBCd00OCfZ82HNZO4kvs2qA92biFHgBXXBNSVXuuHqp+0O+c5wrH
-	 SiMLNL5nT9iEd4U2Kbfq+HxcHPvUiuf25oPXul5Xha9muGOy7AAGuy7SNXxzrwwc/7ODC
-	 dwVHF0FdVU+TY96n9gaverEfw7BSebDkfKzcrQvCCp1i/Ssa0+alQTVg+JWnH+FIUFQRB
-	 x5DVHED5VlgpaNU7+lDTTA9SbJ8qX6c017ynkq6X0FD8WZlfWD+RILxxYf/yR6mCdjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798050265;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=NvT2WH5QlFoIzti/cWJB1NeNffvIE+bcUumWae6YP84=;
+	b=iWxkv1NZCtzHhxlUWcGifrWAeEjssyjtE1hjAikU2TX7fiy0d19sanhOS1HpNuTrAJSd
+	 5XkbVwf+isNNn9qFEmEmK+jGFJsVU9AdS/A8K0wxNjUhKOQAcXDtWcz1/YugQCwDQggZd
+	 WRIBoYCxaRljcqINJ+BEcy4R0bcIAqpw1pefAHzg6WhYYQ3twwS/KXl5+2kKT8TwAbOPt
+	 oglUtJncq8xVpkC/zmzhWwHk/yNFUJCjypA0W4uc7yZOEqy+2AJfOjxdLxcg/+vEWxRwh
+	 OVj9VSdz0CbOYT/o+RXqFva6h4NOlR3dOx1MtJbcYxOrGg7Q12nzhlLHCuvs8mExuRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPutr3kQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fpXEXqYn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC5BC606A31A;
-	Wed, 23 Dec 2026 16:28:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B923B606A336
+	for <linux-remoteproc@vger.kernel.org>; Wed, 23 Dec 2026 18:24:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPutr3kQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B20D51F000D9;
-	Wed, 23 Dec 2026 16:28:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fpXEXqYn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D56F1F00AF8
+	for <linux-remoteproc@vger.kernel.org>; Wed, 23 Dec 2026 18:24:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798043338;
-	bh=LPlaNiyPu76pRHj4g4zdhSt7W1sCv6vjONMeKykLl7E=;
-	h=From:To:Cc:Subject:Date;
-	b=kPutr3kQVdEPm1j4pM1GDedP3FIV88Viv7bjmyRC/POhmXhE59v2K41QG81zm/ydt
-	 QDNum7rE5W6YiR8w/hWQEpr9OetuvE919kMRY8JeCWiOBLNls2ClImtO/JNtIAIL4u
-	 x9GPINU2n/VLIf11cqS9rQMlvri10cUBUv6T+tN76bF4wDl1rm6mkbX4CRmgCpIfa4
-	 xWekN6vHR5RBhAFN236FItovHgwtTG63tAWKa2u3ePjeNextkPXUnG7qEz/mTFuFk0
-	 L0y6dghA66ltN/w1cCIqhHfg9LpmPbZg6KJPfoqrW44C3wMwIdGXzoPmBFpyVrUyX0
-	 p4a89hQR5JVQQ==
-From: Bjorn Andersson <andersson@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-remoteproc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Brian Masney <bmasney@redhat.com>,
-	Chrispine Tinega <dev@chrispinetinega.com>,
-	Francesco Valla <francesco@valla.it>,
-	Lianjie Wang <karin0.zst@gmail.com>,
-	Lianjie Wang <lian@is.s.u-tokyo.ac.jp>,
-	Yu Zhang <yuz08559@gmail.com>
-Subject: [GIT PULL] rpmsg updates for v7.5
-Date: Wed, 23 Dec 2026 10:28:55 -0600
-Message-ID: <20261223162855.42851-1-andersson@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	s=k20260515; t=1798050265;
+	bh=NvT2WH5QlFoIzti/cWJB1NeNffvIE+bcUumWae6YP84=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=fpXEXqYnx3he3LBTevCaxRH62rgl2sZnaFLiXAeKTHXFwgrj9HaNHWrTSClUE5O2A
+	 J/Aj3cQa7LPqDqhxvIUtBERnXxSHp+VSPbZ3OjmM7ksSO+neyrG9RJec3m+nXFPWX4
+	 NX38u6zlahSXK/eoaOdNU/nmYsXFkpMHfZRON+n4poLTMkVY6n0V7pHTvpddEo25lp
+	 gftlHXsHH+Y31DGXlGdFzAvM53W+9CTdnQXc+2xGvO9lGd3djpysnyg/TGehMQKl2V
+	 CXlqaIqV7TFaupGZs1odojMCIyBM57EKFK1AlINf6Jos3TbaogRdgvxPht5F2gEkNY
+	 /AHPYd4MtRXxw==
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c5c708750fso611387e87.1
+        for <linux-remoteproc@vger.kernel.org>; Wed, 23 Dec 2026 10:24:25 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHvHuosvgchpGNoRezC6ISMR2OTcCLqN+DkXeHf20m18IF3xX6n/h3UkHzTzrCt6vOrEqN31Q8+sYBuYzqvjUiE@vger.kernel.org
+X-Gm-Message-State: AB4q+uGAXAhtTU/k1GTTjfwjgkdtuNA6/WmWnleQrMhh6K0VyMmvOMGP
+	Uf7bF7rbOT8X2SYXTVZkrY3fS+PaxC2R9VsifN/b0ofC8tFL80AHRJLQF1z0A5UBNH9ivsIUaso
+	XlwOE0uQyYWWKjki4Yz4w7FHH2gwdHRA=
+X-Received: by 2002:a05:6512:3a8e:b0:5c5:83c4:74d1 with SMTP id
+ 2adb3069b0e04-5c5a401378fmr2320427e87.63.1798050263861; Wed, 23 Dec 2026
+ 10:24:23 -0800 (PST)
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -62,53 +59,55 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
+In-Reply-To: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
+From: Linus Walleij <linusw@kernel.org>
+Date: Wed, 23 Dec 2026 19:24:11 +0100
+X-Gmail-Original-Message-ID: <CAD++jLms1KpqYMKgBKC7+zTF+Ya5tYkOVETb-Qc7nDF78oPWkQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rQUNWhSDm0b_Tsv_8PlKHiAzkpSJ2gwjOTBu-PN7STtCUpgzfdgrNWNj8
+Message-ID: <CAD++jLms1KpqYMKgBKC7+zTF+Ya5tYkOVETb-Qc7nDF78oPWkQ@mail.gmail.com>
+Subject: Re: [PATCH v4 00/14] New DRM accel driver for Texas Instruments' C7x DSPs
+To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Arnd Bergmann <arnd@kernel.org>
+Cc: Nishanth Menon <nm@ti.com>, "Andrew F. Davis" <afd@ti.com>, Randolph Sapp <rs@ti.com>, 
+	Jonathan Humphreys <j-humphreys@ti.com>, Andrei Aldea <a-aldea@ti.com>, Chirag Shilwant <c-shilwant@ti.com>, 
+	Vignesh Raghavendra <vigneshr@ti.com>, Beleswar Padhi <b-padhi@ti.com>, Tero Kristo <kristo@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Sumit Semwal <sumit.semwal@linaro.org>, =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+	Robert Nelson <robertcnelson@gmail.com>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	Jani Nikula <jani.nikula@linux.intel.com>, Tvrtko Ursulin <tursulin@ursulin.net>, 
+	Markus Elfring <Markus.Elfring@web.de>, Bjorn Andersson <andersson@kernel.org>, 
+	Mathieu Poirier <mathieu.poirier@linaro.org>, Suman Anna <s-anna@ti.com>, Kees Cook <kees@kernel.org>, 
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Philipp Stanner <phasta@kernel.org>, 
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	linux-doc@vger.kernel.org, linux-media@vger.kernel.org, 
+	linaro-mm-sig@lists.linaro.org, linux-remoteproc@vger.kernel.org, 
+	linux-hardening@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+Hi Tomeu,
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+I have just one high-level question:
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+Is there a compelling reason why this driver has a custom ring
+buffer and isn't just reusing VirtIO:s ring buffer?
+<linux/virtio_ring.h>?
 
-are available in the Git repository at:
+I recently experimented with a DSP and to use it for offload
+with mainline kernels settled on VirtIO rings+rpmsg for an accelerator
+without its own operating system, to download and execute
+firmware with very fast datapath.
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/remoteproc/linux.git rpmsg-v7.5
+VirtIO is originally for virtualization, but Arnd Bergmann pointed out
+to me that it is actually great also for accelerators, i.e. anything
+using shared memory transport. Also I think the original OMAP4
+remoteproc/rpmsg is using it extensively.
 
-for you to fetch changes up to e4a3ce840f78363d281bf1ff4da1961b63b58bd1:
+I can provide more details if you need.
 
-  rpmsg: char: Drop messages that arrive while the device is closed (2026-12-09 10:39:51 -0600)
-
-----------------------------------------------------------------
-rpmsg updates for v7.5
-
-Drop messages that arrive while an rpmsg character device is closed so
-its receive queue cannot grow without a reader. Serialize the incoming
-flow-control ioctl with endpoint teardown.
-
-Reject virtio rpmsg messages shorter than their headers, bound buffer
-sizes read from virtio configuration space, and correct the alignment
-of the configuration layout.
-
-Simplify Qualcomm GLINK RPM driver registration.
-
-----------------------------------------------------------------
-Brian Masney (1):
-      rpmsg: qcom_glink_rpm: convert to subsys_platform_driver()
-
-Chrispine Tinega (1):
-      rpmsg: char: Drop messages that arrive while the device is closed
-
-Francesco Valla (1):
-      virtio_rpmsg: Fix config space alignment
-
-Lianjie Wang (2):
-      rpmsg: virtio: Bound the buffer sizes read from config space
-      rpmsg: virtio: Reject a message shorter than its header
-
-Yu Zhang (1):
-      rpmsg: char: take ept_lock in the SET_INCOMING_FLOWCONTROL ioctl
-
- drivers/rpmsg/qcom_glink_rpm.c     | 12 +---------
- drivers/rpmsg/rpmsg_char.c         | 47 +++++++++++++++++++++++++++++++++-----
- drivers/rpmsg/virtio_rpmsg_bus.c   | 14 ++++++++----
- include/linux/rpmsg/virtio_rpmsg.h |  2 +-
- 4 files changed, 53 insertions(+), 22 deletions(-)
+Yours,
+Linus Walleij
