@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798144315;
-	b=a8+AUT9ZysnKAukGqgtHBk24DdXh/INNfLiFRSus0B09RGK6/bcZ/ENpR8tebj4x2Tlk
-	 3lQGv4KGlA65V3vtnGpx1SUuAaPGzsWhGgEKORGKDFn1cl6kYAZTiTvlxybpUGjMRRSmC
-	 SguHRU9TOm1Yoz/WEHG5Q8BV286mSLd//S37Eigaxou67WyFYrbWsHvxyLDggsfn/ykO5
-	 moc3iK2qNsmmlfdlBHkyNgAr+CJY600ODp+t5f7UQTmuwLrwBoFQa4L/C1mAg0NkPAvRm
-	 j3Huhlwjrl/M3Iy5KsRkGTKPBjVFBafCMVcRaB+eRyQoF6kQ/v3982Cq18Ju/jHMyCQ==
+	t=1798144316;
+	b=sBSfGMFho7haOgEDbN6PbmuR9D1DPGTV0zGh5sWStsnxUnQHOTNTYR4lM8LsD3r7YVik
+	 V3v7iG1vvW/89xsw4Fl5F8f27ijdUXO0Vl7/D75QK/LuevQpO0r984JO7SX3gXxOeHNnu
+	 KvRvrtOcd+Gt8+BiCyhbtBQiKwtiw1DtBCur/PodE5m2TFia8dxi2q2/sopUdHNI4p2iW
+	 vxklmFOtnodPQ1OwTO443yG8odQpF+NqUXmO3PBNR4KsLQ860sW4cZYqLxG6OueMim/yW
+	 Q6Zz51ARSmjnfLbEK6rwEG8pSAfCH0LIo/HpRx3FcpO/in++icuZsY5hexezTeGNHZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798144315;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798144316;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=kkLV1iVtx66/Xf4V8YMzgwRtt0w3C/NVnYXrj/hDwFw=;
-	b=TW5IWILF17rI1DTTr6h+iYCRzadE5OTpO/kMXjySP8AGQYcSXtrfK8x66H9CbPZ6KUJs
-	 hxR5qW/J5bA4ZaKyW19l8Cxc/SYXU+SsCpxTo51cYX2NCZcfp3quivkJY2Lzg+YfQ4ecX
-	 gne2D9StJYncKmTIadApNfXeLRaAX254kg1UZB9IG904ZI+MGwD9QcJ9vmdiHoYfpwWNO
-	 Zti3LeXa3HgCIHliASzPspzX9dEOjVoLxj5p6Ehl79+gAPRYDtjo129YxUzF71ED+SNap
-	 XJuT11QOkjaarmPfQ5ZKZ6wFKiTXMA0vMSVc/eQHMLasetnSxUEmeSJU6fcMFWQom5g==
+	bh=NjZFLDrEyQR6bhePtETK2xkZM+GS4kGtZnybPp9fkwo=;
+	b=329/ZKGDTe/qBLrLwotL8vv4Z8ssJQC/+AmxeeUhLMPW4/eABeDDrZ81tUUTyFKlKTD+
+	 Zs8vkIB2NRWRbbDJEbM4IsIh1DTOori7RACecz9U+NJi+XrUjNo5ngEuFlLowbdVij8uh
+	 VEzMa2gRctJYrnRM6uPb6eyJmIPIaJ1tkZNwTJmCfVPbvpyarQgUCbaq40cVavIsGxIMT
+	 clGGtCB7Qxb/+ZmCK+BNXizEa+2nit53U2SiWFoV9tt8K1WE9BcxtfnYcyp9Zb7SkPbs3
+	 U1fF05jRip6oOqm50Q9tSpgZTs+hTYfZhJwUQgzqai+mpnpGXVWNcQBP1v9srmduIXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pOZaNr8O;
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hc3Vk4H+;
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B62606A327
-	for <linux-remoteproc@vger.kernel.org>; Thu, 24 Dec 2026 20:31:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0B62606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00422606A336
+	for <linux-remoteproc@vger.kernel.org>; Thu, 24 Dec 2026 20:31:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00422606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pOZaNr8O
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce1b324c772so1877823a12.2
-        for <linux-remoteproc@vger.kernel.org>; Thu, 24 Dec 2026 12:31:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hc3Vk4H+
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce1bc747a59so2643975a12.3
+        for <linux-remoteproc@vger.kernel.org>; Thu, 24 Dec 2026 12:31:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798144314; x=1798749114; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798144315; x=1798749115; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kkLV1iVtx66/Xf4V8YMzgwRtt0w3C/NVnYXrj/hDwFw=;
-        b=pOZaNr8OUvJSexxKGWMVp91lJALr4MPSyWA07wmyGDOo1BXxwG0X0WUpv4mpcN/JZA
-         c9KuWRNuMWl8ZWoI1zF1y0lJf195Yye4uVjPXS4Vs18XyY+c1Lhl2fPfPk3ox4SHKwiN
-         WXdt1xRqP3r5X+Gr3bVR9tADpF7RhvWnt+JF8/0YbTf3hqvi4Y6TzMi1iikBAKGeG01K
-         BzmsbeBjZXh9QXz2hjC5zYADB//DIUYzofjhd+5AYm3tU2+7CKyCGePnp5x/wtdbDYx2
-         PNS+U2omb3KLVqMGH5H7fL2mvOEBuTUjW4PrSh2hgaiWNYeTmBJZPu27D6lN3h7exu/C
-         ClTQ==
+        bh=NjZFLDrEyQR6bhePtETK2xkZM+GS4kGtZnybPp9fkwo=;
+        b=hc3Vk4H+2+lN8GtFlH3WQ2rxZVRsbOJhJCz6wcSkK3wriV/pnI7O8+AummNPyxa9Be
+         rPhdenRmzGm70Q2sdodk7Ajn5utKdwaWDQ3wfxmzocLSLHfuy8swZUOhANdjxv+J5hMj
+         hpvqBrg4CdMpdH21a7hZDLltAsPRJeWMGxLyCxizFc4oIiTzg2iXpVUXWfcAa/akgt6X
+         vNxdBLF2/QQLXkLgfaKk15C7m/FhiydSqUdy7JN/AIJ2BxqDbT93/tnHhkFmR38KKjTp
+         UfNkooBsAfZipS/6r2VjYoTg3efTJ1P5bIiyOkhPK9vLgMVR8TxYdKIyrYLCMAWLEwf9
+         U5KA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798144314; x=1798749114;
+        d=1e100.net; s=20260707; t=1798144315; x=1798749115;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kkLV1iVtx66/Xf4V8YMzgwRtt0w3C/NVnYXrj/hDwFw=;
-        b=QXV/bGZRfCF+qa0RJGd7oq7ATn0QIufHE7dNJKboa9BVD3FVxflsjA8QgAM6GAiNJk
-         rTnMVwqpxYfxC7bPhOOl9KrWyaGiCiyMJFDbWzUhvEYuvMq/aGLnxu8REC2IYgjWKbbI
-         DE8wLwz7U/V9ajYsJr/k4z9NMDWtlbIdHm4/wD5bmLmJmih8fqA7luxZlRnnUMiG+Pi0
-         DR7iQ0seVYQKJwUADoRjQKL/mpznEO7584nDFCfFma2uEwCo0n+aMRhyl9IsQlaYTlC0
-         I5Vh/vHLK+d1EghjUH6JHZmcu7XAUHXZTOMRcXgGkeGpHjhQKVyF3qqMcso4Hhu/4+Qj
-         Sveg==
-X-Forwarded-Encrypted: i=1; AL+hErFQrIIJYlPUk0cY13Dvc1/5f8vjX38LY2Pp9bdODKJGyspWBVWoamEDyi4PFiSkTWkEazUF20J+7xnmNKjbI/ci@vger.kernel.org
-X-Gm-Message-State: AB4q+uHr7Qb1KECkE87W7RLoWrm1mmRyxDaCBqcrl8JHRgpxTwF/VgqY
-	l4E/Rebh1zatHh6kivX6AVEyWE/9geHifw3hW+Z3fVQZDlXbctdCWZoeGYsZ3ACK
-X-Gm-Gg: AZFdTZeNvdniJBuFiIDvCWo71jSoaZo/z5SjwN9gT0D+8sYYO2OMF6okfdkQ/9DKcDK
-	UlRjSfhM77NDdGCtPy4E73u4M2xREN8qRxI1qrDT0KrpS0WYFu590uBMnP0lKcLPlhFsNb92SlF
-	LQWFeY6Y95bTXUL2YqH0vYxYbA5tLVZHtgCeMtMuCERezL17gOZ6H6RP2ZJOtyIwqtO3vQYbIko
-	t8+6r/xQ3SixhR7DkOsxmSiVVtK5AcTibn/yY1V1YM+Q8/5wEqmpkaBMepjmWqWxfjoJvNMNFpe
-	UgZcXiCemGZdRF5tjQ6LHn08aCSc13FUjwiqXdprkGoQWmCWhJozLMennTDXSMnW/+QI/wIohy0
-	UsVRDSCc/wqm7n4MJsjpExvWUQx7El06PBeId/cht2h2XP4bShfrKeUPbQOLrPEGaZVLP1Z9COt
-	paY8/7RBhozjFte84k3xiv1eBqwlaUnlNMR2S1DmU/HQm645A/RdqgVc1bHMi2ufVLG2tIewHvU
-	oqDsJ/DP8JK7rvAV/CAaAqO1QNYI+l6/WniTJoExYLv76tqsWf5A+6ij+eeB4ln9vcbPCxKxmeW
-	UqAvz/aeJVMvENT+mR4AwjPU65mJpA1JFa9pnV+MI2E1JVCDuX2P3ep0yIL0Gc2oYHWCrMtXSsi
-	MWpKGK7mFxrglyD8XRHSE97k1wuyoVEnUbNTO6C/dLf2/fy3/QE27BnyxMlFZ8Q==
-X-Received: by 2002:a05:6a21:8a8b:b0:3e2:13e9:fbdf with SMTP id adf61e73a8af0-430dd613ea1mr9173555637.35.1798144314315;
-        Thu, 24 Dec 2026 12:31:54 -0800 (PST)
+        bh=NjZFLDrEyQR6bhePtETK2xkZM+GS4kGtZnybPp9fkwo=;
+        b=OX0WFchrkT29m0+eeWf3H0kORrPPJVckBs/b9TXX2hBAaQSOsobV+SRRlbz581ICBQ
+         O0sDEkait09iJhuE51BxDwYvf6wzTEVc9CKsFkYVn5ouN2W3cSBMushZjsalapJOP3fZ
+         KZZGd0D6mOsX6eSzBeD1iWefVP21Mx2O5lWejqvSl0g+RMMBVkohJprdnHqzpVpMz7uK
+         9BCjODK1Wh+8S0DuxdifBZm0RNOBONa401AnVm7BcPQx4kgSakhh75DSfpjF+Pa4ZNm2
+         hx2Yrt53GilBnOZyYgD3Dpvfxo2cxPU+SGTv5MfHEHX6+6QzqueiGNVyRprd0lT9ignY
+         soaA==
+X-Forwarded-Encrypted: i=1; AL+hErGQxzBNAolQkcUIHjL1v4NisGgNJ/kbEBjv5YtVjtWE5G5coLc6+LS9VRG70pH6jwG3XWwUGkPZyj80Pnb9/+hY@vger.kernel.org
+X-Gm-Message-State: AB4q+uFT6uYrMoqiTM3HMbiBQSpmLUemanJbTX3rCF811yz3Gd1tUlJ7
+	c6ODS+iVO+1xk5z4I6kfWnNm8j5Fts1AKICS4UgJr9vl2VbTu17CygPQ
+X-Gm-Gg: AZFdTZeKO+PnJ8BuvpswqdYEQYfKdrCVMTKndHUekgoEWMIJJIVjy1cRnuw9ccBOjmY
+	Tj19sny6RPvq6pYsMsrFNAROTIAZp/qvYJOL8uxyq4TZhIvq1vabAwBOR8ODELF5qGETethQjPP
+	GeGxaW6pyeaOpWuUzj29Rbk25hf+DTij0CbIWZDnq78F1eLHW2k9/EnpOEdCbX/NbGM0NSZ1wwN
+	RjISd5nnoWW12HT/iesJEEenelgtguBnWeOMLVge0hjoVlJmqMPFz5HXxLiSR7xg3cK7NftwNfs
+	XpBDd9tLkGXK7A7qQSDjNyv85VKuAdUde/Gzr8S8JTlA4oLllsqg/zkJ3/p4Kcz2fJfck/FDQJ5
+	sNRS3ql2jI616WTPtahl7AV28ahZcvhKyW1P3Lh6hNJ6buIM2anKIFY6J0Qf9BgytpTnTDDn1aX
+	CRfLp52kc9/GJlfSbLEn/cvrzW31sGZEXuIhgxKMb60lRcf3MSQc9LOYGDwZBuPIfN04evcM6X7
+	MciCzJ3mq2/HodXDvlmXX57MuXspxJcAe+Ho2tZR3rxOnCUa00k9o4ns4hnX2yeUxh+yFGohYVW
+	l4V/yEgCGHM5tOg2iJVntnN5qSr5FD6HSRP3wyc7dK+QY+vbj4A0ogIdN5TDR/iR4zo+uwASNL/
+	sMUTcHdBBlVctzdW0JNBZ0ewEJh3ym+H0Gyrczocz
+X-Received: by 2002:a17:90a:d00d:b0:3bb:96bb:d149 with SMTP id 98e67ed59e1d1-3bbbb7c653dmr8797196a91.37.1798144315312;
+        Thu, 24 Dec 2026 12:31:55 -0800 (PST)
 Received: from localhost (32.16.125.34.bc.googleusercontent.com. [34.125.16.32])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d34aec5sm14079132a12.22.2026.12.24.12.31.53
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd376a0c2sm13457009a91.13.2026.12.24.12.31.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 12:31:53 -0800 (PST)
+        Thu, 24 Dec 2026 12:31:54 -0800 (PST)
 From: Chia-I Wu <olvaffe@gmail.com>
-Date: Thu, 24 Dec 2026 12:31:42 -0800
-Subject: [PATCH 2/3] iommu/arm-smmu-qcom: use identity mapping for X1E Q6V5
- in EL2
+Date: Thu, 24 Dec 2026 12:31:43 -0800
+Subject: [PATCH 3/3] remoteproc: qcom_q6v5_pas: decouple has_iommu and
+ use_tzmem
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -96,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-mica-adsp-v1-2-798e8b7f7390@gmail.com>
+Message-Id: <20261224-mica-adsp-v1-3-798e8b7f7390@gmail.com>
 References: <20261224-mica-adsp-v1-0-798e8b7f7390@gmail.com>
 In-Reply-To: <20261224-mica-adsp-v1-0-798e8b7f7390@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -108,59 +108,68 @@ Cc: linux-arm-msm@vger.kernel.org, iommu@lists.linux.dev,
  linux-arm-kernel@lists.infradead.org, linux-remoteproc@vger.kernel.org, 
  Chia-I Wu <olvaffe@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1653; i=olvaffe@gmail.com;
- h=from:subject:message-id; bh=mXynNJqGm0W9qK85W7tcnMGxF6M2TTUMRGYrKSCAutI=;
- b=owGbwMvMwCV2uuv6dHcvAWnG02pJDNm6jaaNqxvTvlVJNzeJ1Ngxtk9JnHVnwhU/qb4nKy5rt
- tq5T5zSUcrCIMbFICumyLJT6fPXwIzCy3eEG9fBzGFlAhnCwMUpABMJfcXwmy1x/3PXlYEpD1ad
- nL8+dX7ZvWsnls3jXRUqujBOvtzs/nRGhq5ZD6Wm/TDNVvp84OaanR4ZE1i0Zj7LNXv679Viicy
- H7KwA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1888; i=olvaffe@gmail.com;
+ h=from:subject:message-id; bh=Z3Ai9yLDhJmIcfoqp8cN516QdzJUUxSDLX3Glpz9gLA=;
+ b=owGbwMvMwCV2uuv6dHcvAWnG02pJDNm6jabRDVWKWXxP0iL2VFjPTpnhMcEoU/9OiKhgZsqpr
+ 6lmM706SlkYxLgYZMUUWXYqff4amFF4+Y5w4zqYOaxMIEMYuDgFYCKxXxkZNiask9JKzNt/+cq3
+ PYI/ZE3/cKp88VUQ3T3Dc3/My29OkowMtzm+MYvu8Nd6k7vYd6604Zx2EZZLx7WMDBNFeM3r2hW
+ 5AA==
 X-Developer-Key: i=olvaffe@gmail.com; a=openpgp;
  fpr=8C8F791802BBB330399230F27CB6CD58BE1B6831
 
-When in EL2 but SCM lacks QCOM_SCM_PIL_PAS_GET_RSCTABLE, we have no
-choice but to fall back to IOMMU_DOMAIN_IDENTITY.
+rproc->has_iommu forces IOMMU_DOMAIN_UNMANAGED. When there is iommu but
+the domain type is IOMMU_DOMAIN_IDENTITY, we want to keep use_tzmem but
+clear rproc->has_iommu.
 
 Assisted-by: LLM
 Signed-off-by: Chia-I Wu <olvaffe@gmail.com>
 ---
- drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ drivers/remoteproc/qcom_q6v5_pas.c | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
-index 583bd58fc7b5c..3a743ce3d89ce 100644
---- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
-+++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
-@@ -436,6 +436,12 @@ static const struct of_device_id qcom_smmu_client_of_match[] __maybe_unused = {
- 	{ }
- };
+diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom_q6v5_pas.c
+index ff2483529d739..eda35ee2ed6dd 100644
+--- a/drivers/remoteproc/qcom_q6v5_pas.c
++++ b/drivers/remoteproc/qcom_q6v5_pas.c
+@@ -914,6 +914,7 @@ static int qcom_pas_probe(struct platform_device *pdev)
+ 	struct device_node *node;
+ 	const char *fw_name, *dtb_fw_name = NULL;
+ 	const struct rproc_ops *ops = &qcom_pas_ops;
++	bool use_tzmem;
+ 	int ret;
  
-+static const struct of_device_id qcom_smmu_pas_client_of_match[] __maybe_unused = {
-+	{ .compatible = "qcom,x1e80100-adsp-pas" },
-+	{ .compatible = "qcom,x1e80100-cdsp-pas" },
-+	{ }
-+};
+ 	desc = of_device_get_match_data(&pdev->dev);
+@@ -948,6 +949,18 @@ static int qcom_pas_probe(struct platform_device *pdev)
+ 	}
+ 
+ 	rproc->has_iommu = of_property_present(pdev->dev.of_node, "iommus");
++	use_tzmem = desc->needs_tzmem;
 +
- static const char * const qcom_smmu_500_tlbival_errata[] = {
- 	"qcom,eliza-smmu-500",
- 	"qcom,glymur-smmu-500",
-@@ -617,10 +623,14 @@ static void qcom_smmu_write_s2cr(struct arm_smmu_device *smmu, int idx)
- 
- static int qcom_smmu_def_domain_type(struct device *dev)
- {
--	const struct of_device_id *match =
--		of_match_device(qcom_smmu_client_of_match, dev);
-+	if (of_match_device(qcom_smmu_client_of_match, dev))
-+		return IOMMU_DOMAIN_IDENTITY;
++	if (rproc->has_iommu) {
++		const struct iommu_domain *domain =
++			iommu_get_domain_for_dev(&pdev->dev);
 +
-+	if (of_match_device(qcom_smmu_pas_client_of_match, dev) &&
-+	    !qcom_scm_is_pas_get_rsc_table_available())
-+		return IOMMU_DOMAIN_IDENTITY;
++		if (domain && domain->type == IOMMU_DOMAIN_IDENTITY)
++			rproc->has_iommu = false;
++
++		use_tzmem = true;
++	}
++
+ 	rproc->auto_boot = desc->auto_boot;
+ 	rproc_coredump_set_elf_info(rproc, ELFCLASS32, EM_NONE);
  
--	return match ? IOMMU_DOMAIN_IDENTITY : 0;
-+	return 0;
- }
+@@ -1022,9 +1035,9 @@ static int qcom_pas_probe(struct platform_device *pdev)
  
- static int qcom_sdm845_smmu500_reset(struct arm_smmu_device *smmu)
+ 	qcom_add_ssr_subdev(rproc, &pas->ssr_subdev, desc->ssr_name);
+ 
+-	pas->pas_ctx->use_tzmem = desc->needs_tzmem || rproc->has_iommu;
++	pas->pas_ctx->use_tzmem = use_tzmem;
+ 	if (pas->dtb_pas_id)
+-		pas->dtb_pas_ctx->use_tzmem = desc->needs_tzmem || rproc->has_iommu;
++		pas->dtb_pas_ctx->use_tzmem = use_tzmem;
+ 
+ 	if (desc->early_boot)
+ 		pas->rproc->state = RPROC_DETACHED;
 
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
