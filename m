@@ -1,64 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.48.77.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798068457;
-	b=bteRTHnsh8kuJyoq+WNcAHz+CVLDpxy30wDIB4kvvHkIs9vnH4zQHlre12EM3i0Ktwhb
-	 coh9ZDc5n+PTM0VfErepF2MSesiLLnt8Ia1bExjx3ptatLemy5HoRczk1T62Pkhh9bXzR
-	 EZm+PAQvLVQ0bwHVNmqvfshvSvz2RItEpvNdaIPxVcooU8icvw4rNfeJCTILpHf9xd7Sg
-	 zyxIRHX7mufuoUdTbmKeYXkzjbkVFYZUWvQ3BT3rcuK383Jd64sqZmeFSKRRNu1s4QrFS
-	 P+LVoVWWCl2G+b+AjtuJhAeFSpFyOj73T5vU2uKrdLZ1FTWZV8Lu35GOAW+hm/UccLw==
+	t=1798106593;
+	b=BoJrwlWhU68zu409IFlRF9Me7gzD8zAKkZ9C0XzVB4CHikOJD+7zBDiHDF7jmaJ5cQrS
+	 qs8rrNNBSAYLUYe4D30+xpunLmTPfXPr+HiOV99f4H60Mzn5Y0g7zZmYJTdQj8S2Er4kE
+	 rjvlVOWJ+oSkN1mEHGUBU/IotTg8VebAmsCv9CER06r3poOEQpZ5WQIcqJQNGhdFYzJG9
+	 sgyhGJj61RP4YnSREdfP3e6jU6oMkj7nXpVKSuUnMtmQeEpdMP3RGvgRHLJrfPA0wEcsj
+	 Ox8Is78qd8rLdzpfWdJ8N7ukngcLMWL+8rm3C7elk7sqlwUcYOTH0OZAqWkjI0x227g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798068457;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=7qTu7JzYYiCFYtI5ZMLqBQG9zqUKCwsKvJP0KzyGnDI=;
-	b=Cn95zfX1hiptzyhzuOXh08YzwW6gIbu57MpT2/+kG785mfWVpYVacp6UK8oC7o8NvcNc
-	 OaRc7k3sYLK1LuJs6k+UPGsJnG5RP9ppgsBbNI4SgfkxRVYWTEDMt8EcD1NfcasNMUtwg
-	 Bb8EQxo/+EyguCNhzIiUxr/lgdIoGEh7OcuKfX3mcjKwFpml7SpbHPrWhZ7vL503Bgw3q
-	 UYoQeUyw3zklqNdLnD9PJPsBzbQmxSYCq8IQBb6uazPkfCgx6r7M/7+bEcAJHGTQC4TKH
-	 Ru+UYQPWsJpENHS8gv9RHHF8gnUFRj9kZSufrlZ04SFAue+GKd/04I+jg6G5tPW5iHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798106593;
+	h=DMARC-Filter:Content-Language:Content-Type:Content-Transfer-Encoding:
+	 DKIM-Signature:Received:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
+	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-originating-ip:MIME-Version;
+	bh=qtzc0CnipWmdk0l09tOAwvm+2pwP3ENLPiIamd4uAsk=;
+	b=lih14ofrf+qOlMfSVDb91t0GdtshxKfK+SPYVFwgXIwni9GL08+n++ilKNNJ+YanxqVF
+	 2z0x8huc5ZOmIOkO5/7IAjbnNYj6NQFU/nX/E8B9qRzmk4+1LFemK1oRGM+i5+cxR5B4l
+	 PtS+nleS3nIXqCr9yzRfNf9e3Ira2p+NK7vMoAgwMB7gV3NdojVZd75xIeoAvw2+Qaa8O
+	 ml86glZe8KIcWqtso1fg+hA4k/yKVU79U4A7B/vlhSzVeT2fio9CzA2Mmfi4l6G41b62F
+	 m4xQAPVMojse8Jnrz4HwXfi/dq6zINRflMKpU+HU3wNsv4/4Al7Pm9sAZeMPih6kyXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f9cm/bzH";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=prosoftsystems.ru;
+	spf=pass smtp.mailfrom=prosoftsystems.ru;
+	dkim=pass header.d=prosoftsystems.ru header.i=@prosoftsystems.ru header.a=rsa-sha256 header.s=ps header.b=nUMja3U5;
+	arc=none smtp.remote-ip=46.48.77.131
+Received: from mx.prosyst.ru (m2.prosoftsystems.ru [46.48.77.131])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A55C8606A339;
-	Wed, 23 Dec 2026 23:27:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B55FA606A31A
+	for <linux-remoteproc@vger.kernel.org>; Thu, 24 Dec 2026 10:03:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B55FA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=prosoftsystems.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=prosoftsystems.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f9cm/bzH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BB0F1F000DA;
-	Wed, 23 Dec 2026 23:27:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798068457;
-	bh=7qTu7JzYYiCFYtI5ZMLqBQG9zqUKCwsKvJP0KzyGnDI=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=f9cm/bzHAObhkryOzzbIGTf7oT1OOaxieOTeyRL4bzkDr5uHCLL+zWEHxv8b+CC0V
-	 Orbd8vt9cQuWeCG0Ow9MW9Uf4znWZLUSat4mQgJSJBV0j0r7yJzXeVHzga9ThQUFWB
-	 zTrNs4Nc8ssK7RMVpIWyhhAOptWn5kXsmVb7lliEMcwcZD0VtmHa5EkvPjW88D9pli
-	 JgQ8kREvYYLl3R9CSBTQpJUzKe9jKrFXgzzznpxs0xRs1I9R30x0WONTTA7stty/4Q
-	 K/p9JdjeIbAjxhS1RBlfhtG7lbdPZIDu2pE0gJLDaSLNHRbH/ItvIdY57DYyMnN2vA
-	 Hb+a78M0RAwjg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FAD93808236;
-	Wed, 23 Dec 2026 23:27:37 +0000 (UTC)
-Subject: Re: [GIT PULL] rpmsg updates for v7.5
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261223162855.42851-1-andersson@kernel.org>
-References: <20261223162855.42851-1-andersson@kernel.org>
-X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261223162855.42851-1-andersson@kernel.org>
-X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/remoteproc/linux.git rpmsg-v7.5
-X-PR-Tracked-Commit-Id: e4a3ce840f78363d281bf1ff4da1961b63b58bd1
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: ad76644d3cad2f3a82ad83309a77020d96e71e14
-Message-Id: <179806845611.2030591.9084745119298518706.pr-tracker-bot@kernel.org>
-Date: Wed, 23 Dec 2026 23:27:36 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=prosoftsystems.ru header.i=@prosoftsystems.ru header.a=rsa-sha256 header.s=ps header.b=nUMja3U5
+Content-Language: ru-RU
+Content-Type: text/plain; charset="koi8-r"
+Content-Transfer-Encoding: quoted-printable
+DKIM-Signature: v=1; a=rsa-sha256; d=prosoftsystems.ru; s=ps;
+	c=relaxed/relaxed; t=1798106581; h=from:to:date:message-id:subject;
+	bh=qtzc0CnipWmdk0l09tOAwvm+2pwP3ENLPiIamd4uAsk=;
+	b=nUMja3U52w42M5Lq7ahGd1BvH6XmA5u0N4/VQTY0CBOaq1YrIF0XZ/UtrTpXyDMvRcs1e/ag3zx
+	sKJ0fT2Ed8Ch21P648Z0BsgKFRgCGav3vKhxV8bybpWJLB0bj5iL6dR/H09WOYYAfBAyjky5tEYcg
+	6DtrrkTZHU331RLHisJBk4/tybum4H1CIiXTYIjqvt7a3uOvhv0n3fNGH49uRMlWX1a4quwDAdapo
+	OwEwpEi1G/boe7axrZRZromWItjP0MzBiZhJHLwIbH6L55BzAW0ngsPrUrUzLw78PQpJuEoQxLNwQ
+	okqML53jIwjJP9cOqa5xFEy1FiSBlpyvq3mA==
+Received: from ECHO-3.prosoft.ural.ru (172.25.100.229) by mx.prosoftsystems.ru
+ (172.21.240.33) with Microsoft SMTP Server (TLS) id 15.1.396.30; Thu, 24 Dec
+ 2026 15:03:01 +0500
+Received: from echo-2.prosoft.ural.ru (172.21.245.22) by
+ ECHO-3.prosoft.ural.ru (172.25.100.229) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.1748.39; Thu, 24 Dec 2026 15:03:01 +0500
+Received: from echo-2.prosoft.ural.ru ([::1]) by echo-2.prosoft.ural.ru
+ ([fe80::1eca:770d:840b:fea3%17]) with mapi id 15.02.1748.039; Thu, 24 Dec
+ 2026 15:03:01 +0500
+From: =?koi8-r?B?9sHNwsHLycXXIPLBxMnKIPLJy8HSxMnOz9fJ3g==?=
+	<r.zhambakiev@prosoftsystems.ru>
 To: Bjorn Andersson <andersson@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-remoteproc@vger.kernel.org, linux-kernel@vger.kernel.org, Brian Masney <bmasney@redhat.com>, Chrispine Tinega <dev@chrispinetinega.com>, Francesco Valla <francesco@valla.it>, Lianjie Wang <karin0.zst@gmail.com>, Lianjie Wang <lian@is.s.u-tokyo.ac.jp>, Yu Zhang <yuz08559@gmail.com>
+CC: =?koi8-r?B?9sHNwsHLycXXIPLBxMnKIPLJy8HSxMnOz9fJ3g==?=
+	<r.zhambakiev@prosoftsystems.ru>, Mathieu Poirier
+	<mathieu.poirier@linaro.org>, "linux-remoteproc@vger.kernel.org"
+	<linux-remoteproc@vger.kernel.org>, "lvc-project@linuxtesting.org"
+	<lvc-project@linuxtesting.org>
+Subject: [PATCH] remoteproc: use sysfs_emit() in sysfs show functions
+Thread-Topic: [PATCH] remoteproc: use sysfs_emit() in sysfs show functions
+Thread-Index: AQHdk431UZB47lrjI06xhQGYLkPzVQ==
+Date: Thu, 24 Dec 2026 10:03:01 +0000
+Message-ID: <20261224100204.67397-1-r.zhambakiev@prosoftsystems.ru>
+Accept-Language: ru-RU, en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -67,16 +78,58 @@ List-Subscribe: <mailto:linux-remoteproc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
-The pull request you sent on Wed, 23 Dec 2026 10:28:55 -0600:
+From: Radiy Zhambakiev <r.zhambakiev@prosoftsystems.ru>
 
-> https://git.kernel.org/pub/scm/linux/kernel/git/remoteproc/linux.git rpmsg-v7.5
+In firmware_show() firmware name of PAGE_SIZE bytes (4096) without
+a trailing newline could write 1 byte past the end of the sysfs buffer.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/ad76644d3cad2f3a82ad83309a77020d96e71e14
+Replace sprintf() with sysfs_emit() in firmware_show(), do the same in
+state_show(), and name_show() for consistency as other functions already
+use it.
 
-Thank you!
+Found by Linux Verification Center (linuxtesting.org) with SVACE.
 
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+Signed-off-by: Radiy Zhambakiev <r.zhambakiev@prosoftsystems.ru>
+---
+ drivers/remoteproc/remoteproc_sysfs.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/remoteproc/remoteproc_sysfs.c b/drivers/remoteproc/rem=
+oteproc_sysfs.c
+index c37736ff4acc..28cbb1b5c40b 100644
+--- a/drivers/remoteproc/remoteproc_sysfs.c
++++ b/drivers/remoteproc/remoteproc_sysfs.c
+@@ -143,7 +143,7 @@ static ssize_t firmware_show(struct device *dev, struct=
+ device_attribute *attr,
+ 	if (rproc->state =3D=3D RPROC_ATTACHED)
+ 		firmware =3D "unknown";
+=20
+-	return sprintf(buf, "%s\n", firmware);
++	return sysfs_emit(buf, "%s\n", firmware);
+ }
+=20
+ /* Change firmware name via sysfs */
+@@ -182,7 +182,7 @@ static ssize_t state_show(struct device *dev, struct de=
+vice_attribute *attr,
+ 	unsigned int state;
+=20
+ 	state =3D rproc->state > RPROC_LAST ? RPROC_LAST : rproc->state;
+-	return sprintf(buf, "%s\n", rproc_state_string[state]);
++	return sysfs_emit(buf, "%s\n", rproc_state_string[state]);
+ }
+=20
+ /* Change remote processor state via sysfs */
+@@ -215,7 +215,7 @@ static ssize_t name_show(struct device *dev, struct dev=
+ice_attribute *attr,
+ {
+ 	struct rproc *rproc =3D to_rproc(dev);
+=20
+-	return sprintf(buf, "%s\n", rproc->name);
++	return sysfs_emit(buf, "%s\n", rproc->name);
+ }
+ static DEVICE_ATTR_RO(name);
+=20
+--=20
+2.53.0
