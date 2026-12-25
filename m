@@ -1,55 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798157599;
-	b=vOj8Nwgdp2igOq0gqWFQMUunYR/Idn4t3dVigvYcQtjM+yLI/GHG6eIr7kwNByA3oR94
-	 x42HlgfubBHd+7niABJp3PExW4xESUJLaczEWZEKaw0QGn7VItBFXmOH6Ti61HR5Uyx0H
-	 pqRHBUPawUYe8WMzqooENFeLh9jMms7NyyZdovm2q7dtNkP2eHyOpuIZ/7FhoXtr0m19H
-	 s8C8TWOSruzPuQIkMK18Gpssfjm94F/n4fTR9udYAwIN986wtyeWnncmUXHiitzbZLHBc
-	 vpzkz1/zW2sNEERkWM/RWrOgFYuH4IGSSvgMajTXNx6EDqhteLW0PeNG5GR/RSCto5A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798157599;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=jAeh7mZkGj9woAgdiEG4S5lQ00taMv9ugyDIT7lGwqI=;
-	b=sbMeAr/0givTUrXCIGhza82oHn7MyGiD7moDIgsoh9v++L56egipmhJIohu8KZjlNJKr
-	 RttatAKN8QbvQNgCKwopXSufx0Hc3UV1Uw3NVhqUFBbJxgyBSSF8XkO+yOzJ6AG5jfaZQ
-	 iW/xPGjSPxFnt6R1cgZLrY+MCawETV6VDzrhSlQ53waE1Ju0/YUU+cdJfSmlofep/fj+U
-	 jsgdB34zVxhneNsuLKeLqLLlCi1TC4PmK6B0apdJCDg+TF/dW8KRz6MWXDRjc3WsWUy4w
-	 evUYCYlQxISKKNTt2ErYDXyd3qHooju7A/vIS9tSHsr0GKmA8Dz5/C6BJiLeiMPAenA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FdO0lU6a;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798220469;
+	b=e5uxDTozitP18dn/9JD3J7wFLht1BJnUbaXN2f/EIGlyjVqO+XWJhjYRW08Aui+KZwrr
+	 Hjes972ADlmy6Gp5PXb3EJS6uprPfkFMVtgjMpWTxz5vX+qgNYtRDgKgw94Y2hyMvMR6Q
+	 eoaVKqrFW0lLwfZ4gf9Tce9+i+lhmgrLjAEctQTsKacFsLcC2FavqCOrM8xLm30zHPYRD
+	 +D+VKBZwOitt30CC2O3fjZI1QgFw0DkSEeQ9YFOaKyO84telCVu24bpIt20j5xCpBSVpt
+	 EveXmL4btpPMRYAL4EgFtAdDv0POGt3o6rLJoOIMN6qV04pI1ffqW0Ly+IwREaJ0elw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798220469;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-ZohoMailClient;
+	bh=f5FjAGT/R4sVjtNBkdaEop0Q045jhWJVMlOtcW5j0BQ=;
+	b=twYtBqACmm81LXUoGvyd4DTSKvWZoDUcMZenQNEgpJ5tGqmy+79nJ8WeDhsagH6v4fZV
+	 mD4j3xhtITnAM6NnoTDjRw9X1zc4mf89ykOAdlMiGt7bdtUYFu20eBpav9cLA0+xUa7w1
+	 qhD9P5b9BY0PJ5NV8UpzkT2SQtITTYHw+HKH3v43lKVeSPQxg7SCtRumSjn8vfOaAtQF0
+	 2gA4wiEFjLWJCSUI8SLz/luerXPshFj7lAeWMuPYdICsxqeQRdpUPD+oBVhIOfj4cJnQY
+	 uIdNA75RJhc1vue+alqyAJqvtjEDDHA6qGTY6bx7pi0QeIPTXjiOdOD1fYXbp0iZ0Kg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=lucianonery.dev;
+	spf=pass smtp.mailfrom=lucianonery.dev;
+	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=PDRwqUcw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
+Received: from sender-op-o17.zoho.eu (sender-op-o17.zoho.eu [136.143.169.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A988606A31A
-	for <linux-remoteproc@vger.kernel.org>; Fri, 25 Dec 2026 00:13:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADB60606A31A;
+	Fri, 25 Dec 2026 17:41:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADB60606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucianonery.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucianonery.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FdO0lU6a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 527621F000D9;
-	Fri, 25 Dec 2026 00:13:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798157599;
-	bh=jAeh7mZkGj9woAgdiEG4S5lQ00taMv9ugyDIT7lGwqI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FdO0lU6azvpDK0Mfzkmd6KgfZ/DWvHMaucPv8g6KV5PIpp0/k7E0jwwRzlt9w6lH1
-	 W6YBsFqtx34FzPgL1rZZd5IJgiZh0hl+DMeRcsExI8ZBsROcWkHnwwOTyJTJNa0MQx
-	 d0CUYwwfIVeBmaULzp96qkrgl3nY4R3a2XxBupwFi42xp/PMKbeIPyawfGh8i2mMbG
-	 VWIL7XRkLeMUZPk/Yl3L6TU0mmLOj1LQZvEQktSIsZNfwpt4ql3SQ/KjNAMBzooTfg
-	 Ba1jkMWYdIfiK/SHuGpBVDyZ3M5Z22NmpEsJHEp3IJsKPSI1rIopEOcOTK0WyzP6wY
-	 4+P6dGnsnFUbQ==
-Message-ID: <sashiko-outbox-287771@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] remoteproc: validate ELF section-name bounds
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shawn Shao" <shawnq1@163.com>
-Cc: linux-remoteproc@vger.kernel.org
-In-Reply-To: <20261224234533.2358107-1-shawnq1@163.com>
-References: <20261224234533.2358107-1-shawnq1@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=PDRwqUcw
+ARC-Seal: i=1; a=rsa-sha256; t=1798220443; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=APwCoRGpG5y8Ep+81CBQBv5d79QtEVBcRD8Ed0+2Drw2XES5vtawX+6nAs+f1LS8F7rxb8vyw+CxCYPm+kqCMrWpHVsbQx268jRns5c7S18BzreF0A/RtouCR/nJ6A54/tnC2O+t12EFqBM/mgGMJS3mo5J+miVb5bfPWG9duLs=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1798220443; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=f5FjAGT/R4sVjtNBkdaEop0Q045jhWJVMlOtcW5j0BQ=; 
+	b=TbAETFF5wdapY+DYtS5nuFIoPz3Df0MWDnYwQeMmFr5U3g4yVfnvMtD/xMgjztSwxSQMx7QMbmC4WqAjbJ3a5Rt/++HXIj43TgYSfjl9ZqfurDK22u10JDX9MRS5tEyuM6UM/wUbmCabk0gN3VYxPHOwzaAx36mw0FOVXGl3Z4U=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=lucianonery.dev;
+	spf=pass  smtp.mailfrom=luciano@lucianonery.dev;
+	dmarc=pass header.from=<luciano@lucianonery.dev>
+DKIM-Signature: a=rsa-sha256; b=PDRwqUcwFaaUiBB9IqcVQyxk/r9ptjMtk2RikTAb10AdX6Z5YgkSSCzxVWZ4cHzG0q0A0/5gqBVM+SBamCeDDD/IvpSOUGCwmoZhzfyVl5GJtOiDDkg69L24skEsSwFBfWN9FUaUlGaqUBFvBp8vG3IVP6iIczVEzdag5/rJKMs=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=f5FjAGT/R4sVjtNBkdaEop0Q045jhWJVMlOtcW5j0BQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 1798220440953458.3120756479318;
+	Fri, 25 Dec 2026 18:40:40 +0100 (CET)
+From: Luciano Nery <luciano@lucianonery.dev>
+To: andersson@kernel.org,
+	mathieu.poirier@linaro.org,
+	dakr@kernel.org
+Cc: u.kleine-koenig@baylibre.com,
+	arnaud.pouliquen@foss.st.com,
+	linux-remoteproc@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] rpmsg: char: Allow binding through driver_override
+Date: Fri, 25 Dec 2026 17:40:39 +0000
+Message-ID: <20261225174039.3339366-1-luciano@lucianonery.dev>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -59,126 +69,72 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 00:13:18 +0000
+Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] remoteproc: find_table() bounds check bypassed by
-  optional-table drivers
-- [Low] remoteproc: Fixes tag cites ELF64 refactor instead of
-  introducing commit
-- [Low] remoteproc: find_table() logs spurious dev_err() on
-  sectionless/SHN_UNDEF ELFs
-- [Low] remoteproc: quadratic per-section memchr() scan in find_table()
---
+Since commit 9472d33e3998 ("driver core: Disable driver overriding by
+default") a driver has to set .support_driver_override to be matched
+through the driver_override attribute. rpmsg_ctrl and rpmsg_ns do that,
+because the kernel itself binds them that way, but rpmsg_chrdev does not.
 
-commit b1472942d4fa50d528584cfe1c8698dd883c548e
-Author: Shawn Shao <shawnq1@163.com>
+rpmsg_chrdev is bound that way from userspace. Its ID table only has the
+names "rpmsg-raw" and "rpmsg_chrdev", so a channel with any other name
+gets a /dev/rpmsgN by writing "rpmsg_chrdev" to driver_override and
+binding the driver. Commit 39e47767ec9b ("rpmsg: Add driver_override
+device attribute for rpmsg_device") names this as an important use case
+of the attribute. The demos in OpenAMP's openamp-system-reference bind
+their channel like this first, and exit when the bind fails [1]. It fails
+now:
 
-> remoteproc: validate ELF section-name bounds
->
-> find_table() uses the section-name string table and each section's
-> sh_name without checking that the table lies in the firmware image or tha=
-t a
-> name is terminated within the table. A malformed ELF can therefore make
-> strcmp() read past the firmware allocation while searching for
-> .resource_table.
->
-> Validate the string-table range, each name offset, and the terminating NUL
-> before comparing a section name.
->
-> Fixes: f31e339f1b9b ("remoteproc: Add elf64 support in elf loader")
-> Signed-off-by: Shawn Shao <shawnq1@163.com>
+  # echo rpmsg_chrdev > /sys/bus/rpmsg/devices/$dev/driver_override
+  # echo $dev > /sys/bus/rpmsg/drivers/rpmsg_chrdev/bind
+  bash: echo: write error: No such device
+  # dmesg | tail -n 1
+  rpmsg $dev: Denied matching to rpmsg_chrdev via driver override.
 
-[Severity: Low]
-Should the Fixes tag point to 400e64df6b23 ("remoteproc: add framework for
-controlling remote processors") instead?  f31e339f1b9b ("remoteproc: Add
-elf64 support in elf loader") only generalized the existing ELF32 code,
-which already read the section-name table and called strcmp() on sh_name
-without bounds checks.
+The driver does not depend on the channel name, so allow it.
 
-> diff --git a/drivers/remoteproc/remoteproc_elf_loader.c b/drivers/remotep=
-roc/remoteproc_elf_loader.c
-> index 0eb4d53d1c168..819e8e3d737cb 100644
-> --- a/drivers/remoteproc/remoteproc_elf_loader.c
-> +++ b/drivers/remoteproc/remoteproc_elf_loader.c
+The bug was found with the help of an AI coding assistant, which also
+helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
+Sonnet 5.6 subagents.
 
-[ ... ]
+Tested in QEMU with a module that registers a fake rpmsg channel: the
+commands above fail without this change, and create /dev/rpmsg0 with it.
+Not tested with a real remote processor.
 
-> @@ -301,13 +303,26 @@ find_table(struct device *dev, const struct firmwar=
-e *fw)
->  	/* Compute name table section header entry in shdr array */
->  	name_table_shdr =3D shdr + (shstrndx * elf_shdr_get_size);
->  	/* Finally, compute the name table section address in elf */
-> -	name_table =3D elf_data + elf_shdr_get_sh_offset(class, name_table_shdr=
-);
-> +	name_table_offset =3D elf_shdr_get_sh_offset(class, name_table_shdr);
-> +	name_table_size =3D elf_shdr_get_sh_size(class, name_table_shdr);
-> +	if (name_table_offset > fw_size ||
-> +	    name_table_size > fw_size - name_table_offset) {
-> +		dev_err(dev, "Section name table is out of bounds\n");
-> +		return NULL;
-> +	}
-> +	name_table =3D elf_data + name_table_offset;
+Link: https://github.com/OpenAMP/openamp-system-reference/blob/4cec7f818eb2077ad46851c2a909eaba750f8b92/examples/linux/common/common.c#L66-L138 [1]
+Fixes: 9472d33e3998 ("driver core: Disable driver overriding by default")
+Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
+---
+This is the same kind of fix as the opt-ins in "[PATCH 00/10] driver core:
+Follow-up fixes for driver_override", for a driver which that series does
+not cover. As the commit in Fixes went through driver-core, I suggest the
+same tree for this one, with an ack from the rpmsg maintainers.
+https://lore.kernel.org/r/20261220231616.2142382-1-dakr@kernel.org/
 
-[Severity: Medium]
-Should this validation also live in rproc_elf_sanity_check()?
+happy holidays guys!
 
-Because find_table() returns NULL on a bounds failure,
-rproc_elf_load_rsc_table() maps it to -EINVAL, which is indistinguishable
-from an absent .resource_table.  Drivers with optional resource tables
-(callers of rproc_elf_load_rsc_table_optional() and pru_rproc_parse_fw())
-treat -EINVAL as non-fatal and continue booting the malformed ELF.
+ drivers/rpmsg/rpmsg_char.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-In pru_rproc_parse_fw(), ignoring -EINVAL proceeds directly to
-pru_rproc_find_interrupt_map() and an unchecked strcmp() on the same
-section names.  mtk_scp also uses rproc_elf_sanity_check() without calling
-find_table(), leaving scp_elf_read_ipi_buf_addr() unprotected.
+diff --git a/drivers/rpmsg/rpmsg_char.c b/drivers/rpmsg/rpmsg_char.c
+index fb03adac5fd8..75f6c3effb7a 100644
+--- a/drivers/rpmsg/rpmsg_char.c
++++ b/drivers/rpmsg/rpmsg_char.c
+@@ -583,7 +583,10 @@ static struct rpmsg_driver rpmsg_chrdev_driver = {
+ 	.remove = rpmsg_chrdev_remove,
+ 	.callback = rpmsg_ept_cb,
+ 	.id_table = rpmsg_chrdev_id_table,
+-	.drv.name = "rpmsg_chrdev",
++	.drv = {
++		.name = "rpmsg_chrdev",
++		.support_driver_override = true,
++	},
+ };
+ 
+ static int rpmsg_chrdev_init(void)
 
-[Severity: Low]
-Will this log a spurious error on valid stripped ELFs or ELFs with
-shstrndx =3D=3D SHN_UNDEF?
+base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
+-- 
+2.47.3
 
-rproc_elf_sanity_check() allows a sectionless ELF (e_shoff =3D=3D 0,
-e_shnum =3D=3D 0, e_shstrndx =3D=3D 0) to reach find_table().  In that case
-name_table_shdr aliases the ELF header, so elf_shdr_get_sh_offset() reads
-header fields such as e_entry and triggers dev_err() whenever that value
-exceeds fw_size.
-
-Similarly, when shnum > 0 and shstrndx =3D=3D SHN_UNDEF, section 0 (SHT_NUL=
-L)
-has sh_size =3D=3D 0, so the first loop iteration fails name >=3D name_tabl=
-e_size
-and logs dev_err().  Returning NULL early when !shnum || shstrndx =3D=3D
-SHN_UNDEF would avoid both.
-
-> =20
->  	for (i =3D 0; i < shnum; i++, shdr +=3D elf_shdr_get_size) {
->  		u64 size =3D elf_shdr_get_sh_size(class, shdr);
->  		u64 offset =3D elf_shdr_get_sh_offset(class, shdr);
->  		u32 name =3D elf_shdr_get_sh_name(class, shdr);
-> =20
-> +		if (name >=3D name_table_size ||
-> +		    !memchr(name_table + name, '\0', name_table_size - name)) {
-> +			dev_err(dev, "Section name is out of bounds\n");
-> +			return NULL;
-> +		}
-> +
->  		if (strcmp(name_table + name, ".resource_table"))
->  			continue;
-
-[Severity: Low]
-Can calling memchr() on every iteration make find_table() quadratic?
-
-On a malformed ELF with a large string table ending in a single NUL byte
-and thousands of section headers pointing to sh_name =3D=3D 0, memchr() sca=
-ns
-the entire string table on each iteration while holding rproc->lock,
-potentially stalling boot or triggering a soft lockup.
-
-Scanning backwards from name_table_size - 1 once before the loop to find
-the last NUL byte would make the per-section check O(1).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224234533.2358=
-107-1-shawnq1@163.com?part=3D1
