@@ -1,57 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798362165;
-	b=T7W2dqZQuqRfgkeajL9oH7iVK/jC0Ib7WLxxMTOVUPZP0x1xXGx645D3MXXDDkNp/Ea0
-	 BDtzhM3Vo6jmF/oCMl5cMOepczFVBqxF/B9EquVFHlp+h9mvz1AjtazTEcWeQDL4taCYR
-	 y5OdOSGtacH4mPpT8AZpud93JWcpBMqk4oB6KmlmMnUdUDOrDgACCuZ6DC7WbygI5gKFH
-	 eXZ7eMIilHtrJu8FwzxCzVMUpQybRPCVoVZf6tEwRtsJXNp/+7QMe8srYdz/sGaeLLXJL
-	 wKkyDazjFVmF49S7K8EXNoBZrCadn/P5nb14qjq1C8Tp/2tdym8Ipq8qD3cU72BKW7Q==
+	t=1798364824;
+	b=QorNynWn3lpeGm1q54kj39ehtQ74rYc1XyBR9wAJ4t3Fqz7PmbElNX4hBBCTyJoBqvdL
+	 /53DPLgLgvTpVKUOrVrA/9wsJZiB8RBc6yKnD2WQBkcjPvKy4ZvpVTxSMPOR1n8+j8OwP
+	 1CJxufmgkBsgqniZXmjg3jd47noM7DEXTO8dm0ee+b8PCrMrnWaPrvbYazYnpkCFdBHAA
+	 drLjUHOgLExV5uKyLBupySg+UZF24RgEztu6S9Od/Q/8rf7vjGIt9yLbqeN09QQEH/v7H
+	 CHo53krxwSS4/psemtXOqAMFZat61o6DvYC61eDSUt2+47wiO2ElgHIgGnqkeBC1N5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798362165;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=7D+Oh3iZ9KeAwe++uymipmo6qLMmfHaQEaKdPVDmbzo=;
-	b=N64taidXDND3+qURe0nR0z+9CPuQI+Nvban5otaqwCOG+5cn61qWcsk77QvZ6hZKx9gh
-	 /BG42J7sPtoHEKXeT67Psb7Esa2M6R3HSPwB0qJgjT/LtiCyTYbqNQH6mo+CFUGuvdGFa
-	 FjDodDuhJGRW3i8ihAdT9nOLCTHQ+C5/P9bvp0mtAaGrwrb3Xn9kfdMRlFl3wngCLHPx6
-	 5cbXblxGBFWBmunZqYVOZBXOTPc1hjn74oze7M2sI/hp/M5mKv7Dxs1gqYp0MT9prl5ia
-	 +wHRTkfGMdqCMBOcVy5ll48lwhQIwpOQDO35NxETxTHxrhJGu/VB3CUv0QzkY3NlYOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798364824;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
+	 X-Google-Original-From:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:Content-Language:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=EHTp9CYboi0g7bMjuKOm9AzU7EjwayuXuJXQ2hQktUQ=;
+	b=q5Wj9f9JJEj29DgjdvgL7GZeCmKX+xkP1J/oyhgeFX+CCb2Ual+a1+7ZOP6PdfSXNfMb
+	 +C9H0YJbfwluvpzF/RR6B8xjYkz9AHVoQhhEcsjSrD3aKVVXjRGoVHh9V/m7XsrsBMMvX
+	 n6gUQd2gzPbVJa4HXkjEMaDROCSY89FUSHX8f033WuVCtFzD92mVQyQnmw2+SYOUzXyNc
+	 ae+Z37hG6+EaAtADTq9w5n5mvPaghSmh/7doOULTJDQIbSc6WjEVCiYAHjzssPV46OGza
+	 HNKhohEAQVmqVeCaiadS3iARAlMKWrn00b+MzXnRJvrtGxOIf4wlMT1/5cLZ9/2wZVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTTirT8e;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v4eyl8n+;
+	arc=none smtp.remote-ip=209.85.160.173
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC151606A31A;
-	Sun, 27 Dec 2026 09:02:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DC54606A31F
+	for <linux-remoteproc@vger.kernel.org>; Sun, 27 Dec 2026 09:47:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DC54606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTTirT8e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1929B1F000D9;
-	Sun, 27 Dec 2026 09:02:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798362164;
-	bh=7D+Oh3iZ9KeAwe++uymipmo6qLMmfHaQEaKdPVDmbzo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WTTirT8ebiOx1RDRuOR3WXlwr6WdJEz9xhQ2kVdpORfygTilqDY0jB7pMeZJMy8HN
-	 6y8RzJZuIu/wMNhUl9HVoh1aJs9EI8zM6i+OIHA29czaX6Jzg9+BK52D2GpEWE69dw
-	 WdhvpfYXeEp3Y93OtQWI8PlabGLvs7AK0xE29uQJHyAMsC0hYC9CoimkFM7cz2ypG9
-	 I9zXKxp+k1kxlNed3FBdlFUcPZJm+FH1EetfVQ0NiQi5f75NMWwBM7pv29bPTHMSng
-	 8z3Q5dszUDVfXKVj8fX9zJlvwtTgBYbBKfANNylHdka91TdFMpyW/2QUalV28J5mmJ
-	 iJZErcjeUFCQw==
-Message-ID: <sashiko-outbox-289500@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/5] remoteproc: qcom_q6v5_pas: Enable the SLPI IMU
- clock
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, linux-remoteproc@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261227-sdm845-imu-clk-v1-3-13d6b5290782@oss.qualcomm.com>
-References: <20261227-sdm845-imu-clk-v1-0-13d6b5290782@oss.qualcomm.com>
- <20261227-sdm845-imu-clk-v1-3-13d6b5290782@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v4eyl8n+
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55e6cf94434so50913561cf.3
+        for <linux-remoteproc@vger.kernel.org>; Sun, 27 Dec 2026 01:47:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798364822; x=1798969622; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:content-language:cc:to
+         :subject:user-agent:mime-version:date:message-id:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=EHTp9CYboi0g7bMjuKOm9AzU7EjwayuXuJXQ2hQktUQ=;
+        b=v4eyl8n+r7LbjwHkfMliY9E/5I+tsjSDxR8FAdlAy+9ypxtArG8s9iuwnvhOyoQsPJ
+         /G3FmM8qVdPk1zPvPfO/wUvI6FJ8BxKwCQ9Hm8ng6Y7g7/Vz4MhN8A2LINbfRjs+m1yd
+         vqHB6sK8Tgb6kLoG02CjGi5HXSfMG/Evj71kvw4xAOJOceNAYL0/ZuaWIFJ/EwgWoRy7
+         OF1i0ktZwgCnrQOeXqOamQ85LBsT6BBo1yoAGYkMpwNdNY0j5o5QHS/D8HS73nXxDWnB
+         pSwAa28id/huMAkSxzuNnion4cVzPM/BZ16Z0jZBgOlKQhik42ZxpEU+mvNxOIq41Xj3
+         w/sg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798364822; x=1798969622;
+        h=content-transfer-encoding:content-type:content-language:cc:to
+         :subject:user-agent:mime-version:date:message-id:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EHTp9CYboi0g7bMjuKOm9AzU7EjwayuXuJXQ2hQktUQ=;
+        b=j5iol//PPKy9dkla9s5X32n7etdl+H4K/M0+JqS4OOoyU4fRKsG7Q3xkxzS3qHQWZP
+         h+jBONdV7Qb7gjOPHM6/T/TV6Pcb/81YPILF3TG5ByeMeV6TttEID472WgXS+ruLnbZu
+         cbjO5hI/kooAObc98O1ufo66teI9B3SCHDrXxoHvkPxLjm+Z2gwp7jh2OvlcDt6fR7fm
+         fBRpnb+b9vy8AlHsHRIPj4eQ9my8sjxGJEe/YJsz/jz3sMOuahF4/vr9Jecihnf1teXy
+         gH6CVmRlDIUZ5m8EQMMUnjyB+Ezgvukgn2trI8gG0mMfMF6C0StEz1xIHvXGdqCgkrvW
+         bsPA==
+X-Gm-Message-State: AB4q+uH6R3S9YPZmEvejpw90lHebhEJ1S6r3FBwfzMwcPD+7ckZtkXpW
+	utdBrDMqqBIuGYXZiOEEzEnyTrtdWhXYU1YOHMDGJ3WKR3hPQYTX1ARy
+X-Gm-Gg: AZFdTZcE6GFyeMdCsV4zaZooR3ggl2ONNtXS+DnmaM6nzeV2ixukQOagmP80YtdfX1l
+	Tn+zhZXzDbWkoWj6V2jTO8IEqZkVNyFzxpw3wkmtIUUhR5YPEXisi/RtwCGaRU2d5BO6sKtWW3T
+	rFLwDI0UViPXs1QsKhzqM+wqGQDSerow7tCNxlWCAeosMnOjwBzbiGylrvzIzjLfZIsIDWKzsfu
+	3NM2bq33WfZZOOzeOR9mrcI9eWFMWBzhTAyh9cBFROcGnF2npjWL+emZ8rlLW7aAdw73sw3tOPk
+	J6NL9my7V6C+zOhXdbfDLzX46ZRN4jjpfaZF6GsFlHLuBVSMzcurkmiCVeppIagvjeA0hC7Wlex
+	1++YTp9CIp0W6MNFcaxEmdysYl1oFZ6v7gfthpv33tzuYU4L2v01AYNbaHq++xoZ/V2Mjbga4nk
+	YJTdLmH59Mbc1F4qLkTyaEEHqCU9IOUL4hLSU3Feg03ppF5iEiE0jNhKdrZYcWe34xc55EURyqP
+	19KcA/8C8XGRJ7+Xr75ajJzSa5M/aeyRWFhyjlcCkj7Zm4+ur2bAosVIYjT6PiR+3EBIDvL/AEp
+	s4RCXKqaUvuPeA+8RRuLnUZaAidpuHSlc3MBpw0gTwwhHY+z3R0QDWRx7P0d3UzUVkZlqykVhSs
+	w9TPb+Z+v8OVCvtHW5qQ9brD6Egz0JoMJ5q8z0KwDXEC01Vc2CdkjhQ56cSoluvdmC41+FWcoMV
+	n5DcSwT7kSJYlYWq7yV7jyKhQ4cenHhEmDlUDSmhOKJwCr02PqELgE
+X-Received: by 2002:ac8:5992:0:b0:560:8147:230c with SMTP id d75a77b69052e-5608f42ee03mr260629351cf.4.1798364822121;
+        Sun, 27 Dec 2026 01:47:02 -0800 (PST)
+Received: from [192.168.0.30] (modemcable047.139-175-137.mc.videotron.ca. [137.175.139.47])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56088dd424fsm144018441cf.3.2026.12.27.01.47.01
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 27 Dec 2026 01:47:01 -0800 (PST)
+From: Olivier Pinard <olivierpinard92@gmail.com>
+X-Google-Original-From: Olivier Pinard <OlivierPinard92@gmail.com>
+Message-ID: <43388c5c-6c23-428d-b14d-012fd629c5c6@gmail.com>
+Date: Sun, 27 Dec 2026 04:46:29 -0500
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -61,106 +94,81 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 09:02:43 +0000
+User-Agent: Mozilla Thunderbird
+Subject: [PATCH] rpmsg: qcom_smd: Make the bounce buffer as large as the FIFO
+To: Bjorn Andersson <andersson@kernel.org>,
+ Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: linux-remoteproc@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] remoteproc: qcom_q6v5_pas: qcom_pas_init_imu_clock() fails
-  without pinctrl-0
-- [Medium] remoteproc: qcom_q6v5_pas: unbalanced imu_clk disable on
-  qcom_pas_stop() retry
---
+A packet that wraps around the end of the rx FIFO is copied into the
+bounce buffer as a whole, but that buffer is never larger than 4 KiB. A
+wrapped packet of more than 4 KiB is written past its end.
 
-commit ecc0e2b79fabd1510817bc9255da381d0f86d37b
-Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Such packets exist: the modem of the Moto G6 Play (MSM8920) sends them on
+its DIAG channel, which has an 8 KiB FIFO.
 
-remoteproc: qcom_q6v5_pas: Enable the SLPI IMU clock
+A packet is only copied once all of it is in the FIFO, so it is always
+smaller than the FIFO. Allocate that much.
 
-This commit reads an optional IMU clock and its pin states from an imu
-subnode and enables them while the remote processor is running.
+The bug was found and fixed with the help of Claude, an AI assistant.
 
-> diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom=
-_q6v5_pas.c
-> index ff2483529d739..8c0ef7fca54d6 100644
-> --- a/drivers/remoteproc/qcom_q6v5_pas.c
-> +++ b/drivers/remoteproc/qcom_q6v5_pas.c
+Fixes: 53e2822e56c7 ("rpmsg: Introduce Qualcomm SMD backend")
+Cc: stable@vger.kernel.org
+Signed-off-by: Olivier Pinard <OlivierPinard92@gmail.com>
+---
+Tested on a Moto G6 Play (MSM8920), on 7.3-rc6 with this change and two
+temporary prints. With DIAG streaming, the modem sent a 5106 byte packet
+that wrapped in an 8192 byte FIFO, 1010 bytes more than the old buffer
+could hold. It was received, and DIAG kept streaming. Wi-Fi, Bluetooth and
+the audio and modem channels came up as before. I haven't captured a crash
+or a KASAN report from the old code.
 
-[ ... ]
+qcom_smd.c is the same in 7.3-rc6, mainline and rpmsg-next. On mainline
+this is build-tested only (arm64, W=1).
 
-> @@ -464,6 +513,8 @@ static int qcom_pas_stop(struct rproc *rproc)
->  	if (handover)
->  		qcom_pas_handover(&pas->q6v5);
-> =20
-> +	qcom_pas_imu_clk_disable(pas);
-> +
->  	if (pas->smem_host_id)
->  		ret =3D qcom_smem_bust_hwspin_lock_by_host(pas->smem_host_id);
-> =20
+I found two equivalent changes after writing this one. Neither seems to
+have been posted here:
+- Qualcomm's downstream kernels have "rpmsg: qcom_smd: increase bounce
+  buffer size" by Arun Kumar Neelakantam.
+- akbar_npj fixed it for OpenWrt on msm8916, after slub_debug showed about
+  2 KiB of DIAG data written past the buffer:
+  https://github.com/akbar-npj/msm8916-openwrt/commit/cc334b193766
 
-[Severity: Medium]
-Can this cause an unbalanced clk_disable_unprepare() on pas->imu_clk if
-qcom_pas_stop() fails and is retried?
+Claude (claude-opus-5-6) found the bug while debugging the modem of this
+phone for me. It wrote the change and the message, and ran the build and
+the phone test. An earlier version grew the buffer in the interrupt
+handler. A review with the Sashiko prompts suggested this simpler one.
 
-If qcom_pas_shutdown() fails, qcom_pas_stop() still disables the IMU clock
-and returns the error.  rproc_stop() then leaves rproc->state unchanged and
-__rproc_shutdown() restores rproc->power, so a later stop attempt or
-rproc_del() calls qcom_pas_stop() again.
+ drivers/rpmsg/qcom_smd.c | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-Because qcom_pas_imu_clk_disable() does not track whether the clock is
-enabled, the second call triggers clock framework underflow warnings.
-Tracking the enabled state in struct qcom_pas would prevent the double
-disable.
+diff --git a/drivers/rpmsg/qcom_smd.c b/drivers/rpmsg/qcom_smd.c
+index 7dbe1c6ef..78673fa26 100644
+--- a/drivers/rpmsg/qcom_smd.c
++++ b/drivers/rpmsg/qcom_smd.c
+@@ -816,14 +816,10 @@ static int qcom_smd_channel_open(struct qcom_smd_channel *channel,
+ 				 rpmsg_rx_cb_t cb)
+ {
+ 	struct qcom_smd_edge *edge = channel->edge;
+-	size_t bb_size;
+ 	int ret;
+ 
+-	/*
+-	 * Packets are maximum 4k, but reduce if the fifo is smaller
+-	 */
+-	bb_size = min(channel->fifo_size, SZ_4K);
+-	channel->bounce_buffer = kmalloc(bb_size, GFP_KERNEL);
++	/* A packet is only copied out once all of it is in the fifo */
++	channel->bounce_buffer = kmalloc(channel->fifo_size, GFP_KERNEL);
+ 	if (!channel->bounce_buffer)
+ 		return -ENOMEM;
+ 
 
-[ ... ]
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.98.0
 
-> +static int qcom_pas_init_imu_clock(struct qcom_pas *pas)
-> +{
-> +	struct device_node *np __free(device_node) =3D
-> +		of_get_available_child_by_name(pas->dev->of_node, "imu");
-> +	struct pinctrl *pinctrl;
-> +	int ret;
-> +
-> +	if (!np || !of_property_present(np, "clocks"))
-> +		return 0;
-
-[ ... ]
-
-> +	ret =3D qcom_pas_imu_add_device(pas, np);
-> +	if (ret)
-> +		return dev_err_probe(pas->dev, ret,
-> +				     "failed to create IMU device\n");
-> +
-> +	ret =3D devm_add_action_or_reset(pas->dev, qcom_pas_imu_release, pas);
-> +	if (ret)
-> +		return ret;
-> +
-> +	pinctrl =3D pinctrl_get(pas->imu);
-> +	if (IS_ERR(pinctrl))
-> +		return dev_err_probe(pas->dev, PTR_ERR(pinctrl),
-> +				     "failed to get IMU pins\n");
-> +
-> +	pas->imu_pinctrl =3D pinctrl;
-> +	pas->imu_pins_default =3D qcom_pas_imu_lookup_pins(pas, PINCTRL_STATE_D=
-EFAULT);
-> +	pas->imu_pins_sleep =3D qcom_pas_imu_lookup_pins(pas, PINCTRL_STATE_SLE=
-EP);
-> +
-> +	return qcom_pas_imu_select_pins(pas, pas->imu_pins_sleep);
-> +}
-
-[Severity: Medium]
-Will pinctrl_get() fail probe with -ENODEV when an imu subnode specifies
-clocks without any pinctrl properties?
-
-The binding in Documentation/devicetree/bindings/remoteproc/qcom,adsp.yaml
-only requires clocks on the imu subnode and leaves pinctrl-0 optional.
-When pinctrl-0 is absent, pinctrl_get() -> create_pinctrl() ->
-pinctrl_dt_to_map() returns ERR_PTR(-ENODEV), aborting qcom_pas_probe().
-
-Skipping pas->imu creation when pinctrl-0 is absent (or returning 0 on
--ENODEV from pinctrl_get()) would let boards without IMU pin control
-probe.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-sdm845-imu=
--clk-v1-0-13d6b5290782@oss.qualcomm.com?part=3D3
