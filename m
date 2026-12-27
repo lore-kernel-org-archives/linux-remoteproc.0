@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798361781;
-	b=FVxLQrpnLNkuPePUgb0EYIiyX18f+hamGNnyrFf8/1JiOMKLotrxku0HfzSV68SdvuZA
-	 SE+d2p1dDCVEU3BnzGsHtCODZouqesAsc4UV4mezb7jFgg6PDK9xw+jFPCVtNGDZq5plo
-	 rlHk1/x8Y7+ucaNl0XZznho2A4DPaIlLPVufa/j2/IQZZiahO7AKBf7wEnyuYcCiauIOB
-	 xbCIvPN5m3R/+hIhcZPqCv+sNsXlK23N5mkk4Q7SIuRUjcXNxYatrVgnx+O0vrCvVlwIa
-	 3X0CaZeXwItiE+74znDya5k3MookZYdj75HC3xzgvrdrHD1oW7sYDLMAVvbSl/ampBw==
+	t=1798362165;
+	b=T7W2dqZQuqRfgkeajL9oH7iVK/jC0Ib7WLxxMTOVUPZP0x1xXGx645D3MXXDDkNp/Ea0
+	 BDtzhM3Vo6jmF/oCMl5cMOepczFVBqxF/B9EquVFHlp+h9mvz1AjtazTEcWeQDL4taCYR
+	 y5OdOSGtacH4mPpT8AZpud93JWcpBMqk4oB6KmlmMnUdUDOrDgACCuZ6DC7WbygI5gKFH
+	 eXZ7eMIilHtrJu8FwzxCzVMUpQybRPCVoVZf6tEwRtsJXNp/+7QMe8srYdz/sGaeLLXJL
+	 wKkyDazjFVmF49S7K8EXNoBZrCadn/P5nb14qjq1C8Tp/2tdym8Ipq8qD3cU72BKW7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798361781;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798362165;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=yRpY9AyhRlQEkWieOxtInx4DJPUNLImRdm8JebqvEik=;
-	b=JVhi0TS/fT9zjL7UA9ywV3kskuLqRcB2Rvjr6u3HVIdOQKU0/SnThirVy69OSY2jE+gZ
-	 Xtjx/RA8B2zvW92bWZQUhANujpGCC1qQ0j4n58kXyxulxBEIDpYFKEIJn3Cw05V7Yfifp
-	 xWIZ/90W7+0RHJ5stJbMxDIgY7FuTlLBqfvGiW8c59qrmDWV58IC8xfbvNjMqqDWkZOOP
-	 J3PWCc3VoHhxP3JiD4CyZJyp+ca0z3GrJG3LWN97+kDCvzqxs3/o0PZN6K905gRg5oi5o
-	 sY2o7L7N64hiNZRy0AoACPOaJTOlGOuBZ7ZVewuTmifpVkH1y+1qla1Hmm/vAJDS2Ng==
+	bh=7D+Oh3iZ9KeAwe++uymipmo6qLMmfHaQEaKdPVDmbzo=;
+	b=N64taidXDND3+qURe0nR0z+9CPuQI+Nvban5otaqwCOG+5cn61qWcsk77QvZ6hZKx9gh
+	 /BG42J7sPtoHEKXeT67Psb7Esa2M6R3HSPwB0qJgjT/LtiCyTYbqNQH6mo+CFUGuvdGFa
+	 FjDodDuhJGRW3i8ihAdT9nOLCTHQ+C5/P9bvp0mtAaGrwrb3Xn9kfdMRlFl3wngCLHPx6
+	 5cbXblxGBFWBmunZqYVOZBXOTPc1hjn74oze7M2sI/hp/M5mKv7Dxs1gqYp0MT9prl5ia
+	 +wHRTkfGMdqCMBOcVy5ll48lwhQIwpOQDO35NxETxTHxrhJGu/VB3CUv0QzkY3NlYOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ifctnkdu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTTirT8e;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D97606A31F;
-	Sun, 27 Dec 2026 08:56:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC151606A31A;
+	Sun, 27 Dec 2026 09:02:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ifctnkdu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B63711F000DA;
-	Sun, 27 Dec 2026 08:56:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTTirT8e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1929B1F000D9;
+	Sun, 27 Dec 2026 09:02:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798361781;
-	bh=yRpY9AyhRlQEkWieOxtInx4DJPUNLImRdm8JebqvEik=;
+	s=k20260515; t=1798362164;
+	bh=7D+Oh3iZ9KeAwe++uymipmo6qLMmfHaQEaKdPVDmbzo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ifctnkdu8Wu59YsDA1b8rUsWi9pnSvHTLWlTwRI7ZSfkJAnk1cSvid5Gfev/nqizJ
-	 jg6PuVwR9OctX+iExjM6ZrlFza0rGzO8NgW2VcDEroeKZH6tAZ1m9yx7qkF9+cTqUX
-	 8XhTXaIPWwvThvI7DUdLjoyvZCVInMGbSNjMYgrIFc+LiuApkQ5RBYNnNk+RGfSX77
-	 u4Sm9bZ/6gbDKqFkBNcJ8MBd1+XHuuA/zYr4VmmAf0Qx6+HzHBVhWFU9xyR5LccyYu
-	 jvHK50Hs1dxEi8veO/wm0J5jS6E+bdS0yyeugEr87PnXyh15v+yiaHEMwXsMDgcAzj
-	 0K/13FBsuGtzw==
-Message-ID: <sashiko-outbox-289497@kernel.org>
+	b=WTTirT8ebiOx1RDRuOR3WXlwr6WdJEz9xhQ2kVdpORfygTilqDY0jB7pMeZJMy8HN
+	 6y8RzJZuIu/wMNhUl9HVoh1aJs9EI8zM6i+OIHA29czaX6Jzg9+BK52D2GpEWE69dw
+	 WdhvpfYXeEp3Y93OtQWI8PlabGLvs7AK0xE29uQJHyAMsC0hYC9CoimkFM7cz2ypG9
+	 I9zXKxp+k1kxlNed3FBdlFUcPZJm+FH1EetfVQ0NiQi5f75NMWwBM7pv29bPTHMSng
+	 8z3Q5dszUDVfXKVj8fX9zJlvwtTgBYbBKfANNylHdka91TdFMpyW/2QUalV28J5mmJ
+	 iJZErcjeUFCQw==
+Message-ID: <sashiko-outbox-289500@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/5] arm64: dts: qcom: sdm845-db845c: Feed the IMU CLKIN
- from GP1
+Subject: Re: [PATCH 3/5] remoteproc: qcom_q6v5_pas: Enable the SLPI IMU
+ clock
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, linux-remoteproc@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261227-sdm845-imu-clk-v1-4-13d6b5290782@oss.qualcomm.com>
+In-Reply-To: <20261227-sdm845-imu-clk-v1-3-13d6b5290782@oss.qualcomm.com>
 References: <20261227-sdm845-imu-clk-v1-0-13d6b5290782@oss.qualcomm.com>
- <20261227-sdm845-imu-clk-v1-4-13d6b5290782@oss.qualcomm.com>
+ <20261227-sdm845-imu-clk-v1-3-13d6b5290782@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-remoteproc@vger.kernel.org
@@ -61,73 +61,106 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 08:56:20 +0000
+Date: Sun, 27 Dec 2026 09:02:43 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] arm64: dts: qcom: GP1 32764 Hz rate triggers
-  convert_to_reg_val() underflow
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] remoteproc: qcom_q6v5_pas: qcom_pas_init_imu_clock() fails
+  without pinctrl-0
+- [Medium] remoteproc: qcom_q6v5_pas: unbalanced imu_clk disable on
+  qcom_pas_stop() retry
 --
 
-commit d1d7ce9052f08f2afac9f0df0e219b5853659964
+commit ecc0e2b79fabd1510817bc9255da381d0f86d37b
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-arm64: dts: qcom: sdm845-db845c: Feed the IMU CLKIN from GP1
+remoteproc: qcom_q6v5_pas: Enable the SLPI IMU clock
 
-This commit adds an imu subnode under slpi_pas on sdm845-db845c to feed
-the 32 kHz sleep clock through GCC_GP1_CLK on GPIO78, and disables that
-subnode in the navigation mezzanine overlay.
+This commit reads an optional IMU clock and its pin states from an imu
+subnode and enables them while the remote processor is running.
 
-> diff --git a/arch/arm64/boot/dts/qcom/sdm845-db845c.dts b/arch/arm64/boot=
-/dts/qcom/sdm845-db845c.dts
-> index 02cb29afb2469..79c9abc1b691a 100644
-> --- a/arch/arm64/boot/dts/qcom/sdm845-db845c.dts
-> +++ b/arch/arm64/boot/dts/qcom/sdm845-db845c.dts
-> @@ -806,6 +806,17 @@ &slpi_pas {
->  	firmware-name =3D "qcom/sdm845/Thundercomm/db845c/slpi.mbn";
+> diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom=
+_q6v5_pas.c
+> index ff2483529d739..8c0ef7fca54d6 100644
+> --- a/drivers/remoteproc/qcom_q6v5_pas.c
+> +++ b/drivers/remoteproc/qcom_q6v5_pas.c
+
+[ ... ]
+
+> @@ -464,6 +513,8 @@ static int qcom_pas_stop(struct rproc *rproc)
+>  	if (handover)
+>  		qcom_pas_handover(&pas->q6v5);
 > =20
->  	status =3D "okay";
+> +	qcom_pas_imu_clk_disable(pas);
 > +
-> +	imu {
-> +		clocks =3D <&gcc GCC_GP1_CLK>;
-> +		assigned-clocks =3D <&gcc GCC_GP1_CLK_SRC>;
-> +		assigned-clock-parents =3D <&sleep_clk>;
-> +		assigned-clock-rates =3D <32764>;
+>  	if (pas->smem_host_id)
+>  		ret =3D qcom_smem_bust_hwspin_lock_by_host(pas->smem_host_id);
+> =20
+
+[Severity: Medium]
+Can this cause an unbalanced clk_disable_unprepare() on pas->imu_clk if
+qcom_pas_stop() fails and is retried?
+
+If qcom_pas_shutdown() fails, qcom_pas_stop() still disables the IMU clock
+and returns the error.  rproc_stop() then leaves rproc->state unchanged and
+__rproc_shutdown() restores rproc->power, so a later stop attempt or
+rproc_del() calls qcom_pas_stop() again.
+
+Because qcom_pas_imu_clk_disable() does not track whether the clock is
+enabled, the second call triggers clock framework underflow warnings.
+Tracking the enabled state in struct qcom_pas would prevent the double
+disable.
+
+[ ... ]
+
+> +static int qcom_pas_init_imu_clock(struct qcom_pas *pas)
+> +{
+> +	struct device_node *np __free(device_node) =3D
+> +		of_get_available_child_by_name(pas->dev->of_node, "imu");
+> +	struct pinctrl *pinctrl;
+> +	int ret;
 > +
-> +		pinctrl-0 =3D <&imu_clkin_default>;
-> +		pinctrl-1 =3D <&imu_clkin_sleep>;
-> +		pinctrl-names =3D "default", "sleep";
-> +	};
->  };
+> +	if (!np || !of_property_present(np, "clocks"))
+> +		return 0;
 
-[Severity: High]
-Does assigning 32764 Hz to GCC_GP1_CLK_SRC misconfigure the clock to
-~255 Hz instead of 32764 Hz?
+[ ... ]
 
-gcc_gp1_clk_src uses clk_rcg2_gp_ops, and sleep_clk runs at 32764 Hz.
-When of_clk_set_defaults() calls clk_set_rate(gcc_gp1_clk_src, 32764),
-clk_rcg2_determine_gp_rate() runs clk_rcg2_calc_mnd(), which sets
-u8 f->pre_div to 0 for pre_div =3D=3D 1, and then underflows it to 255:
+> +	ret =3D qcom_pas_imu_add_device(pas, np);
+> +	if (ret)
+> +		return dev_err_probe(pas->dev, ret,
+> +				     "failed to create IMU device\n");
+> +
+> +	ret =3D devm_add_action_or_reset(pas->dev, qcom_pas_imu_release, pas);
+> +	if (ret)
+> +		return ret;
+> +
+> +	pinctrl =3D pinctrl_get(pas->imu);
+> +	if (IS_ERR(pinctrl))
+> +		return dev_err_probe(pas->dev, PTR_ERR(pinctrl),
+> +				     "failed to get IMU pins\n");
+> +
+> +	pas->imu_pinctrl =3D pinctrl;
+> +	pas->imu_pins_default =3D qcom_pas_imu_lookup_pins(pas, PINCTRL_STATE_D=
+EFAULT);
+> +	pas->imu_pins_sleep =3D qcom_pas_imu_lookup_pins(pas, PINCTRL_STATE_SLE=
+EP);
+> +
+> +	return qcom_pas_imu_select_pins(pas, pas->imu_pins_sleep);
+> +}
 
-drivers/clk/qcom/clk-rcg2.c:convert_to_reg_val() {
-	f->pre_div *=3D 2;
-	f->pre_div -=3D 1;
-}
+[Severity: Medium]
+Will pinctrl_get() fail probe with -ENODEV when an imu subnode specifies
+clocks without any pinctrl properties?
 
-calc_rate() then returns 255 Hz, so clk_core_set_rate_nolock() does not
-bail early and reprograms gcc_gp1_clk_src to ~255 Hz.
+The binding in Documentation/devicetree/bindings/remoteproc/qcom,adsp.yaml
+only requires clocks on the imu subnode and leaves pinctrl-0 optional.
+When pinctrl-0 is absent, pinctrl_get() -> create_pinctrl() ->
+pinctrl_dt_to_map() returns ERR_PTR(-ENODEV), aborting qcom_pas_probe().
 
-Beyond leaving the IMU clock ~128x too slow, enabling gcc_gp1_clk
-(BRANCH_HALT) in qcom_pas_start() polls clk_branch_wait() for only
-500 us against a ~3.9 ms period, which can time out with -EBUSY and
-break SLPI startup.
-
-Also, if clk_rcg2_set_gp_rate() hits pre_div =3D=3D 1 directly,
-__clk_rcg2_configure_mnd() writes the unmasked 0xff into *_cfg with |=3D,
-corrupting bits 7:5 of CFG_RCGR.  Handling f->pre_div =3D=3D 0 in
-convert_to_reg_val() and masking f->pre_div before writing *_cfg would
-avoid this.
+Skipping pas->imu creation when pinctrl-0 is absent (or returning 0 on
+-ENODEV from pinctrl_get()) would let boards without IMU pin control
+probe.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-sdm845-imu=
--clk-v1-0-13d6b5290782@oss.qualcomm.com?part=3D4
+-clk-v1-0-13d6b5290782@oss.qualcomm.com?part=3D3
