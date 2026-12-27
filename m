@@ -1,90 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798364824;
-	b=QorNynWn3lpeGm1q54kj39ehtQ74rYc1XyBR9wAJ4t3Fqz7PmbElNX4hBBCTyJoBqvdL
-	 /53DPLgLgvTpVKUOrVrA/9wsJZiB8RBc6yKnD2WQBkcjPvKy4ZvpVTxSMPOR1n8+j8OwP
-	 1CJxufmgkBsgqniZXmjg3jd47noM7DEXTO8dm0ee+b8PCrMrnWaPrvbYazYnpkCFdBHAA
-	 drLjUHOgLExV5uKyLBupySg+UZF24RgEztu6S9Od/Q/8rf7vjGIt9yLbqeN09QQEH/v7H
-	 CHo53krxwSS4/psemtXOqAMFZat61o6DvYC61eDSUt2+47wiO2ElgHIgGnqkeBC1N5Q==
+	t=1798365432;
+	b=S+749cBU30abbibTu7ujroMoxR7dF7Q6A20gRzlSrfm98gIh4t0wrY3uc4N3JwYmipyh
+	 z770Cr6eX1O6zoxlWGECVYk8kFWvc354RI1Kuu6C3qGe5UrTgYpnSRqz43OEHs4EGACRU
+	 vxcXx8LDQzJlR8rL4XcdKMOlkCS7XD/Zxm9kHy9jSWxCJLNxQ9hgwWerDTWi35Xf/RQ2q
+	 TIsS430aZT6m1kwQAFdClEqdBjSVP+tKk1t1e2zR8PDaKFe721ztIXQshyJw8x2cm2efE
+	 /5xiFBSp7m0FHmGM04+PMyXnez+ZO3yW7kZ0btDn2b589lYGiVHoG+rMfn9TQyPYO+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798364824;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:Content-Language:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=EHTp9CYboi0g7bMjuKOm9AzU7EjwayuXuJXQ2hQktUQ=;
-	b=q5Wj9f9JJEj29DgjdvgL7GZeCmKX+xkP1J/oyhgeFX+CCb2Ual+a1+7ZOP6PdfSXNfMb
-	 +C9H0YJbfwluvpzF/RR6B8xjYkz9AHVoQhhEcsjSrD3aKVVXjRGoVHh9V/m7XsrsBMMvX
-	 n6gUQd2gzPbVJa4HXkjEMaDROCSY89FUSHX8f033WuVCtFzD92mVQyQnmw2+SYOUzXyNc
-	 ae+Z37hG6+EaAtADTq9w5n5mvPaghSmh/7doOULTJDQIbSc6WjEVCiYAHjzssPV46OGza
-	 HNKhohEAQVmqVeCaiadS3iARAlMKWrn00b+MzXnRJvrtGxOIf4wlMT1/5cLZ9/2wZVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798365432;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=7P1mD4utTHkg27w+PTvU8yYEnDbfMVd6tA6k8Ku2lzs=;
+	b=fRZSIHg0ZKCHKT90uHAhpT4BnokueoE3eSXFZdxPm+QiK6aL6omKz3SefSz90CaTziMv
+	 lDVarZxKBNNLZ+x9NoBR0FLZ0Z3/65o38/Q4u3LWI3WlhiXMezpUOG94QPVZ05ZcJpqQr
+	 h2zV+tmLJdCSGVpIop6ktzydDs64ncQsGwm/RXE93d9sUTdsw3XCKe1pOK7naYQ/vVTtO
+	 kvhk9k77IYH3EKxV4Ul4NLIQd7FfKeomCsuViN4TpM2EghWDKko9udC4sTlT1UHVWXAa0
+	 /GZ/37QJIH82b82tiSQBWcpMOJ6+cLhg6rjgQ/9IpfGw7Ho57XLnnc8bXS9kbMjCWsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v4eyl8n+;
-	arc=none smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YqjvHIED;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DC54606A31F
-	for <linux-remoteproc@vger.kernel.org>; Sun, 27 Dec 2026 09:47:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DC54606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EF1F606A31A;
+	Sun, 27 Dec 2026 09:57:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v4eyl8n+
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55e6cf94434so50913561cf.3
-        for <linux-remoteproc@vger.kernel.org>; Sun, 27 Dec 2026 01:47:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798364822; x=1798969622; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:content-language:cc:to
-         :subject:user-agent:mime-version:date:message-id:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=EHTp9CYboi0g7bMjuKOm9AzU7EjwayuXuJXQ2hQktUQ=;
-        b=v4eyl8n+r7LbjwHkfMliY9E/5I+tsjSDxR8FAdlAy+9ypxtArG8s9iuwnvhOyoQsPJ
-         /G3FmM8qVdPk1zPvPfO/wUvI6FJ8BxKwCQ9Hm8ng6Y7g7/Vz4MhN8A2LINbfRjs+m1yd
-         vqHB6sK8Tgb6kLoG02CjGi5HXSfMG/Evj71kvw4xAOJOceNAYL0/ZuaWIFJ/EwgWoRy7
-         OF1i0ktZwgCnrQOeXqOamQ85LBsT6BBo1yoAGYkMpwNdNY0j5o5QHS/D8HS73nXxDWnB
-         pSwAa28id/huMAkSxzuNnion4cVzPM/BZ16Z0jZBgOlKQhik42ZxpEU+mvNxOIq41Xj3
-         w/sg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798364822; x=1798969622;
-        h=content-transfer-encoding:content-type:content-language:cc:to
-         :subject:user-agent:mime-version:date:message-id:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EHTp9CYboi0g7bMjuKOm9AzU7EjwayuXuJXQ2hQktUQ=;
-        b=j5iol//PPKy9dkla9s5X32n7etdl+H4K/M0+JqS4OOoyU4fRKsG7Q3xkxzS3qHQWZP
-         h+jBONdV7Qb7gjOPHM6/T/TV6Pcb/81YPILF3TG5ByeMeV6TttEID472WgXS+ruLnbZu
-         cbjO5hI/kooAObc98O1ufo66teI9B3SCHDrXxoHvkPxLjm+Z2gwp7jh2OvlcDt6fR7fm
-         fBRpnb+b9vy8AlHsHRIPj4eQ9my8sjxGJEe/YJsz/jz3sMOuahF4/vr9Jecihnf1teXy
-         gH6CVmRlDIUZ5m8EQMMUnjyB+Ezgvukgn2trI8gG0mMfMF6C0StEz1xIHvXGdqCgkrvW
-         bsPA==
-X-Gm-Message-State: AB4q+uH6R3S9YPZmEvejpw90lHebhEJ1S6r3FBwfzMwcPD+7ckZtkXpW
-	utdBrDMqqBIuGYXZiOEEzEnyTrtdWhXYU1YOHMDGJ3WKR3hPQYTX1ARy
-X-Gm-Gg: AZFdTZcE6GFyeMdCsV4zaZooR3ggl2ONNtXS+DnmaM6nzeV2ixukQOagmP80YtdfX1l
-	Tn+zhZXzDbWkoWj6V2jTO8IEqZkVNyFzxpw3wkmtIUUhR5YPEXisi/RtwCGaRU2d5BO6sKtWW3T
-	rFLwDI0UViPXs1QsKhzqM+wqGQDSerow7tCNxlWCAeosMnOjwBzbiGylrvzIzjLfZIsIDWKzsfu
-	3NM2bq33WfZZOOzeOR9mrcI9eWFMWBzhTAyh9cBFROcGnF2npjWL+emZ8rlLW7aAdw73sw3tOPk
-	J6NL9my7V6C+zOhXdbfDLzX46ZRN4jjpfaZF6GsFlHLuBVSMzcurkmiCVeppIagvjeA0hC7Wlex
-	1++YTp9CIp0W6MNFcaxEmdysYl1oFZ6v7gfthpv33tzuYU4L2v01AYNbaHq++xoZ/V2Mjbga4nk
-	YJTdLmH59Mbc1F4qLkTyaEEHqCU9IOUL4hLSU3Feg03ppF5iEiE0jNhKdrZYcWe34xc55EURyqP
-	19KcA/8C8XGRJ7+Xr75ajJzSa5M/aeyRWFhyjlcCkj7Zm4+ur2bAosVIYjT6PiR+3EBIDvL/AEp
-	s4RCXKqaUvuPeA+8RRuLnUZaAidpuHSlc3MBpw0gTwwhHY+z3R0QDWRx7P0d3UzUVkZlqykVhSs
-	w9TPb+Z+v8OVCvtHW5qQ9brD6Egz0JoMJ5q8z0KwDXEC01Vc2CdkjhQ56cSoluvdmC41+FWcoMV
-	n5DcSwT7kSJYlYWq7yV7jyKhQ4cenHhEmDlUDSmhOKJwCr02PqELgE
-X-Received: by 2002:ac8:5992:0:b0:560:8147:230c with SMTP id d75a77b69052e-5608f42ee03mr260629351cf.4.1798364822121;
-        Sun, 27 Dec 2026 01:47:02 -0800 (PST)
-Received: from [192.168.0.30] (modemcable047.139-175-137.mc.videotron.ca. [137.175.139.47])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56088dd424fsm144018441cf.3.2026.12.27.01.47.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 27 Dec 2026 01:47:01 -0800 (PST)
-From: Olivier Pinard <olivierpinard92@gmail.com>
-X-Google-Original-From: Olivier Pinard <OlivierPinard92@gmail.com>
-Message-ID: <43388c5c-6c23-428d-b14d-012fd629c5c6@gmail.com>
-Date: Sun, 27 Dec 2026 04:46:29 -0500
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YqjvHIED
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25D151F000D9;
+	Sun, 27 Dec 2026 09:57:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798365432;
+	bh=7P1mD4utTHkg27w+PTvU8yYEnDbfMVd6tA6k8Ku2lzs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=YqjvHIEDsYj23Qn1G/O2SWwVwiAe4pVH9kkh1UoH6BTG9nQ4ar3egYHh8J9ZMmzKN
+	 9cgN2ugo6fW7mF2aQV82nmiojX0ffwMfB7Ewc0GPRad4uHvf11A1sE57npG5uw9Ruf
+	 Kkd9m3nrCDVnbRd7CxYBf+AbdfJcb689XA1Yz9a16Oer936103LI/HM9G/I7MrgySF
+	 81Cy3lwBqYKS4Pr5Cx/7aixbaguNmJ4eLcal4Cqpym4NwOOZzwpnLDi7il0k0J5qUp
+	 3hHG0czKNHH/zP+YkLSDgP1uG7UdWklLmdXcCJNm5VMOLbGku46hTmyHfRVNHVcgBW
+	 lk+FI7W87b+hA==
+Message-ID: <sashiko-outbox-289514@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] rpmsg: qcom_smd: Make the bounce buffer as large as the
+ FIFO
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Olivier Pinard" <olivierpinard92@gmail.com>
+Cc: linux-remoteproc@vger.kernel.org, linux-arm-msm@vger.kernel.org
+In-Reply-To: <43388c5c-6c23-428d-b14d-012fd629c5c6@gmail.com>
+References: <43388c5c-6c23-428d-b14d-012fd629c5c6@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -94,81 +60,58 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: [PATCH] rpmsg: qcom_smd: Make the bounce buffer as large as the FIFO
-To: Bjorn Andersson <andersson@kernel.org>,
- Mathieu Poirier <mathieu.poirier@linaro.org>
-Cc: linux-remoteproc@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Sun, 27 Dec 2026 09:57:11 +0000
 
-A packet that wraps around the end of the rx FIFO is copied into the
-bounce buffer as a whole, but that buffer is never larger than 4 KiB. A
-wrapped packet of more than 4 KiB is written past its end.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] rpmsg: qcom_smd: use kvmalloc() instead of kmalloc() for
+  bounce_buffer
+--
 
-Such packets exist: the modem of the Moto G6 Play (MSM8920) sends them on
-its DIAG channel, which has an 8 KiB FIFO.
+commit 51a43e6912bbc6dda4d22ea9b3aa56a531465b74
+Author: Olivier Pinard <olivierpinard92@gmail.com>
 
-A packet is only copied once all of it is in the FIFO, so it is always
-smaller than the FIFO. Allocate that much.
+rpmsg: qcom_smd: Make the bounce buffer as large as the FIFO
 
-The bug was found and fixed with the help of Claude, an AI assistant.
+This commit removes the 4 KiB cap on the bounce buffer allocation in
+qcom_smd_channel_open() and allocates channel->fifo_size bytes instead.
 
-Fixes: 53e2822e56c7 ("rpmsg: Introduce Qualcomm SMD backend")
-Cc: stable@vger.kernel.org
-Signed-off-by: Olivier Pinard <OlivierPinard92@gmail.com>
----
-Tested on a Moto G6 Play (MSM8920), on 7.3-rc6 with this change and two
-temporary prints. With DIAG streaming, the modem sent a 5106 byte packet
-that wrapped in an 8192 byte FIFO, 1010 bytes more than the old buffer
-could hold. It was received, and DIAG kept streaming. Wi-Fi, Bluetooth and
-the audio and modem channels came up as before. I haven't captured a crash
-or a KASAN report from the old code.
+> diff --git a/drivers/rpmsg/qcom_smd.c b/drivers/rpmsg/qcom_smd.c
+> index 7dbe1c6efe41d..78673fa267198 100644
+> --- a/drivers/rpmsg/qcom_smd.c
+> +++ b/drivers/rpmsg/qcom_smd.c
+> @@ -816,14 +816,10 @@ static int qcom_smd_channel_open(struct qcom_smd_ch=
+annel *channel,
+>  				 rpmsg_rx_cb_t cb)
+>  {
+>  	struct qcom_smd_edge *edge =3D channel->edge;
+> -	size_t bb_size;
+>  	int ret;
+> =20
+> -	/*
+> -	 * Packets are maximum 4k, but reduce if the fifo is smaller
+> -	 */
+> -	bb_size =3D min(channel->fifo_size, SZ_4K);
+> -	channel->bounce_buffer =3D kmalloc(bb_size, GFP_KERNEL);
+> +	/* A packet is only copied out once all of it is in the fifo */
+> +	channel->bounce_buffer =3D kmalloc(channel->fifo_size, GFP_KERNEL);
+>  	if (!channel->bounce_buffer)
+>  		return -ENOMEM;
 
-qcom_smd.c is the same in 7.3-rc6, mainline and rpmsg-next. On mainline
-this is build-tested only (arm64, W=1).
+[Severity: Medium]
+Should channel->bounce_buffer be allocated with kvmalloc() instead of
+kmalloc()?
 
-I found two equivalent changes after writing this one. Neither seems to
-have been posted here:
-- Qualcomm's downstream kernels have "rpmsg: qcom_smd: increase bounce
-  buffer size" by Arun Kumar Neelakantam.
-- akbar_npj fixed it for OpenWrt on msm8916, after slub_debug showed about
-  2 KiB of DIAG data written past the buffer:
-  https://github.com/akbar-npj/msm8916-openwrt/commit/cc334b193766
+qcom_smd_create_channel() sets channel->fifo_size from SMEM with no upper
+bound (commonly 8 to 128 KiB).  Because qcom_smd_channel_open() runs at
+runtime via rpmsg_eptdev_open(), multi-page kmalloc() risks direct reclaim
+stalls or -ENOMEM failures when memory is fragmented.
 
-Claude (claude-opus-5-6) found the bug while debugging the modem of this
-phone for me. It wrote the change and the message, and ran the build and
-the phone test. An earlier version grew the buffer in the interrupt
-handler. A review with the Sashiko prompts suggested this simpler one.
+channel->bounce_buffer has no DMA or contiguity requirement, since
+qcom_smd_channel_peek() uses CPU copies and ept->cb() already receives
+ioremapped rx_fifo pointers.  Using kvmalloc() here and kvfree() in
+qcom_smd_channel_close() falls back to vmalloc under fragmentation.
 
- drivers/rpmsg/qcom_smd.c | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/rpmsg/qcom_smd.c b/drivers/rpmsg/qcom_smd.c
-index 7dbe1c6ef..78673fa26 100644
---- a/drivers/rpmsg/qcom_smd.c
-+++ b/drivers/rpmsg/qcom_smd.c
-@@ -816,14 +816,10 @@ static int qcom_smd_channel_open(struct qcom_smd_channel *channel,
- 				 rpmsg_rx_cb_t cb)
- {
- 	struct qcom_smd_edge *edge = channel->edge;
--	size_t bb_size;
- 	int ret;
- 
--	/*
--	 * Packets are maximum 4k, but reduce if the fifo is smaller
--	 */
--	bb_size = min(channel->fifo_size, SZ_4K);
--	channel->bounce_buffer = kmalloc(bb_size, GFP_KERNEL);
-+	/* A packet is only copied out once all of it is in the fifo */
-+	channel->bounce_buffer = kmalloc(channel->fifo_size, GFP_KERNEL);
- 	if (!channel->bounce_buffer)
- 		return -ENOMEM;
- 
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
--- 
-2.98.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/43388c5c-6c23-428d-=
+b14d-012fd629c5c6@gmail.com?part=3D1
