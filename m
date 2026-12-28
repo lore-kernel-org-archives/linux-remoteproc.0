@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798467771;
-	b=RqFyaG5pJcyiAy/upxFSG9b3LlEbDRmIAvrq5+S8eeVYC9EP9CbAf/cvQn9a1B8/i3y9
-	 0E7dJ8tFJwKLwQezy6re6dm5v67a0ZSTrb0ttoMmEUK7+iGg+GrjFtTvTJPCAGGTaeRob
-	 0TovSi06ZrjbRF5HTLxduhcGAA4dSkvlLvE/NixvYW9fAQ7eX7XNArNP5WZyNUEMhHW4W
-	 jUfAh6fwKT2LWzR+8WdgfWawuyQ/y0C+BMvRj0iE7LmBMMsM5ZrcGxjoXJclgi+r9uIBQ
-	 ySzBX9sy8HtRvFL/abOi/LSEt6DjQ+o8/P39/g53dTgs79i3ISlF+6oXKmhn8+1DQ6w==
+	b=koGCPpdGCmcAEogMqKuLMgdinJ0V4Sq33U/RbeQfipkazn0jsq3qCsI3nmHLY7c+ogdw
+	 DmlfX/7I6pZe8ilQCm296jkJV5sCrhFdIt56451pvFinYIPn/eoNQbhPW4tzQnVulSq+b
+	 GQzCNZV683firLTrfOpPT5ZHBqXchhNcjMZSf+VqMca2mO32t1SB3rOrO9Goc5otwZQ3y
+	 v8W2j3Vlt6/ll7LR2i+bekYN1LVD0tM8C/rASju+5YqauE46Luh757O15gpl6kEj2kcRo
+	 /JBNJRjU0fxqD5wvink0MIZBUesGAezmTlZNErMDS0TRtUITdfooPm3gaapMwnDLRmg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798467771;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=WbCtdf8JAakGmrsIEIEMhiv97P16QtwBmqIJcD4D+yQ=;
-	b=XrT6jYFLZy0nnO8T4PdygTGl52AFVmGgmsoaKz3oNllwbEJ5shuEoAimZdn2Jb/MhQns
-	 mPgswdDdecdlvaall+e5Ahb8EP5SLKcrA8HlO3Z1ZdXNMcWWDMitnYg+/xbi+Y0k2bjiL
-	 tJuCwa8oRKM7So9tZJXZZEtcui3CHLrItLDsY97uEaqMgCu66HPAYTW8OyLWlHXaNeAPa
-	 Y6Xea1LJSCX9CGeVTb3utyYHAolgs5mYwryT1V+RYSWd4ljWWh75ZgD3R1/FIAdAyy3+U
-	 jI8zHgPaXGYLXE129pbRElTAERz7m4A3Z0hvDRWnSkqWCRWfoGdfBQIKn084+dW7ANA==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fFLQQnojl+x5Kv9cBFIyvYzH8oBe9NzJZEPa7SFr6HA=;
+	b=yR/UxA3bAc4nlbYOipJglpQCAuVjgZh3UoM3Rtuud9X0r5ECeclZM3zfIcYutljbTTyy
+	 NZmWNPVf8Ruxoz0ixxoLG7XHPTQr4vWBJv/sGnjgIaa/4snihKuf/3yBT6EVXEKPfxrIr
+	 wdZIPAYlD+oXpwFdWAF05ApztfhKgfr02JTYde69nfyQagrJikbgBp6Zt9J7mB9yZuXth
+	 r/PLyLINB70k0g1+WIWZ9Vo3QrwH7Ba7hvDJIhbYZjnLBZ7GDGsty9K9GGwto+juKLh/f
+	 fFDknQ3uE94mIrW7Q0mZEFPWmjDhujdYZvAKajN2Sb3F0pqLoAv9OTccRTEqjlYSScA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T9KUSxLr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dgk9zg1t;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22834606A31F;
-	Mon, 28 Dec 2026 14:22:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56B48606A68C;
+	Mon, 28 Dec 2026 14:22:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T9KUSxLr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dgk9zg1t
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798467770;
-	b=ZAH/sxHqoB25xKoG4k4f7w+l9xWoTgOt9ui2Uu7BuSFXZ19/6fKAmfYXzq9wibFjfVDU
-	 I/swmJ6XNGooSogmO7rcEdmcto9OD9/xSVTYu8o/UQcsmpj81iQcr1nLORUCRJwyakaRe
-	 40chGdsQjeGZHJxBrnH58+2C4yzSsvS6iA9E7E5MM5y4/DXLDnQaa+p+BdcPNEs8+tZEd
-	 XUKUEjCw8RZTMCAVlI+m7SwstfvcMjr5QQy3tki2D2cpJFzNe2ScNPxX/aXhtsACpFxke
-	 xIbgkXuqrlmAfSAD1l88obh5FnkLwBxewTLlf+aByxH08HFTA6cxv5YVx5NYtLF3t6g==
+	t=1798467771;
+	b=dhuWNOE1DUoVm7CJDh05VjHWjOXa/i8xDIhdPGVDu97YT37yLKsjEsagnEZgXLnMha+m
+	 d1n9KQ29P3WE1uPPxPJED73r0kh/pXMDAH0LZFDmdUzxvULxPW0daQhF7l03RbMm1ivvF
+	 7V890/jTx/qmRMoPK1xzcgz9+EE+zkR7/ZmuyhkNRwGQewsX2QAyh2omClHL6s1+apwI0
+	 ZAcN0PdzgZa/kxQ5jGrcHpIwBSF0gKQysRtM8Em1SERBaQzPUfWcdiQ+JOwV9vxnql5LD
+	 xavoTRG9e55KbRpndAlDsUyCziSgBSlFvcO0Sma3lmDbHY3plqoZwmxSEsFLR6dRBSA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798467770;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=WbCtdf8JAakGmrsIEIEMhiv97P16QtwBmqIJcD4D+yQ=;
-	b=amdWFq0qYW5i7K364FmmVMFZNUtU28sRZ8UTlI3nCD08PncxZLOHZ6kse3NmW5blk15z
-	 Y2ddAF7e3jd50JWVR5qYBZwr95is3qB2EvQ5sa2HFSHhw518i5y2jXkmtRbnmLCOZx6Xv
-	 VQ6E2vPFCJWQqxJ5taOdkV8aIncODNvYZIpgrWiPMYmwj5v6/VQKqI0+/MF0vCdnHGfkK
-	 EMm7WO4dMRJPbm20pC9A6Oqje3PVyPPm40hQfmB3oPuBupKs3V1jRCVjSPA8xdcaY7DsI
-	 rIYGSlZ0AprQ7lW4vm2YFczpAMDcVnzHskLeE1yqKJhFZqvFk3++cvAtnhKVQyqoI9w==
+	c=relaxed/relaxed; t=1798467771;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fFLQQnojl+x5Kv9cBFIyvYzH8oBe9NzJZEPa7SFr6HA=;
+	b=SixMoersEONmoUdZ1SP6OwB/0Pyba6zRteU277nnQSoYE24HVuHk27HCboIIpsUqpmFr
+	 7lQE8kEKIoEur6KpxKJs0y8IsI9V4R4HIk8fcVMS5XrhNDbouatyhmZ43X+ZTZLE/lHIZ
+	 Zu27uakjGKuadsqQWAiEgLTEXQEap/iyXJ1uBENs36DjxZX2pJMw0RkvJ8H1Ao/NFa6WB
+	 6IEM9mavz01//zZzmPibfsOCfxb7zhTvzqsQdOPWd6ickEcoCcDaCeL78wPcdsxe3GHgR
+	 IFXjKQF/AgXJBDBbUzdYQzt9Wf7iv2GzY3qlbHeXcrvz+tGdac5v0BzWRUx/a1ooLCQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3AEAD1F000D9;
+	by smtp.kernel.org (Postfix) with ESMTPS id 951D41F000DB;
 	Mon, 28 Dec 2026 14:22:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798467770;
-	bh=WbCtdf8JAakGmrsIEIEMhiv97P16QtwBmqIJcD4D+yQ=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=T9KUSxLrmBZmFoJSTuKOqf9kgal2ojcQsrdPUsI7+TPJKScuxggkIIccw0jjfx4Vt
-	 tGKj8nF4XHPu3fnKf7xQh8mRYYGaxgaqa6vkXDgMAwt1TpH5Nk7Lz7Vzowc4XZqE6O
-	 Dz57mXO/d7+37jxV7b/mYXAzpIFBbQiiD5sbuM6bOg+G8uef+qwfcDR8BP/OLdMUEn
-	 WZ/2I8GwfOkEazDUflh8umQFRcHrK5zuO9qFJpXgIBotcIK0sFOcel45lTlWhGh/1s
-	 QxDtALlm6ZFJYHdIYPTloyP3pKd+a17T8EQhJiPp99YCgCRoy3ueIHKSZV8+QHVlu/
-	 HIbGwdc7+3TfQ==
+	s=k20260515; t=1798467771;
+	bh=fFLQQnojl+x5Kv9cBFIyvYzH8oBe9NzJZEPa7SFr6HA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=dgk9zg1tX3a04REznFkbi3/2/iZjDyOwQBDmeugeJKsOteFmm5PEKKYLKFyH81WMI
+	 g7iKoywivk3iP8UcXuiMoTfSAiwNNNvzKTcz+yWNzZfhO6UMYzrJev5ftRRFmVGqlU
+	 3wef0kFUWxFSVJ6wBq55bfuYiDve7De+ZijimqQn3h/UQxeyJqQTIpQd/P8gta2Ucx
+	 diHEBvsl1almGPx6bbQqxYfNuAJi16C1ywn2bAgFMDNRR+fmR0ZO03sARNdIJOzeLa
+	 Cz/zxY5Wzi9u7Qmt3hc2fN+BkbpvnZvpQ4br/BG+Ggye6eSReAgzdAxLsMduzQ3QEP
+	 eJ1bFs8+2iNEw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8D4C95837B;
-	Mon, 28 Dec 2026 14:22:49 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2460758383;
+	Mon, 28 Dec 2026 14:22:50 +0000 (UTC)
 From: Alexandre Rapaille via B4 Relay <devnull+arapaille.atlr-engineering.com@kernel.org>
-Subject: [PATCH 0/4] rpmsg: qcom_smd: Fix GPS stalls on the Fairphone 2
-Date: Mon, 28 Dec 2026 15:22:48 +0100
-Message-Id: <20261228-smd-rx-fixes-send-v1-0-fe09cb9bc14d@atlr-engineering.com>
+Date: Mon, 28 Dec 2026 15:22:50 +0100
+Subject: [PATCH 2/4] rpmsg: qcom_smd: Set fTAIL in our half of the channel
+ info
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -84,13 +84,9 @@ List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIALhwMmsC/z2O3W7CMAyFX6XK9Yxat0lMNU17j4mL/DiQiaYsa
- RES4t2XwjT56vj4fD53UThHLmJs7iLzNZY4pyq6t0a4k0lHhuirFtii6hAJyuQh3yDEGxconDy
- 0EqXxXnltnKi5S+anW2Nfh5cuq/1mt2yg7cKawmCzSe60rS4xmezBzmtyDFe9G/4wmX/W2mh5s
- cTEpZhno7F5H/qeyEkHymEPA1IFdENt02HwCvfVUp/HycTzzs3Tx//bKqa4jA1pq/ZaShd834Y
- WKdQhRKNDx4ao7VXQnkgcHo9fQJ2BOyYBAAA=
-X-Change-ID: 20261228-smd-rx-fixes-send-0525add6d7ac
+Message-Id: <20261228-smd-rx-fixes-send-v1-2-fe09cb9bc14d@atlr-engineering.com>
+References: <20261228-smd-rx-fixes-send-v1-0-fe09cb9bc14d@atlr-engineering.com>
+In-Reply-To: <20261228-smd-rx-fixes-send-v1-0-fe09cb9bc14d@atlr-engineering.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
  Mathieu Poirier <mathieu.poirier@linaro.org>
 Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
@@ -100,71 +96,84 @@ Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>,
  linux-kernel@vger.kernel.org, 
  Alexandre Rapaille <arapaille@atlr-engineering.com>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798467768; l=2234;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798467768; l=2349;
  i=arapaille@atlr-engineering.com; s=20261118; h=from:subject:message-id;
- bh=XsDfgxxsWlBmbodMIIHzoz1AW1Mkh3gzpvj7zkIuvS0=;
- b=OK0RAp0PaJ+/9ylOM/XtqzpsHlx4bPvl62776uKJMXOE6wJvb3Uup3jDI3TQVSqxXOB9E35ra
- RCgeFD/XHFjCT16G6E8VfBhLZDmPJaz/IIxV4bnMpHROVBS7RJh6JFU
+ bh=eFtxGWJKHh0AKDvuLgaCC6VoajOMPiXEk8IoB+BnNjQ=;
+ b=Ln3+sbxcOLylhl42uggrcwx5qYs/IbbD4W2wUfBY9N6ZtApBYPaI1ZfHRSgBLg6tihE4Fk9yY
+ X0PR3vyxPCbB1NdvIa5anpfBp4gBthzzGEEMYTUDZdsxBIV3TaZyFlO
 X-Developer-Key: i=arapaille@atlr-engineering.com; a=ed25519;
  pk=xskH/sIiNU/aZCeGeBB1TK/AuiG3MXlX0m2wMlbMl08=
 X-Endpoint-Received: by B4 Relay for
  arapaille@atlr-engineering.com/20261118 with auth_id=1560
 X-Original-From: Alexandre Rapaille <arapaille@atlr-engineering.com>
 Reply-To: arapaille@atlr-engineering.com
+Content-Transfer-Encoding: 7bit
 
-On the Fairphone 2, GPS over /dev/wwan0qmi0 stops working after a while.
-The port stays dead until it is closed and opened again.
+From: Alexandre Rapaille <arapaille@atlr-engineering.com>
 
-There are two causes:
+The modem waits for fTAIL when the fifo is full. We set it in the modem's
+half of the channel info instead of ours, so the modem never sees it.
 
-- The modem fills the fifo and waits for us to say that we have read it.
-  We set that flag in the wrong place, so the modem waits forever.
-  Patch 2 fixes this.
-- The modem sends messages of up to 1197 bytes, but the fifo is only 1024
-  bytes. The driver waits for the whole message, which never fits.
-  Patch 4 reads it in pieces.
+On a Fairphone 2, a few 1003 byte packets in a row on DATA5_CNTL (1024
+byte fifo) are enough to block /dev/wwan0qmi0 until it is reopened.
 
-I found two more bugs on the way:
+Set fTAIL in our half after reading, and clear the modem's when its
+interrupt arrives. Clearing ours is up to the modem, so stop doing that
+in __qcom_smd_send().
 
-- Closing the port while data arrives can crash the kernel. Patch 1 fixes
-  this.
-- A wrong message size of 2 GiB or more is not rejected. Patch 3 fixes
-  this.
-
-This series needs Olivier Pinard's patch first:
-
-https://lore.kernel.org/r/43388c5c-6c23-428d-b14d-012fd629c5c6@gmail.com
-
-Tested on a Fairphone 2 with next-20261221: small and large messages,
-4 minutes of GPS, closing the port and crashing the modem while data
-arrives, and running out of memory. The port worked again after each
-test, and SLUB debug and KFENCE reported nothing. I had to force the bugs
-of patches 1 and 3, they are too rare to wait for.
-
-Not fixed here: if a message has a wrong size, the driver still reads the
-data after it as part of that message. If the modem closes the port in
-the middle of a message, old data can still be read.
-
-Assisted by Claude to find the bugs and write the fixes.
-
+Fixes: 53e2822e56c7 ("rpmsg: Introduce Qualcomm SMD backend")
+Cc: stable@vger.kernel.org
 Signed-off-by: Alexandre Rapaille <arapaille@atlr-engineering.com>
 ---
-Alexandre Rapaille (4):
-      rpmsg: qcom_smd: Close the channel under recv_lock
-      rpmsg: qcom_smd: Set fTAIL in our half of the channel info
-      rpmsg: qcom_smd: Make the packet size unsigned
-      rpmsg: qcom_smd: Receive packets larger than the fifo
+ drivers/rpmsg/qcom_smd.c | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
- drivers/rpmsg/qcom_smd.c | 108 ++++++++++++++++++++++++++++++++++++++---------
- 1 file changed, 87 insertions(+), 21 deletions(-)
----
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
-change-id: 20261228-smd-rx-fixes-send-0525add6d7ac
-prerequisite-message-id: <43388c5c-6c23-428d-b14d-012fd629c5c6@gmail.com>
-prerequisite-patch-id: 945514a0dfc33ac0ab5c7e4822a9ce7f5339b397
+diff --git a/drivers/rpmsg/qcom_smd.c b/drivers/rpmsg/qcom_smd.c
+index 1ff6be2b34e3..e86a15e7a51c 100644
+--- a/drivers/rpmsg/qcom_smd.c
++++ b/drivers/rpmsg/qcom_smd.c
+@@ -534,6 +534,10 @@ static void qcom_smd_channel_advance(struct qcom_smd_channel *channel,
+ 	tail += count;
+ 	tail &= (channel->fifo_size - 1);
+ 	SET_RX_CHANNEL_INFO(channel, tail, tail);
++
++	/* The remote must see the new tail once it sees fTAIL */
++	wmb();
++	SET_TX_CHANNEL_FLAG(channel, fTAIL, 1);
+ }
+ 
+ /*
+@@ -592,6 +596,9 @@ static bool qcom_smd_channel_intr(struct qcom_smd_channel *channel)
+ 	/* Indicate that we have seen any state change */
+ 	SET_RX_CHANNEL_FLAG(channel, fSTATE, 0);
+ 
++	/* Indicate that we have seen the remote consuming data */
++	SET_RX_CHANNEL_FLAG(channel, fTAIL, 0);
++
+ 	/* Signal waiting qcom_smd_send() about the interrupt */
+ 	if (!GET_TX_CHANNEL_FLAG(channel, fBLOCKREADINTR))
+ 		wake_up_interruptible_all(&channel->fblockread_event);
+@@ -620,9 +627,6 @@ static bool qcom_smd_channel_intr(struct qcom_smd_channel *channel)
+ 		}
+ 	}
+ 
+-	/* Indicate that we have seen and updated tail */
+-	SET_RX_CHANNEL_FLAG(channel, fTAIL, 1);
+-
+ 	/* Signal the remote that we've consumed the data (if requested) */
+ 	if (!GET_RX_CHANNEL_FLAG(channel, fBLOCKREADINTR)) {
+ 		/* Ensure ordering of channel info updates */
+@@ -791,8 +795,6 @@ static int __qcom_smd_send(struct qcom_smd_channel *channel, const void *data,
+ 		goto out_unlock;
+ 	}
+ 
+-	SET_TX_CHANNEL_FLAG(channel, fTAIL, 0);
+-
+ 	qcom_smd_write_fifo(channel, hdr, sizeof(hdr));
+ 	qcom_smd_write_fifo(channel, data, len);
+ 
 
-Best regards,
---  
-Alexandre Rapaille <arapaille@atlr-engineering.com>
+-- 
+2.43.0
 
 
