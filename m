@@ -1,65 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798474701;
-	b=WD2RnFYbgv6b724J0XtG8Pl+zV65RBXeet4omklkVDE/4U5kDUI4nGjlOao7vP2VvOFo
-	 2xLioIB0PgXDQojEv+UoB6Mo052iMZmPRL7cEGHmpAIg/lTZSdQ3a36cSJQgqKzlErmQK
-	 1FnSfmdOQt3qQC8zmky8hA5rICYqTDT1+CWq0rGfWXwt3rMev+SurR7NlJAl2FcGN4ASA
-	 fmJPin7amWJIeIpKepUWMj1ZCayJu6oSc5snqac4STtK7RvcTgIxUxbtR4dNhiEzncUo+
-	 P2gFFOpzToJyjMRFQlrt6dOrDI4f9uyzOZ0//SV0oUn1fpwfgW9NCMB2CVzswCohMhA==
+	t=1798477589;
+	b=W9/12RHpidYlnaqSwkRMiLhxDvGPoPkw6Gpm4eMUvcWSZOl8v+MgbHfoVqmzmfpG9LLN
+	 RNPCk9BG1sWzCZhpHDaesC5Vf4Jo4S6GENeVV/D+FXpK0ZniWD06nbovxF8Ul8dIc4bT+
+	 RdmFPkT1XKLL+6ALcLNCLk+Y8VaDLMh+8cP3HbGiN2mdqojI7QqUq0n+x6c03lZwcLlOK
+	 FoPFwgiAkgdQ1Me7IZa2pYrrxkQqUmvo1E5ji2FhYCq3jie+ldHXINV3GYJz9uT93oI6w
+	 5ee/AKg1cI7V+l8sgJ3zMDcr520bp6wlwODmvXheda2uWmPKHiOcEIsbZUsHQB+ZDlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798474701;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=g0OpU7qD+piAjhOodzDlJk0+b/R44zMmdSuklUlHrwU=;
-	b=cDfKgoAXAW6hK+Bv1mjEP/mSg/SbrpA9q7+LdT+turNfnMz3pACHiaFBRrpROew4W5RM
-	 nfGr87+qCaqRYwnROuX6R03gZi002Q9ecHvJST/h9FgRIlaeDylO+gkHCUG3Q+xDrs/mE
-	 HtOlfXNVMk0zvuMh0618jAYD7by+8xD+hFJ+/2B1jrgIXAwzUsnWv1Mc3hfxLpwaSGX04
-	 NkZcVOdr9cxLp3jIDx8rc+18tlv/naI65gNIWkEj+ohVTzbJYXiR/Up1DUdZj0abnq3Zv
-	 uhCtmj5XDBw4qSTARDC7wmsFxWUyZyw3nj0anot87hLN0T3NmkfqKZD34wBP+sola3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798477589;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=4ZJaVEKJ8Y3kxcUsi1ggrvZ5Lkr5D+rQwkruijOjrhs=;
+	b=ctptYPsrxqeTp79iBq6Bu72DGgnXuRx5GetQOom41off1bfUnQPb95D0hElKn3i8rIvN
+	 HfjUwC3JEjydTjelpfVPG1qTKYSqNXLSAgapPU/PaMp1GErORvSPpedPgrlO6JGURe5Aq
+	 4GCfS23V2Qd1l+uebiyH8Kv51TFW6mkskXFzaFsHec22tUxNqa7o98KF+zuR1Hgs3tNO8
+	 IPyDkHkBiWmIq8rjUZDwhA2yL4yniT4QNuYHuZtaEpvSFwfCrp+n0SJJxeOCsRmidYm/t
+	 86gZhxLkhZxmEA4SnSvfs3b1gIs2UEx+7DxJj4uldWLGs9i8fNwRn95m7kmooZSGvRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hw2+1t1H;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k8eeYdlU;
+	arc=none smtp.remote-ip=209.85.219.42
+Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64A19606A685;
-	Mon, 28 Dec 2026 16:18:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C2D4606A31F
+	for <linux-remoteproc@vger.kernel.org>; Mon, 28 Dec 2026 17:06:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C2D4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hw2+1t1H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0AB91F000E8;
-	Mon, 28 Dec 2026 16:18:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798474701;
-	bh=g0OpU7qD+piAjhOodzDlJk0+b/R44zMmdSuklUlHrwU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Hw2+1t1HHy6B2gopECMQ8Q9ubaf9kZKsi1kpPqUiIMN0bKmItctn2R93ZnlypeJip
-	 SOFs+9Vcgf49+i4Voq2d+lwlfAz80ezK3O+ffJP2henFN1gWPa7pEYVqJxQDn24nzX
-	 rAjVNhgzT1Znmj8noeSbvXZnFN61vux8vdyb/vX4nkWX878V6vnXm9AEA6rbLjaxla
-	 Gc13YqmP3C5aUfwjbHkPMnLk2J0Qush5GSEcJcrH/nc5NrvvKowUCrLViXx7DWX4A8
-	 mJ/Vcd2Moly57Vw7n9PWGPzPZisa+d4ipwkTYxur2hnQ1agpOeO8RqZdOFr9n9uMNs
-	 m4yytZl7P92kQ==
-Date: Mon, 28 Dec 2026 10:18:18 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>,
-	linux-remoteproc@vger.kernel.org,
-	Conor Dooley <conor+dt@kernel.org>,
-	Mike Turquette <mturquette@linaro.org>, devicetree@vger.kernel.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-clk@vger.kernel.org,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	linux-arm-msm@vger.kernel.org, Xilin Wu <sophon@radxa.com>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>
-Subject: Re: [PATCH 2/5] dt-bindings: remoteproc: qcom,adsp: Describe the
- SDM845 SLPI IMU clock
-Message-ID: <179847469782.607780.6900833493849735150.robh@kernel.org>
-References: <20261227-sdm845-imu-clk-v1-0-13d6b5290782@oss.qualcomm.com>
- <20261227-sdm845-imu-clk-v1-2-13d6b5290782@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k8eeYdlU
+Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-924912b2c25so48745176d6.2
+        for <linux-remoteproc@vger.kernel.org>; Mon, 28 Dec 2026 09:06:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798477588; x=1799082388; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:user-agent:mime-version:date:message-id
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4ZJaVEKJ8Y3kxcUsi1ggrvZ5Lkr5D+rQwkruijOjrhs=;
+        b=k8eeYdlUclRXjFWoM4Hkkdly9nUmMDsbCpL/FZFk/S+RAZqGYl53mw03DwyrtA/uDW
+         26qDlhdU81T4EjnE9K0fJsrf4gJQ1gk8cjuPqOgeAj1EmyPLjXYy+igO0GUTlXkm5Myx
+         P8/5cYo1V/uPMoCIreFp+hmmszKHhesXD6QkYE2OBenaHfxvsaReEouKugitW0Jt7QmW
+         /lEMcMI0S69xO0djeMMsBmQPwExpwfPEvuBgQwGfPn0zXsLNVkzXMJo/9pJOID4vuTe8
+         DRHK+cXk17XN1jWYiGfVaqCl1hFk8AVcXGvJ+V+IzVcftRJR6bDm+CdYXHH5CebEHY7s
+         HomA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798477588; x=1799082388;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:user-agent:mime-version:date:message-id
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=4ZJaVEKJ8Y3kxcUsi1ggrvZ5Lkr5D+rQwkruijOjrhs=;
+        b=pyDgnyrnRTFfye/dI+I0qZcO+mA0yDWnEucykNZoEy6LbJI23yOLZk3ayFOi6jw8tP
+         haO1MjP4wNFL9fyRj+II8T2HYpSAKtMfhsoJBop22GFyLe+wOm8Qz13i06AbeFlSeGN2
+         4u/iWWg8lJxwzL9V2SsCMTxyzO8/pxsVtXCKYgW1A768U5rhZNhEy21R33m/22FToDk0
+         x4/avOU4Ogwd4inU8Jq/LtVvHAu8+A5Gw76A9Sw3KnKeRqpxHSFw6y6AbMmHBy692Ff7
+         InceyV6OLI19MJiME2yffF97gfz5NUoDIwvnDlrZ1JStTNgFpX3+HrVX+u4LHmLm7IAi
+         m0Qg==
+X-Forwarded-Encrypted: i=1; AL+hErGsCJ3BKi/5qPSseQZE6bLixS9UjeE5/B6UDbjioRXYdLyyfVNPGxJXrUQPw0dyt8XZsXNniaXa7+GiJIiWTzzS@vger.kernel.org
+X-Gm-Message-State: AB4q+uH/YhRRIxq8uXgRzPFyC1UQIiNrbTczPf5U2/ymAMHGJsdfZmIE
+	sLplFl3QVbTbio8V/FHQ5p27HMR1IS77sqROmvqiOCxhTI/6YhAcbEss
+X-Gm-Gg: AZFdTZcqZUpZsIvI17soELaH9QEFFYhe3u+sw2o8jKbA//wUd74eanmBl8ZCEpBa0j0
+	SkcY2Rnwb+OM2rsJluXCIINuNSclF6h8ib03crPkRqfXGN7Ma4z3p3Io8GzMNzzfmaXG2a3msdP
+	uEkp4Tk4JkgqBws5L15w3MDDvKJReCOh2eYJfLAdoD5A2mQEJVtso4gtbXxFp7Etn4AMyTTn9Co
+	5Z9kSOH3x4CSsldAukZxZlyD5R40L+slGN6ouvMGFvxlN+NJAO4bcqSTHKPjFKzOPlh9/QhUdO4
+	hSg9hwFifeJ0Bt4m6rfW9AUsCJq/ZzUX7+t7EmGY7s8jGyaLX4ufGo9Y7v50wA2MFo7/8/jISbg
+	UGcJqKxmZ+B/hgVXMrGvu0IT0HMceMEeL4LblyzpYHXLl/EyFQgJf9kOYhl1cPEv/0npvErj8XY
+	G4b0p+EFTZQoAodpfprOe01izgICxGKx2HPOKR9p+InAmVrCFGp9W4D0CaVIRwD/0pMuE3TNNwL
+	uS0lJXACFETqaO/KNXjFnrX/dx75bmoXxpitX1+vJdWyS1MW6jZGVE7qKJXrPsxj0XIKm0FOlOF
+	NiOl13InxmTciDl9F/2qqg/iyxIkyPLJ1BKzhLhN6MnLUACnZ86KQIRmff/Fd/WpfTRGpJtK+NA
+	Uefku8B3kYm6e1aoOnUHqkTYPl5dUcnTQ0mI3j/3nQGLpUbSx5FcgMrCqvFDMiXQCAdqUHT/a7j
+	5/nYdLPyEuB5XDL1ruoSo3dQXC5GRaPZ8tLGy64XEWlH5/Umj/gpIw
+X-Received: by 2002:a05:6214:4009:b0:926:4a4b:a6d4 with SMTP id 6a1803df08f44-9264a4ba839mr358538306d6.48.1798477588209;
+        Mon, 28 Dec 2026 09:06:28 -0800 (PST)
+Received: from [192.168.0.30] (modemcable047.139-175-137.mc.videotron.ca. [137.175.139.47])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9265863599fsm123760656d6.38.2026.12.28.09.06.27
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 28 Dec 2026 09:06:27 -0800 (PST)
+From: Olivier Pinard <olivierpinard92@gmail.com>
+X-Google-Original-From: Olivier Pinard <OlivierPinard92@gmail.com>
+Message-ID: <15fc574c-88a6-4c92-8cb2-d0af74887d93@gmail.com>
+Date: Mon, 28 Dec 2026 12:05:55 -0500
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -69,26 +95,41 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261227-sdm845-imu-clk-v1-2-13d6b5290782@oss.qualcomm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/4] rpmsg: qcom_smd: Fix GPS stalls on the Fairphone 2
+To: Alexandre Rapaille <arapaille@atlr-engineering.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+ Mathieu Poirier <mathieu.poirier@linaro.org>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Stephan Gerhold <stephan@gerhold.net>, linux-remoteproc@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261228-smd-rx-fixes-send-v1-0-fe09cb9bc14d@atlr-engineering.com>
+ <2f9e48cf-235e-42c0-b377-9f7194ccb52e@gmail.com>
+ <VE1PR06MB708658D90F034935AFA0D7718522A@VE1PR06MB7086.eurprd06.prod.outlook.com>
+Content-Language: en-US
+In-Reply-To: <VE1PR06MB708658D90F034935AFA0D7718522A@VE1PR06MB7086.eurprd06.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
+Hi Alexandre,
 
-On Sun, 27 Dec 2026 10:42:32 +0200, Dmitry Baryshkov wrote:
-> The SLPI firmware on SDM845 drives the IMU attached to the sensor
-> island and always programs it to run from its external CLKIN pin. The
-> clock for that pin has to come from the application processor: the
-> firmware cannot enable any GCC general purpose clock itself.
-> 
-> Allow an imu subnode under qcom,sdm845-slpi-pas, describing the clock
-> fed to the IMU while the SLPI runs and the pin states used to route it
-> out of the SoC.
-> 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> ---
->  .../devicetree/bindings/remoteproc/qcom,adsp.yaml  | 26 ++++++++++++++++++++++
->  1 file changed, 26 insertions(+)
-> 
+I tested the series on the Galaxy S5 (SM-G900W8, MSM8974Pro), backported
+to 7.3.10 together with my bounce buffer patch and your RPM message RAM
+patch. The kernel also has other local changes for this phone.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Restarts that came back:
 
+  all of the above, without my send fix:  45 of 45
+  all of the above, with my send fix:     30 of 30
+
+There were no RPM timeouts in the logs. Earlier kernels with neither your
+patches nor my send fix froze in 3 of 43 restarts.
+
+So your patches may well fix my boot problem too, but 45 restarts are not
+enough to be sure, and I did not test which patch makes the difference.
+
+The modem is not running on this phone yet, so this only covers the RPM
+channel, not the GPS stalls or the large packets of patch 4.
+
+Best regards,
+Olivier
