@@ -1,70 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798652632;
-	b=LsPzFTTIsBAMlczKUK5eQNS9IQ9ZHhmGbXEL6m3jzj6FvjAwH5pak5xz8I0Ra0Uv7c1r
-	 8JAbA9ix+Jy+lmjCz/mIqKdrtMgkQSIptSJzYiVSZNqAIcIR4/EQaVJrRgUm3ZVoZxLG8
-	 0alXChMP27dIT7T2CcFThK6VOt1n4fdT++pthZUOqp3YBZcGHPKsvPbL/Rxo/ry0lbeyS
-	 hSFhDtRZxmCMyBbTU17OSG1TUv5p7ZpPxtmERBndHNU+kZ5qBhRcv17YEsWhX4SP46kRU
-	 jIbQ+q2I7U5Ulc7C76qXwUpCVBfgXC0BWpTJW0UtEUQKFpntk0UkIu+XUiBoDR+7pkw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798652632;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=hRKY7jqi5nzAILAyXCDiXwwhQvY3Kf1GIyYOhm2o8gs=;
-	b=VnfzYEXRvAfpPodcRO3b/KIzIzszWS6GX9RkLxxz0MVx1ktdN/ItRkW3G6dyr46jRhfU
-	 SLZHddvvDshL2AHDvqYCIap/KVhOa9z/EoejbSpYR/4QKFv7GyEUTWpuTg2hr/sAB21Hd
-	 pINxOFUt6UNr0R9tM0C4LRnx+TtxAzxekqzVrYuMb52Oz2BXu9ogS/D8O320ehGtCU5Ic
-	 p/Kpj/RwC0ZBhYNYrlCJsupMddBMC48nQl9aMZIfwiyX9+vpaYb69yqiRJJyjbrn7U28k
-	 atzaPtXrMb5yLgVbV8xSjOv/hHQthscqediMKTP99ic+bJieAnwse8PqtC5IrFRT+GA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C5AEBdTl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798654285;
+	b=YSWaXOCp06yCoLpXQFMXayIxQFcwxf97nZqTUz233JMc14eSiM6bps4iWmX97pcNBwO4
+	 ibDDh5h6izzjR51YIa3hQfdlJrkQSgTOT6omumdyTu5myVGItwOjJ89eDd9IlgaCqFYQo
+	 436/kR5zk43mxI0hPaZNPsEB74kCC3GLA+z2AMf3C3/ytcnZMveg1s7/L3oOoXv7IEpsT
+	 cmn3zyx87/K0tNBOhYyYh6oO9VkGAyfRY5jVX7qETjCnLKUyDh6WcHAH4/RdlWYdSlsMA
+	 vHLH4GLdfAnxRXMvGU2bcfmszSv7QXJthuGIrvixJ6pdKPvdKgCHVbuG5ObaJGZzw+g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798654285;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=vJeTYN+6IYvdBvgDupYDvlVLUSYxUX4G50O5iskfXG4=;
+	b=f0WycVg8xV0aztNtm9QZp6NG+q03DgPSELR70bwRmmPcdH0kvRcv1kKq4bx0yXWgjgnC
+	 pMVFLihTnFnLRpJZODvJtVEk28kFyj8jAw8OJX8BJ0B4w+2TXUVDUYnlwbM8dbhjSSS8J
+	 ZZENZ/f9MXumpv/TNCkLENZmb55OSU3eYtERNbpwKCKmi79NHYt0cKD/ro+r2EJ98wiPG
+	 3FDnpm1Z2pXK8+0cIUVAh56NbnLkL+4/QiOQ0RnodJ8mWRqJMDlylOhblj2cMNs+LGXSC
+	 ZUg3WiLWgHAXfYW0Wi7wAZS83RTz9g8sZJQ+CNoXjhf2RQMi8ceh0x6oiPQJ1qW/DSg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EZsq1AJF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
+Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39EDA606A683;
-	Wed, 30 Dec 2026 17:43:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B9D6606A684
+	for <linux-remoteproc@vger.kernel.org>; Wed, 30 Dec 2026 18:11:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B9D6606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C5AEBdTl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 473361F000C2;
-	Wed, 30 Dec 2026 17:43:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798652631;
-	bh=hRKY7jqi5nzAILAyXCDiXwwhQvY3Kf1GIyYOhm2o8gs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C5AEBdTltYLhysIBuV14nBlQQL0HuKc/jKtLC6HbJsW7fgLyNptA1AvVykMBYS3TB
-	 okbCioaf28/7ZPI3TSMfsVrYtYfObVJBA2+1UkUqkVnP/dDxsJmeVGDqoMjUqmGWai
-	 j1fsWHJHChQlmb7R6dPN/k/WldVWwNp4wxSqaPfl05HxYp2tVmx+bj87qDcZkPuiMQ
-	 EXaBqVSg6ssxZDnebZlvs0ewMdN5go69nwWrqECbRhdN+UCTubjjlHZfQx1OVwYUO4
-	 g2m9+XWP9lFnMbq5nr6xSmK77xtEep2iNbQVn6T1nHpQDQxaGv8BqInCyJzqZvAeAs
-	 jwuouZtdAF5mg==
-From: Jakub Kicinski <kuba@kernel.org>
-To: loic.poulain@oss.qualcomm.com
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	andersson@kernel.org,
-	mathieu.poirier@linaro.org,
-	vkoul@kernel.org,
-	Frank.Li@kernel.org,
-	agross@codeaurora.org,
-	stephan@gerhold.net,
-	ryazanov.s.a@gmail.com,
-	johannes@sipsolutions.net,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	pabeni@redhat.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-remoteproc@vger.kernel.org,
-	dmaengine@vger.kernel.org,
-	netdev@vger.kernel.org,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] net: wwan: qcom_bam_dmux: Don't resubmit RX buffers during power off
-Date: Wed, 30 Dec 2026 09:43:50 -0800
-Message-ID: <20261230174350.2788224-1-kuba@kernel.org>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261222-wwan-fix-remove-abba-v1-3-b46ee0968956@oss.qualcomm.com>
-References: <20261222-wwan-fix-remove-abba-v1-3-b46ee0968956@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EZsq1AJF
+Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-68254bbaa18so2402429d50.1
+        for <linux-remoteproc@vger.kernel.org>; Wed, 30 Dec 2026 10:11:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798654283; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HNDYWLkkKpoJKCf3ULE83VsfVyqjPM8ypNimGacOH1yPCz9VSY8BkNyd6qYYM2F5Ii
+         dHbDd2eiD1E4NtFmo7ZC7jcqvTazJy/ZTFSnA4wnDSglPGXcI27P9KN2qIic9tZT2bqZ
+         GiQCmKCihUK6IShPCtTDsql9RiIzFOWqr5/jLDslFuaDkow2cH34X2FkMX91RjIY4GnF
+         EYR933vEeFuBz95L5ajfBEnksJOtHR5ej8SMG7y04tR/+0JwTwmnwcKqomI8MseoL5qO
+         aCWI5CwXhJ33N+uGC31pnJsPjqrbalf2QWs8VTzV38qpdHENiT3615swHTchOaDs25h5
+         D4FQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=vJeTYN+6IYvdBvgDupYDvlVLUSYxUX4G50O5iskfXG4=;
+        fh=KLQOm0nM3vw6XbN69hW1jA69rtdoCBvIRim0+w/y8b8=;
+        b=j6oD9dPRa11Nj5tBk2e54sFc4kl7wrPYaZ90SmCZC0BuSKmaJaRUxYY1NIubOZHL0S
+         P1ne8f0SYlAIYfq3oMHkQ3+cIvJUZ01l/g4gkd9kwpez7bC94fb497MTtqqv9MT0ci1W
+         NN90YYMtF24PIh4YD77q2YqRJMPFs2KotFQvf8SeApNfJUDqpfL4uO2TMHEyxqCt/fTm
+         Xcq60uOkCyjN/focHuLhwJKIzFAmvVB+TGpcJKfURamDQ1uu0goHXMrTig2U4ANk1su2
+         2KnyVIpO3M8XXQ/vqghjQOnJQ5Ja8qTX24HuYY3/KlM2TLGdkG6JR6pyJum21b6j8GWS
+         Bwqg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798654283; x=1799259083; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=vJeTYN+6IYvdBvgDupYDvlVLUSYxUX4G50O5iskfXG4=;
+        b=EZsq1AJFOpFwLdtOlpZFhWgy8oLMUd8E3/gqYrsUy2AsxcChiJtcfdNKv60DP6Shpx
+         k5KmBZgZ8MSAqONA8S0vecxsXVTyIBea8mQpV88Q85cgDWZmdShA+xrzyoG+d2nm9LiJ
+         DAkMmN2APbtoqLZKadSA+F30HPm9H+RUITu2sP2a49v4w02l9DPTOvmRSYNBos1ymj3J
+         5RPDHOkyQbWqHBYuAJK0Z6sWC1ZYm6pgynbeM2m9RYohMRomZrSrJEm6Tg6kBQUqQFUr
+         EXcJ5u083+3eDZsRfegjXUJHWMg+shMIpf0WOzvnCKaknVsEpmr1URJ1XqQiYt/lgStx
+         Y+nw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798654283; x=1799259083;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vJeTYN+6IYvdBvgDupYDvlVLUSYxUX4G50O5iskfXG4=;
+        b=G4nOZ50+jVKOB/xVDXPbmoO2VXFPPP0G19dWQFG21pR4TiW8HurQzfPfR0Gb1JwaGg
+         xr5hexHSGMGoEbFktUqqwWSOAJO8wLJDQX0basHNBM5PyZytdhmczzb9T7c6+oe92zlO
+         vzQLaVWU43vD66CzBni19lnOwqPNrdavGLaR2sH/nYqIO+PjUDdi/4IaD1NDNed4p1Qz
+         pmhVMDAGFkqsUrNXPQP+z3gkajU3VCIr2CsQuqWBM/8N3aVdRYaMW0FVdZGu9g9QWQ7F
+         wHjhuRyosfO8MXbEs0E8dfDRqjNVYA+9oNgkQSfKfEL8NLLArfTsMO4SVvaLLjZqveap
+         uMkg==
+X-Forwarded-Encrypted: i=1; AL+hErEeCpn0ZY5HyuyQ9QCD2X/IVxXSNt55Im4skzLbSd58RBq4oyNoVHD3ueg2dh5nkePzPIBp+/cmREYgPVPV512Z@vger.kernel.org
+X-Gm-Message-State: AB4q+uE2i7XB0E1WhcndTRt+hEUgwk+h+RnSMJLelc/1vM5BpCqL3/Zv
+	odU6FLB1G6jqz/OvPPlsnNPIpEcwT3kkRZ+CnjUZovLEgdL40TP0LX8jlVLE7WL2y5YRQKo/aH2
+	mKD9WL3VBoqNif5/n2fBn2i7aZ2u4DSo=
+X-Gm-Gg: AZFdTZcm2onVI4r4Wj/pgbHjLgTwI5b/Adan0xWP/QDfz2FWhOo5jcistCGvaELJ9iJ
+	BR7Cd5BtLIajmGfrbOKaUxphFPFfdhVpBINYHpCRcq4DH0EpQHRDq7BOu7IbJDk6pHhn8eOFIYN
+	fdUc6SMs24K8KQXXrOEFtor//ns2NhHUtvhVudhXCoF9letgoVwKXyGUqHzb6atJHdJCV+9wMXg
+	Hrlc8XRqqEmuSrcwb7GJutjZd6rIV0T0s8N73SucKj9++R3/m1lwYloSx1DJ0ve9G/rCuq/WmJb
+	KkstozwUj90uJtDr8JSFKWujYoI7hk7/isb3lpRlY7/L8Ss4UdBe7L/qkigZiD5D9t7InUYXxhF
+	CYoyYoIa/V+qPRwar3qQsqrRhUYC6BASF4jP9HQsbXvz2LPHOTYhPPTGguINM27RFaZuvYd0QLX
+	awH3K6D2WstpJTK5auEWE3jGHUutmPqO7MQn6cQYGO5DBDCbM=
+X-Received: by 2002:a05:690e:1c07:b0:682:240a:7680 with SMTP id
+ 956f58d0204a3-682240a7c71mr6858871d50.35.1798654282991; Wed, 30 Dec 2026
+ 10:11:22 -0800 (PST)
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -74,291 +105,100 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-
-This is an AI-generated review of your patch. The human sending this
-email has considered the AI review valid, or at least plausible.
----
-net: wwan: qcom_bam_dmux: Don't resubmit RX buffers during power off
-
-This commit adds an rx_lock and clears dmux->rx under it before terminating
-the RX DMA channel in bam_dmux_power_off(). The RX callback now resubmits its
-buffer under the same lock, and only if the channel is still set. The skb
-allocation and DMA mapping are split out so that they stay outside the lock.
-
-Link: https://sashiko.dev/#/bug/linux-bd9eaac2-26d2-48cd-b7ed-0c2144d48e33
-
-> diff --git a/drivers/net/wwan/qcom_bam_dmux.c b/drivers/net/wwan/qcom_bam_dmux.c
-> index e1cc3038a724e..db42e2c826f14 100644
-> --- a/drivers/net/wwan/qcom_bam_dmux.c
-> +++ b/drivers/net/wwan/qcom_bam_dmux.c
-> @@ -78,6 +78,7 @@ struct bam_dmux {
->  	struct completion pc_ack_completion;
->  
->  	struct dma_chan *rx, *tx;
-> +	spinlock_t rx_lock; /* Protect RX DMA channel */
-
-[Severity: Low]
-This isn't a runtime bug, but could the rx_lock comment in struct bam_dmux
-(drivers/net/wwan/qcom_bam_dmux.c) be more precise about what is protected?
-
-Only the resubmit block in bam_dmux_rx_callback() and the dmux->rx = NULL
-store in bam_dmux_power_off() take the lock. These accesses to dmux->rx do
-not:
-
-    bam_dmux_power_on()        assigns, configures, submits and issues
-    bam_dmux_power_off()       initial read into the local rx variable
-    bam_dmux_runtime_resume()  if (!dmux->rx)
-    bam_dmux_remove()          wait_event_timeout(..., !dmux->rx, ...)
-
-bam_dmux_skb_dma_submit_rx() is also called both with and without the lock
-held.
-
-Would it be clearer to say that the lock serializes RX resubmission from the
-DMA callback against the clearing of dmux->rx in power off?
-
->  	phys_addr_t dma_pool_base;
->  	size_t dma_pool_size;
->  	u64 dma_pool_perms;
-
-[ ... ]
-
-> -static bool bam_dmux_skb_dma_queue_rx(struct bam_dmux_skb_dma *skb_dma, gfp_t gfp)
-> +static bool bam_dmux_skb_dma_prepare_rx(struct bam_dmux_skb_dma *skb_dma, gfp_t gfp)
->  {
->  	if (!skb_dma->skb) {
->  		skb_dma->skb = __netdev_alloc_skb(NULL, BAM_DMUX_BUFFER_SIZE, gfp);
-> @@ -496,7 +497,12 @@ static bool bam_dmux_skb_dma_queue_rx(struct bam_dmux_skb_dma *skb_dma, gfp_t gf
->  		skb_put(skb_dma->skb, BAM_DMUX_BUFFER_SIZE);
->  	}
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can stale kernel memory reach
-the network stack through the buffers prepared here?
-
-bam_dmux_skb_dma_prepare_rx() in drivers/net/wwan/qcom_bam_dmux.c allocates
-the skb without __GFP_ZERO and marks all of BAM_DMUX_BUFFER_SIZE as valid.
-
-bam_dmux_cmd_data() then takes the payload length only from the header
-supplied by the modem:
-
-	if (hdr->len > BAM_DMUX_MAX_DATA_SIZE) {
-	...
-	skb_pull(skb, sizeof(*hdr));
-	skb_trim(skb, hdr->len);
-
-hdr->len is bounded by the buffer size, but it is never compared with the
-number of bytes actually transferred. The callback is registered with
-dmaengine_desc_set_callback(), which carries no transfer result.
-
-If the modem sends a short transfer with a large hdr->len, wouldn't the
-unwritten tail be passed to netif_receive_skb()?
-
-When a restricted DMA pool is used (qcom,vmid), swiotlb_tbl_map_single() also
-copies the original buffer contents into the bounce pool at map time, even for
-DMA_FROM_DEVICE:
-
-	swiotlb_bounce(dev, tlb_addr, mapping_size, DMA_TO_DEVICE, pool);
-
-Since bam_dmux_assign_dma_pool() gives the modem read/write access to that
-pool, does this expose the uninitialized buffer contents to the modem each
-time a buffer is mapped?
-
->  
-> -	return bam_dmux_skb_dma_map(skb_dma, DMA_FROM_DEVICE) &&
-> +	return bam_dmux_skb_dma_map(skb_dma, DMA_FROM_DEVICE);
-> +}
-
-[ ... ]
-
-> @@ -610,8 +617,14 @@ static void bam_dmux_rx_callback(void *data)
->  	}
->  
->  out:
-> -	if (bam_dmux_skb_dma_queue_rx(skb_dma, GFP_ATOMIC))
-> +	if (!bam_dmux_skb_dma_prepare_rx(skb_dma, GFP_ATOMIC))
-> +		return;
-> +
-> +	/* Do not resubmit the buffer if the RX channel is being torn down */
-> +	spin_lock_irqsave(&dmux->rx_lock, flags);
-> +	if (dmux->rx && bam_dmux_skb_dma_submit_rx(skb_dma))
->  		dma_async_issue_pending(dmux->rx);
-
-[Severity: Medium]
-This is a pre-existing issue, but is there anything that reposts an RX slot
-when the refill in bam_dmux_rx_callback()
-(drivers/net/wwan/qcom_bam_dmux.c) fails?
-
-The refill can fail in any of these places:
-
-    bam_dmux_skb_dma_prepare_rx()
-      __netdev_alloc_skb(GFP_ATOMIC)
-      dma_map_single()
-    bam_dmux_skb_dma_submit_rx()
-      bam_prep_slave_sg()
-        kzalloc_flex(..., GFP_NOWAIT)
-
-In each case the callback returns without posting a descriptor, and no retry
-is scheduled. The only other place that posts RX buffers is
-bam_dmux_power_on().
-
-After BAM_DMUX_NUM_SKB such failures in one power session, the RX pipe would
-have no descriptors left and no further RX completion could fire.
-
-Would reception then stop until the remote side goes through a power-off and
-power-on cycle?
-
-> +	spin_unlock_irqrestore(&dmux->rx_lock, flags);
->  }
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can this callback requeue
-register_netdev_work after bam_dmux_remove() has cancelled it, leading to a
-use-after-free of struct bam_dmux?
-
-In drivers/net/wwan/qcom_bam_dmux.c, bam_dmux_remove() cancels the work while
-the RX channel is still active, and stops RX only later:
-
-	cancel_work_sync(&dmux->register_netdev_work);
-	...
-	if (!wait_event_timeout(dmux->pc_wait, !dmux->rx, BAM_DMUX_REMOTE_TIMEOUT))
-	...
-	disable_irq(dmux->pc_irq);
-	bam_dmux_power_off(dmux);
-
-If a BAM_DMUX_CMD_OPEN message arrives in that window for a channel that has
-no netdev:
-
-    bam_dmux_rx_callback()
-      bam_dmux_cmd_open()
-        schedule_work(&dmux->register_netdev_work);
-
-The work is not cancelled again after bam_dmux_power_off(), so it could run
-after the devm-allocated struct bam_dmux is freed.
-
-If it runs before the free, it can register a new netdev that nothing
-unregisters, with bndev->dmux pointing at memory that is about to be freed. A
-later ndo_open, ndo_stop or ndo_start_xmit call would then dereference it.
-
-The new rx_lock covers only the buffer resubmission, and the command dispatch
-happens before it is taken, so it does not close this window.
-
-Should the work be cancelled, and any late netdev unregistered, once RX has
-been stopped?
-
-[ ... ]
-
->  static void bam_dmux_power_off(struct bam_dmux *dmux)
->  {
-> +	struct dma_chan *rx = dmux->rx;
-> +	unsigned long flags;
-> +
->  	if (dmux->tx) {
->  		dmaengine_terminate_sync(dmux->tx);
->  		dma_release_channel(dmux->tx);
->  		dmux->tx = NULL;
->  	}
-
-[Severity: High]
-This is a pre-existing issue, but does the TX channel have the same race that
-this patch closes for RX?
-
-bam_dmux_power_off() in drivers/net/wwan/qcom_bam_dmux.c terminates, releases
-and clears dmux->tx with no lock shared with the TX submitters. These
-functions all read dmux->tx several times without a lock:
-
-    bam_dmux_netdev_start_xmit()
-    bam_dmux_send_cmd()
-    bam_dmux_tx_wakeup_work()
-
-If the remote side drops its power state while the local device is
-runtime-active, for example on a modem crash or restart, bam_dmux_pc_irq()
-can run bam_dmux_power_off() concurrently with them. The runtime PM reference
-held by the TX paths does not exclude the IRQ thread.
-
-For example, bam_dmux_tx_wakeup_work() ignores the submit result and always
-issues:
-
-	for_each_set_bit(i, &pending, BAM_DMUX_NUM_SKB) {
-		bam_dmux_skb_dma_submit_tx(&dmux->tx_skbs[i]);
-	}
-	dma_async_issue_pending(dmux->tx);
-
-dma_async_issue_pending() dereferences chan without a NULL check:
-
-	chan->device->device_issue_pending(chan);
-
-Can this dereference a NULL dmux->tx? In bam_dmux_netdev_start_xmit() and
-bam_dmux_send_cmd(), dmux->tx is re-read after a successful submit, so could
-it also be cleared in between there?
-
-If the submitter still sees the old pointer, could it restart DMA on a channel
-that is being released?
-
->  
-> -	if (dmux->rx) {
-> -		dmaengine_terminate_sync(dmux->rx);
-> -		dma_release_channel(dmux->rx);
-> +	if (rx) {
-> +		spin_lock_irqsave(&dmux->rx_lock, flags);
->  		dmux->rx = NULL;
-> +		spin_unlock_irqrestore(&dmux->rx_lock, flags);
-> +
-> +		dmaengine_terminate_sync(rx);
-> +		dma_release_channel(rx);
->  	}
->  
->  	bam_dmux_free_skbs(dmux->rx_skbs, DMA_FROM_DEVICE);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but what reclaims the in-flight
-tx_skbs, and their runtime PM references, when bam_dmux_power_off()
-(drivers/net/wwan/qcom_bam_dmux.c) terminates the TX channel?
-
-bam_dma_terminate_all() frees outstanding descriptors without running their
-callbacks, so bam_dmux_tx_done() is never called for them:
-
-	pm_runtime_put_autosuspend(dmux->dev);
-
-	if (skb_dma->addr)
-		bam_dmux_skb_dma_unmap(skb_dma, DMA_TO_DEVICE);
-
-Only rx_skbs are freed here. The tx_skbs are freed in bam_dmux_remove(), which
-does not drop the PM references.
-
-If the remote side drops its power state with TX in flight, for example on a
-modem crash, the leaked references would keep the device runtime-active.
-bam_dmux_runtime_resume() is the only place that requests a TX channel, and it
-would not be called again.
-
-Does dmux->tx then stay NULL after the modem returns, with all further TX
-failing until the driver is rebound?
-
-> @@ -890,6 +909,7 @@ static int bam_dmux_probe(struct platform_device *pdev)
->  	init_completion(&dmux->pc_ack_completion);
->  	complete_all(&dmux->pc_ack_completion);
->  
-> +	spin_lock_init(&dmux->rx_lock);
->  	spin_lock_init(&dmux->tx_lock);
->  	INIT_WORK(&dmux->tx_wakeup_work, bam_dmux_tx_wakeup_work);
->  	INIT_WORK(&dmux->register_netdev_work, bam_dmux_register_netdev_work);
-
-[Severity: Medium]
-This is a pre-existing issue, but are the net devices allocated by
-bam_dmux_register_netdev_work() (drivers/net/wwan/qcom_bam_dmux.c) leaked on
-driver unbind?
-
-bam_dmux_remove() unregisters them without a later free_netdev():
-
-	unregister_netdevice_many(&list);
-	rtnl_unlock();
-
-netdev_run_todo() frees the device only when needs_free_netdev is set:
-
-	if (dev->needs_free_netdev)
-		free_netdev(dev);
-
-bam_dmux_netdev_setup() does not set needs_free_netdev, and the only
-free_netdev() call in the driver is on the register_netdev() failure path.
-
-Would each unbind then leak one net_device per registered channel?
+References: <20261228-mica-adsp-v2-0-4605bb83dce9@gmail.com>
+ <20261228-mica-adsp-v2-2-4605bb83dce9@gmail.com> <68550716-844c-4eff-8135-c1a2a909197b@oss.qualcomm.com>
+In-Reply-To: <68550716-844c-4eff-8135-c1a2a909197b@oss.qualcomm.com>
+From: Chia-I Wu <olvaffe@gmail.com>
+Date: Wed, 30 Dec 2026 10:11:10 -0800
+X-Gm-Features: Aa3M54q54u8IdquEAV_XJv_I3-ngCJaZZfxuDBiLXWD9B_Pndk1th1VdwfhGKAo
+Message-ID: <CAPaKu7RYGtvyYGxg6kLhYvLS8THq7b44RqJNcKnS_wJpE_ZW7Q@mail.gmail.com>
+Subject: Re: [PATCH v2 2/5] iommu/arm-smmu-qcom: use identity mapping for X1E
+ Q6V5 in EL2
+To: Yijie Yang <yijie.yang@oss.qualcomm.com>
+Cc: Sumit Garg <sumit.garg@oss.qualcomm.com>, Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+	Rob Clark <robin.clark@oss.qualcomm.com>, Will Deacon <will@kernel.org>, 
+	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	Srinivas Kandagatla <srini@kernel.org>, Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, 
+	Arnd Bergmann <arnd@arndb.de>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Mathieu Poirier <mathieu.poirier@linaro.org>, linux-arm-msm@vger.kernel.org, 
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	dri-devel@lists.freedesktop.org, linux-remoteproc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+On Tue, Dec 29, 2026 at 7:27=E2=80=AFPM Yijie Yang <yijie.yang@oss.qualcomm=
+.com> wrote:
+>
+>
+>
+> On 12/29/2026 9:31 AM, Chia-I Wu wrote:
+> > When in EL2 but SCM lacks QCOM_SCM_PIL_PAS_GET_RSCTABLE, we have no
+>
+> The code doesn't check EL2; the condition is "DSP has iommus and
+> firmware lacks GET_RSCTABLE".
+When in EL2, kernel manages iommu. But yeah, I will drop the EL2
+reference and improve the commit message.
+
+>
+> > choice but to fall back to IOMMU_DOMAIN_IDENTITY.
+> >
+> > Assisted-by: LLM
+> > Signed-off-by: Chia-I Wu <olvaffe@gmail.com>
+> > ---
+> >   drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c | 16 +++++++++++++---
+> >   1 file changed, 13 insertions(+), 3 deletions(-)
+> >
+> > diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/iommu=
+/arm/arm-smmu/arm-smmu-qcom.c
+> > index 583bd58fc7b5c..3a743ce3d89ce 100644
+> > --- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+> > +++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+> > @@ -436,6 +436,12 @@ static const struct of_device_id qcom_smmu_client_=
+of_match[] __maybe_unused =3D {
+> >       { }
+> >   };
+> >
+> > +static const struct of_device_id qcom_smmu_pas_client_of_match[] __may=
+be_unused =3D {
+> > +     { .compatible =3D "qcom,x1e80100-adsp-pas" },
+> > +     { .compatible =3D "qcom,x1e80100-cdsp-pas" },
+> > +     { }
+> > +};
+> > +
+> >   static const char * const qcom_smmu_500_tlbival_errata[] =3D {
+> >       "qcom,eliza-smmu-500",
+> >       "qcom,glymur-smmu-500",
+> > @@ -617,10 +623,14 @@ static void qcom_smmu_write_s2cr(struct arm_smmu_=
+device *smmu, int idx)
+> >
+> >   static int qcom_smmu_def_domain_type(struct device *dev)
+> >   {
+> > -     const struct of_device_id *match =3D
+> > -             of_match_device(qcom_smmu_client_of_match, dev);
+> > +     if (of_match_device(qcom_smmu_client_of_match, dev))
+> > +             return IOMMU_DOMAIN_IDENTITY;
+> > +
+> > +     if (of_match_device(qcom_smmu_pas_client_of_match, dev) &&
+> > +         !qcom_scm_is_pas_get_rsc_table_available())
+>
+> Why SCM directly rather than qcom_pas_is_get_rsc_table_available()
+> from patch 1? If it's probe ordering, please add a comment.
+Also that this driver checks qcom_scm_is_available instead of
+qcom_pas_is_available. I will add a comment on both points.
+
+
+>
+> > +             return IOMMU_DOMAIN_IDENTITY;
+> >
+> > -     return match ? IOMMU_DOMAIN_IDENTITY : 0;
+> > +     return 0;
+> >   }
+> >
+> >   static int qcom_sdm845_smmu500_reset(struct arm_smmu_device *smmu)
+> >
+>
+> --
+> Best Regards,
+> Yijie
+>
