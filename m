@@ -1,56 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798609462;
-	b=eyZVhHVoQIGgtclAnUUcTYa0i5CNd71GdoQj1za2VgC0qZ0ow+kLJGCNuy9WWsNzePpk
-	 6FGkF9vFMe8UVcPI4Ab8UeZfbWHMAZXl3OPyIYRkq7XNOhFfWAlPZvbEsDzO8E1nMu7PB
-	 tp9dir2vYm8IKZ9DKc+o9/PnYbbzUbqgn2TUV9iPlceO4SXIqMj9VAGoV9PaAHiKgcHMn
-	 IM8P3J17tOQXXxas8jBNgu76owiFohGEsQO2T7H1xbffJH/5kn2+hR/eMaiT3TiTxMOiv
-	 SH4jfec6FdqxkMA0ROAlaVkLn1y0g3BAt0gWGmRrDVPOhJM2zt+Bb5A6Qt4lHl7Yzmw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798609462;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=uDkkYEYlv8XVPz7AimEfKdgY8yYL1jl3bs5DXwFcTBY=;
-	b=czywipRT3sRSo77M/3DtN3PGMEazJ1AzRRsq8AXQOPRsnF/dA1jdoW1NOdu9xZ1MvxN2
-	 TTDTNj1+vFzjBlKW/AvERNOksiohB9fXI37X6Y77l0dz5NYMZFwoYk1wylZVl7gQmxtGW
-	 inFN/vVUtsntP6XQbvGQTkqjFaxVJctPOywLYDTzBFy5R73PGregv7zlyYETGcl0BfJGp
-	 HJZVSp5fzlV/DzdmqMwZJWvdjkMDV15cqHrKJl+h+gKbsoa6LXQBXh/td5z/6fx/ZLFA3
-	 WI+KX7vtc1RO+mM+i+3bvG+MuEZE1KUACm9N+LGkE0W+xcpodmUL7AY1Ku1/DYhZLgQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W3sz9++h;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798640920;
+	b=HSKOEPkICDd/8S7wPcKOO4HBh9xDVWzERKRlPTtGi/41Mt6brdTPXLjHhmaYJNblcLsv
+	 SePNS61Ng+aP8JonLywoHjyT7t/xLpf3bBlvvZQyTHZ2/And2LdEYVD8BNhgI7RoQCoxi
+	 vkyVHrgbxh5leu6ypxAl0ZQdDlMmQsSNxWdwbcCpvPlOWDjzLy+qfP/x/PpAjNa1Uu1Mi
+	 BInpL0AUT2TxF2JOvSD28D/ptuCVTJJlH9yDDdXTq0OhCWdPxgwPJ67OqlxjaFJpQqEPK
+	 RRdeGMRAzgceLFbRHYWo0BPmfYuppSO1VPv+krT0vB8DWAq8EHdnI3ZzNxNQGvhMYpw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798640920;
+	h=DMARC-Filter:DKIM-Signature:Received:DKIM-Signature:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-Source:X-Source-Args:
+	 X-Source-Dir:X-SGantispam-id:X-AntiAbuse:AntiSpam-DLS:AntiSpam-DLSP:
+	 AntiSpam-DLSRS:AntiSpam-TS:CFBL-Address:CFBL-Feedback-ID;
+	bh=WB8tkglWgxUz/XgAOrtkf+HMqP9Cl6X+dNrBZNSwby4=;
+	b=BquEQDP9XqFj5bBsyXTBrKFzSCkkF6/BWdl3kVSukjKPODopEjCpkyAaiLh3xJP4WUM0
+	 HxPF6rivYZBmB+NdZxoHmaRv27+H/b1IBVUNMbvZZvg1ufDhVYXKswQ0whKX/ortSME+4
+	 mpQBPaIXuG4Nluw1YCK31G2Uc8VrJ8T20r6nLoE+urHnyv+GbSGuKGCwzk2itO8lR9SAx
+	 i+c96LjL5uTaEmZHgszgLXWA8oynUal9q4YUMkDNNXorG5+cmm+A4yX/cj5viO53t8nUn
+	 9RMwf/+N1Iq//QlUEFF/5i0/8iIoQcN6z6lkJWDEYtm2jUhG72CXIMw4kUezI2iykMQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=valla.it;
+	spf=pass smtp.mailfrom=valla.it;
+	dkim=pass header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=RwvPAMgH;
+	dkim=pass header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=T6HaV9Jb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.13
+Received: from delivery.antispam.mailspamprotection.com (delivery.antispam.mailspamprotection.com [185.56.87.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75940606A31F;
-	Wed, 30 Dec 2026 05:44:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C20C1606A31F
+	for <linux-remoteproc@vger.kernel.org>; Wed, 30 Dec 2026 14:28:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C20C1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valla.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valla.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W3sz9++h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05A991F000D9;
-	Wed, 30 Dec 2026 05:44:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798609462;
-	bh=uDkkYEYlv8XVPz7AimEfKdgY8yYL1jl3bs5DXwFcTBY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=W3sz9++hTV0sFlnNQJNOS2jqZCWRa3rZ2BUUdu8FYCdNKfzs5JWZUq4kAPPo8fsBH
-	 2cXYgRRBR+ckRwsRSqKl9QVKUW8W1eBrGwrvBayNJtwRPb/4u0PY+8+HKcnK3Miz4B
-	 HXAQX3kwHiVUWDXZ6I6zLlNZ1vJQgFhvDRguJTijtmPW/IY8FbbIsE+vG5c81gvX7I
-	 cTA6d/odcvmk4gIkPCT38tcR7ulqWOcq1nVPZyAdaAtef42mGZ23as9IgV9qVEwqIA
-	 9aF8cXgGsWIQpr4AJPvOh1iq5Ugy7pMxelpMFIZkWUmQSgx47BnQjoia0UTphGf5JL
-	 kYG4U0bKfN5Ng==
-Message-ID: <sashiko-outbox-292320@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] remoteproc: qcom: pas: reassign SM8650 MPSS memory on
- restart
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sirius Crimson" <crimson1984@foxmail.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org
-In-Reply-To: <20261230-sm8650-pas-dsm-ssr-v1-1-9a099f301130@foxmail.com>
-References: <20261230-sm8650-pas-dsm-ssr-v1-1-9a099f301130@foxmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=RwvPAMgH;
+	dkim=pass (1024-bit key, unprotected) header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=T6HaV9Jb
+ARC-Seal: i=1; cv=none; a=rsa-sha256; d=outgoing.instance-europe-west4-h034.prod.antispam.mailspamprotection.com; s=arckey; t=1798640919;
+	 b=UQBLKm/kt98NJNiI4V+iD9fLh7is6dnpeEHQ8QhEIrfqA012t4a+A+RPcOet3xSRohCUL5Em9P
+	  Aa26ixP6gba7rLBr/5ZQHu1nJ1W8zKdPTrdvkLgW2RHXvxtRZBb5dh6z9t4m51daHi9+bqDqw5
+	  +eosLx7vKYEmklPisWT/I+8QzB4uQsoOOwo1/ZBi9KElCnsOCYXODBQvp6YIO8yfr+aBmCb0Ff
+	  3mH+eASEab8adJxxfqa5KYgwmWEOeQGCLDtve4giK2j5s3hxlq8sM/IL+d13juOVoOJKofGcw4
+	  W5dCL9yucpCICbUOb64soZc8rP7Kz4QjUUoJBGfbRvoRLQ==;
+ARC-Authentication-Results: i=1; outgoing.instance-europe-west4-h034.prod.antispam.mailspamprotection.com; smtp.remote-ip=35.214.173.214;
+	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
+	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
+	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
+	arc=none
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed; d=outgoing.instance-europe-west4-h034.prod.antispam.mailspamprotection.com; s=arckey; t=1798640919;
+	bh=gtMoHMIWhLeytI5OTymhR3f/DtdMRLEvcxENMI+2MbI=;
+	h=Message-ID:Date:References:In-Reply-To:Cc:To:From:Subject:
+	  Content-Transfer-Encoding:Content-Type:MIME-Version:DKIM-Signature:
+	  DKIM-Signature;
+	b=NdxbepSIW9NLWQ7aqm4K0o2n02rdZQq1InStHMACgYb6El6k/X6erYsQqYSuRS6FiSz0A9fjQM
+	  bgejLllB/iMQZcOQgItoyGZvk1X5DkiOJxCBdXA3YVZjmTuSnIwPBEbk2GMXE2ARzjUZaWSAsy
+	  LLwr/n+ptkP80Wzg0MtjEQgo/f0cK79HdJQjI1JACMlJPXNO0nEpST/FQaX1EHBZzsWw9w2OCV
+	  0nwQoDRqNiDze+rkHmUXyIZ1qFC6Uo3C2n921vOz8GRyrlt2tNeHIHIRAW3zbv3PVL3ouR/qJM
+	  BhvyK6ggtzdeiiu79rgeUGYxceozPYw00zRGSSFRpn3e5w==;
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=antispam.mailspamprotection.com; s=default; h=CFBL-Feedback-ID:CFBL-Address
+	:Message-Id:Date:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:List-Unsubscribe;
+	bh=WB8tkglWgxUz/XgAOrtkf+HMqP9Cl6X+dNrBZNSwby4=; b=RwvPAMgHNAGxkJOntE36XAPxuK
+	X//AqyzCjU9bYO9Kf5HFHUM5oZf+WdudYHO6fuchVsxzgBwXfC3nDZd2CNrz7i82ErjtqDf9R/h5a
+	ZH3Tz8s7DFKA1orVW/nDqZEE4QEAA1M/vJz78u92JiD36ZwDIytxiZ7H3sv65ZoCxRWo=;
+Received: from 214.173.214.35.bc.googleusercontent.com ([35.214.173.214] helo=esm19.siteground.biz)
+	by instance-europe-west4-h034.prod.antispam.mailspamprotection.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <francesco@valla.it>)
+	id 1xiufH-000000099kj-05zz
+	for linux-remoteproc@vger.kernel.org;
+	Wed, 30 Dec 2026 14:28:31 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=valla.it;
+	s=default; h=Date:Cc:To:From:Subject:list-help:list-unsubscribe:
+	list-subscribe:list-post:list-owner:list-archive;
+	bh=WB8tkglWgxUz/XgAOrtkf+HMqP9Cl6X+dNrBZNSwby4=; b=T6HaV9JbN6U8R5C4kZmSOT3A57
+	XkZZ5srt48MF5Z6P202+2X1Mpb+zHKGBVJBtG7q1oDfqbQ84cFcui8uuB/gLA56LrWZdudHkQQ7Yh
+	i2T1awazEtN4+YshpE6QQrXL1raZxLfpocZFW+IsETOqCw/I6yznAToQ7dtpNqqZrPxQ=;
+Received: from [87.15.232.140] (port=60790 helo=[10.0.0.1])
+	by esm19.siteground.biz with essmtpa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <francesco@valla.it>)
+	id 1xiufC-000000007YN-3QRU;
+	Wed, 30 Dec 2026 14:28:26 +0000
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -60,177 +95,61 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 05:44:21 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH] remoteproc: use sysfs_emit() in sysfs show functions
+From: Francesco Valla <francesco@valla.it>
+To: =?utf-8?q?=D0=96=D0=B0=D0=BC=D0=B1=D0=B0=D0=BA=D0=B8=D0=B5=D0=B2_=D0=A0=D0=B0=D0=B4=D0=B8=D0=B9_=D0=A0=D0=B8=D0=BA=D0=B0=D1=80=D0=B4=D0=B8=D0=BD=D0=BE=D0=B2=D0=B8=D1=87?= <r.zhambakiev@prosoftsystems.ru>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+ Mathieu Poirier <mathieu.poirier@linaro.org>, 
+ linux-remoteproc@vger.kernel.org, lvc-project@linuxtesting.org
+In-Reply-To: <20261224100204.67397-1-r.zhambakiev@prosoftsystems.ru>
+References: <20261224100204.67397-1-r.zhambakiev@prosoftsystems.ru>
+Date: Wed, 30 Dec 2026 15:28:14 +0100
+Message-Id: <179864089494.415918.14148921539257199818.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=602; i=francesco@valla.it;
+ h=from:subject:message-id; bh=gtMoHMIWhLeytI5OTymhR3f/DtdMRLEvcxENMI+2MbI=;
+ b=owGbwMvMwCX2aH1OUIzHTgbG02pJDNmmoozPV/s/v+YoanbKbsGnyxzZNamHJHvq3y64uyZfy
+ PhKqdrKjlIWBjEuBlkxRZaQdTfu7Zlr/i1tA+MjmDmsTCBDGLg4BWAiuw0Y/orLirTcdpsd/DRx
+ 8yOpmUE2IhwOLHftJ9n/SbT2vyHycAPDX/FZ2kqtKz9LTrT3ypz2Um/fw3KV26wuoa8ufEtt/vV
+ SlBMA
+X-Developer-Key: i=francesco@valla.it; a=openpgp;
+ fpr=CC70CBC9AA13257C6CCED8669601767CA07CA0EA
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - esm19.siteground.biz
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - valla.it
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-SGantispam-id: c35607c6a989fdc3fe3ca048682a618e
+X-AntiAbuse: ID - c35607c6a989fdc3fe3ca048682a618e
+AntiSpam-DLS: false
+AntiSpam-DLSP: 
+AntiSpam-DLSRS: 
+AntiSpam-TS: 1.0
+CFBL-Address: feedback@antispam.mailspamprotection.com; report=arf
+CFBL-Feedback-ID: 1xiufH-000000099kj-05zz-feedback@antispam.mailspamprotection.com
+Authentication-Results: outgoing.instance-europe-west4-h034.prod.antispam.mailspamprotection.com;
+	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
+	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
+	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
+	arc=none
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] remoteproc: qcom: pas: qcom_pas_start() reclaims memory
-  without full shutdown
-- [Medium] remoteproc: qcom: pas: qcom_pas_reclaim_memory() runs after
-  failed shutdown
-- [Low] remoteproc: qcom: pas: qcom_pas_probe() hardcodes SM8650
-  compatible check
-- [Low] remoteproc: qcom: pas: missing Fixes trailer for SM8650 MPSS
-  reset fix
---
+On Thu, 24 Dec 2026 10:03:01 +0000, Жамбакиев Радий Рикардинович <r.zhambakiev@prosoftsystems.ru> wrote:
+> In firmware_show() firmware name of PAGE_SIZE bytes (4096) without
+> a trailing newline could write 1 byte past the end of the sysfs buffer.
+> 
+> Replace sprintf() with sysfs_emit() in firmware_show(), do the same in
+> state_show(), and name_show() for consistency as other functions already
+> use it.
+> 
+> [...]
 
-commit 4fd909a73d3a06981887a06eb41f5a9533b25a41
-Author: Sirius Crimson <crimson1984@foxmail.com>
+Reviewed-by: Francesco Valla <francesco@valla.it>
+Tested-by: Francesco Valla <francesco@valla.it>
 
-> remoteproc: qcom: pas: reassign SM8650 MPSS memory on restart
->
-> On Qualcomm SM8650 (tested on Xiaomi MIX Flip), leaving the two MPSS
-> DSM regions (mpss_dsm_mem, mpss_dsm_mem_2) and qlink_logging_mem
-> assigned to QCOM_SCM_VMID_MSS_MSA across a modem shutdown causes the
-> SoC to reset shortly after the next modem boot, before the QMI
-> handshake begins.
->
-> Stock SM8650 firmware expects these regions to be reclaimed back to
-> QCOM_SCM_VMID_HLOS when the modem stops and reassigned to
-> QCOM_SCM_VMID_MSS_MSA before the modem is authenticated and started
-> again.
->
-> Split reserved-memory resolution from SCM ownership transfer and tie
-> SM8650 MPSS region assignment to the remoteproc start/stop lifecycle:
->
-> - Resolve the shared/assigned reserved-memory regions once at probe in
->   qcom_pas_init_assign_memory_region().
-> - Add region_assign_on_ssr to struct qcom_pas_data/struct qcom_pas and
->   enable it only for sm8650_mpss_resource when the primary compatible
->   is "qcom,sm8650-mpss-pas", so fallback compatibles (SDX75, Hawi)
->   keep probe-lifetime assignment.
-> - Assign HLOS -> MSS_MSA in qcom_pas_start() after qcom_q6v5_prepare()
->   and unwind any partial or failed startup back to HLOS.
-> - Reclaim MSS_MSA -> HLOS in qcom_pas_stop() on successful shutdown
->   and preserve shutdown errors across qcom_smem_bust_hwspin_lock_by_host(=
-).
-> - Track SCM-updated owner masks in qcom_pas_reclaim_memory() so any
->   failed reclaim remains visible and is retried on the next start.
->
-> Tested on Xiaomi MIX Flip (SM8650): 5 consecutive MPSS stop/start SSR
-> cycles with QMI and IPA recovery passed with no SoC resets, and
-> error-path behavior was exercised with host lifecycle simulations.
->
-> Note: Codex was used to assist with drafting the patch and commit
-> message based on SM8650 Xiaomi MIX Flip SSR testing; the changes were
-> reviewed and verified by the author.
->
-> Signed-off-by: Sirius Crimson <crimson1984@foxmail.com>
-
-[Severity: Low]
-This looks like a bug fix for SM8650 MPSS restarts.  Should it include:
-
-  Fixes: a3dd84d308c5 ("remoteproc: qcom: pas: Add SM8650 remoteproc suppor=
-t")
-
-> diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom=
-_q6v5_pas.c
-> index 57a111a0d75e9..e40e773700a66 100644
-> --- a/drivers/remoteproc/qcom_q6v5_pas.c
-> +++ b/drivers/remoteproc/qcom_q6v5_pas.c
-
-[ ... ]
-
-> @@ -305,6 +308,88 @@ static int qcom_pas_map_carveout(struct rproc *rproc=
-, phys_addr_t mem_phys, size
-
-[ ... ]
-
-> +static int qcom_pas_assign_memory_region(struct qcom_pas *pas)
-> +{
-> +	struct qcom_scm_vmperm perm[2];
-> +	unsigned int count =3D 0;
-> +	int offset;
-> +	int ret;
-> +
-> +	if (!pas->region_assign_idx)
-> +		return 0;
-> +
-> +	if (pas->region_assigned) {
-> +		ret =3D qcom_pas_reclaim_memory(pas);
-> +		if (ret)
-> +			return ret;
-> +	}
-
-[Severity: Medium]
-Can this reclaim the MPSS regions while the modem is still running after a
-failed shutdown?
-
-In qcom_pas_stop(), a failed qcom_pas_shutdown() intentionally skips
-qcom_pas_unassign_memory_region(), leaving pas->region_assigned set.  If
-that happens during rproc_start() rollback after rproc_start_subdevices()
-fails, rproc_start() ignores the stop() error and leaves rproc->state
-offline.
-
-A later rproc_boot() then re-enters qcom_pas_assign_memory_region() and
-calls qcom_pas_reclaim_memory(), transferring the regions back to HLOS
-even though the previous shutdown failed, which can trigger an XPU fault
-or SoC reset.
-
-[ ... ]
-
-> @@ -407,6 +498,9 @@ static int qcom_pas_start(struct rproc *rproc)
->  	clk_disable_unprepare(pas->xo);
->  disable_proxy_pds:
->  	qcom_pas_pds_disable(pas, pas->proxy_pds, pas->proxy_pd_count);
-> +unassign_mem:
-> +	if (pas->region_assign_on_ssr)
-> +		qcom_pas_unassign_memory_region(pas);
->  disable_irqs:
->  	qcom_q6v5_unprepare(&pas->q6v5);
-
-[Severity: Medium]
-Can this reclaim the MPSS regions before the modem has actually shut down
-on a start timeout?
-
-SM8650 sets both decrypt_shutdown and dtb_pas_id.  In qcom_pas_stop(),
-reclaim is gated on a full shutdown that polls
-qcom_pas_shutdown_poll_decrypt() and shuts down pas->dtb_pas_id.  On
-timeout in qcom_pas_start(), however, the unwind ignores the return value
-of qcom_pas_shutdown(), skips decrypt polling and dtb shutdown, and still
-falls through to unassign_mem:
-
-drivers/remoteproc/qcom_q6v5_pas.c:qcom_pas_start() {
-    ...
-	ret =3D qcom_q6v5_wait_for_start(&pas->q6v5, msecs_to_jiffies(5000));
-	if (ret =3D=3D -ETIMEDOUT) {
-		dev_err(pas->dev, "start timed out\n");
-		qcom_pas_shutdown(pas->pas_id);
-		goto unmap_carveout;
-	}
-    ...
-}
-
-Reclaiming the regions while PAS shutdown is still in progress or has
-failed can trigger an XPU fault or SoC reset.
-
-[ ... ]
-
-> @@ -964,6 +1020,12 @@ static int qcom_pas_probe(struct platform_device *p=
-dev)
->  	pas->region_assign_count =3D min_t(int, MAX_ASSIGN_COUNT, desc->region_=
-assign_count);
->  	pas->region_assign_vmid =3D desc->region_assign_vmid;
->  	pas->region_assign_shared =3D desc->region_assign_shared;
-> +
-> +	/* SDX75 and Hawi also list SM8650 as a fallback compatible. */
-> +	pas->region_assign_on_ssr =3D desc->region_assign_on_ssr &&
-> +		of_property_match_string(pdev->dev.of_node, "compatible",
-> +					 "qcom,sm8650-mpss-pas") =3D=3D 0;
-> +
-
-[Severity: Low]
-Does hardcoding "qcom,sm8650-mpss-pas" here silently disable
-desc->region_assign_on_ssr for any other descriptor that sets it?
-
-Checking index 0 of compatible breaks standard DT match-table dispatch, and
-the binding in Documentation/devicetree/bindings/remoteproc/qcom,sm8550-pas=
-.yaml
-also lists qcom,maili-mpss-pas as a fallback alongside SDX75 and Hawi.
-Giving the fallback compatibles explicit qcom_pas_of_match[] entries with
-a non-SSR descriptor (as qcom,sdx75-mpss-pas already has) would let
-qcom_pas_probe() copy desc->region_assign_on_ssr directly.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-sm8650-pas=
--dsm-ssr-v1-1-9a099f301130@foxmail.com?part=3D1
+-- 
+Francesco Valla <francesco@valla.it>
