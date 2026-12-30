@@ -1,57 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798568213;
-	b=ENoOPVzigqwYwsjc4MKUNXWELkgNtZWKppG2pX45/PiPOMQeWl7Br9RaGrCSD3WQZpA+
-	 Fv8UHieacue0djEpTcByFQq6T7XI5FbF7e03Bnp/mxH7RVHWX4Xk/cxFFbga+GEsWeH2B
-	 4sHZ22553X1SjdiF3IHazs1fWX9nfhkB6RD9Zjf2J2M3MLrrvHZmV2d6CzoSA5DU/9CMh
-	 ONcdHpl2N2KGTyPX0mAU0YsXW9i64JHABFsvw2gKg/iGNt74dgpU9MTPI2dB9rxUeXa8g
-	 laY8NhCyEI2DX/vH1AyO3YX9FXUG47Z5qg7CopnSxBHN3Yqwap+gBrv9iOKzWqnOl5A==
+	t=1798601270;
+	b=Q6CUlrMqmwczEFyBufJtieb4csdyphh9fWE+xtWoVi8gqCoo6/CUVKpHG2HKmZMsckPq
+	 wYlAx0gs/ZwSGT9JOmL7VKPN+gnSspM9QuOQpBG5LnX1bBDP1iRO0wyvL/+zFumrzXsmy
+	 iGGEtAJvBZ1woIZEFAGnjsRqLpJuCaCtgRiwspNNOg2YtRVDQWVqyJxydLshC1vnnPyCH
+	 wkWU68pr4WGq2tI/Oq+ND7lGc+7Wj7fL51cxU46vqPqT4SCCaHhlgwZBmBy0RUYJoZp9O
+	 k7m/FR9KrxbIBgeyTyjUsJkNSh8X26AT3g/AqWY6XLr7FNacaGJtBruzw24QTGPLm1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798568213;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=q67N36/xdXXtzHVPj84OLDCIQocCcx8yOEPlwEO95V8=;
-	b=FeRw0BNVBwvZ1j21cfkWgAfYTqNlh3VD0jAJNkO7J/+KjK4MDlwjsQg8ibcm25PI+d1m
-	 w0ZwBXly8p2CIb/64BRZoeREAdRofO/ZFKTQSx/W03Q9/Zj10eLGZpfWvzA6iOqYCQv1M
-	 pjZnqWpzYKADnxPWfMOx8fBFAUv9vtppzw04myw54ldDx6Hh8COZ9EWGE6AbZsROuafhG
-	 viHqPUV73mdmtBGIiZQ7NPD1TQMps6BvkWPmkFV4dfaP8qExZlvfoLU8y0vyKsPPygPRB
-	 1YzPoTS7s2tOKfp3D1DCajA3hx+2Y9PXafADFIkl1Ky4YLmf46Ou0E42ye3j52y4trg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798601270;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=A07b3mlQyqR6ruH6Xa+vdBO6Evc0bXt7G667TMHAkM8=;
+	b=pST6f3uqV3neauJCBZZoZNL+Jt/8B5oMZZoabnl7tXnxzPfrK+PX0WK5+je/Z5MEfbTx
+	 Q1uAEGWLmS4DoKGJdjp3Z4vi8duxV4zQboqoKTbmTmJYIGkbgnU6VZCjxV7EiqVCu7Oh4
+	 k95LqkGSQALrverd7LYZaxICs2XgQ3/hci8iBBgsE/npNu3cplgkW2JffmHSZ9seYmb0V
+	 6IcQJfSYKXrPr+BNICBk5PytRM3j0Vvw/gnw6VbyKilbhKehVe0S+FOSae8HM3TxqNHXj
+	 +UCWBD230eaaYRQA1KOBWCcJDkhnPfFY5xOU5NW5WopzWZYYhIypJpoaacqwRTxJo5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=naqa19hU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eyF1ze6t;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZnJe2bb8;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBD23606A31F;
-	Tue, 29 Dec 2026 18:16:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AED7F606A335
+	for <linux-remoteproc@vger.kernel.org>; Wed, 30 Dec 2026 03:27:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AED7F606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=naqa19hU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71D0E1F000DA;
-	Tue, 29 Dec 2026 18:16:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798568212;
-	bh=q67N36/xdXXtzHVPj84OLDCIQocCcx8yOEPlwEO95V8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=naqa19hUt+P7MRmSkHL8EODRFsF0+aNiUfPGzAc0gfrKzuFLUUCR706NAsOWpz25y
-	 15wp3CPHWIqO6p6i7dfkrAOLZ1LQNeRa70NKahDSG6xcPwQz5pL0eQXDdBHAuWE0JR
-	 AOMlGT8VgrcDCWXcTUXsA8HdZChzvDRsyLlMccOi6rSsSdpWHRx93dUM3piCDmCKHs
-	 AnDBcdng6dg4pcXJCD0n49TEavzqEZEYxgizoyYUu12pXAHbz4HNVfGhj+vF0rMNHk
-	 j28TpxhnJxlfZltOVkdPM8NzsrzEn7Zg+oWK0vMzS+cm7T/INjDbahEhbEOlPaPWkP
-	 /uNdJbsF7Zkuw==
-Message-ID: <sashiko-outbox-291938@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 2/2] remoteproc: qcom: pas: Hand the extra memory
- over at each start
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christopher Griffin" <christophergriffin05@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org
-In-Reply-To: <20261229-pas-memory-each-start-v1-2-80d492c08c83@gmail.com>
-References: <20261229-pas-memory-each-start-v1-0-80d492c08c83@gmail.com>
- <20261229-pas-memory-each-start-v1-2-80d492c08c83@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eyF1ze6t;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZnJe2bb8
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTNbTdv3092522
+	for <linux-remoteproc@vger.kernel.org>; Wed, 30 Dec 2026 03:27:48 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	A07b3mlQyqR6ruH6Xa+vdBO6Evc0bXt7G667TMHAkM8=; b=eyF1ze6t3AznGipx
+	3YPOR+y8aLjgkOAdEbwc9adAxKlPQnPxNjZvJPv5MgjfzQyVZGEcg941D6ENdGln
+	n+xwG5UNXG9i6eEwjF3WgM6Qb8bdJsdXzil/enwhhAVhDvkJHX8Ucrs+zotha9JJ
+	en0T2DxPg1GnD4bJqHiY6SL7eWnDXestcK4ZFD1U4VVGR94brk8FfXThvBsITwoN
+	ncsXV0BCsuDJhz1MHXfRtxQNZCQWl9jW/gbZMTSo9FIh2vLUdJCtAODhRPAkmbKh
+	xHY2EaReLt1nO2Hyn3VWyC77x6L8bGRr4UFAqEahSoWalOfDf6R6D0WtOafFY+th
+	JB2jOQ==
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvmawgtnh-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-remoteproc@vger.kernel.org>; Wed, 30 Dec 2026 03:27:48 +0000 (GMT)
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce46c12f1b5so3818036a12.1
+        for <linux-remoteproc@vger.kernel.org>; Tue, 29 Dec 2026 19:27:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798601267; x=1799206067; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=A07b3mlQyqR6ruH6Xa+vdBO6Evc0bXt7G667TMHAkM8=;
+        b=ZnJe2bb8X8JElbhO+NSFf9ykHJv9d4LQFU/aPciJSt7BCy2HkuN6VLWbEOHvXrOXvw
+         TSYldMoMJvhFi3NXxgjlkB2SnyhkPw7IFjetxz8WBQJ+tgbO67bIAusH2eY1cEVi86DT
+         CTWLEjsATM1X9ZpwGcGQJ2C6L0egj17Ofhf/kBV02RWvjK7wdZkBuMS9gXTf2plDiONg
+         O+EhrlHFkvFja28COFvycWflXDjqXzx7DekagZiQ/Z+KsX2Tv956Uy+glR/xx/gtUPqO
+         flZvvYs9OBBm8jDfIsZdwSAVwGyLO+COIfSn1hAI028W/9IRNjrIgzI0IEOdPB735ost
+         GSiw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798601267; x=1799206067;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=A07b3mlQyqR6ruH6Xa+vdBO6Evc0bXt7G667TMHAkM8=;
+        b=lDQZfXGIaNrHK2YZtKXzSRpnpTbprZgPSHlsY8fSLBokvY4QYfN3twBwXyrfWOV18n
+         CmwidD5REIroHT0y9SnoioKDO5LGiJOoCI+DJnP+5JhRkQsn7qRVVxdbartj2EqUT9Ud
+         jxFiWxyTHjpI7eNTTww3I6g+v2D/gmulkQltTCPfEIpHL4+jokaSHf7nUP8irdvEQ6vJ
+         Jy5qxf4n5FrSc5Cdr6vkD2zW3EGvAP/bZf9U96snoq4WzKcqx1Twn4XAlH2rqRWcvQig
+         hjUHD15vpAOvi4WeMeZHXgmoYn4UVUJxcIxbF6AQCtCTBP55wdY1K+UQi8iXxuRYk0RM
+         A2Ig==
+X-Forwarded-Encrypted: i=1; AL+hErEEYr/r0cq/LOsBb1kGos0ZF/ug3McQLJBu2pXfhRtlLQN5rswBR5HZNMRWDYriqsA0q1lbXaeUNTbgPvbQujHm@vger.kernel.org
+X-Gm-Message-State: AB4q+uFzx9G9f9IJUmDEhhvqil9JIfffA/0GBYy8CtCfnsCK6CK4npJB
+	L/GArw40t5PAd3APM6aEocyyCz1TGToOxFVEbdeF0pe+T4aJyYR3NWWXhPP7WDXPemBGpdg0kn4
+	x1O8/mNn3g9JX7UbTav4DLL6H+LgghXPLeCxAuIjxQKy5XKtA0NAB8HsmSH0JTdaDylUFnM6N
+X-Gm-Gg: AZFdTZcwrTiwC94NUW8j/SOGTglUlAHEuO+jKdSq6IeTMcdYA5nT0Ts9aMmXMLCxnB9
+	tGT//tTydcLBvfZKvHvFzUWzoIL/rNOpRO6rjPNZyjpdLTN0XQZJSnW91JthXrwyrE4615eePmE
+	FhP24ot+1efDBFtu141tA4qNSoZN/x6k36gBB6HPCdL+3B96m9D2204SX9RnqoKBw5tyngBRWwu
+	WBTDDUpUSBYaW5cTB9yA/RhDeoJ+PDjVTk3aGOM5pHbO16UwvXDcPTJ7tyH2phJtZyxvZnmrALu
+	8e+hslktXTIIRn9aiWo/3eMDz0fcmcaoVaP1uZhLPUsY23d4mOIJ4CHgzqTuwjxHJ07x/Fze8Yk
+	6wNR5b9p/R4xCNCY89BJAlJxv+n5TY1Jr1RlMs5AQW6CS6Z1d4H7ZDmad3E8XJ4cz6dwz2WRnwL
+	Y9ERIz85IOUheAfWdjkUxVtALjVIWI3Ka2aRKCHUo=
+X-Received: by 2002:a05:6a21:6116:b0:424:7416:6dfd with SMTP id adf61e73a8af0-430de2f0266mr24042010637.62.1798601267470;
+        Tue, 29 Dec 2026 19:27:47 -0800 (PST)
+X-Received: by 2002:a05:6a21:6116:b0:424:7416:6dfd with SMTP id adf61e73a8af0-430de2f0266mr24041988637.62.1798601267064;
+        Tue, 29 Dec 2026 19:27:47 -0800 (PST)
+Received: from [10.133.33.41] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce43c12aed8sm17046669a12.27.2026.12.29.19.27.42
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 29 Dec 2026 19:27:46 -0800 (PST)
+Message-ID: <68550716-844c-4eff-8135-c1a2a909197b@oss.qualcomm.com>
+Date: Wed, 30 Dec 2026 11:27:40 +0800
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -61,189 +116,118 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 18:16:52 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/5] iommu/arm-smmu-qcom: use identity mapping for X1E
+ Q6V5 in EL2
+To: Chia-I Wu <olvaffe@gmail.com>, Sumit Garg <sumit.garg@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>,
+        Srinivas Kandagatla <srini@kernel.org>,
+        Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+        Arnd Bergmann <arnd@arndb.de>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: linux-arm-msm@vger.kernel.org, iommu@lists.linux.dev,
+        linux-arm-kernel@lists.infradead.org, dri-devel@lists.freedesktop.org,
+        linux-remoteproc@vger.kernel.org
+References: <20261228-mica-adsp-v2-0-4605bb83dce9@gmail.com>
+ <20261228-mica-adsp-v2-2-4605bb83dce9@gmail.com>
+Content-Language: en-US
+From: Yijie Yang <yijie.yang@oss.qualcomm.com>
+In-Reply-To: <20261228-mica-adsp-v2-2-4605bb83dce9@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: ovYf7yn1WtKLX-9es8U8HhD6Uj_nWGlm
+X-Proofpoint-ORIG-GUID: ovYf7yn1WtKLX-9es8U8HhD6Uj_nWGlm
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAxMyBTYWx0ZWRfX7uTuEfO40C2D
+ yDruwPalApZPd0WqGUWFOqpjHqsXWZEjO/f6XEGi72KtxDsQ/8N8sX/GNDXkDgxkutqMg9tlRN4
+ JwLzNuhAyQ711FOSJT3xTMEzPl3STGo=
+X-Authority-Analysis: v=2.4 cv=I+/w19gg c=1 sm=1 tr=0 ts=6b347a34 cx=c_pps
+ a=rz3CxIlbcmazkYymdCej/Q==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=pGLkceISAAAA:8 a=RW_WBB6k_gAAaxkNOjcA:9 a=QEXdDO2ut3YA:10
+ a=bFCP_H2QrGi7Okbo017w:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAxMyBTYWx0ZWRfX+qE+RK18/ujX
+ 1+YeyTIxUXx4BKj4aHWuTfFhjAM6NVLPxr4ElJCUmiwrNhqL1Et9b+AQQ0TPE2pfcELXB7XBT6m
+ Kcq4JJN7Ng5jtveCbWiuTY4R/gRf7wZ97Jr8NzmQE9LpllKXKxJViunDaPj9jSJO2Cx87vP1pT5
+ jW9e7+gCpg/QsayiKek7zpDBZOEpvPU2XKof0cDC043PIv4fayi1R6lKiy7E1CQxsdJfHhDjoVt
+ 7h4+yXvXG/PgHa5h1lBLtPAE6Duz44AJcgUqrg80e/K4SR7DVN2kvLOT15Akn2+wdZxITmQcjU9
+ JJ+wCWvJtQoaz0nqpRR9QgU1uxc/r8vcRHfLUHeDHFFHRM9D2m2O1tNxCXUDtPO65F0TJc476n4
+ niTtMWoNDHg2t3r20Ic2OqM9EG8pajRqZ9NxJbGR2X/RfNBcCpYMOAKNMUXLLvNjboatTY7IE0G
+ Jh9CKHUlyjFKQpFTXgA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-29_06,2026-12-29_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 spamscore=0 malwarescore=0 suspectscore=0 phishscore=0
+ lowpriorityscore=0 impostorscore=0 adultscore=0 priorityscore=1501
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612300013
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] remoteproc: qcom: pas: qcom_pas_stop() masks shutdown error and
-  skips unassign
-- [Medium] remoteproc: qcom: pas: qcom_pas_stop() unassign error causes
-  double teardown
-- [Medium] remoteproc: qcom: pas: unlocked unassign in qcom_pas_remove()
-  races start/stop
-- [Medium] remoteproc: qcom: pas: qcom_pas_start() misses memory
-  unassign on error/timeout
-- [Low] remoteproc: qcom: pas: missing Fixes trailer for commit
-  c63c0a7cab91
---
 
-commit 66ea22a96d6dc1aff7981023bc1fb290f39b8ed0
-Author: Christopher Griffin <christophergriffin05@gmail.com>
 
-> remoteproc: qcom: pas: Hand the extra memory over at each start
->
-> Some modems need extra memory regions that are assigned to their VMID.
-> They are assigned once, when the driver probes, and come back to Linux
-> only when it is removed. A stop and a start in between leave them with
-> the modem.
->
-> On an SDX72 (the SDX75 family, three regions) the second start of the
-> modem in one boot reset the whole system. The secure world had accepted
-> and released the modem, and the reset came while the driver waited for
-> its ready interrupt. The vendor driver takes the regions back after each
-> shutdown and assigns them again first thing at each start, and restarts
-> the modem on the same device.
->
-> Do the same: take regions that are not shared with Linux back at a stop,
-> if both the modem and its device tree image are shut down, and assign
-> them in qcom_pas_start(). The assignment in probe stays, so the first
-> start is as before. If a region does not come back, let the stop fail:
-> the modem must then not be started again.
->
-> Recovery from a crash uses the same stop and start.
->
-> Shared regions, as those of the CDSP, stay assigned all the time.
->
-> Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
+On 12/29/2026 9:31 AM, Chia-I Wu wrote:
+> When in EL2 but SCM lacks QCOM_SCM_PIL_PAS_GET_RSCTABLE, we have no
 
-[Severity: Low]
-This fixes a system reset on modem restart caused by the probe-only memory
-assignment lifecycle.  Should this include:
+The code doesn't check EL2; the condition is "DSP has iommus and
+firmware lacks GET_RSCTABLE".
 
-  Fixes: c63c0a7cab91 ("remoteproc: qcom_q6v5_pas: add support for assignin=
-g memory to firmware")
-
-> diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom=
-_q6v5_pas.c
-> index 4196b93d4f7a8..628e70b737771 100644
-> --- a/drivers/remoteproc/qcom_q6v5_pas.c
-> +++ b/drivers/remoteproc/qcom_q6v5_pas.c
-
-[ ... ]
-
-> @@ -387,6 +402,13 @@ static int qcom_pas_start(struct rproc *rproc)
->  	if (ret)
->  		return ret;
-> =20
-> +	/* Shared regions stay assigned from probe to remove */
-> +	if (!pas->region_assign_shared) {
-> +		ret =3D qcom_pas_assign_memory_region(pas);
-> +		if (ret)
-> +			goto disable_irqs;
-> +	}
+> choice but to fall back to IOMMU_DOMAIN_IDENTITY.
+> 
+> Assisted-by: LLM
+> Signed-off-by: Chia-I Wu <olvaffe@gmail.com>
+> ---
+>   drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c | 16 +++++++++++++---
+>   1 file changed, 13 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+> index 583bd58fc7b5c..3a743ce3d89ce 100644
+> --- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+> +++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+> @@ -436,6 +436,12 @@ static const struct of_device_id qcom_smmu_client_of_match[] __maybe_unused = {
+>   	{ }
+>   };
+>   
+> +static const struct of_device_id qcom_smmu_pas_client_of_match[] __maybe_unused = {
+> +	{ .compatible = "qcom,x1e80100-adsp-pas" },
+> +	{ .compatible = "qcom,x1e80100-cdsp-pas" },
+> +	{ }
+> +};
 > +
->  	ret =3D qcom_pas_pds_enable(pas, pas->proxy_pds, pas->proxy_pd_count);
->  	if (ret < 0)
->  		goto disable_irqs;
-
-[Severity: Medium]
-Does qcom_pas_start() need to reclaim the extra memory regions on its error
-paths?
-
-When qcom_q6v5_wait_for_start() times out, qcom_pas_start() shuts the modem
-down via qcom_pas_shutdown() and unwinds without calling
-qcom_pas_unassign_memory_region().  Because rproc_start() does not invoke
-ops->stop() when start fails, the next start skips every region in
-qcom_pas_assign_memory_region() and boots the modem after a shutdown with
-stale VMID ownership, reproducing the system reset.
-
-Earlier failures in qcom_pas_start(), including a partial failure in
-qcom_pas_assign_memory_region(), likewise leave regions assigned to the
-modem while rproc->state stays RPROC_OFFLINE.  Unwinding with
-qcom_pas_unassign_memory_region() (after confirming both PAS and DTB
-shutdown succeeded on the timeout path) would keep ownership consistent.
-
-[ ... ]
-
-> @@ -533,6 +557,8 @@ static int qcom_pas_stop(struct rproc *rproc)
-> =20
->  	qcom_pas_unmap_carveout(rproc, pas->mem_phys, pas->mem_size);
-> =20
-> +	stopped =3D !ret;
+>   static const char * const qcom_smmu_500_tlbival_errata[] = {
+>   	"qcom,eliza-smmu-500",
+>   	"qcom,glymur-smmu-500",
+> @@ -617,10 +623,14 @@ static void qcom_smmu_write_s2cr(struct arm_smmu_device *smmu, int idx)
+>   
+>   static int qcom_smmu_def_domain_type(struct device *dev)
+>   {
+> -	const struct of_device_id *match =
+> -		of_match_device(qcom_smmu_client_of_match, dev);
+> +	if (of_match_device(qcom_smmu_client_of_match, dev))
+> +		return IOMMU_DOMAIN_IDENTITY;
 > +
->  	handover =3D qcom_q6v5_unprepare(&pas->q6v5);
->  	if (handover)
->  		qcom_pas_handover(&pas->q6v5);
-> @@ -540,6 +566,16 @@ static int qcom_pas_stop(struct rproc *rproc)
->  	if (pas->smem_host_id)
->  		ret =3D qcom_smem_bust_hwspin_lock_by_host(pas->smem_host_id);
-> =20
-> +	/*
-> +	 * Take the memory back only from a remote processor that is off. It is
-> +	 * handed over again at the next start.
-> +	 */
-> +	if (stopped) {
-> +		err =3D qcom_pas_unassign_memory_region(pas);
-> +		if (err)
-> +			ret =3D err;
-> +	}
-> +
->  	return ret;
->  }
+> +	if (of_match_device(qcom_smmu_pas_client_of_match, dev) &&
+> +	    !qcom_scm_is_pas_get_rsc_table_available())
 
-[Severity: High]
-Can qcom_pas_stop() mask a shutdown failure and return 0 while skipping
-memory unassignment?
+Why SCM directly rather than qcom_pas_is_get_rsc_table_available()
+from patch 1? If it's probe ordering, please add a comment.
 
-All three non-shared MPSS descriptors (sm8550_mpss_resource,
-sm8650_mpss_resource, and sm8750_mpss_resource) set smem_host_id =3D 1.  Wh=
-en
-qcom_pas_shutdown() fails, stopped is false,
-qcom_smem_bust_hwspin_lock_by_host() overwrites ret with 0, and
-qcom_pas_unassign_memory_region() is skipped.
+> +		return IOMMU_DOMAIN_IDENTITY;
+>   
+> -	return match ? IOMMU_DOMAIN_IDENTITY : 0;
+> +	return 0;
+>   }
+>   
+>   static int qcom_sdm845_smmu500_reset(struct arm_smmu_device *smmu)
+> 
 
-rproc_stop() then marks rproc->state as RPROC_OFFLINE, so
-rproc_boot_recovery() proceeds to coredump and rproc_start() against a
-modem that never stopped and still owns the extra regions.  Preserving the
-shutdown error in ret across qcom_smem_bust_hwspin_lock_by_host() avoids
-returning success when the regions were not reclaimed.
+-- 
+Best Regards,
+Yijie
 
-[Severity: Medium]
-Can returning an error from qcom_pas_unassign_memory_region() here cause
-double teardown and resource leaks?
-
-By this point qcom_pas_stop() has already unmapped the carveouts and run
-qcom_q6v5_unprepare() and qcom_pas_handover().  When ops->stop() fails,
-__rproc_shutdown() restores rproc->power and leaves rproc->state running or
-crashed.
-
-A subsequent stop retry or driver removal then re-enters qcom_pas_stop(),
-repeating iommu_unmap() and calling qcom_pas_handover() a second time
-(qcom_q6v5_unprepare() never sets handover_issued), causing unbalanced
-regulator, clock, and power domain disables.
-
-During rproc_del(), the early return from __rproc_shutdown() also skips
-rproc_resource_cleanup(), rproc_disable_iommu(), and
-kfree(rproc->cached_table); since rproc_del() ignores the error and
-rproc_type_release() does not free them, those resources are leaked.
-
-[Severity: Medium]
-Can qcom_pas_remove() race with qcom_pas_start() or qcom_pas_stop() on
-pas->region_assign_owners[]?
-
-qcom_pas_start() and qcom_pas_stop() now update the region_assign arrays
-under rproc->lock, while qcom_pas_remove() calls
-qcom_pas_unassign_memory_region() without holding rproc->lock.  Because
-rproc_del() ignores errors from __rproc_shutdown() and cdev_del() does not
-drain open /dev/remoteprocX file descriptors:
-
-CPU0                                  CPU1
-qcom_pas_remove()
-  rproc_del()
-    __rproc_shutdown() -> error
-    cdev_del()
-                                      rproc_cdev_write("stop")
-                                        mutex_lock(&rproc->lock)
-                                        qcom_pas_stop()
-  qcom_pas_unassign_memory_region()
-    qcom_scm_assign_mem()               qcom_pas_unassign_memory_region()
-                                          qcom_scm_assign_mem()
-                                            <-- data race
-
-Both contexts then issue concurrent qcom_scm_assign_mem() calls for the
-same region and corrupt pas->region_assign_owners[].  The same race can
-happen if __rproc_shutdown() returns -EINTR on mutex_lock_interruptible().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-pas-memory=
--each-start-v1-0-80d492c08c83@gmail.com?part=3D2
