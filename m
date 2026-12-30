@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798652627;
-	b=NP328IUa3VXYTwgCMfWAnxXmjBLMEqkEwlLlOSeclCXyl+N4v6XE3oKUFIhMPTxsRWv2
-	 V5biz3iHXGeQsnEiQPb//g8d78D2xrziQ/gcmwELDKHQX85Dmu6gH4zHxCmjD1VYYEU5F
-	 ZJVgIqxmP6K/NNlZdvRGXFKZtIJMhMSBasZvao30tIHUyMsCMY+NQ51Ln7V43uR9u/uyj
-	 iYHoU+eB+v5jtT4hRmuaGM3lzlMMYNnZdZGLzAbDZggEyzGdf3BPcgCZwndFAucHd/mPU
-	 OggAi2zkVRFqqE5ooVTKYWpUbc/G1XoeHrjhQJ+E+M5dPa/t4IdpQWKi73BSkUxAykQ==
+	t=1798652630;
+	b=e5dc25bP1S05+susDjHdwzMugv4nimmitz519bQsVn4OyRANAH1npS04ezpN8PRV8RlD
+	 tsbxvF9VyfP0Fkd3+yZtQofltNxQs7dKQGgLG2miwOhLqQ9rA293Vq5w0TlptDJHNdUOG
+	 AVdj5BluCVxTmsCZcqWOLjk5K7aSV/UeHTeJD6EXdfUGqv5l9vaLHyq8e3XT7LEKhXOIn
+	 SvaEYnHzMtTNXCImb6j7RtxidEb/0y6Ys4avRLr/8ZyfkNsG41YoNOZIZJQJMLDpusT6c
+	 VyenvKJySljS5xVDCT3+DrPhXGhHltGWR/J4ahWvwogMB/fxAUhpMjeoP846hfro3gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798652627;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798652630;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=WQ3WmpEli2VdaRYqQifGpMnPEmFc3L+npIIUHerCSbA=;
-	b=JuPwGKZj+yZMCYiu9gFAd2MQ5FR3aXxk6Lr5GQ3jZ9VLwS8tkVNT1Gb+aslaJ2ENrGDC
-	 hErUxwEWwS6QnVHoosJVc/yA/NKo66LXwHXue6PEGLp83t/vBNr5S1qWlT0/NTW6WaAvQ
-	 BwS+TD9feMG41u1Y/PgvCQraAnULfheJj+TSm/bbYDnITuIwjl/YfZChBHE0UFywfYpMh
-	 ECOAJzRYcCgYEOOPOqSNN14IYay9qRgkxbsB9T5LrngFoCHiL5cLsGDwvabY695xKcVWu
-	 MnLRkQPgnev9mUwdXCM0vlOF/+pooCxl8nETVmSqvqk5j4t6Kx5RYJnBzzf0FDbKrPg==
+	bh=cT4+VjqhahRSVFRS1Z9+N6GI1ZdQ5glp0hCGQI0+gR8=;
+	b=FoKS5J88X4e8GXv18bUOGGqzgCQGhXuXeNXrmIqaZRzbTYcG0qJ4AJ9l7m10FNhsLE0X
+	 v7DOPoTTClXmzgfatDvmVOAEyfNndURcqeulMIw6JZT8o68mDEhmZhSJAYj9clngGZDw/
+	 cLhQqb8K/E/uwxalDJAzIvoiVZF0a1UfUsgIazQ2UnOEsyW0aS2JuEQgdcADxC9fNrv8/
+	 6FSqIewCTd2EoG64GEOz+3CcnAs6hXBOcgoeBEn1U6WIlsOK2lqHQf4KkkV4w8UFTtBj+
+	 DRUsLPW4QqTMtqrkSE4hi6S91ZhSibsF0iGOy8gnMzKl5ZucFmU5QXD6zwMdMkwyRAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGllGqQn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jRIM5H3/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB8E7606A31F;
-	Wed, 30 Dec 2026 17:43:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C1B1606A31F;
+	Wed, 30 Dec 2026 17:43:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGllGqQn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B76F1F000C2;
-	Wed, 30 Dec 2026 17:43:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jRIM5H3/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85ADB1F000C2;
+	Wed, 30 Dec 2026 17:43:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798652627;
-	bh=WQ3WmpEli2VdaRYqQifGpMnPEmFc3L+npIIUHerCSbA=;
+	s=k20260515; t=1798652630;
+	bh=cT4+VjqhahRSVFRS1Z9+N6GI1ZdQ5glp0hCGQI0+gR8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cGllGqQnnUBuu0ModQhWnja18gMILnT7lK1Tlj+wbaO2N2fx/aO/GfyEf7xmWbhHF
-	 GgU+9eiEBJJRWH24qu33fMYsWG94w0LWcr6D+X3j92EbZMgJI9O81ZNp/0dTPSo3ha
-	 35GqDBE7YKi4JS3Lvul9bNKLlDac17pE16JNMWtg+bwK59Bstnw8F9ouv28foZB1Ri
-	 OfTybXtAiNY6269DCV3Y+tqH/2rFSSmbUf33tVBb37L7lT514MScpNOiJBbFCVb6M7
-	 gX1kForY0hx29nEUcQ2DuIMFtatamZEBYdte1qodtw+sihYt2JMf4ZLfZtqlF15UXa
-	 HLi0gzWBMXGMw==
+	b=jRIM5H3/rfByc/tyxpMM92WKDIBUbHAp3SLPwMH4FSBWTkaO/AN3WdNf1MzoXvZM+
+	 F3z4HFqWy8Q6P3QfintuZxl/Ag30Xr8BoApED48TibOo3yBV/Co6F+Hm9XhowaThHw
+	 mcrogts9QysZiPGaGBZijW8kfFuwvRjbLljpLwk6FXFe+U5G/XcTZUmodLEhy4nByA
+	 WAf3SMQBnv9wvrTkAmDbj5Ff8T+gvCdpPjUCvEiNpuLC/TKky288ordIqdTM3n0GiH
+	 pSUf4vvqzlTiSSxh1tKbXdXKcRpMvtuAbYNdoddmdDIzJwMyM6LhBe5/LJueJP89M1
+	 jrr8fpvL4OH3Q==
 From: Jakub Kicinski <kuba@kernel.org>
 To: loic.poulain@oss.qualcomm.com
 Cc: Jakub Kicinski <kuba@kernel.org>,
@@ -59,12 +59,12 @@ Cc: Jakub Kicinski <kuba@kernel.org>,
 	dmaengine@vger.kernel.org,
 	netdev@vger.kernel.org,
 	sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] rpmsg: qcom_smd: Abort blocked senders on edge removal
-Date: Wed, 30 Dec 2026 09:43:45 -0800
-Message-ID: <20261230174345.2788135-1-kuba@kernel.org>
+Subject: Re: [PATCH 2/3] dmaengine: qcom: bam_dma: synchronize outstanding callbacks
+Date: Wed, 30 Dec 2026 09:43:47 -0800
+Message-ID: <20261230174348.2788175-1-kuba@kernel.org>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261222-wwan-fix-remove-abba-v1-1-b46ee0968956@oss.qualcomm.com>
-References: <20261222-wwan-fix-remove-abba-v1-1-b46ee0968956@oss.qualcomm.com>
+In-Reply-To: <20261222-wwan-fix-remove-abba-v1-2-b46ee0968956@oss.qualcomm.com>
+References: <20261222-wwan-fix-remove-abba-v1-2-b46ee0968956@oss.qualcomm.com>
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -79,313 +79,281 @@ Content-Transfer-Encoding: 8bit
 This is an AI-generated review of your patch. The human sending this
 email has considered the AI review valid, or at least plausible.
 ---
-rpmsg: qcom_smd: Abort blocked senders on edge removal
+dmaengine: qcom: bam_dma: synchronize outstanding callbacks
 
-This commit makes qcom_smd_unregister_edge() close all channels and wake
-senders blocked in __qcom_smd_send() before the rpmsg devices are removed.
-The aim is to avoid a deadlock where a sender waits for tx fifo space while
-holding a client mutex that the client's remove callback also needs.
+This commit adds a device_synchronize callback to the Qualcomm BAM DMA
+driver, implemented with vchan_synchronize(). It lets
+dmaengine_terminate_sync() wait for a client callback that the virt-dma
+tasklet has already spliced to its local list. The changelog says clients
+must stop publishing new descriptors before synchronous termination.
 
-Link: https://sashiko.dev/#/bug/linux-cc872231-49bc-4885-b7bd-483aced6e1f7
+Link: https://patch.msgid.link/179474327837.103840.1575327107966587170@seu.edu.cn
 
-> diff --git a/drivers/rpmsg/qcom_smd.c b/drivers/rpmsg/qcom_smd.c
-> index 7dbe1c6efe41d..c6f104cf3f5f7 100644
-> --- a/drivers/rpmsg/qcom_smd.c
-> +++ b/drivers/rpmsg/qcom_smd.c
-> @@ -1540,12 +1540,26 @@ static int qcom_smd_remove_device(struct device *dev, void *data)
->   */
->  void qcom_smd_unregister_edge(struct qcom_smd_edge *edge)
->  {
-> +	struct qcom_smd_channel *channel;
-> +	unsigned long flags;
->  	int ret;
+> diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
+> index e62e411dc8f8b..8cee883c18229 100644
+> --- a/drivers/dma/qcom/bam_dma.c
+> +++ b/drivers/dma/qcom/bam_dma.c
+> @@ -784,6 +784,11 @@ static int bam_dma_terminate_all(struct dma_chan *chan)
+>  	return 0;
+>  }
 >  
->  	disable_irq(edge->irq);
->  	cancel_work_sync(&edge->scan_work);
->  	cancel_work_sync(&edge->state_work);
+
+[Severity: Medium]
+This is a pre-existing issue, but should bam_dma_terminate_all() hold a
+runtime PM reference while it reprograms the pipe?
+
+It calls bam_chan_init_hw() when desc_list is non-empty:
+
+drivers/dma/qcom/bam_dma.c:bam_dma_terminate_all() {
+    ...
+		if (!list_empty(&bchan->desc_list)) {
+			async_desc = list_first_entry(&bchan->desc_list,
+						      struct bam_async_desc, desc_node);
+			bam_chan_init_hw(bchan, async_desc->dir);
+		}
+    ...
+}
+
+bam_start_dma() calls pm_runtime_put_autosuspend() as soon as the
+descriptors are kicked, so the controller can autosuspend after 100 ms with
+descriptors still outstanding. bam_dma_runtime_suspend() then calls
+clk_disable(bdev->bamclk).
+
+If a client terminates after that, and no other consumer keeps the same
+clock running, would these register accesses hit a gated block?
+
+I did not find an in-tree case where the clock is really off at that point.
+On msm8916 the blsp_dma clients list the same clock as their own iface
+clock. bam_pause(), bam_resume(), bam_free_chan() and bam_start_dma() all
+take the reference.
+
+> +static void bam_dma_synchronize(struct dma_chan *chan)
+> +{
+> +	vchan_synchronize(&to_bam_chan(chan)->vc);
+> +}
 
 [Severity: High]
-Can the same deadlock still be reached through qcom_channel_state_worker(),
-in a way that the new loop below cannot break?
+Can the awaited callback leave a new descriptor active after
+bam_dma_synchronize() returns?
 
-If the remote closes a channel while its tx fifo is still full,
-qcom_smd_channel_intr() only updates channel->remote_state. The sender in
-__qcom_smd_send() does not look at that field, so it goes back to sleep:
+The changelog says:
 
-	ret = wait_event_interruptible(channel->fblockread_event,
-			       qcom_smd_get_tx_avail(channel) >= tlen ||
-			       channel->state != SMD_CHANNEL_OPENED);
+    Clients must stop publishing new descriptors before calling synchronous
+    termination, as the DMAEngine API requires. The BAM-DMUX client-side
+    publication boundary is handled separately in this series.
 
-The state worker then unregisters the device without closing the local
-channel or waking the sender. With a wwan client this looks like:
+The SLIMbus NGD driver is another in-tree BAM client, and it doesn't appear
+to meet that requirement. Its RX callback always re-posts the buffer, with
+no teardown check:
 
-sender
-wwan_port_op_tx()
-   mutex_lock(&port->ops_lock)
-   __qcom_smd_send()
-      sleeps in wait_event_interruptible()
+drivers/slimbus/qcom-ngd-ctrl.c:qcom_slim_ngd_rx_msgq_cb() {
+    ...
+	desc->desc->cookie = dmaengine_submit(desc->desc);
+	dma_async_issue_pending(ctrl->dma_rx_channel);
+}
 
-state_work
-qcom_channel_state_worker()
-   rpmsg_unregister_device()
-      rpmsg_wwan_ctrl_remove()
-         wwan_remove_port()
-            mutex_lock(&port->ops_lock)   <-- blocks
+while the teardown path frees the RX buffer right after the terminate:
 
-If the edge is unregistered after that, cancel_work_sync(&edge->state_work)
-waits for the stuck worker, and the close and wake loop is never reached.
+drivers/slimbus/qcom-ngd-ctrl.c:qcom_slim_ngd_exit_dma() {
+    ...
+		dmaengine_terminate_sync(ctrl->dma_rx_channel);
+		dma_free_coherent(ctrl->dev,
+				  QCOM_SLIM_NGD_DESC_NUM * SLIM_MSGQ_BUF_LEN,
+				  ctrl->rx_base, ctrl->rx_phys_base);
+    ...
+}
 
-Should the state worker also close the channel and wake senders before
-calling rpmsg_unregister_device(), and should qcom_smd_unregister_edge()
-abort senders before it waits for state_work?
+Could this sequence occur?
 
-[Severity: High]
-This is a pre-existing issue, but can edge->state_work be queued again after
-this cancel_work_sync()?
+CPU A
+vchan_complete()
+   splices the completed descriptor to its local list
+   qcom_slim_ngd_rx_msgq_cb() starts
 
-The child rpmsg devices are still registered here and can still bind to
-drivers. If a driver with a callback binds in this window, rpmsg_dev_probe()
-calls qcom_smd_announce_create(), which does not depend on the disabled
-interrupt:
+CPU B
+qcom_slim_ngd_exit_dma()
+   dmaengine_terminate_sync()
+      bam_dma_terminate_all() empties the lists
 
-	kick_state = qcom_smd_channel_intr(channel);
-	...
-	if (kick_state)
-		schedule_work(&channel->edge->state_work);
+CPU A
+qcom_slim_ngd_rx_msgq_cb()
+   dma_async_issue_pending()
+      bam_issue_pending()
+         bam_start_dma() writes the FIFO and adds to desc_list
 
-This happens when the remote state in shared memory differs from the cached
-channel->remote_state.
+CPU B
+      bam_dma_synchronize()
+         tasklet_kill() waits for CPU A
+         only desc_terminated is freed, which BAM never populates
+   dma_free_coherent() frees ctrl->rx_base
 
-state_work is not cancelled again before qcom_smd_edge_release() calls
-kfree(edge). Could qcom_channel_state_worker() then run on a freed edge and
-channel list?
+The re-posted descriptor would still be on desc_list and in the hardware
+FIFO. dma_release_channel()->bam_free_chan() would then find the list
+non-empty, print "Cannot free busy channel" and skip bam_reset_channel(),
+leaving the pipe armed.
 
-Would cancelling state_work again after the children are removed, or
-disabling the work item here, close the gap?
+Would a later DSP message then be written to the freed buffer, or fault if
+the buffer is behind the SMMU, with the callback also reading the stale
+desc->base?
 
->  
-> +	/*
-> +	 * With the interrupt disabled, senders waiting for tx space will never
-> +	 * be woken up. Close the channels and wake them up, so that they bail
-> +	 * out instead of blocking the removal of their rpmsg device.
-> +	 */
-> +	list_for_each_entry(channel, &edge->channels, list) {
-> +		spin_lock_irqsave(&channel->tx_lock, flags);
-> +		qcom_smd_channel_set_state(channel, SMD_CHANNEL_CLOSED);
+qcom_slim_ngd_exit_dma() is reached from runtime suspend, from SSR/PDR down
+events and from remove. qcom-ngd-ctrl.c is unchanged at the end of the
+series.
 
-[Severity: High]
-What prevents a channel from going back to SMD_CHANNEL_OPENED between this
-loop and the removal of its rpmsg device?
-
-qcom_smd_create_ept() accepts any closed channel and has no check for an edge
-being torn down. qcom_smd_channel_open() then relies on channel->remote_state,
-which the disabled interrupt no longer refreshes, so both of its waits can
-pass immediately on a stale SMD_CHANNEL_OPENED value.
-
-For example, with a wwan port:
-
-  - the loop closes the channel and the sender returns -EPIPE
-  - userspace closes and re-opens the port, which reaches
-    rpmsg_wwan_ctrl_start()->rpmsg_create_ept()->qcom_smd_create_ept()
-  - the channel becomes SMD_CHANNEL_OPENED again
-  - blocking writes fill the undrained fifo, and the next one sleeps in
-    __qcom_smd_send() with ops_lock held and nothing left to wake it
-  - wwan_remove_port() blocks on ops_lock
-
-An open already in flight looks able to do the same. qcom_smd_channel_open()
-sets the state without tx_lock, so it can overwrite the close done here:
-
-	qcom_smd_channel_set_state(channel, SMD_CHANNEL_OPENED);
-
-The commit message says that "pending and further sends fail with -EPIPE".
-Does that need a persistent edge-going-away indication, checked in the open
-and send paths?
-
-[Severity: High]
-Can setting SMD_CHANNEL_CLOSED here make a channel look free while an
-endpoint still owns it?
-
-channel->qsept and channel->bounce_buffer are still set at this point, and
-qcom_smd_create_ept() uses the state as its only busy check:
-
-	if (channel->state != SMD_CHANNEL_CLOSED) {
-		dev_err(&rpdev->dev, "channel %s is busy\n", channel->name);
-		return NULL;
-	}
-
-Until the rpmsg_ctrl child is removed, a process opening an rpmsg char
-endpoint that names an already owned channel can pass this check through
-rpmsg_eptdev_open(). That overwrites channel->qsept and leaks the owner's
-bounce buffer.
-
-If the open fails, the free_ept path in qcom_smd_create_ept() sets
-channel->qsept to NULL. If it succeeds, qcom_smd_destroy_ept() sets it to
-NULL when the second endpoint is destroyed.
-
-Removal of the original owner then does:
-
-qcom_smd_destroy_ept()
-   qcom_smd_channel_close()
-      qcom_smd_channel_set_callback()
-         struct rpmsg_endpoint *ept = &channel->qsept->ept;
-         ...
-         ept->cb = cb;
-
-Would this write through the NULL channel->qsept?
-
-> +		spin_unlock_irqrestore(&channel->tx_lock, flags);
-> +		wake_up_interruptible_all(&channel->fblockread_event);
+Should that client also get a teardown flag, or a channel pointer cleared
+under a lock that is held around resubmission, before it calls
+dmaengine_terminate_sync()? The BAM-DMUX patch in this series uses that
+approach.
 
 [Severity: Low]
-This wakeup also reaches pollers on fblockread_event, but should
-qcom_smd_poll() take channel->state into account as well?
+This is a pre-existing issue, but the kernel-doc for dma_tasklet() in
+drivers/dma/qcom/bam_dma.c doesn't match what the function does:
 
-	if (qcom_smd_get_tx_avail(channel) > 20)
-		mask |= EPOLLOUT | EPOLLWRNORM;
+ * Sets up next DMA operation and then processes all completed transactions
 
-Between this loop and the removal of the client device, poll can report
-EPOLLOUT for a channel on which __qcom_smd_send() returns -EPIPE. If the fifo
-is full, it reports nothing at all.
+dma_tasklet() only walks the channels and calls bam_start_dma(). Completed
+descriptors are handled by the per-channel virt-dma tasklet,
+vchan_complete(), which is the one bam_dma_synchronize() waits for.
 
-Would returning EPOLLERR or EPOLLHUP for a closed channel match the send path
-better?
+Could the comment be updated to say that?
 
-[Severity: Critical]
-This isn't a bug introduced by this patch, but can pollers still be
-registered on channel->fblockread_event when the channel is freed?
-
-qcom_smd_poll() registers them on a waitqueue embedded in struct
-qcom_smd_channel:
-
-	poll_wait(filp, &channel->fblockread_event, wait);
-
-The wakeup here notifies pollers but does not detach them. An open rpmsg char
-or wwan port file does not appear to keep the edge alive, so with such a file
-in an epoll set:
-
-qcom_smd_unregister_edge()
-   device_unregister(&edge->dev)
-      qcom_smd_edge_release()
-         kfree(channel)
-
-later, on close() or EPOLL_CTL_DEL:
-ep_remove_wait_queue()
-   remove_wait_queue(whead, &pwq->wait)   <-- whead is in the freed channel
-
-Does the waitqueue need a lifetime tied to the open file, or a POLLFREE
-handshake with an RCU-deferred free?
-
-[Severity: Low]
-This is a pre-existing issue, but does the documented blocking behavior of
-rpmsg_send() and rpmsg_sendto() match the SMD backend?
-
-The kernel-doc in drivers/rpmsg/rpmsg_core.c says:
-
- * In case there are no TX buffers available, the function will block until
- * one becomes available, or a timeout of 15 seconds elapses. When the latter
- * happens, -ERESTARTSYS is returned.
-
-Documentation/staging/rpmsg.rst says the same. __qcom_smd_send() uses
-wait_event_interruptible() with no timeout, so a sender can wait indefinitely
-while the channel stays open and the remote does not drain the fifo.
-
-Should the documentation say the timeout is transport-specific, or should the
-backend implement the bound?
-
-> +	}
 > +
->  	ret = device_for_each_child(&edge->dev, NULL, qcom_smd_remove_device);
+>  /**
+>   * bam_pause - Pause DMA channel
+>   * @chan: dma channel
 
 [Severity: Medium]
-This is a pre-existing issue, but are the device node references held by the
-edge and its rpmsg children leaked on teardown?
+This isn't a bug introduced by this patch, but is the runtime PM usage count
+leaked when pm_runtime_get_sync() fails in bam_pause() and the other callers
+in this file?
 
-qcom_smd_parse_edge() takes a reference that is only dropped on its put_node
-error path:
+drivers/dma/qcom/bam_dma.c:bam_pause() {
+    ...
+	ret = pm_runtime_get_sync(bdev->dev);
+	if (ret < 0)
+		return ret;
+    ...
+}
 
-	edge->of_node = of_node_get(node);
+pm_runtime_get_sync() leaves the usage counter incremented even when it
+returns an error, for example when clk_enable() fails in
+bam_dma_runtime_resume(). bam_resume(), bam_start_dma(), bam_dma_irq() and
+bam_free_chan() have the same missing put.
 
-qcom_smd_edge_release() frees the edge without a matching of_node_put().
+In bam_free_chan() the early return also skips vchan_free_chan_resources(),
+the pipe reset, the dma_free_wc() of the descriptor FIFO and the
+active_channels decrement.
 
-For the children, qcom_smd_match_channel() returns from inside
-for_each_available_child_of_node() with a reference held on the child node.
-qcom_smd_create_device() stores it in rpdev->dev.of_node, and
-qcom_smd_release_device() only does kfree(qsdev).
+Are the descriptors and the FIFO memory leaked in that case as well?
 
-Each successful register and unregister cycle, such as a remoteproc restart,
-would then leak one edge node reference plus one per matched child node.
-
->  	if (ret)
->  		dev_warn(&edge->dev, "can't remove smd device: %d\n", ret);
-
-The remaining comments are about other functions in drivers/rpmsg/qcom_smd.c
-that are not part of this diff.
+> @@ -1359,6 +1364,7 @@ static int bam_dma_probe(struct platform_device *pdev)
+>  	bdev->common.device_pause = bam_pause;
+>  	bdev->common.device_resume = bam_resume;
+>  	bdev->common.device_terminate_all = bam_dma_terminate_all;
+> +	bdev->common.device_synchronize = bam_dma_synchronize;
 
 [Severity: High]
-This isn't a bug introduced by this patch, but can qcom_smd_create_ept()
-dereference a NULL channel when its wait is interrupted by a signal?
+This is a pre-existing issue, but does bam_dma_remove() disable bamclk twice
+and access BAM registers in between?
 
-	ret = wait_event_interruptible_timeout(edge->new_channel_event,
-			(channel = qcom_smd_find_channel(edge, name)) != NULL,
-			HZ);
-	if (!ret)
-		return NULL;
+drivers/dma/qcom/bam_dma.c:bam_dma_remove() {
+    ...
+	pm_runtime_force_suspend(&pdev->dev);
+    ...
+	writel_relaxed(0, bam_addr(bdev, 0,  BAM_IRQ_SRCS_MSK_EE));
+    ...
+	clk_disable_unprepare(bdev->bamclk);
+}
 
-	if (channel->state != SMD_CHANNEL_CLOSED) {
+Probe takes a single enable with clk_prepare_enable(). With CONFIG_PM and a
+non-NULL bamclk, the device is runtime suspended once
+pm_runtime_force_suspend() returns, so bam_dma_runtime_suspend() has already
+called clk_disable().
 
-If a signal arrives before the named channel exists, the macro returns
--ERESTARTSYS with channel == NULL. The !ret check does not catch that, and
-channel->state is read next. Opening an rpmsg char endpoint created with a
-channel name that does not exist on the edge looks sufficient to get here.
+If nobody else holds the clock, does the BAM_IRQ_SRCS_MSK_EE write reach a
+gated block?
 
-Should the check be ret <= 0?
+If another device does hold it, does the final clk_disable_unprepare() drop
+that device's enable reference? On msm8916, blsp_dma shares its clock with
+the UART, I2C and SPI controllers.
 
-The two waits in qcom_smd_channel_open() use the same !ret test. Could an
-interrupted wait there be treated as a successful handshake, moving the
-channel to SMD_CHANNEL_OPENED before the remote is ready?
+There is also a related problem in the channel loop. If a channel still has
+descriptors on desc_list, bam_dma_terminate_all()->bam_chan_init_hw()
+unmasks the pipe interrupt again and sets P_EN after the global mask write.
+
+The loop then calls dma_free_wc() on that pipe's descriptor FIFO. Should the
+pipe be reset before its FIFO is freed?
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can concurrent updates of
+BAM_IRQ_SRCS_MSK_EE lose a channel's interrupt unmask bit?
+
+This one register holds the mask bits for every channel.
+bam_chan_init_hw() updates it under only the per-channel vc.lock:
+
+	val = readl_relaxed(bam_addr(bdev, 0, BAM_IRQ_SRCS_MSK_EE));
+	val |= BIT(bchan->id);
+	writel_relaxed(val, bam_addr(bdev, 0, BAM_IRQ_SRCS_MSK_EE));
+
+and bam_free_chan() does the same kind of update with no lock held:
+
+	val = readl_relaxed(bam_addr(bdev, 0, BAM_IRQ_SRCS_MSK_EE));
+	val &= ~BIT(bchan->id);
+	writel_relaxed(val, bam_addr(bdev, 0, BAM_IRQ_SRCS_MSK_EE));
+
+With two channels on the same controller:
+
+CPU0, channel A                     CPU1, channel B
+reads the mask register
+                                    bam_chan_init_hw() sets BIT(B)
+writes back its stale value,
+clearing BIT(B)
+
+Would channel B then stop raising completion interrupts?
+
+bchan->initialized stays 1, so the bit is only set again by another
+bam_chan_init_hw() on the same channel. The timeout path in
+qup_i2c_bam_schedule_desc() doesn't terminate the channel, so later DMA
+transfers on that I2C controller would keep timing out.
+
+On msm8916 the UART, I2C and SPI controllers share blsp_dma. msm_serial
+calls dmaengine_terminate_all() from its interrupt handler while RX DMA is
+active, which can reach bam_chan_init_hw().
+
+Does this register need a device-wide lock?
 
 [Severity: Medium]
-This is a pre-existing issue, but does qcom_smd_channel_open() leak
-channel->bounce_buffer when the open times out?
+This is a pre-existing issue, but should bam_dma_irq() take its runtime PM
+reference before calling process_channel_irqs()?
 
-out_close_timeout:
-	qcom_smd_channel_set_state(channel, SMD_CHANNEL_CLOSED);
-	return -ETIMEDOUT;
+drivers/dma/qcom/bam_dma.c:bam_dma_irq() {
+    ...
+	srcs |= process_channel_irqs(bdev);
 
-The buffer allocated at the top of the function is not freed here. The caller,
-qcom_smd_create_ept(), only clears channel->qsept and drops the endpoint.
+	/* kick off tasklet to start next dma transfer */
+	if (srcs & P_IRQ)
+		tasklet_schedule(&bdev->task);
 
-The next open attempt overwrites the pointer, and qcom_smd_edge_release() does
-not free it either.
+	ret = pm_runtime_get_sync(bdev->dev);
+	if (ret < 0)
+		return IRQ_NONE;
+    ...
+}
 
-[Severity: Critical]
-This isn't a bug introduced by this patch, but can a packet length supplied by
-the remote overflow channel->bounce_buffer from interrupt context?
+process_channel_irqs() reads BAM_IRQ_SRCS_EE, BAM_P_IRQ_STTS and
+BAM_P_SW_OFSTS and writes BAM_P_IRQ_CLR. No runtime PM reference is held
+while a transfer is in flight, so a completion interrupt can be handled
+while the controller is runtime suspended and its bamclk reference has been
+dropped.
 
-qcom_smd_channel_intr() stores the length from shared memory in a signed int
-and only compares it with avail, which is also an int:
+If the clock is really gated at that moment, could this cause a bus error in
+hard interrupt context, or return invalid offsets that complete the wrong
+descriptors?
 
-	channel->pkt_size = le32_to_cpu(pktlen);
-} else if (channel->pkt_size && avail >= channel->pkt_size) {
-	ret = qcom_smd_channel_recv_single(channel);
+In the device trees I checked (msm8916 blsp_dma and sdm845 cryptobam), the
+DMA clients list the same clock and would normally keep it running during an
+active transfer.
 
-A length of 0x80000000 or more becomes negative and passes this check.
-qcom_smd_channel_recv_single() can then take the bounce buffer path, where the
-length is converted to a very large size_t:
-
-	if (tail + channel->pkt_size >= channel->fifo_size) {
-		ptr = channel->bounce_buffer;
-		len = qcom_smd_channel_peek(channel, ptr, channel->pkt_size);
-
-Positive lengths look affected too. qcom_smd_channel_open() caps the buffer at
-4 KiB:
-
-	bb_size = min(channel->fifo_size, SZ_4K);
-
-With a fifo larger than that, a wrapping packet of more than 4096 bytes would
-pass every check and overrun the buffer.
-
-Should the length be validated against both the fifo and bounce buffer sizes
-when the header is parsed?
--- 
-pw-bot: cr
+>  	bdev->common.device_issue_pending = bam_issue_pending;
+>  	bdev->common.device_tx_status = bam_tx_status;
+>  	bdev->common.dev = bdev->dev;
