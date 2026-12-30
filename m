@@ -1,75 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798655551;
-	b=xZzim5XZbedw6KaDcp2eBzkUKAl5KyWm4g+9QXIV87/rcNv+zitpgb5ucSGBCXYwO6v9
-	 sgJUGclyVzWdboV9zTJhnEtAZ6hPVmDPGwxv7QYzRNN7XKN4MtCDJLDesX+LPCPo9LQ17
-	 GsT0cIghQ1jeRtRAw6/yZP/EZNdaWwtWVFkRJsGycNsWrtcoyBMtjs2d8XKJslFtoOjYP
-	 8bjK4q8H2b2PXHkKaOf2d/A2hz3tXQTSbSy5wECTnejCXaKBdb0fEEz0+msJhQKXDWZeq
-	 bh/7wWFakL7kEqv8c5Grx3DJSX+K/fP+n5mb0gSjpM13GUhjNGiEtRziwrQR+h4WMfQ==
+	t=1798666936;
+	b=HSHwNti8izqsMjy6Xj8q0lsUx5stN/Ifdy8P05I+KSy0JxzzjM7oXZjLwQNSZsq0OP9C
+	 Ud3K7YXdzqVb4eBPHht2cBhqPJV8/1yM76yfpyDLagklqkMRKoCjfuSMthZ11iDKIC08t
+	 /VisctkptCARHcOPh0gBIfa1I6vBICwUr4pZpsXJMBJdfwm5lCvl9cE2DGT0CkjzB7Hz1
+	 W66vqa3WEYBbih1gsc6FZXfjaXcqYRYxLkmTLU3+HmygQ7faORst7Bs7jnjK2z0TRgkqc
+	 Ya77rhEARKuii69ul3H+mrvdKDAT4XQV1MwAjgpdycHTB1uddiQlM70T/u31PwWAtog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798655551;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=/eL/upz/f0Z7JTJCcIg9H3K22j6gKB6cgda/5mnt4ko=;
-	b=UIo+Qi9tcqZ/sct/rareP2r7D+onOLsXaBnlZAHJ9HkJtkBXw98A7ssZutvObd/OHS+q
-	 hqC0mITq1G3swH/FJdto3xneFOS4mIaF74Zk9J9CVF8jUiz7m49u4354MKrbaImLP+0Aq
-	 a1RIXPLnSr6zxxTA+PtGYvdjevWkF8lH3bPOI1XeQn1hMLbjGw4Qjl/279RdeLEr7zfFH
-	 p8PIcp3sYcf8CRo8QDolaxUwukSMnWNX148jPyhyPd+RwTvOPRyUlvf0v9lZfUdynOdT4
-	 0sDvwuNSsNIuPwZlnko+iVZP8tCNy1VRYzS4PT4wYsfW3yMPlI7WVqNHflvBMD/EeeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798666936;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=CK8TJbxK0SRCNtjgyKOf3lsbRzxXQuZT0/MUkYr4514=;
+	b=eoiFtFMN7EyN0Mo0yWx/sBCNHCdULyaBBueyuxxVV7fg2J5tby9fiNGmr6cHVr6ptxiQ
+	 KNXTZ4RuighHy8n/Gda/SNkISwiX7HcufF4daO4KEuQwtBSKefrIC7NTxfG/FzFB/uqWe
+	 jCivWlswORj7NQKKzpw84cDIg/riA7JWPyfTKtWXe++dVMzVSGzYqZbrhlaNmeU5XMTgj
+	 bPcSj9ZC+w4St0y4E0KWJKWjdA16aYo8MZEcx/peVW3pxlN84BJKTjCUc8rFKqKt5xdB+
+	 il570lWTSGvwFWd3pa92582UwuLmRTLmXZza7rkFYeJnSobzOJX4ghQ6qK9p5vKk4dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JDgg1VJm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nUrDXsYj;
+	arc=none smtp.remote-ip=209.85.219.50
+Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBC36606A31F
-	for <linux-remoteproc@vger.kernel.org>; Wed, 30 Dec 2026 18:32:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6B7E606A684
+	for <linux-remoteproc@vger.kernel.org>; Wed, 30 Dec 2026 21:42:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6B7E606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JDgg1VJm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A5691F000C2;
-	Wed, 30 Dec 2026 18:32:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798655550;
-	bh=/eL/upz/f0Z7JTJCcIg9H3K22j6gKB6cgda/5mnt4ko=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=JDgg1VJmC3xugZek0sOhj7Gx3U9aQatPYYgt70ZOEr4++a7c13auayzapSV/ftsVG
-	 wLVvKch0krH0WB1gA1oaontrBQAofzIOI7fv5hUTBwe44X2W0T3Twps098YErvvW3R
-	 xq9ZvSx5OSsjcpyY1xatZR0JpN2JlmJes/Kcj56lg57gN/ACKMc5HffCq8CDnD1tsM
-	 Li85Xv6t8CfgXnmnoev0o5l4Cp7yD00OkBKarSU9rhAKbUrFyf/uFzYrQC0EvKeWon
-	 MsKQGLCik4LNoy9Yjq5/c4dk1XR6YgVC+BBfZZwKymvorRT2igiueJaqfbU9nIhOK1
-	 jZsPaPWKUKcVA==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 8C2F2198003A;
-	Wed, 30 Dec 2026 13:32:28 -0500 (EST)
-Received: from ams-frontend-01 ([10.64.2.36])
-  by ams-compute-02.internal (MEProxy); Wed, 30 Dec 2026 13:32:28 -0500
-X-ME-Sender: <xms:O041a7UFkKna9DvQ0goDAw_3gL9hRQs6n4vd3StN9C4OaFMsGVD_Tg>
-    <xme:O041a2LsAgOwySd4Ri55-eFCSiXjpxfJm9ItM5UaJ81yVfQmHQzON0oe02qieQTeo
-    8iStIBqBNn0XpTVZNa9-obgc2bNtpt-gkuiaf47y2btPI_Dp2uD099r>
-X-ME-Received: <xmr:O041a7CGFFbYZ4FEFB6DRLJNJqwrJL3KSn82jOo9OOjGH-7NVoOa44t5CzQNHZY7z1k>
-X-ME-Proxy-Cause: dmFkZTE1Q2RkHIYSNRHOw8iSmUVZkNhLzfnorDcCSDRZ4Yv0GY2Ov+xJgVLYKfd8GYfPe8
-    DPwnK/fHApXWgcLH+6B1GYZit46BHxC6WI9jo2bsAUO29eDl7EQ4wacvmjIUVtTc/4YXNd
-    MIsiJTqklvFu1DnqzLpIChA8tXAcMb7KV2Cda52eL/Cu/vDrOcUvmrF087Gnl9UFmYDpKR
-    8r/HIj2x/9AZImlNVRRMlA3FWcZHxwBhrFnXaEKK6vrhkzpznxLC8EBHfpqXLdtfJT5Ykd
-    OT0FJ9Qz/uV/Bph+4rCJzNo9sRUB+J/Z2hAa/N03MwbNkvcSHtusrHa0rpT6WE7OATB/mG
-    0w/uECdbTdOhpVdg3RKd0rH/MECy7WHjLx91bVG4Dycp4RliMcCJdOiu4ODZmEolwad0DZ
-    Hc1y2uB6qI1nH18Wrj4OGMkNxn4KpLGVOiXfqi8D4rk5lX8PzkOiMiQGvrMgo7xUTZhYIs
-    Xbj+sNRPsv5dbEG3+E0T6qywH1elIBv7soWzh2xqQtZFugrdo+FIdiyJV1OH303u/W/z9g
-    jRs1McQ89DrPp24iG7ShucSeGxsosa6gAnpnATdQF/Sr+uvKwNv6m5/j6Tv25O0tjdFAn4
-    RlGJNoQGIbyaGhbN/nzgZdaBV9zwduiFZozhH3BG8YySzbcTA93nlR+VKr1Q
-X-ME-Proxy: <xmx:PE41a2cujO-KgYA2Lc5swwAzWsOT31eLAk_Rm50VD0JgJvEpUUcWsg>
-    <xmx:PE41a6171Iqzt538EOdSE3dATD06m1qWch3odPuU0r9P2g3QAV3kXg>
-    <xmx:PE41a9jMsx65pP3dEzi1vWqMNF_MzYe85t2noKutGpzTWml6dwJ_6Q>
-    <xmx:PE41azlEv4zGtgJTWRnwBkVxZ8RK4iSNZ79z3_larm6OfeuAWiuXrA>
-    <xmx:PE41azYpE48B864dZndoVriBPWstBXSRY1QG_fCj5Uwzxy3z7aDedycM>
-Feedback-ID: i78584a88:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 30 Dec 2026 13:32:25 -0500 (EST)
-Message-ID: <07faa14c-02cf-43e3-a08b-db380a2ab73b@kernel.org>
-Date: Wed, 30 Dec 2026 19:32:25 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nUrDXsYj
+Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-92489d5040fso64364276d6.0
+        for <linux-remoteproc@vger.kernel.org>; Wed, 30 Dec 2026 13:42:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798666935; x=1799271735; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:user-agent:mime-version:date:message-id
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CK8TJbxK0SRCNtjgyKOf3lsbRzxXQuZT0/MUkYr4514=;
+        b=nUrDXsYjM+qLDRx2qZJlEFQlI6MH8+72tHrgcb0NO+TqZ3IAwTvFdp0jdjyqTclH2h
+         M4e1TghrD2SXZmMd0EmntStejzz29/ggvpoD4rncd9pMdZafs1999valerJAcSt7bCx/
+         7kSXCiW96LglLt7d/Xw9bRul+J7DoSZJxwp4VCJ4HTgeDngGtAtiTuI8Keqk7ZlgBj2h
+         iEw2qdD+9EZcK1lY4uQZ2rmlKZXOXwbpnFDStlbrRQ4xSGs8awnxKBANQtGxTIP5iVDU
+         W1M8QvrqgiqvbXPQZtGLpW/4TYso+7AHeRDG6cSJ2M7bCvVOQU4HCY0o4t+j7TNBL9Fa
+         IwDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798666935; x=1799271735;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:user-agent:mime-version:date:message-id
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=CK8TJbxK0SRCNtjgyKOf3lsbRzxXQuZT0/MUkYr4514=;
+        b=OEKDAP+qe63M0ddOEUFMrAhcT7wZ/Z0GS+SMI3PrbpCy7YhnKaxzDn6oslYyOmjyGe
+         CWnpQ6NPwvt6+wNGL2HLGBSHRyzHzT5KpWyoFxRwurFTzU3zDRd3BCFmGRcZ/GF5MrrI
+         bCum041lMZHqUavDx/1Sx8QYWOZHc4XQn3OLBMb0Cw0AikN1e2zo9iJI24OcoJ3wBrS7
+         hrBn+jRTZ9zEFxX4Z6iFuOZEJpUdRcsoRukUJfrtClpFeT8/hu3P43MsFKTekEvx6zYj
+         xRs3ZCkYt+tzuJB6s4ZP5H1D4Wxc9B4+QkozZBr1Sdy59dJ/w/tkipM2xbfaSViXNFzF
+         cA9Q==
+X-Forwarded-Encrypted: i=1; AL+hErH1aYd6xJGpMZI+XTDqN0ql4fKWtt++UTXD+40Y+Uv4XUnAQMxq6QjPg/YazkeprI7+VUn8Q3qPbt53Kl29kHCY@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0+dROMi8IJsIE8c6L4hVjY2jU1aJ1mCA8oH7Gl9qYjeD0J7dm
+	kPuZwPG9Rjmiab+2urH0ksBF9HH5yZPxsSqnhmAyLO1FD/DLWDOej/37
+X-Gm-Gg: AZFdTZfjoGab8Ox+TPVexN3qXroGcmEtuxJVX34RkLgUvjes89iHeLGolWu9KTIjXug
+	f8rGLOvD4QA+HOGJCIJBY8ZMNUMdxYPfKn7JCk4lbSlSUxL92VLOoe1uKePipRf01I0Pqb5piKi
+	4/P9OV97gQ6/JGXpH892pQXn+jxQoBBsL5uDnR4xIUdAmOXFeGqDf8zp9TI0hvcBV1Bhq0mQbjY
+	uWMaWjcAOyAXBwp4Utk0E2HM0FHsY8TGGy/br0PAq7PBWmlEkHvYAXD4fV5mWWmOlUKYMzPJqlM
+	WfFGlFpZD8ITvF+qWzeUYERwCp5qh/Z2jqQwmpz+n94VmCHQjXsP+OiN4xoVyGIjpauRMIns/8a
+	+Uf3joS3kMKP9E04xVYYGTItEaQB97BqgvpcQs+vpr6GCU2Fc3EUfyjWj9LFzgIEPJrtvuNxZOy
+	mAZ4efDI8Twt0KOygNKk9rQlVDBv+VJBR02tsO1pdnTIQu99+Xcm/Or9Qq9GQs5YOwxEUPZcWJw
+	p4YBMhlsbzGkkHxBWn3xOTYvH3k3QY9gH0sp/6zNqi1tC7XR992o9wQNn831DOWC+3RZKrjvG9D
+	Zflws14zIbesoKR2E9Pr4CK5HM87npxFiChsNgtDJGqJFIphUCsuCjLRF2D42zj7y2YBiapUa28
+	5Jeb+nKSnvsTt4v+ehYAAAD4ejsJa3sK7o03JRsPLF+b/KCoE+mWow/xyjDIoZWxRtbWV/0DciF
+	qML6NSuA/908KxqMF0z64JUgMkvHa72EX4yJhiSI3lc8xWwzGsy8gOFg==
+X-Received: by 2002:a05:6214:248c:b0:921:d25f:bbbf with SMTP id 6a1803df08f44-9249fc7236dmr520833436d6.12.1798666934708;
+        Wed, 30 Dec 2026 13:42:14 -0800 (PST)
+Received: from [192.168.0.30] (modemcable047.139-175-137.mc.videotron.ca. [137.175.139.47])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92685826534sm82692796d6.36.2026.12.30.13.42.13
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 30 Dec 2026 13:42:14 -0800 (PST)
+From: Olivier Pinard <olivierpinard92@gmail.com>
+X-Google-Original-From: Olivier Pinard <OlivierPinard92@gmail.com>
+Message-ID: <dfad45d1-32be-49da-b7b5-1148a8f59971@gmail.com>
+Date: Wed, 30 Dec 2026 16:41:42 -0500
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -80,65 +96,45 @@ List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] rpmsg: char: Allow binding through driver_override
-To: Luciano Nery <luciano@lucianonery.dev>, andersson@kernel.org,
- mathieu.poirier@linaro.org
-Cc: u.kleine-koenig@baylibre.com, arnaud.pouliquen@foss.st.com,
- linux-remoteproc@vger.kernel.org, driver-core@lists.linux.dev,
- linux-kernel@vger.kernel.org
-References: <20261225174039.3339366-1-luciano@lucianonery.dev>
-From: Danilo Krummrich <dakr@kernel.org>
+Subject: Re: [PATCH 0/4] rpmsg: qcom_smd: Fix GPS stalls on the Fairphone 2
+To: Alexandre Rapaille <arapaille@atlr-engineering.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+ Mathieu Poirier <mathieu.poirier@linaro.org>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Stephan Gerhold <stephan@gerhold.net>, linux-remoteproc@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261228-smd-rx-fixes-send-v1-0-fe09cb9bc14d@atlr-engineering.com>
+ <2f9e48cf-235e-42c0-b377-9f7194ccb52e@gmail.com>
+ <VE1PR06MB708658D90F034935AFA0D7718522A@VE1PR06MB7086.eurprd06.prod.outlook.com>
+ <15fc574c-88a6-4c92-8cb2-d0af74887d93@gmail.com>
 Content-Language: en-US
-In-Reply-To: <20261225174039.3339366-1-luciano@lucianonery.dev>
+In-Reply-To: <15fc574c-88a6-4c92-8cb2-d0af74887d93@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/25/26 6:40 PM, Luciano Nery wrote:
-> Since commit 9472d33e3998 ("driver core: Disable driver overriding by
-> default") a driver has to set .support_driver_override to be matched
-> through the driver_override attribute. rpmsg_ctrl and rpmsg_ns do that,
-> because the kernel itself binds them that way, but rpmsg_chrdev does not.
-> 
-> rpmsg_chrdev is bound that way from userspace. Its ID table only has the
-> names "rpmsg-raw" and "rpmsg_chrdev", so a channel with any other name
-> gets a /dev/rpmsgN by writing "rpmsg_chrdev" to driver_override and
-> binding the driver. Commit 39e47767ec9b ("rpmsg: Add driver_override
-> device attribute for rpmsg_device") names this as an important use case
-> of the attribute. The demos in OpenAMP's openamp-system-reference bind
-> their channel like this first, and exit when the bind fails [1]. It fails
-> now:
-> 
->   # echo rpmsg_chrdev > /sys/bus/rpmsg/devices/$dev/driver_override
->   # echo $dev > /sys/bus/rpmsg/drivers/rpmsg_chrdev/bind
->   bash: echo: write error: No such device
->   # dmesg | tail -n 1
->   rpmsg $dev: Denied matching to rpmsg_chrdev via driver override.
-> 
-> The driver does not depend on the channel name, so allow it.
-> 
-> The bug was found with the help of an AI coding assistant, which also
-> helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
-> Sonnet 5.6 subagents.
-> 
-> Tested in QEMU with a module that registers a fake rpmsg channel: the
-> commands above fail without this change, and create /dev/rpmsg0 with it.
-> Not tested with a real remote processor.
+Hi Alexandre,
 
-Those two paragraphs should go below the '---' separator and not be part of the
-commit message. Otherwise this looks good to me.
+A follow-up on my S5 boot freeze, with longer runs. Both kernels are
+still 7.3.10 with my other local changes for this phone, and neither has
+my send fix.
 
-> Link: https://github.com/OpenAMP/openamp-system-reference/blob/4cec7f818eb2077ad46851c2a909eaba750f8b92/examples/linux/common/common.c#L66-L138 [1]
-> Fixes: 9472d33e3998 ("driver core: Disable driver overriding by default")
-> Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
-> ---
-> This is the same kind of fix as the opt-ins in "[PATCH 00/10] driver core:
-> Follow-up fixes for driver_override", for a driver which that series does
-> not cover. As the commit in Fixes went through driver-core, I suggest the
-> same tree for this one, with an ack from the rpmsg maintainers.
-> https://lore.kernel.org/r/20261220231616.2142382-1-dakr@kernel.org/
+Restarts that came back:
 
-Bjorn, Mathieu, please let me know if you want me to pick this up via the
-driver-core tree together with my other fixes.
+  only your RPM message RAM patch:         500 of 500
+  that patch, your series and my bounce
+  buffer patch:                            325 of 325
 
-Thanks,
-Danilo
+There were no freezes and no RPM timeouts. The second run was meant to
+reach 500 too, but the battery ran low.
+
+An earlier run with only the RPM message RAM patch stopped after 36
+restarts, when the phone hung once while shutting down. It reset by
+itself and there was nothing in the log. It looks different from the
+boot freeze, and I don't know the cause.
+
+So your RPM message RAM patch seems to fix my boot freeze on its own, and
+I will probably not need to post my send fix. I also saw no problem with
+your series on the RPM channel. Thanks for pointing me to that patch!
+
+Best regards,
+Olivier
