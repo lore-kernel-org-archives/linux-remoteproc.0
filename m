@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.5
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=185.56.87.3
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
 	t=1798643925;
-	b=i2kXTukjQSn8e0XM0mY8eh4ajubX9uIXEWtEbtfThefXV0MmRybEVspv2bw+UFWCwLRd
-	 gUnKr38HQFLtTNkJZ6Ns78ddJzS8llQWFtpfxY/PURZsWoWUDsJ0X0bhOuckwmSWkLh6H
-	 VG99uquPxBHFWj7nMzoWlc34HFDIkRDZAshbQOQgtKg0IsWL625Jf3bS+TyuAyb4a6UVR
-	 OnZxVvK3QPDWJ51iOe5KiQgbzdgelliZPrM0CxgEydSIG/7Ju+gRoDa57mVhZhGfPIOQk
-	 nxzakdOBI54/DZTfrH1xH3rlJCYzllbWpJ2gEdyxqIJgltU39nVCqFNHBOAxF3dgTsg==
+	b=RuzPCrRT7X4Z+sPy/DpFPvrAmTHLfOy7gxKNnOtL3aygWHwKj7g3X8AdDt6DP8eM+fxk
+	 MgZ3g2L0kqxJ7ECk5fSMNI1inz6JUQReNPEDGd1s282le4uOLaf2C0oXRvZBOb6m6Oigc
+	 DRma/wiexiP+AN5+nTH1vzZdruWregwX8/uSL5Yqi/zLo7QxxFl1ULiLSa6QP/s6rwLGd
+	 og3vrR//n20pyx7YA8SrqIaOCJsjVywcCnDu7M/29QuKsOPZ6xkZHUeBizDDeGKOhebgc
+	 vqGEvPi16MCymWfeSpIXCD5qpgxFD7oGGiDorklPPKxlyG2INJpfFNGPnpeB9493+UA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798643925;
 	h=DMARC-Filter:DKIM-Signature:Received:DKIM-Signature:Received:From:
-	 Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-AntiAbuse:X-AntiAbuse:
 	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-Source:X-Source-Args:
 	 X-Source-Dir:X-SGantispam-id:X-AntiAbuse:AntiSpam-DLS:AntiSpam-DLSP:
 	 AntiSpam-DLSRS:AntiSpam-TS:CFBL-Address:CFBL-Feedback-ID;
-	bh=oCIyL/Nw+KgZDTo9rBp8x5h97Nxs3G586TgAhJ7Ur2E=;
-	b=Nuq73spCPBJ/cQRB3fp8EyXYbsHiqJV7/uLPDuc7KkrSZYQHSc4RXshS8AdiYuHUZLXZ
-	 0MWrn02w3Zs/H2CWijRtKEI8kiG+DYGXkyPI01YIrXpVzs9WYynCEdTmlHH7BXv4N0jpw
-	 268X3jZ1C5fbYNMshqWYQR1aYIkhhTRd+qyGcINIrKjuRMPO15RCsoQbFpkDcjtYa/XRQ
-	 +KM+e219q/Qbg11Ai50iIKaHobPDtYBfaQDjQpCRVfUEvCXHoPefMyIJYgsqitNEWnzlq
-	 GatvwMth+2hoQzIJYQU5Kz/2twuqlTHGYatlnLOCCdDthLEem38l2FN8sgXNZPczZ0g==
+	bh=LLubGACc0pldIH/l5xJNTALAuE2AfAE06xZ+eWimtAo=;
+	b=rD1VdZoG9/k9eVWCJVmhaKo+36o/U/gnZ4ECRJzxwRPmpzrXP3tIA9ku8CDeInwxnrwK
+	 4wCF6w4UEQVUYGFjn74UGZmQbC56MKDuf/7YlkZ+MJmv8ye8e/uNEz2xCumTxn6szwJwc
+	 4KwiiMLPNcJZN+Jk73OCvS9kOJty2YhA0hj5Zu4ugAyvgKLV3eORXiHc0hl2tRIP6tdlX
+	 dFvl5GhenQ4QDu46fObbjZPnbmzYCB+fcJSOgFj+Eb1ybVfF7E6klvnrt9Rd+YB/He6Wl
+	 QmHARdd7e4tKEVQqcEA8GVYg0UrvzJ/vT8BVp2sM6+caURIRbKTSoV5yOhjgs7Th2WQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=valla.it;
 	spf=pass smtp.mailfrom=valla.it;
-	dkim=pass header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=YmWCKMUj;
-	dkim=pass header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=p5FXQEiv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.5
-Received: from delivery.antispam.mailspamprotection.com (delivery.antispam.mailspamprotection.com [185.56.87.5])
+	dkim=pass header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=Srd8SCVC;
+	dkim=pass header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b="S4/r6/24";
+	arc=fail smtp.remote-ip=185.56.87.3
+Received: from delivery.antispam.mailspamprotection.com (delivery.antispam.mailspamprotection.com [185.56.87.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22C24606A68C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2271E606A68B;
 	Wed, 30 Dec 2026 15:18:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22C24606A68C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2271E606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valla.it
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valla.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=YmWCKMUj;
-	dkim=pass (1024-bit key, unprotected) header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=p5FXQEiv
-ARC-Seal: i=1; cv=none; a=rsa-sha256; d=outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; s=arckey; t=1798643923;
-	 b=U9YboxSeWNRDJe11Yw213NUHzHCHJx/mVo78P/aZd3S/hmeE4DDHK7sZ9caR62WaEfIrkIaz1v
-	  7F7t4fXCSNcX19DZMQ2IBatId3mMdo+RLfHwKNAXRfkulRUPxbz1LPj+BK7aXhb5i9CxPSTDVX
-	  rxJJjuLP8j6kdZ5PKVnIhSMeWyW2x510YRr4GDqGVGBG+MK9BbaF/YKtKOxjAjaycB2TZOPiMs
-	  vy6WA9lIP3iEGgtebEmF81Bo5kE7+jfBszu33JsUiW84bse5kQXly/GbDCtN1RbOEnWDec+h2F
-	  TeHhKK9+rIDMBeAf1J/7bZfuDaf092fWFOyldbc2YE385A==;
-ARC-Authentication-Results: i=1; outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; smtp.remote-ip=35.214.173.214;
+	dkim=pass (1024-bit key) header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=Srd8SCVC;
+	dkim=pass (1024-bit key, unprotected) header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=S4/r6/24
+ARC-Seal: i=1; cv=none; a=rsa-sha256; d=outgoing.instance-europe-west4-dx93.prod.antispam.mailspamprotection.com; s=arckey; t=1798643923;
+	 b=uf22qg5S4RX3UglkY198Sh/A/eFobO/ip0qyAihSp3ubMxC/Jp8wPlxDGS62GVeh/ddFP4burE
+	  fRT7BPdqSk8fb3ievH86KjWTNtu/gRUw14NZhPMmvNC6mRaOwTnAiMOKteUFD4cPme8hM9SnVS
+	  l7ccfQCppIgu5FJDad33kgwe0FvWZCvGcA3iIS0REsjqaoMJsnromULetLyiH5sG5HwR7F9pQx
+	  r5u2uo0bAdLy79DRHGCpbBndrGYEpGQrhko9xmoOv3pRGDtErOb/g4zPfJmYGoQKEmr6bEq5J3
+	  VZalYl2/NgAR7TGhC9u3b4ausqg6b2PQSXFsvGJHHI8fpA==;
+ARC-Authentication-Results: i=1; outgoing.instance-europe-west4-dx93.prod.antispam.mailspamprotection.com; smtp.remote-ip=35.214.173.214;
 	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
 	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
 	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
 	arc=none
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed; d=outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; s=arckey; t=1798643923;
-	bh=WebkGy7xaCEDSoxJ1HfkkJ8fA4XJ/En72LYJ2UG4NVk=;
-	h=Cc:To:Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Date:
-	  Subject:From:DKIM-Signature:DKIM-Signature;
-	b=BXDLeKrgFUm3Pu5/+zhwqkMg7MXNF/qer82tW/fgm6mDiTKyxX+lp6KojG8i1A4UQzhjSnV+Z1
-	  K+XjBnM2+NJEt+V6W29dDvZpoEEzbbhH07wT5v0IxeY2ENxaDk7CtOI4EKEU8YjO3jeb9zyGAo
-	  eayQzqZJrzu50fM3JsjcwCQM4OzAaki3c5c6CPo574qEY3tDG5dT1cpSXs/KRkt0kbNnZONPS8
-	  5eJg5E3EFHWDtpowTmEhz+WhVqvfdGdgPH0w6wPdGrESYodh8QO/9I3ihXqOW1yOv89VgclCb6
-	  +qlDTHiqBPDp0A9pzdiHvwwU8QFsWDUlaAYAshXV09x6Cw==;
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed; d=outgoing.instance-europe-west4-dx93.prod.antispam.mailspamprotection.com; s=arckey; t=1798643923;
+	bh=zK9KTrrxNNdTuLXV3Mp3IDzYGwAddWeQDyCAiXKtz44=;
+	h=Cc:To:In-Reply-To:References:Message-ID:Content-Transfer-Encoding:
+	  Content-Type:MIME-Version:Subject:Date:From:DKIM-Signature:DKIM-Signature;
+	b=dhwemFyQgz421wVdhgqCHLHvGAUBYRGNfiSyZJMdzlZ+R97rZ13Wj5QCqYUpXC2Ymo01pepuUJ
+	  SBlDuTRXr+c7xbK0Gd7wpyEaqosp9qBO/dMeYTG1SB8El6s/O/Q8TwUIVAHh7OZb6T6efA62Wc
+	  sIoTn2xk57mBvFJ3mGer/k9JEm9ed3miQ35malFJsV+4HObGA9iH0h+TQQ2y/AJexLkOw+rOEV
+	  5mYMH7pRZq1iVsgN7+3UW49Q6VuBJ+JRf7ZzIIzUGfHaojGV7caGcCpRe/5Be770kmsJYFUlBE
+	  lEc3UpWU50KkENFVgkw68n8hX3qXLsBEQvs+S+zwdCjnkg==;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=antispam.mailspamprotection.com; s=default; h=CFBL-Feedback-ID:CFBL-Address
-	:Cc:To:Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:
-	Subject:From:Reply-To:List-Unsubscribe;
-	bh=oCIyL/Nw+KgZDTo9rBp8x5h97Nxs3G586TgAhJ7Ur2E=; b=YmWCKMUjzD5gCoW9Ae6/FdkbZK
-	MxyE2WDp8cNi81Qz3zmKdR86LL0VIF7OTGqZ9gakP/L9D29EM+fLx8bMX6NxFiiMj2I+j+/+5M0gN
-	H+pcP/L1KQiYvkzgLKyV5UaFR6Xzup8CuM7HUlB6VFzIy+zrk17MurvkVpg7aVIL6ekM=;
+	:Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject
+	:Date:From:Reply-To:List-Unsubscribe;
+	bh=LLubGACc0pldIH/l5xJNTALAuE2AfAE06xZ+eWimtAo=; b=Srd8SCVCc7U1XBkwnfjfyBJrP4
+	ssP3UF/gR0AOxeJ/YRAd6q/17+8SUlTPxUHio6arYmuXTEyhCoN8pbOU5QQZBo7txceQrJwDIEVxB
+	09uSXTuyHsUl+1NZda+VMP+JyZsRuSlbhNaIvKlytK3Os+R5x5Tvwe44rkp3m6rr4VRM=;
 Received: from 214.173.214.35.bc.googleusercontent.com ([35.214.173.214] helo=esm19.siteground.biz)
-	by instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	by instance-europe-west4-dx93.prod.antispam.mailspamprotection.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <francesco@valla.it>)
-	id 1xivRj-00000002Y1r-47SA;
-	Wed, 30 Dec 2026 15:18:36 +0000
+	id 1xivRk-00000002KSH-2ic6;
+	Wed, 30 Dec 2026 15:18:37 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=valla.it;
-	s=default; h=Cc:To:Date:Subject:From:list-help:list-unsubscribe:
+	s=default; h=Cc:To:Subject:Date:From:list-help:list-unsubscribe:
 	list-subscribe:list-post:list-owner:list-archive;
-	bh=oCIyL/Nw+KgZDTo9rBp8x5h97Nxs3G586TgAhJ7Ur2E=; b=p5FXQEivQpFcMa0oW2KpbXvni/
-	FWhU0anUe5+LVkqqHTuhamB8CshRxUP8nhbLYH0qnSZBICsGhrhHot3fky0Jmzslo9AKJ8igP5lhr
-	DIQSCZyElMAZjiyFI3RCWsLZESBJMb/wdltyK7xRxt7J4sVlEYmsi5P8JUR1ZqCiNmEI=;
+	bh=LLubGACc0pldIH/l5xJNTALAuE2AfAE06xZ+eWimtAo=; b=S4/r6/24UnGg0LwNT3DdXBg6To
+	WK417konmujANLDix+cOZQ7XdA4DFT3BqmOfPopmKLrcZEUnhGRX/HGszhcmk/UA7x63o3nvzADyW
+	ARgEnmN17hK5/GUomhEmEKAwnYxJ46ODm5ypm80v/SzUBXylApw4h6PPv29G89zPtMZs=;
 Received: from [87.15.232.140] (port=64769 helo=[10.0.0.1])
 	by esm19.siteground.biz with essmtpa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <francesco@valla.it>)
-	id 1xivRe-00000000IDe-3oyW;
-	Wed, 30 Dec 2026 15:18:30 +0000
+	id 1xivRf-00000000IDe-33Hs;
+	Wed, 30 Dec 2026 15:18:31 +0000
 From: Francesco Valla <francesco@valla.it>
-Subject: [PATCH 0/2] Use non-blocking mailboxes for i.MX remoteproc IPC
-Date: Wed, 30 Dec 2026 16:18:21 +0100
-Message-Id: <20261230-imx-mailbox-byvalue-v1-0-91fa9742d547@valla.it>
+Date: Wed, 30 Dec 2026 16:18:22 +0100
+Subject: [PATCH 1/2] mailbox: imx: pass u32 messages by value on generic MU
+ channels
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -99,10 +99,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMTQrCMBAG0KsM37oDTSwp5CriIomjjvRHkrZES
- u8u6vJt3o4iWaXA044smxadJ3gyDSE9wnQX1is8wbbWGXtqWcfKY9AhzpXjewvDKtyb0Lnkepc
- 6h4bwynLT+lvPl7/LGp+Slm+F4/gAX8NDXncAAAA=
-X-Change-ID: 20261230-imx-mailbox-byvalue-71a46c676c46
+Message-Id: <20261230-imx-mailbox-byvalue-v1-1-91fa9742d547@valla.it>
+References: <20261230-imx-mailbox-byvalue-v1-0-91fa9742d547@valla.it>
+In-Reply-To: <20261230-imx-mailbox-byvalue-v1-0-91fa9742d547@valla.it>
 To: Jassi Brar <jassisinghbrar@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
  Sascha Hauer <s.hauer@pengutronix.de>, 
  Pengutronix Kernel Team <kernel@pengutronix.de>, 
@@ -117,12 +116,12 @@ Cc: Peter van der Perk <peter.vanderperk@nxp.com>,
  linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org, 
  linux-remoteproc@vger.kernel.org, Francesco Valla <francesco@valla.it>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2277; i=francesco@valla.it;
- h=from:subject:message-id; bh=WebkGy7xaCEDSoxJ1HfkkJ8fA4XJ/En72LYJ2UG4NVk=;
- b=owGbwMvMwCX2aH1OUIzHTgbG02pJDNmmCvsPWEk8s5Q86ejn1yyqvfbjGlHG3Y0HdYvuai3Kq
- J6+8jBPRykLgxgXg6yYIkvIuhv39sw1/5a2gfERzBxWJpAhDFycAjCREz8Y/uf+umZqdti/ZOFu
- /UP8KTaT+SQDXn4LmjzpVM6jifzvo1MZGQ4c+HHvaoRU9eevL5ycOae8mBBp4JvWsWFyxLtS51+
- zYjkA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9299; i=francesco@valla.it;
+ h=from:subject:message-id; bh=zK9KTrrxNNdTuLXV3Mp3IDzYGwAddWeQDyCAiXKtz44=;
+ b=owGbwMvMwCX2aH1OUIzHTgbG02pJDNmmCkfD524Nk2F3YhdL2bFYsuf/spbeHyc7lRfN8FM8b
+ SKmrenQUcrCIMbFICumyBKy7sa9PXPNv6VtYHwEM4eVCWQIAxenAEwkYzrD/6R3cYuthMMnvwxi
+ 1tnPGtHYFRgoG/DN4VGyUNJJJ5YH9xgZ3vef/uM+M+xfqsuZ0k6Dz+fWvPYPXu7FJu4uH2VucuY
+ REwA=
 X-Developer-Key: i=francesco@valla.it; a=openpgp;
  fpr=CC70CBC9AA13257C6CCED8669601767CA07CA0EA
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -133,68 +132,274 @@ X-AntiAbuse: Sender Address Domain - valla.it
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-SGantispam-id: c1fe0ed0addb907a060a9b81d113f07c
-X-AntiAbuse: ID - c1fe0ed0addb907a060a9b81d113f07c
+X-SGantispam-id: af3f8f36fef7d8643fa0557d28e2badb
+X-AntiAbuse: ID - af3f8f36fef7d8643fa0557d28e2badb
 AntiSpam-DLS: false
 AntiSpam-DLSP: 
 AntiSpam-DLSRS: 
 AntiSpam-TS: 1.0
 CFBL-Address: feedback@antispam.mailspamprotection.com; report=arf
-CFBL-Feedback-ID: 1xivRj-00000002Y1r-47SA-feedback@antispam.mailspamprotection.com
-Authentication-Results: outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com;
+CFBL-Feedback-ID: 1xivRk-00000002KSH-2ic6-feedback@antispam.mailspamprotection.com
+Authentication-Results: outgoing.instance-europe-west4-dx93.prod.antispam.mailspamprotection.com;
 	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
 	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
 	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
 	arc=none
 
-The imx_rproc driver is currently the only one that uses blocking
-mailboxes for remoteproc inter-processor communication. This is fine
-for current usecases (i.e., mainly rpmsg), but blocks the introduction
-of others (e.g.: virtio-can over remoteproc) that expect their kick
-operations not to sleep.
+The generic i.MX Message Unit (MU) channels carry a single 32-bit word,
+yet imx_mu_generic_tx() and imx_mu_generic_rx() pass it via a void *
+pointer to a u32. When a client uses the mailbox in non-blocking mode,
+the pointed-to payload must outlive mbox_send_message(), or a dangling
+pointer will be dereferenced. This can currently happen e.g. in the
+Amphion VPU driver, which is sending messages using pointers to stack
+variables.
 
-Since the generic i.MX MU already transmits a single u32 per transfer,
-align its interface to the omap mailbox driver and transmit and receive
-plain u32 values instead of pointers to them. This allows hassle-free
-non-blocking operation of the imx_rproc driver without the need to
-introduce additional overhead to manage in-flight memory.
+Following what is done by the omap-mailbox driver, add helpers to encode
+and decode the u32 payload directly in the void * argument, and convert
+imx_mu_generic_tx(), imx_mu_generic_rx(), and all their clients
+atomically.
 
-An *alternative approach* would be to add an optional mbox_send_u32()
-- or even a generic mbox_send_value(size, val) - method for mailbox
-controllers and use that for both the imx and omap cases. That would
-probably be cleaner, and avoid the 0xFFFFFFFF / MBOX_NO_MSG collision
-on 32-bit platforms mentioned in patch 1, at the cost of an additional
-API. Let me know if someone (including the TI team) has a preference
-here.
+The specific (SCU/S4/ELE/V2X) and SECO paths transfer multi-word RPC
+structs and remain pointer-based.
 
-Note that patch 2 was submitted with the same goal - but a different
-solution - as part of [1]; since then I decided to rework the mailbox
-side of things instead of doing allocation in the kick path and thus
-sent it as (this) separate series.
+Note that on 32-bit platforms, the value 0xFFFFFFFF collides with
+MBOX_NO_MSG ((void *)-1) and is rejected with -EINVAL by
+mbox_send_message(); this limitation is shared with the omap
+implementation.
 
-Best regards,
-Francesco
-
-[1] https://lore.kernel.org/linux-remoteproc/20261102-remoteproc_virtio_map-v2-9-26b300e01c62@valla.it/
-
+Fixes: 61cbf1c1fa6d ("media: amphion: implement vpu core communication based on mailbox")
 Signed-off-by: Francesco Valla <francesco@valla.it>
 ---
-Francesco Valla (2):
-      mailbox: imx: pass u32 messages by value on generic MU channels
-      remoteproc: imx_rproc: always use non-blocking mailboxes
+ drivers/mailbox/imx-mailbox.c             | 18 +++++++++++----
+ drivers/media/platform/amphion/vpu_mbox.c |  9 ++++----
+ drivers/remoteproc/imx_dsp_rproc.c        | 10 ++++-----
+ drivers/remoteproc/imx_rproc.c            |  6 ++---
+ include/linux/mailbox/imx-mailbox.h       | 37 +++++++++++++++++++++++++++++++
+ 5 files changed, 62 insertions(+), 18 deletions(-)
 
- drivers/mailbox/imx-mailbox.c             | 18 ++++++--
- drivers/media/platform/amphion/vpu_mbox.c |  9 ++--
- drivers/remoteproc/imx_dsp_rproc.c        | 10 ++---
- drivers/remoteproc/imx_rproc.c            | 70 +++++++++----------------------
- drivers/remoteproc/imx_rproc.h            |  1 -
- include/linux/mailbox/imx-mailbox.h       | 37 ++++++++++++++++
- 6 files changed, 79 insertions(+), 66 deletions(-)
----
-base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
-change-id: 20261230-imx-mailbox-byvalue-71a46c676c46
+diff --git a/drivers/mailbox/imx-mailbox.c b/drivers/mailbox/imx-mailbox.c
+index 683ccea6f2ba..6f612adc0c62 100644
+--- a/drivers/mailbox/imx-mailbox.c
++++ b/drivers/mailbox/imx-mailbox.c
+@@ -13,6 +13,7 @@
+ #include <linux/iopoll.h>
+ #include <linux/jiffies.h>
+ #include <linux/kernel.h>
++#include <linux/mailbox/imx-mailbox.h>
+ #include <linux/mailbox_controller.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+@@ -249,14 +250,13 @@ static int imx_mu_generic_tx(struct imx_mu_priv *priv,
+ 			     struct imx_mu_con_priv *cp,
+ 			     void *data)
+ {
+-	u32 *arg = data;
+ 	u32 val;
+ 	int ret, count;
+ 
+ 	ret = 0;
+ 	switch (cp->type) {
+ 	case IMX_MU_TYPE_TX:
+-		imx_mu_write(priv, *arg, priv->dcfg->xTR + cp->idx * 4);
++		imx_mu_write(priv, imx_mu_from_message(data), priv->dcfg->xTR + cp->idx * 4);
+ 		imx_mu_xcr_rmw(priv, IMX_MU_TCR, IMX_MU_xCR_TIEn(priv->dcfg->type, cp->idx), 0);
+ 		break;
+ 	case IMX_MU_TYPE_TXDB:
+@@ -295,7 +295,7 @@ static int imx_mu_generic_rx(struct imx_mu_priv *priv,
+ 	u32 dat;
+ 
+ 	dat = imx_mu_read(priv, priv->dcfg->xRR + (cp->idx) * 4);
+-	mbox_chan_received_data(cp->chan, (void *)&dat);
++	mbox_chan_received_data(cp->chan, imx_mu_to_message(dat));
+ 
+ 	return 0;
+ }
+@@ -475,6 +475,16 @@ static int imx_mu_seco_tx(struct imx_mu_priv *priv, struct imx_mu_con_priv *cp,
+ 	return 0;
+ }
+ 
++static int imx_mu_seco_rx(struct imx_mu_priv *priv, struct imx_mu_con_priv *cp)
++{
++	u32 dat;
++
++	dat = imx_mu_read(priv, priv->dcfg->xRR + (cp->idx) * 4);
++	mbox_chan_received_data(cp->chan, (void *)&dat);
++
++	return 0;
++}
++
+ static int imx_mu_seco_rxdb(struct imx_mu_priv *priv, struct imx_mu_con_priv *cp)
+ {
+ 	struct imx_sc_rpc_msg_max msg;
+@@ -1094,7 +1104,7 @@ static const struct imx_mu_dcfg imx_mu_cfg_imx8_scu = {
+ 
+ static const struct imx_mu_dcfg imx_mu_cfg_imx8_seco = {
+ 	.tx	= imx_mu_seco_tx,
+-	.rx	= imx_mu_generic_rx,
++	.rx	= imx_mu_seco_rx,
+ 	.rxdb	= imx_mu_seco_rxdb,
+ 	.init	= imx_mu_init_seco,
+ 	.xTR	= 0x0,
+diff --git a/drivers/media/platform/amphion/vpu_mbox.c b/drivers/media/platform/amphion/vpu_mbox.c
+index b2ac8de6a2d9..52ef361926fc 100644
+--- a/drivers/media/platform/amphion/vpu_mbox.c
++++ b/drivers/media/platform/amphion/vpu_mbox.c
+@@ -8,6 +8,7 @@
+ #include <linux/ioctl.h>
+ #include <linux/list.h>
+ #include <linux/kernel.h>
++#include <linux/mailbox/imx-mailbox.h>
+ #include <linux/module.h>
+ #include <linux/platform_device.h>
+ #include "vpu.h"
+@@ -19,7 +20,7 @@ static void vpu_mbox_rx_callback(struct mbox_client *cl, void *msg)
+ 	struct vpu_mbox *rx = container_of(cl, struct vpu_mbox, cl);
+ 	struct vpu_core *core = container_of(rx, struct vpu_core, rx);
+ 
+-	vpu_isr(core, *(u32 *)msg);
++	vpu_isr(core, imx_mu_from_message(msg));
+ }
+ 
+ static int vpu_mbox_request_channel(struct device *dev, struct vpu_mbox *mbox)
+@@ -101,11 +102,11 @@ void vpu_mbox_free(struct vpu_core *core)
+ 
+ void vpu_mbox_send_type(struct vpu_core *core, u32 type)
+ {
+-	mbox_send_message(core->tx_type.ch, &type);
++	mbox_send_message(core->tx_type.ch, imx_mu_to_message(type));
+ }
+ 
+ void vpu_mbox_send_msg(struct vpu_core *core, u32 type, u32 data)
+ {
+-	mbox_send_message(core->tx_data.ch, &data);
+-	mbox_send_message(core->tx_type.ch, &type);
++	mbox_send_message(core->tx_data.ch, imx_mu_to_message(data));
++	mbox_send_message(core->tx_type.ch, imx_mu_to_message(type));
+ }
+diff --git a/drivers/remoteproc/imx_dsp_rproc.c b/drivers/remoteproc/imx_dsp_rproc.c
+index 4d1fcfb57864..af0b55bc492e 100644
+--- a/drivers/remoteproc/imx_dsp_rproc.c
++++ b/drivers/remoteproc/imx_dsp_rproc.c
+@@ -9,6 +9,7 @@
+ #include <linux/firmware/imx/sci.h>
+ #include <linux/interrupt.h>
+ #include <linux/kernel.h>
++#include <linux/mailbox/imx-mailbox.h>
+ #include <linux/mailbox_client.h>
+ #include <linux/mfd/syscon.h>
+ #include <linux/module.h>
+@@ -507,7 +508,7 @@ static void imx_dsp_rproc_rx_tx_callback(struct mbox_client *cl, void *data)
+ 	struct rproc *rproc = dev_get_drvdata(cl->dev);
+ 	struct imx_dsp_rproc *priv = rproc->priv;
+ 	struct device *dev = rproc->dev.parent;
+-	u32 message = (u32)(*(u32 *)data);
++	u32 message = imx_mu_from_message(data);
+ 
+ 	dev_dbg(dev, "mbox msg: 0x%x\n", message);
+ 
+@@ -735,7 +736,6 @@ static void imx_dsp_rproc_kick(struct rproc *rproc, int vqid)
+ 	struct imx_dsp_rproc *priv = rproc->priv;
+ 	struct device *dev = rproc->dev.parent;
+ 	int err;
+-	__u32 mmsg;
+ 
+ 	if (!priv->tx_ch) {
+ 		dev_err(dev, "No initialized mbox tx channel\n");
+@@ -746,9 +746,7 @@ static void imx_dsp_rproc_kick(struct rproc *rproc, int vqid)
+ 	 * Send the index of the triggered virtqueue as the mu payload.
+ 	 * Let remote processor know which virtqueue is used.
+ 	 */
+-	mmsg = vqid;
+-
+-	err = mbox_send_message(priv->tx_ch, (void *)&mmsg);
++	err = mbox_send_message(priv->tx_ch, imx_mu_to_message(vqid));
+ 	if (err < 0)
+ 		dev_err(dev, "%s: failed (%d, err:%d)\n", __func__, vqid, err);
+ }
+@@ -1174,7 +1172,7 @@ static int imx_dsp_suspend(struct device *dev)
+ 	reinit_completion(&priv->pm_comp);
+ 
+ 	/* Tell DSP that suspend is happening */
+-	ret = mbox_send_message(priv->tx_ch, (void *)&mmsg);
++	ret = mbox_send_message(priv->tx_ch, imx_mu_to_message(mmsg));
+ 	if (ret < 0) {
+ 		dev_err(dev, "PM mbox_send_message failed: %d\n", ret);
+ 		return ret;
+diff --git a/drivers/remoteproc/imx_rproc.c b/drivers/remoteproc/imx_rproc.c
+index 099e0ad6d7b4..6668390826ee 100644
+--- a/drivers/remoteproc/imx_rproc.c
++++ b/drivers/remoteproc/imx_rproc.c
+@@ -11,6 +11,7 @@
+ #include <linux/firmware/imx/sm.h>
+ #include <linux/interrupt.h>
+ #include <linux/kernel.h>
++#include <linux/mailbox/imx-mailbox.h>
+ #include <linux/mailbox_client.h>
+ #include <linux/mfd/syscon.h>
+ #include <linux/module.h>
+@@ -715,7 +716,6 @@ static void imx_rproc_kick(struct rproc *rproc, int vqid)
+ {
+ 	struct imx_rproc *priv = rproc->priv;
+ 	int err;
+-	__u32 mmsg;
+ 
+ 	if (!priv->tx_ch) {
+ 		dev_err(priv->dev, "No initialized mbox tx channel\n");
+@@ -726,9 +726,7 @@ static void imx_rproc_kick(struct rproc *rproc, int vqid)
+ 	 * Send the index of the triggered virtqueue as the mu payload.
+ 	 * Let remote processor know which virtqueue is used.
+ 	 */
+-	mmsg = vqid << 16;
+-
+-	err = mbox_send_message(priv->tx_ch, (void *)&mmsg);
++	err = mbox_send_message(priv->tx_ch, imx_mu_to_message(vqid << 16));
+ 	if (err < 0)
+ 		dev_err(priv->dev, "%s: failed (%d, err:%d)\n",
+ 			__func__, vqid, err);
+diff --git a/include/linux/mailbox/imx-mailbox.h b/include/linux/mailbox/imx-mailbox.h
+new file mode 100644
+index 000000000000..c136ac6b53a3
+--- /dev/null
++++ b/include/linux/mailbox/imx-mailbox.h
+@@ -0,0 +1,37 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Helpers for passing 32-bit messages by value through the generic i.MX MU
++ * mailbox channels.
++ */
++
++#ifndef __LINUX_MAILBOX_IMX_MAILBOX_H
++#define __LINUX_MAILBOX_IMX_MAILBOX_H
++
++#include <linux/types.h>
++
++/**
++ * imx_mu_to_message - encode a 32-bit payload for mbox_send_message()
++ * @data: 32-bit message value to transmit
++ *
++ * NOTE: On 32-bit platforms, the value 0xFFFFFFFF collides with MBOX_NO_MSG
++ * ((void *)-1) and will be rejected with -EINVAL by mbox_send_message().
++ *
++ * Return: @data encoded as a void * pointer for the generic i.MX MU channel.
++ */
++static inline void *imx_mu_to_message(u32 data)
++{
++	return (void *)(uintptr_t)data;
++}
++
++/**
++ * imx_mu_from_message - decode a 32-bit payload from a mailbox callback
++ * @data: void * message pointer passed by the generic i.MX MU channel
++ *
++ * Return: The decoded 32-bit message value.
++ */
++static inline u32 imx_mu_from_message(void *data)
++{
++	return (u32)(uintptr_t)data;
++}
++
++#endif /* __LINUX_MAILBOX_IMX_MAILBOX_H */
 
-Best regards,
---  
-Francesco Valla <francesco@valla.it>
+-- 
+2.98.0
 
