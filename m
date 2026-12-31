@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798703855;
-	b=PCPxyHlE4vxoSPt+BV1nnCUGQT9X0X0t92FY/ROa0DTHrbo4Xx+EiLSsq5wK+RcS726M
-	 hD+kh7A/Ed4qNzNaFbMIua0a4G+KMJ//MdShsj/6Yt26XYeHSH3FL9cUgKJzD5yYX63ej
-	 XuT7HupUhYP94GRbsjpgD3ylsFyEfgE1aruKeuoKjSrm9nHcbJ8nu/plTSKHBEzc7xBHL
-	 Ce6MIO8SPq8CBy8Gqdn+hC2dSfb+8GmB7KyoRLYTGy+K6gcE031Ci/l32HcADeHK8+2BE
-	 DUR363saGaxbAE5ilpcbwrcnD+jCvodjkCT1gDMaseXmxlK6BBslNzVJ/KrZNYyx8vQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798703855;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=IQLGotY7HKcOWLqjUqPEduQDv1aGdl3PnKGjWy4l/fE=;
-	b=Z8Rf8ujbMb8+qgpp55O9KxeRPK7THhf3oz5BeZpxm4XJNxutnuVh7r8czMTBagog+9bz
-	 ZEqUDXX+6UsP9sowMN5YEju7H2nz5RUOVWC3Hyhv+0txsQQ1Np1HVR8JafjhB1wJycwQn
-	 rRgrGYI2AG4P1+ERm8f/3DhhQyaiUxmC+Rl7wJQ3G/BLYPWNRmVhEuoI9euJIINRwdK6Z
-	 4ZjiMXdp/BO1Do5p5aZBPcF/DEsw7MrpBsIENy51UMlDFZFQ1I6UWoS/Q1QdX4LN/ND6M
-	 tijM9dx3pFSWQCE54UD5DDKuq3jnRwYr0lFcYiBCbyYyhsWTa80Ec7nHqUlmmVGd77g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KYSXwngu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798707670;
+	b=RaH6JElFoCGk5y53SYya9P3mjVxBig9h5Eno3mXVPJP3ZghHQ3ifbeAA9AVrLOyR9D+O
+	 YSCuwepj0XrlYbCOZVr6BDFnXmAQjgxoExWpZvGPmssnlUx/SBypEAMudqyIhMgrhcZ1N
+	 +Vd6GQeefVV1Fl5ywaoTjanJ5T0U9Wkc8B/8ZCg2CRpHHCF6sxSfdbfboGd90RTms1UvC
+	 yWdUIFnFz4EE6TTvswS0SXDGZa6orc9+Btgfxvy3OBFhAdTuBhyq/qaaV+5DJq6QU9t1X
+	 rtHW7JnAAFouuFs+SZrG94oNM3BjcymQxmRpa82G4lmx6Mbz1qzcFs/ghkWy5AWudYw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798707670;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=qvwDSt7kETPpKkG3e0A05KuVMJOB1T/Olr+SmDU0caQ=;
+	b=SFEFiX1IshhseXcyjXCPsS6TQkH8MiPJSfosI/kqwVZ+mXDCipHvdfgX57MsXGS6ZvFH
+	 yjc5YnjnF5QIKEFQwDHHOYdnbApUsixWrhA5i+nfHjOt5aaifhnYqWY2hGusK4zmiCPNx
+	 u0UiLVAv43DOrbgFiY1NODfHnjIVOG+qXJ+wvOWcWe8FON15QtUYkBLrHEJl5BTmKj0+I
+	 ddSFQP7RNaBdbesRX2qkGy5OFL9LbjdVoI0HXmFv+psxRgxb+JDSfr3SJitYZMuDHUruq
+	 uwuJrusZFh2jfi85e7qfs6BHlPVKCG2O/ldGoJX4efRB07Q+sR821vu0YKruZVw0U/w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JjvNo7Lp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.172
+Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17B3A606A31F;
-	Thu, 31 Dec 2026 07:57:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70B9C606A683
+	for <linux-remoteproc@vger.kernel.org>; Thu, 31 Dec 2026 09:01:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70B9C606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KYSXwngu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A8491F000DA;
-	Thu, 31 Dec 2026 07:57:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798703854;
-	bh=IQLGotY7HKcOWLqjUqPEduQDv1aGdl3PnKGjWy4l/fE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KYSXwngu0rWmf2i/RTuoJD9DzGudJbCJB4jzOOh46oUwd5qY0qph5odXSn9Lc6JEw
-	 SQkOQRR2OqTpGRf3vhdCj/+fzXRGz3oAdYO9rBr0atn385Bh3/2FqrOr89wLC0sQBS
-	 cliSn6SNucRPlCr5afSpntFiqoLlAVrhRPra6W6lU8VH2GyyaNp2B/Laa6mXI4TTma
-	 5vaUCTe8frNsweHK5FO4K5hjvV7EcPEBBtgpwk5+kJYz05kG2SojdrfvKDpTRspSNh
-	 NCnmPIWjoa98GOeb5PYt2s4Y6RQVDdRzKY/83hc3bC34Li7G/VejehOj+zEknU+4Wd
-	 cfA+mJq+X5mpA==
-Date: Thu, 31 Dec 2026 08:57:30 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Julius Bairaktaris <julius@bairaktaris.de>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
-	Mathieu Poirier <mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Alexandru Gagniuc <mr.nuke.me@gmail.com>, linux-remoteproc@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4] dt-bindings: remoteproc: qcom,ipq8074-wcss-pil:
- convert to DT schema
-Message-ID: <20261231-lucky-platypus-of-tempering-a78dc0@quoll>
-References: <20261228131600.pil-v4-1-julius@bairaktaris.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JjvNo7Lp
+Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-95460a4e78cso947581485a.0
+        for <linux-remoteproc@vger.kernel.org>; Thu, 31 Dec 2026 01:01:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798707669; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Ihg8chO2o+M+z+G1mtaVidu84s/ZH/mOjOaWKToUzcD3UmDeXlMu4xiSBEy+YEfmTf
+         PRg/8sHZbBemUq9s09wZ9H3jdPABpwCYHH2gPcKkVN3qh0SLWx0UM0WrVpNpc12dz6L/
+         2ThFHMX39olDR2jMnykh4vCEuz0kxmbGO0GITX1HXa9YvWH5gpHZMiuYU+DFIJAxvsbO
+         NkXG7mbsA6BysfxZolP0JcSIAnfxDSOhWnXBbWp+9kO9uz/2hd5kfFy9UwQcKXyEkmEt
+         FSbsAEGJyoSbQNGzTsrpKdpPh1Wf/4ovnjPYJYzg72J8IdxZ3UFY3BQiMHeocu6+x9fp
+         ZVWw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=qvwDSt7kETPpKkG3e0A05KuVMJOB1T/Olr+SmDU0caQ=;
+        fh=K+vnG0cljFctdVFeEq5zI/Vtl8JCKKJKnObqJHv5Tw8=;
+        b=Z/cG3HRzcOBtCtOuH6Dn8yjplSXh2HOwxxRGsXHMUwl00NGPuw1fpUG61sNI1fLQwN
+         oKaRGvil7Q5LERRak7AVtDIzDxLC8kZK8ojEf2rUg5rrjy6sKevmbken0WfrB7E+6LGu
+         HkB9Bu1V6xAqMl1K+8aTcLY8zU0Vh34rpQopkfrtIYZojmmBVnHxINMpe3l04nZ5P3aQ
+         ZGaXQT+K7Bu21hE+IHJ49OzhislBMaRhYHdDb+owQRSsGTLL4GRN+eNSItiDQqj4BdRo
+         K2KpTfdpVo5VubJBHPMxr+LfSW2VEyQf2cdci12uFho/6us+TC1nr45vfrasXD1XqeHs
+         niFw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798707669; x=1799312469; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qvwDSt7kETPpKkG3e0A05KuVMJOB1T/Olr+SmDU0caQ=;
+        b=JjvNo7Lpy3FXuVIoOREZgJkPwveL3a4YhIYOURVTpqOie4XbGFS2R6ccvvl7kH8euO
+         P5XPZa4OaGR8K6IXkoe9tc1HzX7od5h+QJCD/kyi6c6o9vH7jT2MnbPbzJPMeqWxp3Fv
+         P288AwRl0fdRu+VOWsPxUjABc7NWgJEAD4ZaqwdaO4H84231NDdQl8BBLgbvJ7DM2UCv
+         +4WH21V74zorXxZik3QWD5cG06FQtnva4hsDLZrLcg5cj0qc5cff/+mDaTRPeQSlmQsk
+         G5CpS0vVsVkcRIMMlckKiYL8dUkYYWb2NkPmhNoX3wGj/uemVBlZY/UiwTgogavFa8nu
+         aHAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798707669; x=1799312469;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qvwDSt7kETPpKkG3e0A05KuVMJOB1T/Olr+SmDU0caQ=;
+        b=vICDZRytRZQAi5yEZz+FYY5PzqoC9t1wJVYYaiZ0r3kFWPPAH4xmSqu58ikvtLKaST
+         5dhMf+MBkmcfUVNgs0bRRc8nJzNtFPJshArHixESlfiw5oKvG4AtN0+FLpZv5+hHHrJk
+         wco7MA/FLkz/sUFNLxeUdSQe0oPO/54KYPDKKmZHkzJvzuLiSKAYwOk77Vjbel7tTPES
+         AnrXlQSzywp8gZau9fpvZ0iLmV6kGS5g5BWqoECT7fxEtCm7GmZHdI7k3ZVi/Mqmpxa7
+         4QkLf07aiWj2gtO+EOcRM74R5cX5Sa2xBr8TQ7ZPbPeM+aLKHeKt3AerQ6DRoPWTwZOa
+         H+PQ==
+X-Forwarded-Encrypted: i=1; AL+hErHf20yj/SeqCWVEXFlCU0fJTFUtepRl0QWKLunWReJyRniEm9CvyOXt9Quk26K9LrwcYtog9Fk53QMd51OQyney@vger.kernel.org
+X-Gm-Message-State: AB4q+uFI/N+YdUqoafnJHuAhCe1YOMoQHV5rP2arxMsst5Y9oP/hV4/H
+	UOn4p40+6sQtnY30CbYXsntTS4Rp5NqLmgyJi5kOjT96R9LrJugy8k9cB9o7RuwrV4QhWhYEOoj
+	wA1Eas9j57O5XDYDV2dWqmr/OK7ESGuc=
+X-Gm-Gg: AZFdTZcJds00SzCIjQ2BKFmWCRDPbjzO/xwpKoYxlU5bXdu/bmXBCz6vQ0p02VuH40u
+	Qcahn049Q7BEtHsG8iPyO6yY1li0h/8eWzRtulMEHWkbjG+odZWgwQdGl38yliy3Ic6QpXadmN/
+	mE078Ueq6L9vVoNgiKB6X/7/UfKDGH16Holl1bvxuaqMgTjOvzfzRFZcw2XldyCfZuGvi7m0GCs
+	LJwQjZv5kFrTC+pakzKEcp3HvMjX2jSH9NI/zRcG87kZ63qjIjTjRcaOwWTx0kUw4YzdzYPqHsT
+	zsNOrWgo6QIXIQCe4xh3f3Z59WO08FW9bWHU2GrBhKrs1RAUM0g2twt+eMLLgRn/dyhB6FFsrnF
+	NbmuvaTQ/2iCtOppoocrUt30mgyNBYTCkc62GmAcxqLyZuDEA/DF0Yx8G8XPZ
+X-Received: by 2002:a05:620a:f03:b0:954:1230:ead9 with SMTP id
+ af79cd13be357-9562b268451mr5359464885a.19.1798707669237; Thu, 31 Dec 2026
+ 01:01:09 -0800 (PST)
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -60,267 +104,58 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261228131600.pil-v4-1-julius@bairaktaris.de>
+References: <CANLsYky79gbFQ0Ogf6fN_7zZjN6grgvTWXprBW_y4N8LLgofSQ@mail.gmail.com>
+ <axGVGtUN8744vafx@ninjato> <08d4990b-6d58-4755-87c3-0ca68f133657@mailbox.org>
+ <CAFQZb6L4=RTWsrjniYhbtEp84-XdQenTD5JaTNf-1TwZ6osYpw@mail.gmail.com>
+ <1d1fcbde-37a8-4ce2-8284-2e3d2e845282@mailbox.org> <CAFQZb6LixZ3MLMB=opjQnsKs14q2bh3UdKXTeUw0LrByjqqoHg@mail.gmail.com>
+ <ec1ab266-672d-4400-91ed-d1b0e879f7be@mailbox.org> <CAFQZb6KisxmLH=TdO3UDGj6R819tTOKzpEucRoC7vomUEjhDaQ@mail.gmail.com>
+ <08dba4ed-2e7c-445e-b703-1c07c9e13d80@mailbox.org> <CAFQZb6Je8QqJqWJzMLg+tVCZ9xof9MXV5FsAv16y_82XCBQMqg@mail.gmail.com>
+ <ayJq1bgU1gglT0aR@shikoro> <8d488613-e3cb-408a-9356-625d390927bd@mailbox.org>
+ <CAFQZb6JDokqu3xh7BJQm0p7T+1v2kjqdxAV4Au1zpvhvNYwbVA@mail.gmail.com> <04b1f2c5-0088-49d2-a443-6536d50fcc1d@mailbox.org>
+In-Reply-To: <04b1f2c5-0088-49d2-a443-6536d50fcc1d@mailbox.org>
+From: Duc Viet Le <levietduc0712@gmail.com>
+Date: Thu, 31 Dec 2026 16:01:09 +0700
+X-Gm-Features: Aa3M54pRnJ6yLom7fuauLpSOCa1ytRJwDEjl4kneaXs8S_fTsnnAZRa9ks-pdLA
+Message-ID: <CAFQZb6JpCbG+qBQgStoR9y8BiApDvVHWK7BfPD4WTreeY6xpcA@mail.gmail.com>
+Subject: Re: R-Car V4H remoteproc and RPMsg support
+To: Marek Vasut <marek.vasut@mailbox.org>
+Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+	Mathieu Poirier <mathieu.poirier@linaro.org>, linux-renesas-soc@vger.kernel.org, 
+	geert+renesas@glider.be, linux-remoteproc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 28, 2026 at 02:15:44PM +0100, Julius Bairaktaris wrote:
-> From: Alexandru Gagniuc <mr.nuke.me@gmail.com>
-> 
-> Convert the QCS404 and IPQ WCSS Peripheral Image Loader bindings to DT
-> schema.
-> 
-> The text describes the registers, resets and smem states of both SoCs as
-> the same. IPQ8074 nodes have two smem states, "shutdown" and "stop", and
-> QCS404 has only "stop". The driver uses the "rmb" registers and
-> wcss_aon_reset only on IPQ8074.
+Hi all,
 
-I don't understand if you are describing changes to the binding or just
-LLM-produced description of existing state. Please be specific.
+I've posted the RFC for MFIS write protection as a separate series:
 
-> 
-> "q6dsp" and the second "gcc_abhs_cbcr" in the text are mistakes: the
+https://lore.kernel.org/all/20261231084155.39401-1-levietduc0712@gmail.com/
 
-There is "no gcc_abhs_cbcr" reg or did you speak about something else
-now?
-
-> driver asks for "qdsp6" and for ten different clocks. smd-edge is dropped
-> because the driver only adds a glink edge.
-> 
-> The example is based on the node that ipq6018.dtsi had while it used this
-> compatible.
-> 
-> Signed-off-by: Alexandru Gagniuc <mr.nuke.me@gmail.com>
-> [julius: describe registers and resets per SoC, require interrupts and
->  resets, allow a single smem state, reject cx-supply on IPQ8074, correct
->  the descriptions, add the example]
-> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
-> ---
-> I resend this for Alexandru, who agreed to it. It was 2/9 of his IPQ9574
-> series, applied in July and dropped again. The failure that Rob reported
-> came from the example in 4/9, which uses clock IDs that 3/9 adds, and 3/9
-> was not applied. This patch passes dt_binding_check on its own.
-> 
-> I used Claude (Anthropic) to help write these patches.
-> 
-> Changes in v4, the first six from Sashiko's review of v3:
-> - One register block and two resets on QCS404. v3 rejected such a node.
-> - Require interrupts instead of interrupts-extended, which allows both
->   (Krzysztof as well).
-> - Reject cx-supply on IPQ8074.
-> - qcom,halt-regs points to the TCSR syscon, not to TCSR_MUTEX.
-> - Put the clocks before the interrupts.
-> - Add an example.
-> - Title and descriptions cover QCS404, glink-edge has
->   "unevaluatedProperties: false".
-> - Name the differences to the text binding in the commit message.
-> - Drop Krzysztof's Reviewed-by, the schema changed too much.
-> 
-> v3: https://lore.kernel.org/r/20261223010715.2061076-1-julius@bairaktaris.de
-> v2: https://lore.kernel.org/r/20260109043352.3072933-3-mr.nuke.me@gmail.com
-> v1: https://lore.kernel.org/r/20251219043425.888585-1-mr.nuke.me@gmail.com
-> 
->  .../remoteproc/qcom,ipq8074-wcss-pil.yaml     | 221 ++++++++++++++++++
->  .../bindings/remoteproc/qcom,q6v5.txt         | 102 --------
->  2 files changed, 221 insertions(+), 102 deletions(-)
->  create mode 100644 Documentation/devicetree/bindings/remoteproc/qcom,ipq8074-wcss-pil.yaml
->  delete mode 100644 Documentation/devicetree/bindings/remoteproc/qcom,q6v5.txt
-> 
-> diff --git a/Documentation/devicetree/bindings/remoteproc/qcom,ipq8074-wcss-pil.yaml b/Documentation/devicetree/bindings/remoteproc/qcom,ipq8074-wcss-pil.yaml
-> new file mode 100644
-> index 0000000000000..2a48809bf0d53
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/remoteproc/qcom,ipq8074-wcss-pil.yaml
-> @@ -0,0 +1,221 @@
-> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/remoteproc/qcom,ipq8074-wcss-pil.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Qualcomm WCSS Peripheral Image Loader
-> +
-> +maintainers:
-> +  - Bjorn Andersson <andersson@kernel.org>
-> +  - Alexandru Gagniuc <mr.nuke.me@gmail.com>
-> +
-> +description:
-> +  Loads and boots the firmware of the Hexagon core in the Wi-Fi subsystem (WCSS)
-> +  of Qualcomm IPQ and QCS404 SoCs.
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - qcom,ipq8074-wcss-pil
-> +      - qcom,qcs404-wcss-pil
-> +
-> +  reg:
-> +    minItems: 1
-> +    maxItems: 2
-> +
-> +  reg-names:
-> +    minItems: 1
-> +    items:
-> +      - const: qdsp6
-> +      - const: rmb
-
-So qdsp6 and rmb are here, so why are they wrong according to your
-commit msg?
-
-> +
-> +  clocks:
-> +    maxItems: 10
-> +
-> +  clock-names:
-> +    maxItems: 10
-> +
-> +  interrupts:
-> +    maxItems: 5
-> +
-> +  interrupt-names:
-> +    items:
-> +      - const: wdog
-> +      - const: fatal
-> +      - const: ready
-> +      - const: handover
-> +      - const: stop-ack
-> +
-> +  cx-supply:
-> +    description:
-> +      reference to the regulators used for the booting of the Hexagon core
-> +
-> +  resets:
-> +    minItems: 2
-
-This is a change in the binding, not explained in the commit msg why.
-
-> +    maxItems: 3
-> +
-> +  reset-names:
-> +    minItems: 2
-> +    maxItems: 3
-> +
-> +  memory-region:
-> +    maxItems: 1
-> +
-> +  qcom,halt-regs:
-> +    $ref: /schemas/types.yaml#/definitions/phandle-array
-> +    description:
-> +      A phandle reference to a syscon representing TCSR followed by the three
-> +      offsets within syscon for q6, wcss and nc halt registers.
-> +    items:
-> +      - items:
-> +          - description: phandle to TCSR syscon region
-> +          - description: offset to the Q6 halt register
-> +          - description: offset to the wcss halt register
-> +          - description: offset to the nc halt register
-> +
-> +  qcom,smem-states:
-> +    $ref: /schemas/types.yaml#/definitions/phandle-array
-> +    minItems: 1
-> +    maxItems: 2
-> +    description: States used by the AP to signal the remote processor
-> +
-> +  qcom,smem-state-names:
-> +    minItems: 1
-> +    maxItems: 2
-> +    description:
-> +      Names of the states used by the AP to signal the remote processor
-> +
-> +  glink-edge:
-> +    $ref: /schemas/remoteproc/qcom,glink-edge.yaml#
-> +    description:
-> +      Qualcomm G-Link subnode which represents communication edge, channels
-> +      and devices related to the WCSS.
-> +    unevaluatedProperties: false
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - reg-names
-> +  - interrupts
-> +  - interrupt-names
-> +  - resets
-> +  - reset-names
-> +  - memory-region
-> +  - qcom,halt-regs
-> +  - qcom,smem-states
-> +  - qcom,smem-state-names
-> +
-> +allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            enum:
-> +              - qcom,ipq8074-wcss-pil
-> +    then:
-> +      properties:
-> +        reg:
-> +          minItems: 2
-> +        reg-names:
-> +          minItems: 2
-> +        clocks: false
-> +        clock-names: false
-> +        cx-supply: false
-> +        resets:
-> +          minItems: 3
-> +        reset-names:
-> +          items:
-> +            - const: wcss_aon_reset
-> +            - const: wcss_reset
-> +            - const: wcss_q6_reset
-> +        qcom,smem-states:
-> +          items:
-> +            - description: Shutdown Q6
-> +            - description: Stop Q6
-> +        qcom,smem-state-names:
-> +          items:
-> +            - const: shutdown
-> +            - const: stop
-> +
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            enum:
-> +              - qcom,qcs404-wcss-pil
-> +    then:
-> +      properties:
-> +        reg:
-> +          maxItems: 1
-> +        reg-names:
-> +          maxItems: 1
-> +        clock-names:
-> +          items:
-> +            - const: xo
-> +            - const: gcc_abhs_cbcr
-> +            - const: gcc_axim_cbcr
-> +            - const: lcc_ahbfabric_cbc
-> +            - const: tcsr_lcc_cbc
-> +            - const: lcc_abhs_cbc
-> +            - const: lcc_tcm_slave_cbc
-> +            - const: lcc_abhm_cbc
-> +            - const: lcc_axim_cbc
-> +            - const: lcc_bcr_sleep
-> +        resets:
-> +          maxItems: 2
-> +        reset-names:
-> +          items:
-> +            - const: wcss_reset
-> +            - const: wcss_q6_reset
-> +        qcom,smem-states:
-> +          maxItems: 1
-> +        qcom,smem-state-names:
-> +          items:
-> +            - const: stop
-> +      required:
-> +        - clocks
-> +        - clock-names
-> +        - cx-supply
-
-qcom,halt-regs are required
+Thanks for the feedback, and happy New Year!
 
 Best regards,
-Krzysztof
 
+Duc Le
+
+On Wed, Dec 23, 2026 at 2:59=E2=80=AFAM Marek Vasut <marek.vasut@mailbox.or=
+g> wrote:
+>
+> On 12/22/26 5:23 AM, L=C3=AA Vi=E1=BB=87t =C4=90=E1=BB=A9c wrote:
+> > Hi Wolfram, Marek,
+>
+> Hello Duc Le,
+>
+> > Thanks for clarifying.
+> >
+> > I've now replaced the Bakery lock with a dedicated MFIS hardware
+> > spinlock (lock 63 in my tests), shared by Linux and the R52 EL2
+> > monitor. This worked on Sparrow Hawk.
+> >
+> > I've prepared separate RFC series for MFIS and remoteproc. I'll send
+> > the MFIS series first.
+>
+> This is really nice, thank you !
+>
+> --
+> Best regards,
+> Marek Vasut
