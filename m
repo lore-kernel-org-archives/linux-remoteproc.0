@@ -1,90 +1,148 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.9
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.130
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798673067;
-	b=xCNBDhxsxs3uOn1NszKtVMHF0zpo+Npy+vVnoDWuOTMrGdeWZ0esEstvcfVcZSIm2qcK
-	 yuGH4Le2lv58dB16RG4jqd3PgViaj6Zkl89AxGeSTOSUC5T1iy4gCPZ+04BExWDh7F1Lx
-	 zzC+WAemAfsVGrsnK/Br7eNWWvB9sHFBV9vbv2osmTUa37pOUkodJgzf9SV8yZZyPlI1k
-	 sRpb6QQgNZnNzMdVFCtVDNKlJEq6kpnznVb98zTzaDFw3UjFgSg17RKRwlPANlzv+NwHN
-	 a98ZZvx4Y2PRCdePEB6laQ4fVkbbebH7h/jr4lFJz+4vU5AcZbVJef+HzUvW9OY93Fg==
+	t=1798700245;
+	b=tr/Asi0Grq5RtpYrkeiWzJj8xLpNbDQkGBwZhlBSy7MW0J+QjVS9rycAmnAuHOZhu+0y
+	 zhU7RFHDEi5udlTnHjUL2seBrRqh8db6iVHsZ8PE1Zvp4gL0YYFmph/qGVhOYJ77+Fqrv
+	 0WCoLSErp49CQkxLGdG45F3ODRWACobyQvyyZMrGFWBvNyXI022S9amO35H8DLjD/LJzU
+	 Xy0y/kjbdE/HRfbij6qVx75oruvSL3AXSRY3tqA/Lhh69eUJXIVNWDM0Y5XpM8sS8psc8
+	 owsYJnw5gaUfgHxKgYI4pStvKJ/w0oz7Z7kio4lbvucgU9PVAoJO5GAk1kHQr/lgppQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798673067;
-	h=DMARC-Filter:DKIM-Signature:Received:DKIM-Signature:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-Source:X-Source-Args:
-	 X-Source-Dir:X-SGantispam-id:X-AntiAbuse:AntiSpam-DLS:AntiSpam-DLSP:
-	 AntiSpam-DLSRS:AntiSpam-TS:CFBL-Address:CFBL-Feedback-ID;
-	bh=wWW6+o3IBRTRj37jbu1RHGhJMicebkXDi0cBdoo4N2s=;
-	b=a9xIAN6dpCVrw9b4Ia0/sRM9IDdEWt8hSHCR2nblsoBTwHmbr5+bULYJF+0OvoSJXSln
-	 UoYIG38CX1E3BmcACTz4NNLQfM0jvig/apau3DELvuWCRR7zc5ph03VVm5u2sDdb4KpLQ
-	 qkPudJyKEH1c6v7GAgVpQup2h2BCG4J0pSSVkJKleuQpRvuNxqbhchBBsSYIxI0+3kIQG
-	 I7BLw1yUVqUTuS7C96yFsPx9z6gD7IrI3Dvv5980sXyTEawHuc3Syx0EjcZx5cPvlav6w
-	 x3HQgJzlfBmbA54mRF6YpJUxULeqV2e0ymW6yjgpAjYV0l63HuIyYsudTrZ1F4fuZPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798700245;
+	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:
+	 x-ms-exchange-antispam-messagedata-1:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=MKuvdGEsJAHrRqPTc12QPKWpMplTXyiiIujb6yPN9T0=;
+	b=0t6x92OBT56y4IQe9jPq5TAD9BP3AWAYVqAo+5p+Z06SNBTpiznO2T19AYBT70eisy2p
+	 oSFIDG5jdutlkW1soM7EKafQWy8g+3DBdMWV0aZs8iF+SmQawVbS7bvqJeDfTnDnJpyGS
+	 0oJnMC6cbu/62fQB0748wKEp1jt58B78RCgB1IbO0TjYavv2xVVkdJ3ZJFjYWBXZbEgrK
+	 JYk87d9i/eMrf4G0wXlBwv79emVQoZgO/UcElfSa2ym3jHEPue9vRLvame3gur0C06x9D
+	 0s1PmJwuCQdeA2YSk0clMFCDHwR4uwvBfuTa1kknTPbgKOXAd7F1zj1bG+a0wK/nZ1Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=valla.it;
-	spf=pass smtp.mailfrom=valla.it;
-	dkim=pass header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=S1tf5RCu;
-	dkim=pass header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=WImkBtk5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.9
-Received: from delivery.antispam.mailspamprotection.com (delivery.antispam.mailspamprotection.com [185.56.87.9])
+	dmarc=pass header.from=atlr-engineering.com;
+	spf=pass smtp.mailfrom=atlr-engineering.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.130
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11023130.outbound.protection.outlook.com [52.101.83.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AAE3606A68F;
-	Wed, 30 Dec 2026 23:24:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AAE3606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valla.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valla.it
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=S1tf5RCu;
-	dkim=pass (1024-bit key, unprotected) header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=WImkBtk5
-ARC-Seal: i=1; cv=none; a=rsa-sha256; d=outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; s=arckey; t=1798673065;
-	 b=Euc+CZ+p2Pk46dEWwZ3zBY7n1gkzo5QAEtThQ4ANK4Oxx7VHyeotVxqwI3nx0VODX1pskb0fSY
-	  HpstJT9gFuyw5a476BgwlFbv33Jx2zGaUSM7ufvLbPyVxxmED0pOGaAcTTIim184zWwgTSg0qr
-	  xs1UO4SxTVc9qssDQ03i3gMoXRjvCB68EeQXdjJJMZom+LpQ9BdeiD5kfSovPIcI/8PEGReGSS
-	  os0NLmYlkReEtQjC2IAdrOwAIqwEw09eYnHRlnXx0cv+3xDXTx1wma503ykpmX/1KGKEU4MvYr
-	  TjRhlgkK5y4jjsfC5OyHx0+c8hs7Qe5mS5rIondi3orWgg==;
-ARC-Authentication-Results: i=1; outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; smtp.remote-ip=35.214.173.214;
-	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
-	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
-	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
-	arc=none
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed; d=outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; s=arckey; t=1798673065;
-	bh=inctTeJ3xN9hA0t5TBVecrGyCS85CvGDdvBDr8Wu2n4=;
-	h=Message-ID:Date:References:In-Reply-To:Cc:To:From:Subject:
-	  Content-Transfer-Encoding:Content-Type:MIME-Version:DKIM-Signature:
-	  DKIM-Signature;
-	b=nQLWV+MzEvExN/DdDTX0qDQ2SsERldSLRPK3UKcnn1zxa9kpnr2wTnjnqUgbSkqaPLPMggGHXZ
-	  WTkB1SbdPmtz2U8dGmWgEcQNYNmeseAvawdBBLwrhlBYyPIgWB964B2yoEmJzCNHq9kCN4MfQ4
-	  Hefs64YeFLZgHb+fMdY0DkZJ5BsLnRVUj4Z8tpop21O1OC57OmblfZiQ2ZOHmipU9pjBSkbMNS
-	  +g9I7CZ6+Fk7kUw/tB5JwqSzfyB+zrPsD8PVVX/WJPazBbOnRQdch3C++3ft8mRgrek2Ja35rw
-	  NYHGMaeTSMNrgwgAG6cgtPLtiH2nVC5t65tMf67D3dzBpA==;
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=antispam.mailspamprotection.com; s=default; h=CFBL-Feedback-ID:CFBL-Address
-	:Message-Id:Date:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Reply-To:List-Unsubscribe;
-	bh=wWW6+o3IBRTRj37jbu1RHGhJMicebkXDi0cBdoo4N2s=; b=S1tf5RCuJQ/EwIV1HuuHwg9Hki
-	Son37M28db1AYqUSh2Ca1/hKWNh1aNR/XNkxlOr/DUDQmLfyLYPw49Hadr2JfLmEmvNQzbCVaA7Ux
-	ZJ/xswjVfSQI3DTC10OqaFAhg3XmFS5J8KAjQQexj7azyBrKVq5yE1lNwej1lmcLYmhE=;
-Received: from 214.173.214.35.bc.googleusercontent.com ([35.214.173.214] helo=esm19.siteground.biz)
-	by instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <francesco@valla.it>)
-	id 1xj31m-00000009M9w-2QkC;
-	Wed, 30 Dec 2026 23:24:19 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=valla.it;
-	s=default; h=Date:Cc:To:From:Subject:list-help:list-unsubscribe:
-	list-subscribe:list-post:list-owner:list-archive;
-	bh=wWW6+o3IBRTRj37jbu1RHGhJMicebkXDi0cBdoo4N2s=; b=WImkBtk5yxSrWUj9BbNZXcswUx
-	0vip6y4+XmgI2Sm5yDvPJN20low2ONRHWX6DdjRYT5CMFbwlLLOueYR9oXOIsPkexpmm6fDN3h8HM
-	QSK1tY8dWcGnMjYgY4gS+WSq+xejbv5MeAHSKgYoRLsK4eDgfjSkVnZFQq35LXr/k/0Q=;
-Received: from [87.15.232.140] (port=60681 helo=[10.0.0.1])
-	by esm19.siteground.biz with essmtpa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <francesco@valla.it>)
-	id 1xj31d-00000000D5N-461k;
-	Wed, 30 Dec 2026 23:24:10 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 883FE606A31F;
+	Thu, 31 Dec 2026 06:57:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 883FE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=atlr-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atlr-engineering.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=oB/9S/02vv3ru4cS+Npz0ZvS/Q3tH73XYL7Jt7eknV2PTKK5S0GpdYV6kVIGATD33pPqjpkK5JGiLWQ1cjQA7Ez6enG30guh1vqztq3Lw3MqWS36+DcP15oSfvowjzkz2intTwxXFRAjqh7zntDw8MOjjlDX+u6j6raog4GnIzZzkH9825aglYaydzq1ffsJoTOGgEOLFKj/YYQS1UyWnJ5ehj2dOg/b7hWVzNm5gw4ca9UgKP6uJz7LrzUX4T1cXOOHPX+DZNKWuEwrTWLfiRXoUFkp/jQrVlozfMP3oGX/XK6No7xGz2Trp3J9Acik05z/j37QNioPhXhV5PCpWQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=MKuvdGEsJAHrRqPTc12QPKWpMplTXyiiIujb6yPN9T0=;
+ b=iIw2ceHUIDPrEVsAFy71sZHU62s1l/+yXEoUc0DMvzteSCvKKn9oGH9PurZ5+b81EJ2TI7Ju4pHepvmDv33Us3BgYNq8Qz+faddQvyEXZJMTnA0lKkJGQ8oKvMoDnb7JJXXvJc00GBJtirrvc/qd8j712AIJVXqYDBydWSGBNXMFxyOJDske035wJ1L33oOYPuwSGogRwGGB3PdGU3UK91AGINtQ5oD9o4dzak//Txz6EzQuH0z38sYEKQuyZhhbTUn/hsWcwftPeUKmcKh9mwue8dSmvbiQyoz7lRFAGRNKy65LIc02X8/68Mi3OllpdIxcNs6YEWhfXjnnRvhwcA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=atlr-engineering.com; dmarc=pass action=none
+ header.from=atlr-engineering.com; dkim=pass header.d=atlr-engineering.com;
+ arc=none
+Received: from VE1PR06MB7086.eurprd06.prod.outlook.com (2603:10a6:800:1b1::24)
+ by MA9PR06MB533930.eurprd06.prod.outlook.com with HTTP via P2P; Thu, 31 Dec
+ 2026 06:57:20 +0000
+Received: from VE1PR06MB7086.eurprd06.prod.outlook.com
+ ([fe80::a84:ce4c:fbd1:4704]) by VE1PR06MB7086.eurprd06.prod.outlook.com
+ ([fe80::a84:ce4c:fbd1:4704%5]) with mapi id 15.21.0755.013; Thu, 31 Dec 2026
+ 06:57:19 +0000
+From: Alexandre Rapaille <arapaille@atlr-engineering.com>
+To: Olivier Pinard <olivierpinard92@gmail.com>
+CC: Bjorn Andersson <andersson@kernel.org>, Mathieu Poirier
+	<mathieu.poirier@linaro.org>, Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Stephan Gerhold <stephan@gerhold.net>, "linux-remoteproc@vger.kernel.org"
+	<linux-remoteproc@vger.kernel.org>, "linux-arm-msm@vger.kernel.org"
+	<linux-arm-msm@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH 0/4] rpmsg: qcom_smd: Fix GPS stalls on the Fairphone 2
+Thread-Topic: [PATCH 0/4] rpmsg: qcom_smd: Fix GPS stalls on the Fairphone 2
+Thread-Index: AQHdltbtCrLAD8ekD0W0xGS1SlNX7bdyiHCAgAACU6CAACL1gIADcbcAgACa3Ro=
+Date: Thu, 31 Dec 2026 06:57:19 +0000
+Message-ID:
+ <VE1PR06MB70860622E0F44FCE258A62BB852FA@VE1PR06MB7086.eurprd06.prod.outlook.com>
+References:
+ <20261228-smd-rx-fixes-send-v1-0-fe09cb9bc14d@atlr-engineering.com>
+ <2f9e48cf-235e-42c0-b377-9f7194ccb52e@gmail.com>
+ <VE1PR06MB708658D90F034935AFA0D7718522A@VE1PR06MB7086.eurprd06.prod.outlook.com>
+ <15fc574c-88a6-4c92-8cb2-d0af74887d93@gmail.com>
+ <dfad45d1-32be-49da-b7b5-1148a8f59971@gmail.com>
+In-Reply-To: <dfad45d1-32be-49da-b7b5-1148a8f59971@gmail.com>
+Accept-Language: fr-FR, en-US
+Content-Language: fr-FR
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=atlr-engineering.com;
+x-ms-traffictypediagnostic: VE1PR06MB7086:EE_|MA9PR06MB533930:EE_
+x-ms-publictraffictype: Email
+client-request-id: 02c5202e-66b7-4693-a885-ca11f9f59a80
+request-id: 789e92e3-f542-41c2-ab53-08df670b5014
+x-ms-office365-filtering-correlation-id: 789e92e3-f542-41c2-ab53-08df670b5014
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|1800799024|10070799003|376014|261223233116899003|366016|22082099003|18002099003|38070700021|10067099003|261026140227099003|261022105027099003|261028144727099003|261009223027099003|56012099006|4143699003;
+x-microsoft-antispam-message-info:
+ LXsYJ+ol1JyCDN8XoUUSVPg0nCbhAc2jYtTSZNmszzfHEuWgQtnJjwLtzj8/xav8mMSHba0eErW7qxMJ1B+wOOeUeTnwETkfNJT7R3URxwvtdJimQwB85yIKIBFuWEtx3goRX/HRybuijwJcBx85T0wSby6aMbkOXK2wdTGfchgqZFP8CiY5xB4KJG3Ecl4H4rpXVFOWDdOVmW0dCHTCdSZSiasQXB90tE0rRyvaUJalqhjaUs5xAjFfGdzRvM0CyWOIN+UqhHU3IgIzBrKSGZGb+tzzpNR3Bnddy6hnUz4LnoYef7Yo6JckIN8H3BmIfrv/l9T1BZwmI8XeCv4AnsGDsce9JEWtB/T8aRoIJiPusXPwAv1WeBVnMIvjbAjRZofP91di3KnbEFlEoHIcjDjKR6u073uEH07H9S3IroYS5EDjDDM6TAmnbOe5ftZ8S2q+2ypSdZ0aF0CAuEiPLH/tbkD0c+aR0jC9uC2sUzq/rQIsIOd0DtP2S3DcXBUu0tkMjTF2Vohxly2Nv4BAtCXzrpPxKn6WgpGyDoukc7JvQ9uHiWf0IQo75jUrFX0e/wPGZVTReLzmUFEiAaL+cSfLCS4VkkmbdNKn6q2L9e8m8upyedGfZZ3tJYuIsBT8swaimke/cf85rNbZyo75xYji2uwr6odfRG+d3L2d2ZU=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(10070799003)(376014)(261223233116899003)(366016)(22082099003)(18002099003)(38070700021)(10067099003)(261026140227099003)(261022105027099003)(261028144727099003)(261009223027099003)(56012099006)(4143699003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 2
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?O1cI1L7TDBe7Tbas9p+OJOVFeOXsMGFVffoDQEh+a3ggOtcpNehFJZI9tX?=
+ =?iso-8859-1?Q?78j8rPZ+8SWtzZhWwUlkDf3sbtbDDNETCH2QR5WlkHyO1R6hEE2Q5swOUs?=
+ =?iso-8859-1?Q?iJbyZ/P+TfjHpIW7lI4XgS1ssSIkiTs9pkWChMrT4R3jEaDJ7Ko8egmv08?=
+ =?iso-8859-1?Q?DCN4XlGerB7CxEB0hcR5sA5rwX2ljiNt90KF0aEpKvd8EQMyxGhysqRwh4?=
+ =?iso-8859-1?Q?WZSryiKN38cESkcPUhaaKT+My+3ezRmVn5nEyVJp6XbZ3yzrx7LfgPGNGC?=
+ =?iso-8859-1?Q?W/kB3hoOeNoLiF7NSh/+sznDdnsapQ4TK5oUIhRqU6ptD9mxr0BJD0oRhs?=
+ =?iso-8859-1?Q?lvOFNlhPY6hIEsnkHp2Jrog4WY6+WJeDUGici2af3E4w0U2MxWGS8YN4KZ?=
+ =?iso-8859-1?Q?kppOH9kXiB5kBXjD8gVagB1ofyjVXDtrS2h7yu+WJpItFkmxcOn/U58PdB?=
+ =?iso-8859-1?Q?1xMN39SmRAiAdpRZ73ho0PCX0zK1Io4J3VbtMHTiZiVsWsVPM6C7yCUnB6?=
+ =?iso-8859-1?Q?uivmCy3uHuanmlHpJDErN/p0D7ERomF1ykvYnjhMMK+cZqTBhj6M6o5w89?=
+ =?iso-8859-1?Q?I/DndNyIaoSs7ec8D40OnjEsYE4kKwKeUhGsNsjTC+MIwmBPkrjTbSpVWb?=
+ =?iso-8859-1?Q?2vS1F1OdRXT0Mz4/fwHbXFNLs79LVpQcfGxW/dbe7uV9LPjwsWmWqeXGUR?=
+ =?iso-8859-1?Q?8hOselpT39CCazxIg+VkhEAs0BLhhLiudFZzyOlnayTkzbNnJUzEcfnXup?=
+ =?iso-8859-1?Q?Gw6A4k2s8d/jAhQsFBE16aecrOQ59sD0eRzTFg9pntcPxT+qKiWvINqkXX?=
+ =?iso-8859-1?Q?Mu5EPoq7cIuHj4C4uLxr86KKSJ04pIWJLdVoM24jYFlOsdKW69gusk/wAb?=
+ =?iso-8859-1?Q?MB8BiTw76y2EcnyVd0b2saWZxTmscMHqqzhXrlve5ItQRzZx0Lx7VFpwwK?=
+ =?iso-8859-1?Q?6eKYmb3g4MxKHGlR2hMNvLk0DBW6iidkjeaOy3q9um2qDp6Ym2DiFC9HGz?=
+ =?iso-8859-1?Q?+v5xYEFt6oWnfsfC8Qn+RNXfFKZH+3nVhqL+MX7g0FfOegjipTpXPoVmA8?=
+ =?iso-8859-1?Q?kxltTU+sZG/DRV6gZMLhMX03W2JKRfN9PPxe7+EyVptcigFawmqEWtORmP?=
+ =?iso-8859-1?Q?4eOc+eugMCh7eUp4ntb3HkzRGxTxI9Ig/SM8FB2dvT/CfUvopyFmgKltbE?=
+ =?iso-8859-1?Q?kba9HlNLuX8s2gypqt7gYx5xpO/2MS/WMVghLqPqLG/QEW0OJO/awI5ane?=
+ =?iso-8859-1?Q?yODVzt+N2ZYga+6+nvxls84TyA8aeuu2eBj0AvL9ElAMbLtxjwMY0tahW8?=
+ =?iso-8859-1?Q?X2HQ+qWgGrwklsGdxf3315fwdV2w61ua6Kr25b3n822s3GnCF3rBywL2Qg?=
+ =?iso-8859-1?Q?BM1I8enj1Y7lsBB6WBLwUwUfVm65v7Fx6ZI4WsOVvrYGhwhgwB6OwQR5iR?=
+ =?iso-8859-1?Q?kliM3/qirE2+4BtdQjXhxB1zXdMiDY12n8Sas0CVwDP9EvkROTxdJJGZes?=
+ =?iso-8859-1?Q?cXcLRywK4A23RtGxjsRCnQr4WI/cHaI/rbX69aByw8FcJsh9pA/X/KPisZ?=
+ =?iso-8859-1?Q?Sb2Xqw7kOnKrJ0/lhanWA4egy3ftkLWmzPKirkwD/wECRLQopkV5qg0m9t?=
+ =?iso-8859-1?Q?xp2qfSDqVgqMV0xW/D5L+xqSTGBKsaaY9j6nMfdZTSJVvPdEdsnb1/oyp5?=
+ =?iso-8859-1?Q?TMNg57tmi3VHmgARSLjrG1ZkYfNzZQ7i36vvkmHPUaKDCLNIZBIi7tWB9E?=
+ =?iso-8859-1?Q?Jreq4CZSZhYFwaLhtO8j/eN0/h3fVw9QGdGaADYn7oChw+tRNV0MnwZ+H9?=
+ =?iso-8859-1?Q?gay1kwL4pWOvRhxSiph41WGBDfz5aIvtMwJIJ77usb4jVcAJkpIZ1Q4BzW?=
+ =?iso-8859-1?Q?ot?=
+x-ms-exchange-antispam-messagedata-1:
+ SzUm7bZk4OGrTy/Wdi9MsPWg0Nzo/AwDXu2922nPfb8WjcYsw+ck7+Ob
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -94,67 +152,25 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [RFC PATCH 5/5] remoteproc: core: Allow pre-registered vring
- carveouts smaller than a page
-From: Francesco Valla <francesco@valla.it>
-To: Koichiro Den <den@valinux.co.jp>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
- Mathieu Poirier <mathieu.poirier@linaro.org>, 
- Francesco Valla <francesco@valla.it>, 
- Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>, 
- Ohad Ben-Cohen <ohad@wizery.com>, Loic Pallardy <loic.pallardy@st.com>, 
- linux-remoteproc@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261223044209.2741220-6-den@valinux.co.jp>
-References: <20261223044209.2741220-1-den@valinux.co.jp>
- <20261223044209.2741220-6-den@valinux.co.jp>
-Date: Thu, 31 Dec 2026 00:23:57 +0100
-Message-Id: <179867303783.415918.4243123798919455340.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=592; i=francesco@valla.it;
- h=from:subject:message-id; bh=inctTeJ3xN9hA0t5TBVecrGyCS85CvGDdvBDr8Wu2n4=;
- b=owGbwMvMwCX2aH1OUIzHTgbG02pJDNmmk6afa8ifNXeL/lyt3mOHQm8v64jUcwr/P9s/IOd89
- bpD4u9rOkpZGMS4GGTFFFlC1t24t2eu+be0DYyPYOawMoEMYeDiFICJHDRgZDgt6F8bbaUgY25w
- 8evu1Y8SUnau86i8IMA/w1rqhprFv1UM/8w2LH7IvvPVxlahQCmWObOtYydtZ93BbjO5ytfl7Ne
- vs3gB
-X-Developer-Key: i=francesco@valla.it; a=openpgp;
- fpr=CC70CBC9AA13257C6CCED8669601767CA07CA0EA
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - esm19.siteground.biz
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - valla.it
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-SGantispam-id: f1d60479b0848494624adda25bc5e328
-X-AntiAbuse: ID - f1d60479b0848494624adda25bc5e328
-AntiSpam-DLS: false
-AntiSpam-DLSP: 
-AntiSpam-DLSRS: 
-AntiSpam-TS: 1.0
-CFBL-Address: feedback@antispam.mailspamprotection.com; report=arf
-CFBL-Feedback-ID: 1xj31m-00000009M9w-2QkC-feedback@antispam.mailspamprotection.com
-Authentication-Results: outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com;
-	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
-	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
-	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
-	arc=none
+X-OriginatorOrg: atlr-engineering.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: VE1PR06MB7086.eurprd06.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 789e92e3-f542-41c2-ab53-08df670b5014
+X-MS-Exchange-CrossTenant-originalarrivaltime: 31 Dec 2026 06:57:19.5250
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: ba695f87-644d-4185-a9a0-94d2dfd2f6c9
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: pmyLIYwYJiLPlTmonB6fAlPz1VT042Kh9tcfBMkF1J24cF1gjkPMBtapGA6syD7xd2qlhYxcuAK33QQNaCmwhKZ7QDnwr6YYF9z668KV/sg=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MA9PR06MB533930
 
-On Wed, 23 Dec 2026 13:42:09 +0900, Koichiro Den <den@valinux.co.jp> wrote:
-> rproc_alloc_vring() checks pre-registered carveouts against the
-> page-rounded vring size. This can cause it to reject a carveout even
-> when the vring fits.
-> 
-> Rounding up to a page can mask an underestimate by vring_size() when the
-> vring base is misaligned. Now that rp_find_vq() checks the base
-> alignment, we can rely on vring_size() to account for the padding before
-> the used ring.
-> 
-> [...]
-
-Reviewed-by: Francesco Valla <francesco@valla.it>
-
--- 
-Francesco Valla <francesco@valla.it>
+Great news, and thanks for the long runs.=0A=
+=0A=
+Could you reply to the message RAM patch with these numbers, and your Teste=
+d-by if you are happy with it? It would show that the problem is =0A=
+not only on the Fairphone 2:=0A=
+https://lore.kernel.org/r/20261218-smem-msgram-device-v1-1-7866eb6a692d@atl=
+r-engineering.com=0A=
+=0A=
+Happy New Year,=0A=
+Alexandre=
