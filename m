@@ -1,58 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798728820;
-	b=PAdSmnlA4AoIigiUM4IOAtlIRyKlk6ICKFlyGnItwBMbvVTJw+Tq1hy8EQfC8HDXehwY
-	 iGrfNRxc3luhayNVbp2JHwAcJfitnnDMSykROdbRk9iGTsYGFdSSbFb9ba2yL/lDcniuy
-	 ByUff3W+qw4rU6kQ8JmaRugTj/Y9J5GGFajA6y7Iy5BW3ssGNzWhqYBjHh/FslA5pDg3G
-	 O+ziBHE3ybSLjofVyES8PqQxY/Y6qZ7nCq4UCLoWu2UbFpnu2GSkt4psR2Dadfv1G94ed
-	 a6Gf8waxjgb6JTsfreBlQPr21P81soDeBtlIPUo2RjeGxd8PbvNBtVBuzE+v2bGupPw==
+	t=1798737075;
+	b=Cue3IgwgwukxPaiTuU/3phVn0C8wwbrgezMDMvQW8in3Bja9cBbDCZNzIaeKpUvZXmSB
+	 IL/elIpHsESArDd0uaCfaJlLteW/SHpfq5JEbvF2tQ14uIKfZ1OotC8FFgNnlW5NgITn8
+	 rwG1GzROuO1s2Q3k81mxWCAogSt8Fj1/yUEl7ydkmsRP/LYKgCuaw2xMiaXWVOgJolLdz
+	 jsE32j+QFEt0QHuwJthJE9o5fopjh1ghILU0dW42cAFfN3nnbnaXMG0OEkxGQ78aT439S
+	 hiWCBbzZY5ResZENJhIAu7rhIflDQa/+9kcWg1H6FvhQwQPhSk4iUj+D426yDCMk1Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798728820;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID;
-	bh=UpMuFDeEbE4qqAGdjchMGkD/JWnryCdwOrhLvZVo13A=;
-	b=rs32VHEtUrQ9oBr094JS14ChUd4e2BK20PKp5BZ2oc+R6ew8wo+dWcuLhMBcHyH9igIJ
-	 HLw0xpHOkmvjrsvmqjUOLrvH0aGfIRG93dvhjzQ0268JY2xwW0IVIoMfwFQY0YH/18YBr
-	 0T1O+QsOqRYsLDFF0qmgk/971UM7MlTXnEZXup5ODeQywuw2iyJmn/nlcPWeR+JUSADUw
-	 eFqWdAkae7QjzON4V1crt0U9eUIMySRjJIP0I/ChAPm3xVWlgDAxc4KqzhEJ2dvsMxfJ7
-	 gsyM8WEnab0vQ7CoJVmXyfDc43OGpiV1uQm8AISTciNBGjiq9iV1X2lTHP5Bm8cnFLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798737075;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=LYQR4XEY1VlgocWB7c/0V3lfUyuppY7ybuaSX76MWYU=;
+	b=PFplMe5bIjfHVmkRDpGCTv1fSXPEg0H0b3oEv2PlSKJliOMRHW4M2YAo5wmnvFU+xtBN
+	 7iXXalkmIzg1hFxo4PXGgQNvt2zj8dx8K/YHe2mqvvGg4vCSF7eiLSI8KvGzecylkwQAY
+	 MssP3QrhysbYtThZ1mIApaNm4xKJqQ9ETXtiaFoM/G8nImgZIGc5zYdNgg3rSK0ZmU31Q
+	 uKOWXHeZy6q+PW2mPItATJVP8aklH6Zt3cjgTXSSzArV8Sj+5mYA6Uf7c22/8jZZ4ec/S
+	 94c7x3aU+JOs7oqGPjEr7ihB1CQhif+SOvl3kMSrpksJDG7As7snnQeY7TUolB2uSwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="Zwr6hom/";
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BSl195uZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C68B1606A31F;
-	Thu, 31 Dec 2026 14:53:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C68B1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5AA1606A31F;
+	Thu, 31 Dec 2026 17:11:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=Zwr6hom/
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4k0VLf0GGCz8vKT;
-	Thu, 31 Dec 2026 15:53:30 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1798728810;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=UpMuFDeEbE4qqAGdjchMGkD/JWnryCdwOrhLvZVo13A=;
-	b=Zwr6hom//6BO4WJ7eGZBzq90B5YMlqpY9C4V7qYveBznD9GLGopogr9tnG1slyRLM4TLfl
-	orLjGNRD6BjwU0/pt8lDLrvGpedvKRkUFAqxOX2XKh3CGRXj397wODCJrkd5b+mE10QjYX
-	8D4RFLpqxE8rL4LaeQ1Jjgpka0ZKoNlisBQGqH9Q1+ptHViotZeKEc6KFOKUG9z9tyuyHo
-	Ns/VICm6Fyd8soADguK5f0sQ/dr4IY8EqcvR7NgoVcTJkUzAfWMi2C3n3bZkXvoLswbttq
-	kyiN8TCFXo1C7aGj8EC4J5JaCth+rA3w5RN3wq/IiiAhALeKQiIrSFukDD56bg==
-Message-ID: <6d5966c7-80a3-4116-9732-d935a373a8d5@mailbox.org>
-Date: Thu, 31 Dec 2026 12:51:25 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BSl195uZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A35211F000CA;
+	Thu, 31 Dec 2026 17:11:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798737074;
+	bh=LYQR4XEY1VlgocWB7c/0V3lfUyuppY7ybuaSX76MWYU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=BSl195uZx4G4IGtnfSNp1MPnbqgyH9XIbft0/iucbAZnfL/sBszq3ZI1OsosAgK42
+	 H5wgkFprEg7R1lKZzaxKLmo/5DndfOl7w59tcBHeTDw316nlF1EWctQTRt8LKymqh0
+	 PX5eNcy+MeL/IMsugndDsP+0wkoh4FjZEWhZcIJ94+/6J5g02dg1voJozOWYdncMHE
+	 sjgwpKowRvH8asRKTSssBcVgvqC9IpxqMn7TuNyQXHybg3le3fCYUq+4PWRXRtTRIt
+	 rdtBfdB171g9vc1PK+eEd+MIk1Ci5sS/a9RcHVC1nIlfe+JGi3xEosPD22LFpkCcMm
+	 pjZXEMe49VQPw==
+From: Danilo Krummrich <dakr@kernel.org>
+To: Luciano Nery <luciano@lucianonery.dev>
+Cc: andersson@kernel.org,
+	mathieu.poirier@linaro.org,
+	dakr@kernel.org,
+	u.kleine-koenig@baylibre.com,
+	arnaud.pouliquen@foss.st.com,
+	linux-remoteproc@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] rpmsg: char: Allow binding through driver_override
+Date: Thu, 31 Dec 2026 18:11:10 +0100
+Message-ID: <20261231171110.2525864-1-dakr@kernel.org>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261225174039.3339366-1-luciano@lucianonery.dev>
+References: <20261225174039.3339366-1-luciano@lucianonery.dev>
+X-Patch-Reply: applied
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -62,46 +66,24 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: R-Car V4H remoteproc and RPMsg support
-To: Duc Viet Le <levietduc0712@gmail.com>
-Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>,
- Mathieu Poirier <mathieu.poirier@linaro.org>,
- "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
- "geert+renesas@glider.be" <geert+renesas@glider.be>,
- "linux-remoteproc@vger.kernel.org" <linux-remoteproc@vger.kernel.org>
-References: <CANLsYky79gbFQ0Ogf6fN_7zZjN6grgvTWXprBW_y4N8LLgofSQ@mail.gmail.com>
- <axGVGtUN8744vafx@ninjato> <08d4990b-6d58-4755-87c3-0ca68f133657@mailbox.org>
- <CAFQZb6L4=RTWsrjniYhbtEp84-XdQenTD5JaTNf-1TwZ6osYpw@mail.gmail.com>
- <1d1fcbde-37a8-4ce2-8284-2e3d2e845282@mailbox.org>
- <CAFQZb6LixZ3MLMB=opjQnsKs14q2bh3UdKXTeUw0LrByjqqoHg@mail.gmail.com>
- <ec1ab266-672d-4400-91ed-d1b0e879f7be@mailbox.org>
- <CAFQZb6KisxmLH=TdO3UDGj6R819tTOKzpEucRoC7vomUEjhDaQ@mail.gmail.com>
- <08dba4ed-2e7c-445e-b703-1c07c9e13d80@mailbox.org>
- <CAFQZb6Je8QqJqWJzMLg+tVCZ9xof9MXV5FsAv16y_82XCBQMqg@mail.gmail.com>
- <ayJq1bgU1gglT0aR@shikoro> <8d488613-e3cb-408a-9356-625d390927bd@mailbox.org>
- <CAFQZb6JDokqu3xh7BJQm0p7T+1v2kjqdxAV4Au1zpvhvNYwbVA@mail.gmail.com>
- <04b1f2c5-0088-49d2-a443-6536d50fcc1d@mailbox.org>
- <KL1PR0401MB43392D95981F33E75E6CB79DF12FA@KL1PR0401MB4339.apcprd04.prod.outlook.com>
-Content-Language: en-US
-From: Marek Vasut <marek.vasut@mailbox.org>
-In-Reply-To: <KL1PR0401MB43392D95981F33E75E6CB79DF12FA@KL1PR0401MB4339.apcprd04.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-MBO-RS-META: fezb7jg7uyjmk6e4d57o5foz56yk8san
-X-MBO-RS-ID: bd008477c2de276ff25
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On 12/31/26 9:54 AM, Duc Viet Le wrote:
-> Hi all,
+On Fri, 25 Dec 2026 17:40:39 +0000, Luciano Nery wrote:
+> [PATCH] rpmsg: char: Allow binding through driver_override
 
-Hello Duc Le,
+Applied, thanks!
 
-> I've posted the RFC for MFIS write protection as a separate series:
-> https://lore.kernel.org/all/20261231084155.39401-1-levietduc0712@gmail.com/
-> Thanks for the feedback, and happy New Year!
+  Branch: driver-core-linus
+  Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
 
-Thank you and Happy New Year to you too, I hope it is a successful one !
+[1/1] rpmsg: char: Allow binding through driver_override
+      commit: 99a26631de1e
 
--- 
-Best regards,
-Marek Vasut
+      [ Drop the notes on LLM assistance and QEMU testing from the commit
+        message. - Danilo ]
+
+The patch will appear in the next linux-next integration (typically within 24
+hours on weekdays).
+
+The patch is queued up for Linus's tree and should land in the next -rc release.
