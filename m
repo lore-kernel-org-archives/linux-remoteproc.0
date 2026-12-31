@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.172
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798707670;
-	b=RaH6JElFoCGk5y53SYya9P3mjVxBig9h5Eno3mXVPJP3ZghHQ3ifbeAA9AVrLOyR9D+O
-	 YSCuwepj0XrlYbCOZVr6BDFnXmAQjgxoExWpZvGPmssnlUx/SBypEAMudqyIhMgrhcZ1N
-	 +Vd6GQeefVV1Fl5ywaoTjanJ5T0U9Wkc8B/8ZCg2CRpHHCF6sxSfdbfboGd90RTms1UvC
-	 yWdUIFnFz4EE6TTvswS0SXDGZa6orc9+Btgfxvy3OBFhAdTuBhyq/qaaV+5DJq6QU9t1X
-	 rtHW7JnAAFouuFs+SZrG94oNM3BjcymQxmRpa82G4lmx6Mbz1qzcFs/ghkWy5AWudYw==
+	t=1798724326;
+	b=HVlZCgRQi2uZc7ghjneVoN9/C4KLnZ3lPLPTfPCnmvZm+ZsyOFgNhsCOQL0Y2rN6IuFy
+	 AIk4kqxC+WRPLGbnBcL9hatbMpTkJhLegRcl9KjzLg6zDn8gc3lVhpVuQQdRcAiCDH/lU
+	 8LpoLkvyu6b907+uSSVEtWHEFCwetS0RKOzy7siLVZgpD2YiI87b79RKf9x7eDE7odid5
+	 5RpsEHkmH/Z5TnrHWHZDuB4HcCmo54RT7tELu+KebEZlyMc0E1W/4xQdXe3nR7fqzNfwR
+	 JDc30p32i+JQc2aWRaFXK353/j81icdV/IFpyPmgFW7RCF+qXuVSYE1fJWKANaPrzpQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798707670;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798724326;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=qvwDSt7kETPpKkG3e0A05KuVMJOB1T/Olr+SmDU0caQ=;
-	b=SFEFiX1IshhseXcyjXCPsS6TQkH8MiPJSfosI/kqwVZ+mXDCipHvdfgX57MsXGS6ZvFH
-	 yjc5YnjnF5QIKEFQwDHHOYdnbApUsixWrhA5i+nfHjOt5aaifhnYqWY2hGusK4zmiCPNx
-	 u0UiLVAv43DOrbgFiY1NODfHnjIVOG+qXJ+wvOWcWe8FON15QtUYkBLrHEJl5BTmKj0+I
-	 ddSFQP7RNaBdbesRX2qkGy5OFL9LbjdVoI0HXmFv+psxRgxb+JDSfr3SJitYZMuDHUruq
-	 uwuJrusZFh2jfi85e7qfs6BHlPVKCG2O/ldGoJX4efRB07Q+sR821vu0YKruZVw0U/w==
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=AdndTM68ob6rJi2mz8yABKRLylZgjdHzJwF9AdkfCng=;
+	b=0YuL+kSS7NYZmbWuHCJWRwBfJY8OZQteC6uO6lPwLJXpECGVBaR1PhV9WwJucUluFh5O
+	 hD1H8+glFMbU4a+AM3oyum8Ff6KtwiKS6QVfoVfRSI0ziYGZ1JGwKRWjSb9hddRtlqN/H
+	 vfpLofwRr/DVRVE1IJylC/QqspmhuuAWr4cpJnokJ9LuEAwHoDRxYdcPm6rCeX9nK7eP1
+	 ataxl/MhN9rXI4axeLe+CEp7g3l3ypRMLSp93esD3G42ivXexpFfyBLsDbCbetxH2rAZB
+	 Ib50MJAiHKsrMdQaBHnlpKydmf/+q6Tm78RueF4Ofb7UTQ9vabLfHDXzXBrCfjUKLbg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JjvNo7Lp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.172
-Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=VnVv54Wh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
+Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70B9C606A683
-	for <linux-remoteproc@vger.kernel.org>; Thu, 31 Dec 2026 09:01:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70B9C606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C101E606A683
+	for <linux-remoteproc@vger.kernel.org>; Thu, 31 Dec 2026 13:38:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C101E606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JjvNo7Lp
-Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-95460a4e78cso947581485a.0
-        for <linux-remoteproc@vger.kernel.org>; Thu, 31 Dec 2026 01:01:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798707669; cv=none;
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=VnVv54Wh
+Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8ba89ef6792so8764397b3.1
+        for <linux-remoteproc@vger.kernel.org>; Thu, 31 Dec 2026 05:38:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798724325; cv=none;
         d=google.com; s=arc-20260327;
-        b=Ihg8chO2o+M+z+G1mtaVidu84s/ZH/mOjOaWKToUzcD3UmDeXlMu4xiSBEy+YEfmTf
-         PRg/8sHZbBemUq9s09wZ9H3jdPABpwCYHH2gPcKkVN3qh0SLWx0UM0WrVpNpc12dz6L/
-         2ThFHMX39olDR2jMnykh4vCEuz0kxmbGO0GITX1HXa9YvWH5gpHZMiuYU+DFIJAxvsbO
-         NkXG7mbsA6BysfxZolP0JcSIAnfxDSOhWnXBbWp+9kO9uz/2hd5kfFy9UwQcKXyEkmEt
-         FSbsAEGJyoSbQNGzTsrpKdpPh1Wf/4ovnjPYJYzg72J8IdxZ3UFY3BQiMHeocu6+x9fp
-         ZVWw==
+        b=H8GTuTQ4+wbz480XCYlsvnFVkC5c3j/ACqcbMDt3g3I+dtmIGIyLxlb4dRiTPwL6bb
+         +TWVTrxKbWGlZwhsPL64wgJ4REGxxkUuz6HUq8Wxr8tMA95LCfd/mRreaIAkEXdu2LQR
+         xeuS/HVirmyDc/qveFAbq8sGoE4lMAQhd3oKkMy9w9FXBvvtbphmsniEcm60Z/PDItr/
+         ItbQF/cT3FmTQvTmGsd8wQyf+ZDCcRToohChn8rex5Nj7uwiFt905TDJY2iozGNc3RSj
+         LchsoIDIBkC9CNbSM9rChqpVZVddhKXxW9/o/YqX8ZuJLBfYdyd5r5a1VmxxfYhGI5LN
+         5Yvg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=qvwDSt7kETPpKkG3e0A05KuVMJOB1T/Olr+SmDU0caQ=;
-        fh=K+vnG0cljFctdVFeEq5zI/Vtl8JCKKJKnObqJHv5Tw8=;
-        b=Z/cG3HRzcOBtCtOuH6Dn8yjplSXh2HOwxxRGsXHMUwl00NGPuw1fpUG61sNI1fLQwN
-         oKaRGvil7Q5LERRak7AVtDIzDxLC8kZK8ojEf2rUg5rrjy6sKevmbken0WfrB7E+6LGu
-         HkB9Bu1V6xAqMl1K+8aTcLY8zU0Vh34rpQopkfrtIYZojmmBVnHxINMpe3l04nZ5P3aQ
-         ZGaXQT+K7Bu21hE+IHJ49OzhislBMaRhYHdDb+owQRSsGTLL4GRN+eNSItiDQqj4BdRo
-         K2KpTfdpVo5VubJBHPMxr+LfSW2VEyQf2cdci12uFho/6us+TC1nr45vfrasXD1XqeHs
-         niFw==;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=AdndTM68ob6rJi2mz8yABKRLylZgjdHzJwF9AdkfCng=;
+        fh=ff2lEuM8JM4O+E3On9LJhk3UKtxCACLalCb7YSq82ZU=;
+        b=E5ltFfBqKaQq+JGtLsEr/SjRJZVG89gaikRI8qm45SOPzErIyk0pACU5qp9GTmaLzS
+         Zn+bFwmLcbJizcwgRdWPoZ9dFDz7s1IONwum0C28nVpAGTawBGXVAFQAK7q2LylfIIBG
+         LlEW9/zb3RxhqO3iz3RYTYoYGbirJz7/TXSLDyAkBQArgaPMWXwBubsArUilO6oPjnpK
+         BsL5c+6C6EXQ890IPfmgBWBWs5ZHw7mbNNH+XrEO9jK1jsSVAgS/Udoqo22Ym8eLUKak
+         /YWOo2Or3vRUiKeQVryXSm7ToCK8I+FbaVRTJapHb/AvDznonvknQWoEtnJywrCFXlhM
+         CUHg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798707669; x=1799312469; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qvwDSt7kETPpKkG3e0A05KuVMJOB1T/Olr+SmDU0caQ=;
-        b=JjvNo7Lpy3FXuVIoOREZgJkPwveL3a4YhIYOURVTpqOie4XbGFS2R6ccvvl7kH8euO
-         P5XPZa4OaGR8K6IXkoe9tc1HzX7od5h+QJCD/kyi6c6o9vH7jT2MnbPbzJPMeqWxp3Fv
-         P288AwRl0fdRu+VOWsPxUjABc7NWgJEAD4ZaqwdaO4H84231NDdQl8BBLgbvJ7DM2UCv
-         +4WH21V74zorXxZik3QWD5cG06FQtnva4hsDLZrLcg5cj0qc5cff/+mDaTRPeQSlmQsk
-         G5CpS0vVsVkcRIMMlckKiYL8dUkYYWb2NkPmhNoX3wGj/uemVBlZY/UiwTgogavFa8nu
-         aHAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798707669; x=1799312469;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=linaro.org; s=google; t=1798724325; x=1799329125; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qvwDSt7kETPpKkG3e0A05KuVMJOB1T/Olr+SmDU0caQ=;
-        b=vICDZRytRZQAi5yEZz+FYY5PzqoC9t1wJVYYaiZ0r3kFWPPAH4xmSqu58ikvtLKaST
-         5dhMf+MBkmcfUVNgs0bRRc8nJzNtFPJshArHixESlfiw5oKvG4AtN0+FLpZv5+hHHrJk
-         wco7MA/FLkz/sUFNLxeUdSQe0oPO/54KYPDKKmZHkzJvzuLiSKAYwOk77Vjbel7tTPES
-         AnrXlQSzywp8gZau9fpvZ0iLmV6kGS5g5BWqoECT7fxEtCm7GmZHdI7k3ZVi/Mqmpxa7
-         4QkLf07aiWj2gtO+EOcRM74R5cX5Sa2xBr8TQ7ZPbPeM+aLKHeKt3AerQ6DRoPWTwZOa
-         H+PQ==
-X-Forwarded-Encrypted: i=1; AL+hErHf20yj/SeqCWVEXFlCU0fJTFUtepRl0QWKLunWReJyRniEm9CvyOXt9Quk26K9LrwcYtog9Fk53QMd51OQyney@vger.kernel.org
-X-Gm-Message-State: AB4q+uFI/N+YdUqoafnJHuAhCe1YOMoQHV5rP2arxMsst5Y9oP/hV4/H
-	UOn4p40+6sQtnY30CbYXsntTS4Rp5NqLmgyJi5kOjT96R9LrJugy8k9cB9o7RuwrV4QhWhYEOoj
-	wA1Eas9j57O5XDYDV2dWqmr/OK7ESGuc=
-X-Gm-Gg: AZFdTZcJds00SzCIjQ2BKFmWCRDPbjzO/xwpKoYxlU5bXdu/bmXBCz6vQ0p02VuH40u
-	Qcahn049Q7BEtHsG8iPyO6yY1li0h/8eWzRtulMEHWkbjG+odZWgwQdGl38yliy3Ic6QpXadmN/
-	mE078Ueq6L9vVoNgiKB6X/7/UfKDGH16Holl1bvxuaqMgTjOvzfzRFZcw2XldyCfZuGvi7m0GCs
-	LJwQjZv5kFrTC+pakzKEcp3HvMjX2jSH9NI/zRcG87kZ63qjIjTjRcaOwWTx0kUw4YzdzYPqHsT
-	zsNOrWgo6QIXIQCe4xh3f3Z59WO08FW9bWHU2GrBhKrs1RAUM0g2twt+eMLLgRn/dyhB6FFsrnF
-	NbmuvaTQ/2iCtOppoocrUt30mgyNBYTCkc62GmAcxqLyZuDEA/DF0Yx8G8XPZ
-X-Received: by 2002:a05:620a:f03:b0:954:1230:ead9 with SMTP id
- af79cd13be357-9562b268451mr5359464885a.19.1798707669237; Thu, 31 Dec 2026
- 01:01:09 -0800 (PST)
+        bh=AdndTM68ob6rJi2mz8yABKRLylZgjdHzJwF9AdkfCng=;
+        b=VnVv54Wh7EiE+dZVFiR8Fc+mPx4RXGjegVs/CrEIjWnF69jSTitK7JPyY80SNDhdc7
+         ualX3eMQC/sG4TuaYM6XSS9oQDXlChfHmPwuIEoWQ8x/B1Wa/RY9GldbikGCNdCDtMIa
+         PDL09SDX35uoSsWbULH1QjspA7ht5R/hhHeHiuOjexb9Rdslm2ZO+ZNFCB3nkg0uhY4L
+         H8Lm36Cwd4qUQ/Ka7oqtT//ig/ZxBYj3+4mKZ+UuXhr4mjRy/PSXrfTuRO1KPHDKW62c
+         DilcUkSn7KuJf7rXE4hxJ1lL3qSHR0DKdXIYtyIibLsTdtTWyt26Utz6EA6oKqQQAs/c
+         OSBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798724325; x=1799329125;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=AdndTM68ob6rJi2mz8yABKRLylZgjdHzJwF9AdkfCng=;
+        b=raw+q9fl/AU/8AVg3Hl2ZfkXtARVuTuTjNtwkYi7vY//jOkRgB4slVYCMq6D346xJl
+         NsBhG5V1JmtTpQZzORPN581+3O9ma4vzW9efmosWR9VatQ7BFA+B0XDwnlAajxMzK0AR
+         4cbeTyFjCetVOxiBMH51T9j1gw4I25XP13SoXT7OTGSU5bAtxXUyeny7BV88wBGmH3Wp
+         H0ftum9NPEuzEFHXttjStAVCB5CeEJkSVN/fWxXYdQ5mIk5rW1jLKKB/gqxBXo6kH4XL
+         YXJgaSiGsqISlqd1ZxO3epzVbZnP8d612uzmCCm03AEG9v4JG3QZvU6l4zG+xN5+tAZK
+         A5bQ==
+X-Forwarded-Encrypted: i=1; AL+hErELTYfvqlsfT5slQ03GgDC/eZ7kBj6cWkJIB/w7hWddCCvKv2ULdJTltD1lBV+dyvbxCqlzppT+gCMTexmAoLKd@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQjyPudJ1MXf0vVoQvizWderOqhrhqStNX18z6n4n8Utibqq/9
+	a/+W3aGtmXqBP67NwVb6d5CA4vtq5cgVXsco89iuL/jbo6vGi4/8FBrMZK1I2QO6tb4t0renETR
+	MPSrcC5nsSCCQqtH20Bin9Dy8OCV9ogQgsQXnycnKKw==
+X-Gm-Gg: AZFdTZd/QGiqyhMjxrGlKAx4pXdCrSyiSEG5zzpD/1diIvSXTYKdBXOkL238ojHdJXJ
+	tD3OTOMpyLzP6GKk/Udhqz9+f7mdK0+HyhTHdDxWp/2Gqvb9dO8JjBVM0en64djx1yuJhbHd482
+	gedGAGIJI/MqptRVumC6ekkfwi1dne8C5028EdXkYr5K+XSQ0M8oOv9l7J1beWo/B0sE1zqUL9D
+	KmkD2oCd0MG6eMfdGNJR9qL6t82w3+qdK4ED3WmBnUEknqn7hoxxosa2pg3cYXnCPvSU482QT7I
+	oeKULOQtj0WCXbmuLR6lkgunPYRH3gPmXDCKsrSreS1MP8G3vWvduGTZuYSPGN8fYNeoB9DNb/E
+	aJGcqsxsmCdEOq1AFqensLUg+/cg60TY6mE6P44MfZQRUVea1QmX3bDl25n/SJ5opEJFkciUCtH
+	selcqKN7odrykAQzM=
+X-Received: by 2002:a05:690c:e3c5:b0:8b8:db6a:33a7 with SMTP id
+ 00721157ae682-8b919297edcmr88970547b3.42.1798724324502; Thu, 31 Dec 2026
+ 05:38:44 -0800 (PST)
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -104,58 +104,71 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CANLsYky79gbFQ0Ogf6fN_7zZjN6grgvTWXprBW_y4N8LLgofSQ@mail.gmail.com>
- <axGVGtUN8744vafx@ninjato> <08d4990b-6d58-4755-87c3-0ca68f133657@mailbox.org>
- <CAFQZb6L4=RTWsrjniYhbtEp84-XdQenTD5JaTNf-1TwZ6osYpw@mail.gmail.com>
- <1d1fcbde-37a8-4ce2-8284-2e3d2e845282@mailbox.org> <CAFQZb6LixZ3MLMB=opjQnsKs14q2bh3UdKXTeUw0LrByjqqoHg@mail.gmail.com>
- <ec1ab266-672d-4400-91ed-d1b0e879f7be@mailbox.org> <CAFQZb6KisxmLH=TdO3UDGj6R819tTOKzpEucRoC7vomUEjhDaQ@mail.gmail.com>
- <08dba4ed-2e7c-445e-b703-1c07c9e13d80@mailbox.org> <CAFQZb6Je8QqJqWJzMLg+tVCZ9xof9MXV5FsAv16y_82XCBQMqg@mail.gmail.com>
- <ayJq1bgU1gglT0aR@shikoro> <8d488613-e3cb-408a-9356-625d390927bd@mailbox.org>
- <CAFQZb6JDokqu3xh7BJQm0p7T+1v2kjqdxAV4Au1zpvhvNYwbVA@mail.gmail.com> <04b1f2c5-0088-49d2-a443-6536d50fcc1d@mailbox.org>
-In-Reply-To: <04b1f2c5-0088-49d2-a443-6536d50fcc1d@mailbox.org>
-From: Duc Viet Le <levietduc0712@gmail.com>
-Date: Thu, 31 Dec 2026 16:01:09 +0700
-X-Gm-Features: Aa3M54pRnJ6yLom7fuauLpSOCa1ytRJwDEjl4kneaXs8S_fTsnnAZRa9ks-pdLA
-Message-ID: <CAFQZb6JpCbG+qBQgStoR9y8BiApDvVHWK7BfPD4WTreeY6xpcA@mail.gmail.com>
-Subject: Re: R-Car V4H remoteproc and RPMsg support
-To: Marek Vasut <marek.vasut@mailbox.org>
-Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
-	Mathieu Poirier <mathieu.poirier@linaro.org>, linux-renesas-soc@vger.kernel.org, 
-	geert+renesas@glider.be, linux-remoteproc@vger.kernel.org
+References: <20261225174039.3339366-1-luciano@lucianonery.dev> <07faa14c-02cf-43e3-a08b-db380a2ab73b@kernel.org>
+In-Reply-To: <07faa14c-02cf-43e3-a08b-db380a2ab73b@kernel.org>
+From: Mathieu Poirier <mathieu.poirier@linaro.org>
+Date: Thu, 31 Dec 2026 07:38:33 -0600
+X-Gm-Features: Aa3M54oyjwe6T9ITmV73DV-TnedtrJ0epploDJ6WN1NzRFRBuFZ4EfdtSofUMWk
+Message-ID: <CANLsYkyJbkcuRimHJZTcdTZ5Lu91wGtUynBzSsoVkGPFE73=Hw@mail.gmail.com>
+Subject: Re: [PATCH] rpmsg: char: Allow binding through driver_override
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: Luciano Nery <luciano@lucianonery.dev>, andersson@kernel.org, 
+	u.kleine-koenig@baylibre.com, arnaud.pouliquen@foss.st.com, 
+	linux-remoteproc@vger.kernel.org, driver-core@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi all,
-
-I've posted the RFC for MFIS write protection as a separate series:
-
-https://lore.kernel.org/all/20261231084155.39401-1-levietduc0712@gmail.com/
-
-Thanks for the feedback, and happy New Year!
-
-Best regards,
-
-Duc Le
-
-On Wed, Dec 23, 2026 at 2:59=E2=80=AFAM Marek Vasut <marek.vasut@mailbox.or=
-g> wrote:
+On Wed, 30 Dec 2026 at 12:32, Danilo Krummrich <dakr@kernel.org> wrote:
 >
-> On 12/22/26 5:23 AM, L=C3=AA Vi=E1=BB=87t =C4=90=E1=BB=A9c wrote:
-> > Hi Wolfram, Marek,
->
-> Hello Duc Le,
->
-> > Thanks for clarifying.
+> On 12/25/26 6:40 PM, Luciano Nery wrote:
+> > Since commit 9472d33e3998 ("driver core: Disable driver overriding by
+> > default") a driver has to set .support_driver_override to be matched
+> > through the driver_override attribute. rpmsg_ctrl and rpmsg_ns do that,
+> > because the kernel itself binds them that way, but rpmsg_chrdev does not.
 > >
-> > I've now replaced the Bakery lock with a dedicated MFIS hardware
-> > spinlock (lock 63 in my tests), shared by Linux and the R52 EL2
-> > monitor. This worked on Sparrow Hawk.
+> > rpmsg_chrdev is bound that way from userspace. Its ID table only has the
+> > names "rpmsg-raw" and "rpmsg_chrdev", so a channel with any other name
+> > gets a /dev/rpmsgN by writing "rpmsg_chrdev" to driver_override and
+> > binding the driver. Commit 39e47767ec9b ("rpmsg: Add driver_override
+> > device attribute for rpmsg_device") names this as an important use case
+> > of the attribute. The demos in OpenAMP's openamp-system-reference bind
+> > their channel like this first, and exit when the bind fails [1]. It fails
+> > now:
 > >
-> > I've prepared separate RFC series for MFIS and remoteproc. I'll send
-> > the MFIS series first.
+> >   # echo rpmsg_chrdev > /sys/bus/rpmsg/devices/$dev/driver_override
+> >   # echo $dev > /sys/bus/rpmsg/drivers/rpmsg_chrdev/bind
+> >   bash: echo: write error: No such device
+> >   # dmesg | tail -n 1
+> >   rpmsg $dev: Denied matching to rpmsg_chrdev via driver override.
+> >
+> > The driver does not depend on the channel name, so allow it.
+> >
+> > The bug was found with the help of an AI coding assistant, which also
+> > helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
+> > Sonnet 5.6 subagents.
+> >
+> > Tested in QEMU with a module that registers a fake rpmsg channel: the
+> > commands above fail without this change, and create /dev/rpmsg0 with it.
+> > Not tested with a real remote processor.
 >
-> This is really nice, thank you !
+> Those two paragraphs should go below the '---' separator and not be part of the
+> commit message. Otherwise this looks good to me.
 >
-> --
-> Best regards,
-> Marek Vasut
+> > Link: https://github.com/OpenAMP/openamp-system-reference/blob/4cec7f818eb2077ad46851c2a909eaba750f8b92/examples/linux/common/common.c#L66-L138 [1]
+> > Fixes: 9472d33e3998 ("driver core: Disable driver overriding by default")
+> > Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
+> > ---
+> > This is the same kind of fix as the opt-ins in "[PATCH 00/10] driver core:
+> > Follow-up fixes for driver_override", for a driver which that series does
+> > not cover. As the commit in Fixes went through driver-core, I suggest the
+> > same tree for this one, with an ack from the rpmsg maintainers.
+> > https://lore.kernel.org/r/20261220231616.2142382-1-dakr@kernel.org/
+>
+> Bjorn, Mathieu, please let me know if you want me to pick this up via the
+> driver-core tree together with my other fixes.
+>
+
+Please do.
+
+> Thanks,
+> Danilo
