@@ -1,91 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.59
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798767953;
-	b=JGfTGFp9HVQBh2+hqnUtjB4WlR7JSlSyRi8O2MR0yDwl7V9EhGZJ6WLBTsnf3fHIl6P3
-	 oTWHU0U6V7ZG6g7Lhki38Lb0jgYIOCVgtLp8P/lNp/ml05CSRam+V5OXGaGWJbSk+Ekxh
-	 4Yu20UurRo/8FGEPcKJKZs8GeNccKUlmYzeVkMFdv0+mklomGkqiOW/zvtFoXrt9oaihB
-	 pyw3ljEnYvYTGPtF9ZjdI5HvbTM3A/lxI6Sj9kttaudEZc6PQVD1sE5RCKeQ5HLnI8EDN
-	 BwX4ZMvirkjNyM0NTXtN8Bkv/c7Y0I4fcFgTpTyAVSPE7JFlr1fpo40bSw1nBTQeTtw==
+	t=1798830641;
+	b=ZlGeK6MxMImIx5Jln89UtfaJHGejtsL1ZC69on0vDhPgqya9Bc+fm6Dv3RttMr8FLq7w
+	 h16J7slh5i9njoB9hPnYAkXk7zavrj9ZKrLy4/S6Zzp8oZJsxK+Ym+l5NHrJ1Hb1N9vnc
+	 047v//gps7tY8mYLbTsE24MuE8KMgAdoDbsYDbXXilmtypmfwoJKfopzVzUizoyAnEPgH
+	 9vkr5I6r3g/WnI1asqST2LuKmrlMO6EdmYOHO6c6r4nLGOXnLqMiW7VkbdB1L7vidvBWQ
+	 FqOfPuWOGHPjUjCSwPiiL0GzMJ7j4KIPcv/NyszzMB3uKGiJ+2M7rTpJxesEGUWb+6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798767953;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Ja5A9pMusPPmcWbVA9AnOhgYMXWM7RdgSzeYcLGX50Y=;
-	b=hWcKNnGBD1uYr2X007Yd8wJFaPDf3s8v+2k2TRYPNtmf/zs2+KexrHiAMyQ/K9QLoJ2m
-	 q0C8SacrKXLlWqRLMWh9Mzqfbbc+mokX0jxxzGWJ/A7/kzcagjBCK/UqIVrSG8ZAfzyyC
-	 FcVj+nZoAr0hlkSrUmwQ0HyE7VYGe0vF/CJHfNYL6psWJNwjEdt7BTmNpBKSLHW8DoyGm
-	 yEQcf5VWlGuLY4cPpFX/mWEQPN/TXIna8U2OTGmsy1eRS/3umSjH0F8bri+E7uOMokLno
-	 9qS7uXZ2lR0CiukhSuNQH0r1pNxt6zp4XalKrdUrfT9e+DyvHrIt2aT2WxtBhBMhlxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798830641;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
+	 X-Mailer:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
+	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=MVl+DUsPWe02//m3qprPtnRPchAS7lkE4I+W9MIQM/c=;
+	b=u2JGrK44PiTZMMCnKZTJvWRX/9U16Uq0yf8J/A/m3Y0YROS4XfAY14Mh06nSi00Cw/E/
+	 UDBdfXGQkHUSzU7RT5H0XDkDhRpv1fF5l8l+xO90AzMZy7tm86tYAxS0t8yXnGQ65zrdY
+	 9NtU+bd2rcL/zJlq2xEzaxwP1SVLq+vmXDyta5G4FbXIrMZzlJDOHsYqz1fGty21hXgF7
+	 Z5NDY+W4t20RzExUt15eYMKe5RaN4e1q9LFucfR+K/ts6t0un15USLec5ghF4l+DyT0Ck
+	 Ok8v2XDBBXXPH/xZ6iMpQOJQKfRsre7kISS00I+VH2Bd8zRhYKni9qahfuVNuaM7deA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wU1v2yJP;
-	arc=none smtp.remote-ip=209.85.222.174
-Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
+	dmarc=pass header.from=fqwqf.xyz;
+	spf=pass smtp.mailfrom=send.fqwqf.xyz;
+	dkim=pass header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=MPDlQqc6;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=NtEjQ06h;
+	arc=none smtp.remote-ip=23.251.234.59
+Received: from e234-59.smtp-out.ap-northeast-1.amazonses.com (e234-59.smtp-out.ap-northeast-1.amazonses.com [23.251.234.59])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 728F2606A684
-	for <linux-remoteproc@vger.kernel.org>; Fri,  1 Jan 2027 01:45:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 728F2606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B15F606A31F;
+	Fri,  1 Jan 2027 19:10:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B15F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fqwqf.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.fqwqf.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wU1v2yJP
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-94c91e29ebaso1142088185a.0
-        for <linux-remoteproc@vger.kernel.org>; Thu, 31 Dec 2026 17:45:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798767952; x=1799372752; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:user-agent:mime-version:date:message-id
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ja5A9pMusPPmcWbVA9AnOhgYMXWM7RdgSzeYcLGX50Y=;
-        b=wU1v2yJPSTUPle/oX1ICm4XPmDUysLJbAbt9tk4H8gHcUnxHe2fK6auNklrD8efRVD
-         6j9xLx/xm+NMG7AWBxkXiZJGAmQJ2OJNG53QcBP6vklRsX5/t1oxZWOlq/3PxflF24Hb
-         8I4esGFRBLtPyAFRdz1cyYYBISjgq55to9q28lT2u+nsanqMjvY36h9sRjVyOYNHeqdf
-         +s6pJ/nJL8U3eoa6aBt2T4xhV07/HP56SZjN57k9HLgCbDkFlAvoLfllRggAQgDjEvvd
-         zArCJMrDEcF0sCQmAUnT4ICPFQRTFl7UpMmVOpOV0/gEtm5f2igsoXLEmrADGfMFHSph
-         D02Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798767952; x=1799372752;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:user-agent:mime-version:date:message-id
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Ja5A9pMusPPmcWbVA9AnOhgYMXWM7RdgSzeYcLGX50Y=;
-        b=DEhPFP9TizS/vKbLa83eRF2zPWoelSPsZarL8i/U2EnpVXen9P1li0Tp9JtMrznEc1
-         QqIL3ksa/ucgZvMfkNj+6WXgWyw8CmeNm/T/s2ITwME3Te57iOZDtUYOIZLOqPI2+p2S
-         uFk7RsGRmEE+nTcSm5hakBI/MA/CsUVF9A0yIyo7CYGRMqc4jatGd2nUvjq1tzHFUerH
-         JhuAASX5Rekms83v0DOkrw9wqIp8KyCPIKqnrO/IZnvWbISY3ze1XY/dEM9499qjKcFa
-         oKRqEnwB+QQyw0w2Lr0zc0A2RTXEDhInxQkRJIJZ9evWf1oMeR7UD0nyIbpGb1A2lDmj
-         jffQ==
-X-Forwarded-Encrypted: i=1; AL+hErGkCvMfPX8Belcs63Y1BvPzY5nYW6F9B0mx5/0Ohei2t/e1FZ+F/L4Gsfu+HTJHV8d3WH5Ocfj4pNVYzb/21Rxk@vger.kernel.org
-X-Gm-Message-State: AB4q+uGPqiWYu/B1VboktXIPbYdwLEfvSb/YKBDjP1GfTCI2CHhT9vLM
-	7WMnXHwWV35/llkjT4OEtIcsIJR9X54DHI6N9W/EsPqtGWKkd0zkhgiO3TbBEj9RbLI=
-X-Gm-Gg: AZFdTZe2Z2HiukVvtkPXyWKEZgNkiviA28LysnzVpmnXX7jAW88iiOOsRi1M8uVURXG
-	GW+lT9gBQ3PbJntPSc3shqBqzKmm+Kkg3GB4SbMI9gx3ERp+YPm8+VmL4mC/hh1x1Z10rbkCvnL
-	DzCS1RxA7kAKWVmXmmQIzgUCYHB2p7apA2xiML+nI/5jAflmJrtfMIJ6FF/TRs+6zSMmFor8oJt
-	NoOd/AnKRWacI3TofWjdNv9kDAHBXMm+jpblsD3zXkCx7MNKQs+gMq2o+Ner2a6sD8FnNyM7Jvp
-	N2Azj3bn6YDmARwZ+EkXPQdCAYnNenpNseCQEn2Jh18wP3yxUn7tWY1giYkIio/Bv+QK0jb0nrw
-	77JS5+Kci0SjJA3td7875ZHg4b2Frk+3PJ4fYAuujzL8XKYHsAFDkW7Kur+JpeZHPuWLvVsXQp/
-	tWH2N8sseWy717T+PIOLr3ifVIGOeBi47YTRC2RWE1TvkY+J++H5ZhW5ykFQFiZUIu/AUT4SZ+h
-	WZ+tIgTvMDtjVfc66wkYAx7P4FnAdZ7r+xnr2tSCjaqYGB3CFVZkIZcVp1h0TFgICRxYaA+3sqB
-	+V+hH60qqYi5+KiKZma2nY39nCHv9XmOYqVGpOgpOQiuU+LSJOr5Mzo6BohFIK/4BP4bYvUl+Bi
-	BH7npBtnaeGircmmNIzI5kf27PJ0ydG7bGpqcIvL4FTedDnvt80fIWzMIrYvQiM1NHLW8CQZ9TR
-	JgPULKw25ivH77hXNVXpLXlIzzmozr//Tpf1YLIn7StUIxnb1Yrmq3
-X-Received: by 2002:a05:620a:2986:b0:949:6b50:417e with SMTP id af79cd13be357-9562b5548f1mr6011571685a.27.1798767952152;
-        Thu, 31 Dec 2026 17:45:52 -0800 (PST)
-Received: from [192.168.0.30] (modemcable047.139-175-137.mc.videotron.ca. [137.175.139.47])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-9525d587ff0sm2876436485a.21.2026.12.31.17.45.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 31 Dec 2026 17:45:51 -0800 (PST)
-From: Olivier Pinard <olivierpinard92@gmail.com>
-X-Google-Original-From: Olivier Pinard <OlivierPinard92@gmail.com>
-Message-ID: <f9233949-f60b-4d7c-b193-441a410cf01e@gmail.com>
-Date: Thu, 31 Dec 2026 20:45:19 -0500
+	dkim=pass (1024-bit key, unprotected) header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=MPDlQqc6;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=NtEjQ06h
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=fqwqf.xyz; t=1798830639;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=MVl+DUsPWe02//m3qprPtnRPchAS7lkE4I+W9MIQM/c=;
+	b=MPDlQqc6MD0dntF5lvFAd4hxzUNniyoIbgSCBZqxTZ2FTj51b3SAI0clxI0uo8nk
+	1sv1uvGvmEjl/UR/0gNTOgpoa3YFvphm4TVbvhqi8omGjdu8zmwy3W8NYwt2QNo5IAl
+	kpH/nkFI90y1zd0SfY6BlyxgfdWFqKFa2V05xW/k=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1798830639;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=MVl+DUsPWe02//m3qprPtnRPchAS7lkE4I+W9MIQM/c=;
+	b=NtEjQ06hxOffJYJ1Re+kNYDNyEqN1TnzgeivODmB9nflLy9LUiYI3Qz+tRMOLkl3
+	e8S8Wh7ZbdzqBcEmsRW48lPBwqfjx8bovtNI5eTtEUMRga6uNqldOHZdxyDXT0VH6h+
+	Rr8B60NEwh7bzvaP5ugp+f9A0ERFzV1Im3z+Y46o=
+In-Reply-To: <20261228-mica-adsp-v2-3-4605bb83dce9@gmail.com>
+References: <20261228-mica-adsp-v2-0-4605bb83dce9@gmail.com>
+ <20261228-mica-adsp-v2-3-4605bb83dce9@gmail.com>
+X-Mailer: git-send-email 2.53.0
+From: Jizhou Tong <fqwqf@fqwqf.xyz>
+To: Chia-I Wu <olvaffe@gmail.com>
+Cc: sumit.garg@oss.qualcomm.com, andersson@kernel.org, 
+	konradybcio@kernel.org, abelvesa@kernel.org, 
+	robin.clark@oss.qualcomm.com, will@kernel.org, robin.murphy@arm.com, 
+	joro@8bytes.org, srini@kernel.org, ekansh.gupta@oss.qualcomm.com, 
+	arnd@arndb.de, gregkh@linuxfoundation.org, 
+	mathieu.poirier@linaro.org, linux-arm-msm@vger.kernel.org, 
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	dri-devel@lists.freedesktop.org, linux-remoteproc@vger.kernel.org
+Subject: Re: [PATCH v2 3/5] misc: fastrpc: skip remote heap with iommu
+ passthrough
+Message-ID: <010601a2d2a94960-0b77614e-59c6-45ce-957e-40a804347e1b-000000@ap-northeast-1.amazonses.com>
+Content-Transfer-Encoding: 7bit
+Date: Fri, 1 Jan 2027 19:10:39 +0000
 X-Mailing-List: linux-remoteproc@vger.kernel.org
 List-Id: <linux-remoteproc.vger.kernel.org>
 List-Post: <mailto:linux-remoteproc@vger.kernel.org>
@@ -95,37 +77,29 @@ List-Unsubscribe: <mailto:linux-remoteproc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-remoteproc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] rpmsg: qcom_smd: Fix GPS stalls on the Fairphone 2
-To: Alexandre Rapaille <arapaille@atlr-engineering.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
- Mathieu Poirier <mathieu.poirier@linaro.org>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Stephan Gerhold <stephan@gerhold.net>, linux-remoteproc@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261228-smd-rx-fixes-send-v1-0-fe09cb9bc14d@atlr-engineering.com>
- <dfad45d1-32be-49da-b7b5-1148a8f59971@gmail.com>
- <VE1PR06MB70860622E0F44FCE258A62BB852FA@VE1PR06MB7086.eurprd06.prod.outlook.com>
-Content-Language: en-US
-In-Reply-To: <VE1PR06MB70860622E0F44FCE258A62BB852FA@VE1PR06MB7086.eurprd06.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.ap-northeast-1.6BGMgStFQE7EJYq5syaCRzdneEHVt/+DAaGDrqUmDs9QLO4/SllUBZ3fHvnZ8rcAX/3IjUyTRgi5JFZsWrikFHwlPJqCkqEMlxDFM4JXh+ycxH/J5Tudg5bGdz6h4331g1L1EFsGR8kuYNfGLsrxz4Nym4YXoPcZxeVkrHry4Zx21n8vEVLEjc7s+OCM8PU9:1.ap-northeast-1.DTXDV/V9GPBWozcllKo8innbNB2qs2O/3F8XZSzd9ZM=:AmazonSES
+X-SES-Outgoing: 2027.01.01-23.251.234.59
 
-Hi Alexandre,
+Hi Chia-I,
 
-> Could you reply to the message RAM patch with these numbers, and your
-> Tested-by if you are happy with it?
+I ran into a related case on a Surface Laptop 7 (Snapdragon X Plus).
+I boot at EL2 with slbounce, and my local 7.4-based kernel attaches
+to the DSPs started by qebspil. As in the X1 WoA overlay after
+8ba94ea5c001, the ADSP remoteproc node has no iommus property.
 
-Done, I replied there with the numbers and my Tested-by.
+qcom_scm_assign_mem() returned -EINVAL and the ADSP FastRPC channel
+kept reopening. I counted 7,308 failures in five seconds. Removing
+just the memory-region reference from the ADSP FastRPC node stopped
+the loop. Both FastRPC channels bound and the built-in speakers
+worked, but this leaves the static Audio PD without a heap.
 
-I have also proposed that patch, with you as the author, for the kernel
-tree of Omamobile, the Linux distribution I run on this phone. It is
-waiting for review there.
+With qcom,vmids present and no iommus, fastrpc_init_reserved_mem()
+still takes the SCM path and never reaches the identity-domain
+check in 3/5. Do you know how Linux can tell whether the ADSP can
+safely access this heap after the firmware handoff?
 
-If you send a new version of it or of this series, I can test it on the
-Galaxy S5 again.
-
-Thanks for finding this bug, and Happy New Year!
+I can test on the Surface.
 
 Best regards,
-Olivier
+Jizhou Tong
